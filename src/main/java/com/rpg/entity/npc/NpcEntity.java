@@ -37,6 +37,7 @@ public class NpcEntity extends PathfinderMob {
     private String npcConfigId = "";
     private String npcGroup = "default";
     private int customActivationRange = 0;
+    private String interactionSound = "default";
 
     public NpcEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
@@ -54,7 +55,7 @@ public class NpcEntity extends PathfinderMob {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(MODEL_ID, "player");
-        builder.define(TEXTURE_ID, "rpg_core:textures/entity/npc/steve_npc.png");
+        builder.define(TEXTURE_ID, "rpg-perfection:textures/entity/npc/steve_npc.png");
         builder.define(NPC_NAME, "NPC");
         builder.define(NPC_TITLE, "");
         builder.define(DIALOGUE_TREE_ID, "dialogue_default");
@@ -94,29 +95,54 @@ public class NpcEntity extends PathfinderMob {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
 
         if (player instanceof ServerPlayer serverPlayer) {
-            // Animación reactiva en AzureLib
+            // Animacion reactiva en AzureLib
             AzCommand.controllerBuilder()
                 .cancel("base_controller")
                 .playSequence("base_controller", AzSequence.create().play("wave").loop("idle"))
                 .build()
                 .sendForEntity(this);
 
-            // Interacción del Códice / Wand
-            if (NpcManager.isNpcBook(serverPlayer.getMainHandItem())) {
+            // Interaccion de Administrador (Hacha / Codice)
+            if (NpcManager.isNpcAdminTool(serverPlayer.getMainHandItem())) {
                 if (serverPlayer.isShiftKeyDown()) {
                     this.discard();
                     if (this.npcConfigId != null && !this.npcConfigId.isBlank()) {
                         NpcManager.removeNpc(this.npcConfigId);
                     }
-                    serverPlayer.sendSystemMessage(Component.literal("§8[§c✦ Códice§8] §cEliminado NPC: §f" + this.getNpcName()));
+                    serverPlayer.sendSystemMessage(Component.literal("§8[§c✦ Administrador§8] §cEliminado NPC: §f" + this.getNpcName()));
                     return InteractionResult.SUCCESS;
+                }
+
+                if (this.npcConfigId == null || this.npcConfigId.isBlank()) {
+                    this.npcConfigId = "npc_" + this.getUUID().toString().substring(0, 8);
+                }
+                var entry = NpcManager.getNpcs().get(this.npcConfigId);
+                if (entry == null) {
+                    entry = new com.rpg.entity.npc.model.NpcConfigEntry();
+                    entry.setId(this.npcConfigId);
+                    entry.setName(this.getNpcName());
+                    entry.setTitle(this.getNpcTitle());
+                    entry.setDialogueTreeId(this.getDialogueTreeId());
+                    entry.setModel(this.getModelId());
+                    entry.setTexture(this.getTextureId());
+                    entry.setGroup(this.getNpcGroup());
+                    entry.setActivationRange(this.getCustomActivationRange());
+                    entry.setScale(this.getNpcScale());
+                    entry.setYaw(this.getYRot());
+                    entry.setLookAtPlayer(this.isLookAtPlayer());
+                    entry.setInteractionSound(this.getInteractionSound());
+                    entry.setDimension(this.level().dimension().identifier().toString());
+                    entry.setX(this.getX());
+                    entry.setY(this.getY());
+                    entry.setZ(this.getZ());
+                    NpcManager.addNpc(entry);
                 }
 
                 NpcManager.openEditorForPlayer(serverPlayer, this.npcConfigId);
                 return InteractionResult.SUCCESS;
             }
 
-            // Despacho del diálogo puro
+            // Despacho del dialogo puro
             NpcManager.handleNpcInteraction(serverPlayer, this.npcConfigId, this.getId());
             return InteractionResult.SUCCESS;
         }
@@ -137,6 +163,7 @@ public class NpcEntity extends PathfinderMob {
         output.putInt("activation_range", this.customActivationRange);
         output.putFloat("npc_scale", getNpcScale());
         output.putBoolean("look_at_player", isLookAtPlayer());
+        output.putString("interaction_sound", this.interactionSound);
     }
 
     @Override
@@ -144,7 +171,7 @@ public class NpcEntity extends PathfinderMob {
         super.readAdditionalSaveData(input);
         this.npcConfigId = input.getStringOr("npc_config_id", "");
         setModelId(input.getStringOr("model_id", "player"));
-        setTextureId(input.getStringOr("texture_id", "rpg_core:textures/entity/npc/steve_npc.png"));
+        setTextureId(input.getStringOr("texture_id", "rpg-perfection:textures/entity/npc/steve_npc.png"));
         entityData.set(NPC_NAME, input.getStringOr("npc_name", "NPC"));
         entityData.set(NPC_TITLE, input.getStringOr("npc_title", ""));
         entityData.set(DIALOGUE_TREE_ID, input.getStringOr("dialogue_tree_id", "dialogue_default"));
@@ -153,6 +180,7 @@ public class NpcEntity extends PathfinderMob {
         this.customActivationRange = input.getIntOr("activation_range", 0);
         setNpcScale(input.getFloatOr("npc_scale", 1.0f));
         setLookAtPlayer(input.getBooleanOr("look_at_player", true));
+        this.interactionSound = input.getStringOr("interaction_sound", "default");
         if (!level().isClientSide() && !this.npcConfigId.isBlank()) {
             NpcManager.registerLiveEntity(this.npcConfigId, this);
         }
@@ -217,6 +245,9 @@ public class NpcEntity extends PathfinderMob {
 
     public boolean isLookAtPlayer() { return entityData.get(LOOK_AT_PLAYER); }
     public void setLookAtPlayer(boolean look) { entityData.set(LOOK_AT_PLAYER, look); }
+
+    public String getInteractionSound() { return interactionSound != null ? interactionSound : "default"; }
+    public void setInteractionSound(String interactionSound) { this.interactionSound = interactionSound; }
 
     public void setNpcYaw(float yaw) {
         this.setYRot(yaw);

@@ -1,0 +1,14 @@
+{
+  "id": "rpg-perfection:warrior",
+  "display_name": "Guerrero Arquero (3D)",
+  "geo_path": "rpg-perfection:geo/warrior.geo.json",
+  "animation_path": "rpg-perfection:animations/warrior.animation.json",
+  "default_texture": "rpg-perfection:textures/entity/warrior.png",
+  "available_textures": [
+    "rpg-perfection:textures/entity/warrior.png"
+  ],
+  "scale": 1.0,
+  "shadow_radius": 0.5,
+  "default_idle_animation": "idle",
+  "interaction_animation": "wave"
+}

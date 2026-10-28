@@ -29,7 +29,7 @@ public final class Payloads {
                 buf.writeUtf(payload.speakerName());
                 buf.writeUtf(payload.speakerTitle() != null ? payload.speakerTitle() : "");
                 buf.writeUtf(payload.treeId());
-                buf.writeUtf(payload.treeJson());
+                buf.writeUtf(payload.treeJson(), 262144);
                 buf.writeUtf(payload.startNodeId());
             },
             buf -> new OpenDialoguePlayPayload(
@@ -37,7 +37,7 @@ public final class Payloads {
                 buf.readUtf(),
                 buf.readUtf(),
                 buf.readUtf(),
-                buf.readUtf(),
+                buf.readUtf(262144),
                 buf.readUtf()
             )
         );
@@ -53,9 +53,9 @@ public final class Payloads {
         public static final StreamCodec<RegistryFriendlyByteBuf, OpenDialogueEditorPayload> CODEC = CustomPacketPayload.codec(
             (payload, buf) -> {
                 buf.writeUtf(payload.treeId());
-                buf.writeUtf(payload.treeJson());
+                buf.writeUtf(payload.treeJson(), 262144);
             },
-            buf -> new OpenDialogueEditorPayload(buf.readUtf(), buf.readUtf())
+            buf -> new OpenDialogueEditorPayload(buf.readUtf(), buf.readUtf(262144))
         );
 
         @Override
@@ -119,7 +119,8 @@ public final class Payloads {
         int activationRange,
         float scale,
         float yaw,
-        boolean lookAtPlayer
+        boolean lookAtPlayer,
+        String interactionSound
     ) implements CustomPacketPayload {
         public static final Type<OpenNpcEditorPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "open_npc_editor"));
         public static final StreamCodec<RegistryFriendlyByteBuf, OpenNpcEditorPayload> CODEC = CustomPacketPayload.codec(
@@ -135,6 +136,7 @@ public final class Payloads {
                 buf.writeFloat(payload.scale());
                 buf.writeFloat(payload.yaw());
                 buf.writeBoolean(payload.lookAtPlayer());
+                buf.writeUtf(payload.interactionSound() != null ? payload.interactionSound() : "default");
             },
             buf -> new OpenNpcEditorPayload(
                 buf.readUtf(),
@@ -147,7 +149,39 @@ public final class Payloads {
                 buf.readInt(),
                 buf.readFloat(),
                 buf.readFloat(),
-                buf.readBoolean()
+                buf.readBoolean(),
+                buf.readUtf()
+            )
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record OpenNpcSpawnerPayload(
+        double x,
+        double y,
+        double z,
+        float yaw,
+        String dimension
+    ) implements CustomPacketPayload {
+        public static final Type<OpenNpcSpawnerPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "open_npc_spawner"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, OpenNpcSpawnerPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {
+                buf.writeDouble(payload.x());
+                buf.writeDouble(payload.y());
+                buf.writeDouble(payload.z());
+                buf.writeFloat(payload.yaw());
+                buf.writeUtf(payload.dimension());
+            },
+            buf -> new OpenNpcSpawnerPayload(
+                buf.readDouble(),
+                buf.readDouble(),
+                buf.readDouble(),
+                buf.readFloat(),
+                buf.readUtf()
             )
         );
 
@@ -222,6 +256,19 @@ public final class Payloads {
         }
     }
 
+    public record SyncBalancePayload(long balance) implements CustomPacketPayload {
+        public static final Type<SyncBalancePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "sync_balance"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, SyncBalancePayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> buf.writeLong(payload.balance()),
+            buf -> new SyncBalancePayload(buf.readLong())
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     // --- C2S Payloads ---
 
     public record ExecuteDialogueActionPayload(
@@ -273,9 +320,9 @@ public final class Payloads {
         public static final StreamCodec<RegistryFriendlyByteBuf, SaveDialogueTreePayload> CODEC = CustomPacketPayload.codec(
             (payload, buf) -> {
                 buf.writeUtf(payload.treeId());
-                buf.writeUtf(payload.treeJson());
+                buf.writeUtf(payload.treeJson(), 262144);
             },
-            buf -> new SaveDialogueTreePayload(buf.readUtf(), buf.readUtf())
+            buf -> new SaveDialogueTreePayload(buf.readUtf(), buf.readUtf(262144))
         );
 
         @Override
@@ -321,7 +368,8 @@ public final class Payloads {
         int activationRange,
         float scale,
         float yaw,
-        boolean lookAtPlayer
+        boolean lookAtPlayer,
+        String interactionSound
     ) implements CustomPacketPayload {
         public static final Type<SaveNpcEditorPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "save_npc_editor"));
         public static final StreamCodec<RegistryFriendlyByteBuf, SaveNpcEditorPayload> CODEC = CustomPacketPayload.codec(
@@ -337,6 +385,7 @@ public final class Payloads {
                 buf.writeFloat(payload.scale());
                 buf.writeFloat(payload.yaw());
                 buf.writeBoolean(payload.lookAtPlayer());
+                buf.writeUtf(payload.interactionSound() != null ? payload.interactionSound() : "default");
             },
             buf -> new SaveNpcEditorPayload(
                 buf.readUtf(),
@@ -349,8 +398,22 @@ public final class Payloads {
                 buf.readInt(),
                 buf.readFloat(),
                 buf.readFloat(),
-                buf.readBoolean()
+                buf.readBoolean(),
+                buf.readUtf()
             )
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record DeleteNpcPayload(String npcId) implements CustomPacketPayload {
+        public static final Type<DeleteNpcPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "delete_npc"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, DeleteNpcPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> buf.writeUtf(payload.npcId()),
+            buf -> new DeleteNpcPayload(buf.readUtf())
         );
 
         @Override
@@ -362,6 +425,7 @@ public final class Payloads {
     public record SpawnNpcAtTargetPayload(
         String customId,
         String name,
+        String title,
         String dialogueTreeId,
         String model,
         String texture,
@@ -371,13 +435,16 @@ public final class Payloads {
         float yaw,
         String dimension,
         float scale,
-        boolean lookAtPlayer
+        boolean lookAtPlayer,
+        String group,
+        String interactionSound
     ) implements CustomPacketPayload {
         public static final Type<SpawnNpcAtTargetPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "spawn_npc_at_target"));
         public static final StreamCodec<RegistryFriendlyByteBuf, SpawnNpcAtTargetPayload> CODEC = CustomPacketPayload.codec(
             (payload, buf) -> {
                 buf.writeUtf(payload.customId());
                 buf.writeUtf(payload.name());
+                buf.writeUtf(payload.title() != null ? payload.title() : "");
                 buf.writeUtf(payload.dialogueTreeId());
                 buf.writeUtf(payload.model());
                 buf.writeUtf(payload.texture());
@@ -388,6 +455,8 @@ public final class Payloads {
                 buf.writeUtf(payload.dimension());
                 buf.writeFloat(payload.scale());
                 buf.writeBoolean(payload.lookAtPlayer());
+                buf.writeUtf(payload.group() != null ? payload.group() : "default");
+                buf.writeUtf(payload.interactionSound() != null ? payload.interactionSound() : "default");
             },
             buf -> new SpawnNpcAtTargetPayload(
                 buf.readUtf(),
@@ -395,14 +464,56 @@ public final class Payloads {
                 buf.readUtf(),
                 buf.readUtf(),
                 buf.readUtf(),
+                buf.readUtf(),
                 buf.readDouble(),
                 buf.readDouble(),
                 buf.readDouble(),
                 buf.readFloat(),
                 buf.readUtf(),
                 buf.readFloat(),
-                buf.readBoolean()
+                buf.readBoolean(),
+                buf.readUtf(),
+                buf.readUtf()
             )
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record RequestNpcEditorPayload(String npcId) implements CustomPacketPayload {
+        public static final Type<RequestNpcEditorPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "request_npc_editor"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, RequestNpcEditorPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> buf.writeUtf(payload.npcId()),
+            buf -> new RequestNpcEditorPayload(buf.readUtf())
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record TeleportToNpcPayload(String npcId) implements CustomPacketPayload {
+        public static final Type<TeleportToNpcPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "teleport_to_npc"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, TeleportToNpcPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> buf.writeUtf(payload.npcId()),
+            buf -> new TeleportToNpcPayload(buf.readUtf())
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record RequestBalancePayload() implements CustomPacketPayload {
+        public static final Type<RequestBalancePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "request_balance"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, RequestBalancePayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {},
+            buf -> new RequestBalancePayload()
         );
 
         @Override
@@ -418,8 +529,10 @@ public final class Payloads {
         PayloadTypeRegistry.clientboundPlay().register(DialogueTreeSavedPayload.TYPE, DialogueTreeSavedPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SendDialogueListPayload.TYPE, SendDialogueListPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenNpcEditorPayload.TYPE, OpenNpcEditorPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(OpenNpcSpawnerPayload.TYPE, OpenNpcSpawnerPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenNpcDirectoryPayload.TYPE, OpenNpcDirectoryPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenScreenPayload.TYPE, OpenScreenPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SyncBalancePayload.TYPE, SyncBalancePayload.CODEC);
 
         // C2S
         PayloadTypeRegistry.serverboundPlay().register(ExecuteDialogueActionPayload.TYPE, ExecuteDialogueActionPayload.CODEC);
@@ -428,6 +541,10 @@ public final class Payloads {
         PayloadTypeRegistry.serverboundPlay().register(DeleteDialogueTreePayload.TYPE, DeleteDialogueTreePayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(RequestDialogueListPayload.TYPE, RequestDialogueListPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SaveNpcEditorPayload.TYPE, SaveNpcEditorPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(DeleteNpcPayload.TYPE, DeleteNpcPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SpawnNpcAtTargetPayload.TYPE, SpawnNpcAtTargetPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(RequestNpcEditorPayload.TYPE, RequestNpcEditorPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(TeleportToNpcPayload.TYPE, TeleportToNpcPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(RequestBalancePayload.TYPE, RequestBalancePayload.CODEC);
     }
 }

@@ -1,0 +1,534 @@
+package com.rpg.client.ui.dialogue;
+
+import com.rpg.netcode.Payloads;
+import com.rpg.system.dialogue.DialogueNodeData;
+import com.rpg.system.dialogue.DialogueOption;
+import com.rpg.system.dialogue.DialogueTree;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class DialoguePlayScreen extends Screen {
+
+    private static final Component DIAMOND_COMPONENT = Component.literal("◆");
+    private static final Quaternionf IDENTITY_CAMERA_QUAT = new Quaternionf();
+    private static final Quaternionf BASE_BUST_ROT = new Quaternionf().rotateZ((float) Math.PI).rotateX(-0.05f);
+
+    private final int entityId;
+    private final String speakerName;
+    private final String speakerTitle;
+    private final DialogueTree tree;
+    private DialogueNodeData currentNode;
+    private LivingEntity cachedEntity;
+
+    // Typewriter effect state
+    private long nodeStartTime = 0;
+    private boolean instantReveal = false;
+    private static final int CHARS_PER_SECOND = 40;
+
+    // Buffer warmup counter to ensure pristine GPU texture setup before 3D bust blit
+    private int renderTicks = 0;
+
+    // Zero-allocation caches
+    private Component cachedSpeakerComponent;
+    private final Vector3f reusableTranslation = new Vector3f();
+
+    // Text splitting cache
+    private List<FormattedCharSequence> cachedLines = List.of();
+    private int lastSplitCharCount = -1;
+    private int lastSplitTextW = -1;
+
+    // Option render cache (avoids String/Component allocations per frame)
+    private record OptionRenderEntry(
+        DialogueOption option,
+        Component normalText,
+        Component hoveredText
+    ) {}
+
+    private List<OptionRenderEntry> cachedOptionEntries = List.of();
+    private int cachedOptionsMaxWidth = 140;
+    private int cachedOptionsTotalHeight = 0;
+
+    public DialoguePlayScreen(int entityId, String speakerName, String speakerTitle, DialogueTree tree, String startNodeId) {
+        super(Component.literal(speakerName != null ? speakerName : "Diálogo"));
+        this.entityId = entityId;
+        this.speakerName = (speakerName != null && !speakerName.isBlank()) ? speakerName : (tree != null ? tree.getDisplayName() : "NPC");
+        this.speakerTitle = speakerTitle != null ? speakerTitle : "";
+        this.tree = tree;
+
+        if (this.tree != null) {
+            String initial = (startNodeId != null && !startNodeId.isBlank()) ? startNodeId : this.tree.getRootNodeId();
+            this.currentNode = this.tree.getNode(initial);
+            if (this.currentNode == null && !this.tree.getNodes().isEmpty()) {
+                this.currentNode = this.tree.getNodes().values().iterator().next();
+            }
+        }
+        this.nodeStartTime = System.currentTimeMillis();
+        this.instantReveal = false;
+        this.renderTicks = 0;
+
+        rebuildSpeakerComponent();
+    }
+
+    private void rebuildSpeakerComponent() {
+        MutableComponent comp = Component.literal(this.speakerName).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
+        if (this.speakerTitle != null && !this.speakerTitle.isBlank()) {
+            comp.append(Component.literal("  [" + this.speakerTitle + "]").withStyle(ChatFormatting.DARK_AQUA));
+        }
+        this.cachedSpeakerComponent = comp;
+    }
+
+    private void rebuildOptionCache() {
+        if (this.font == null) return;
+        List<DialogueOption> options = (this.currentNode != null) ? this.currentNode.getResponses() : List.of();
+        int optCount = options.size();
+        if (optCount == 0) {
+            this.cachedOptionEntries = List.of();
+            this.cachedOptionsMaxWidth = 140;
+            this.cachedOptionsTotalHeight = 0;
+            return;
+        }
+
+        List<OptionRenderEntry> entries = new ArrayList<>(optCount);
+        int maxW = 140;
+        int optH = 18;
+        int optGap = 4;
+
+        for (int i = 0; i < optCount; i++) {
+            DialogueOption opt = options.get(i);
+            String itemText = (i + 1) + ". " + opt.getPlayerText();
+            Component normal = Component.literal("§7> §f" + itemText);
+            Component hovered = Component.literal("§e> §f" + itemText);
+
+            int w = this.font.width("> " + itemText) + 20;
+            if (w > maxW) {
+                maxW = w;
+            }
+            entries.add(new OptionRenderEntry(opt, normal, hovered));
+        }
+
+        this.cachedOptionEntries = entries;
+        this.cachedOptionsMaxWidth = maxW;
+        this.cachedOptionsTotalHeight = optCount * (optH + optGap);
+    }
+
+    private void updateNode(DialogueNodeData node) {
+        this.currentNode = node;
+        this.nodeStartTime = System.currentTimeMillis();
+        this.instantReveal = false;
+        this.lastSplitCharCount = -1;
+        this.lastSplitTextW = -1;
+        this.cachedLines = List.of();
+        rebuildOptionCache();
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        this.renderTicks = 0;
+        resolveEntity();
+        rebuildSpeakerComponent();
+        rebuildOptionCache();
+        this.lastSplitCharCount = -1;
+    }
+
+    @Override
+    public void extractBackground(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
+        // Sobrescrito vacío: Mantiene el mundo 3D nítido e inmersivo sin oscurecimiento ni blur de fondo
+    }
+
+    private boolean isTextRevealed(String fullText) {
+        if (this.instantReveal || fullText == null || fullText.isEmpty()) {
+            return true;
+        }
+        long elapsedMs = Math.max(0L, System.currentTimeMillis() - this.nodeStartTime);
+        long chars = (elapsedMs * CHARS_PER_SECOND) / 1000L;
+        return chars >= fullText.length();
+    }
+
+    private int getVisibleCharCount(String fullText) {
+        if (this.instantReveal || fullText == null || fullText.isEmpty()) {
+            return fullText != null ? fullText.length() : 0;
+        }
+        long elapsedMs = Math.max(0L, System.currentTimeMillis() - this.nodeStartTime);
+        long chars = (elapsedMs * CHARS_PER_SECOND) / 1000L;
+        return (int) Math.min(fullText.length(), Math.max(0L, chars));
+    }
+
+    private void resolveEntity() {
+        if (this.minecraft != null && this.minecraft.level != null) {
+            if (this.entityId >= 0) {
+                Entity ent = this.minecraft.level.getEntity(this.entityId);
+                if (ent instanceof LivingEntity living) {
+                    this.cachedEntity = living;
+                    return;
+                }
+            }
+            // Fallback al jugador local si no hay entidad viva asignada (ej. en previsualización)
+            if (this.cachedEntity == null) {
+                this.cachedEntity = this.minecraft.player;
+            }
+        }
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
+        this.renderTicks++;
+        if (this.cachedEntity == null) {
+            resolveEntity();
+        }
+
+        // Dimensiones del banner principal centrado abajo
+        int bannerW = Math.min((int) (this.width * 0.82), 480);
+        int bannerH = 78;
+        int bannerX = (this.width - bannerW) / 2;
+        int bannerY = this.height - bannerH - 12;
+
+        // 1. Fondo del banner de diálogo (Translúcido y estilizado)
+        extractor.fill(bannerX, bannerY, bannerX + bannerW, bannerY + bannerH, 0x800C111A);
+
+        // 2. Marco del retrato 3D (Izquierda)
+        int bustX = bannerX + 5;
+        int bustY = bannerY + 5;
+        int bustW = 68;
+        int bustH = 68;
+
+        extractor.fill(bustX, bustY, bustX + bustW, bustY + bustH, 0xCC090D14);
+        extractor.outline(bustX, bustY, bustW, bustH, 0xFF9E7A3E);
+        extractor.outline(bustX + 1, bustY + 1, bustW - 2, bustH - 2, 0x44B8863A);
+
+        // Joya decorativa cian/dorada en el borde exterior
+        int jewelY = bustY + bustH / 2;
+        extractor.fill(bustX - 2, jewelY - 2, bustX + 3, jewelY + 3, 0xFF38D5D5);
+        extractor.fill(bustX - 1, jewelY - 1, bustX + 2, jewelY + 2, 0xFFFFBE37);
+
+        // 3. Renderizado del modelo 3D con Two-Phase Rendering nativo (tras 1 frame de inicialización de texturas PiP)
+        if (this.renderTicks > 1) {
+            renderNpcBust(extractor, bustX, bustY, bustW, bustH, mouseX, mouseY);
+        }
+
+        // 4. Nombre del interlocutor y texto
+        int textX = bustX + bustW + 12;
+        int textY = bannerY + 8;
+        int textW = bannerW - (bustW + 24);
+
+        if (this.cachedSpeakerComponent != null) {
+            extractor.text(this.font, this.cachedSpeakerComponent, textX, textY, 0xFFFFFFFF, false);
+        }
+
+        // Texto con efecto máquina de escribir (Caché inteligente de líneas)
+        String fullText = (this.currentNode != null && this.currentNode.getNpcText() != null) ? this.currentNode.getNpcText() : "";
+        int visibleChars = getVisibleCharCount(fullText);
+        boolean isTextFullyRevealed = isTextRevealed(fullText);
+
+        if (visibleChars != this.lastSplitCharCount || textW != this.lastSplitTextW) {
+            this.lastSplitCharCount = visibleChars;
+            this.lastSplitTextW = textW;
+            String visibleSubText = (visibleChars >= fullText.length()) ? fullText : fullText.substring(0, visibleChars);
+            this.cachedLines = this.font.split(Component.literal(visibleSubText), textW);
+        }
+
+        for (int i = 0; i < this.cachedLines.size(); i++) {
+            extractor.text(this.font, this.cachedLines.get(i), textX, textY + 15 + i * 11, 0xFFFFFFFF, false);
+        }
+
+        // 5. Diamante parpadeante cuando termina de revelarse el texto
+        if (isTextFullyRevealed) {
+            int blinkAlpha = (int) (180 + 75 * Math.sin(System.currentTimeMillis() * 0.007));
+            int jewelColor = (blinkAlpha << 24) | 0xFFBE37;
+            extractor.text(this.font, DIAMOND_COMPONENT, bannerX + bannerW - 14, bannerY + bannerH - 12, jewelColor, false);
+        }
+
+        // 6. Opciones de respuesta flotantes sobre el banner a la derecha (Precomputadas)
+        int optCount = this.cachedOptionEntries.size();
+        if (optCount > 0) {
+            int optH = 18;
+            int optGap = 4;
+            int optStartY = bannerY - this.cachedOptionsTotalHeight - 6;
+            int maxW = Math.min(this.cachedOptionsMaxWidth, bannerW - 40);
+            int optX = bannerX + bannerW - maxW;
+
+            for (int i = 0; i < optCount; i++) {
+                OptionRenderEntry entry = this.cachedOptionEntries.get(i);
+                int oy = optStartY + i * (optH + optGap);
+                boolean hovered = (mouseX >= optX && mouseX <= optX + maxW && mouseY >= oy && mouseY <= oy + optH);
+
+                int bg = hovered ? 0xDD1C2638 : 0x99111622;
+                int border = hovered ? 0xFFFFD700 : 0xAA48586A;
+
+                extractor.fill(optX, oy, optX + maxW, oy + optH, bg);
+                extractor.outline(optX, oy, maxW, optH, border);
+
+                extractor.text(this.font, hovered ? entry.hoveredText() : entry.normalText(), optX + 8, oy + 5, 0xFFFFFFFF, false);
+            }
+        }
+
+        super.extractRenderState(extractor, mouseX, mouseY, delta);
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mx = event.x();
+        double my = event.y();
+
+        String fullText = (this.currentNode != null && this.currentNode.getNpcText() != null) ? this.currentNode.getNpcText() : "";
+
+        // Si el texto aún se está escribiendo y el jugador hace clic: revelar instantáneamente
+        if (!isTextRevealed(fullText)) {
+            this.instantReveal = true;
+            playClickSound();
+            return true;
+        }
+
+        // Clic en opciones usando dimensiones cacheadas
+        int optCount = this.cachedOptionEntries.size();
+        if (optCount > 0) {
+            int bannerW = Math.min((int) (this.width * 0.82), 480);
+            int bannerH = 78;
+            int bannerX = (this.width - bannerW) / 2;
+            int bannerY = this.height - bannerH - 12;
+
+            int optH = 18;
+            int optGap = 4;
+            int optStartY = bannerY - this.cachedOptionsTotalHeight - 6;
+            int maxW = Math.min(this.cachedOptionsMaxWidth, bannerW - 40);
+            int optX = bannerX + bannerW - maxW;
+
+            for (int i = 0; i < optCount; i++) {
+                int oy = optStartY + i * (optH + optGap);
+                if (mx >= optX && mx <= optX + maxW && my >= oy && my <= oy + optH) {
+                    selectOption(this.cachedOptionEntries.get(i).option());
+                    return true;
+                }
+            }
+        }
+
+        // Si no hay opciones o solo hay una opción de salida, hacer clic avanza/cierra
+        if (optCount == 0 || (optCount == 1 && this.cachedOptionEntries.get(0).option().isExit())) {
+            this.onClose();
+            return true;
+        }
+
+        return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        int key = event.key();
+
+        // Teclas 1 al 9 para selección inmediata
+        int optCount = this.cachedOptionEntries.size();
+        if (key >= 49 && key <= 57) { // 49 = '1', 57 = '9'
+            int idx = key - 49;
+            if (idx < optCount) {
+                selectOption(this.cachedOptionEntries.get(idx).option());
+                return true;
+            }
+        }
+
+        // Tecla Espacio (32) o Enter (257)
+        if (key == 32 || key == 257) {
+            String fullText = (this.currentNode != null && this.currentNode.getNpcText() != null) ? this.currentNode.getNpcText() : "";
+
+            if (!isTextRevealed(fullText)) {
+                this.instantReveal = true;
+                playClickSound();
+                return true;
+            }
+
+            if (optCount == 1) {
+                selectOption(this.cachedOptionEntries.get(0).option());
+                return true;
+            }
+        }
+
+        // Tecla Escape (256)
+        if (key == 256) {
+            this.onClose();
+            return true;
+        }
+
+        return super.keyPressed(event);
+    }
+
+    private void selectOption(DialogueOption opt) {
+        playClickSound();
+
+        // 1. Ejecutar acción de la opción si existe
+        if (opt.getActionId() != null && !opt.getActionId().isBlank()) {
+            ClientPlayNetworking.send(new Payloads.ExecuteDialogueActionPayload(
+                this.entityId,
+                this.tree != null ? this.tree.getId() : "",
+                this.currentNode != null ? this.currentNode.getId() : "",
+                opt.getId(),
+                opt.getActionId()
+            ));
+        }
+
+        // 2. Avanzar al nodo objetivo o cerrar si es salida
+        String target = opt.getTargetNodeId();
+        if (opt.isExit() || "[EXIT]".equalsIgnoreCase(target) || target == null || target.isBlank()) {
+            this.onClose();
+            return;
+        }
+
+        if (this.tree != null && this.tree.hasNode(target)) {
+            DialogueNodeData nextNode = this.tree.getNode(target);
+            updateNode(nextNode);
+
+            // Ejecutar acción de entrada del nodo si existe
+            if (this.currentNode.getActionId() != null && !this.currentNode.getActionId().isBlank()) {
+                ClientPlayNetworking.send(new Payloads.ExecuteDialogueActionPayload(
+                    this.entityId,
+                    this.tree.getId(),
+                    this.currentNode.getId(),
+                    "",
+                    this.currentNode.getActionId()
+                ));
+            }
+        } else {
+            this.onClose();
+        }
+    }
+
+    private void renderNpcBust(GuiGraphicsExtractor extractor, int bustX, int bustY, int bustW, int bustH, int mouseX, int mouseY) {
+        if (this.cachedEntity == null || this.minecraft == null) return;
+
+        LivingEntity entity = this.cachedEntity;
+
+        // 1. Guardar orientación, pose y rotación real
+        float prevYRot = entity.getYRot();
+        float prevYRotO = entity.yRotO;
+        float prevXRot = entity.getXRot();
+        float prevXRotO = entity.xRotO;
+        float prevBodyRot = entity.yBodyRot;
+        float prevBodyRotO = entity.yBodyRotO;
+        float prevHeadRot = entity.yHeadRot;
+        float prevHeadRotO = entity.yHeadRotO;
+        Pose prevPose = entity.getPose();
+
+        // 2. Ángulos canónicos de retrato estilo RPG (165° torso, 175° cabeza hacia el texto)
+        float baseBodyYaw = 165.0f;
+        float baseHeadYaw = 175.0f;
+
+        // Mirada interactiva sutil acotada a +/- 12°
+        float bustCenterX = bustX + bustW / 2.0f;
+        float bustCenterY = bustY + bustH / 2.0f;
+        float dx = (mouseX - bustCenterX) / (float) Math.max(1, this.width);
+        float dy = (mouseY - bustCenterY) / (float) Math.max(1, this.height);
+        float mouseHeadYawOffset = Math.max(-12.0f, Math.min(12.0f, dx * 24.0f));
+        float mousePitch = Math.max(-10.0f, Math.min(10.0f, dy * 20.0f));
+
+        float targetBodyYaw = baseBodyYaw;
+        float targetHeadYaw = baseHeadYaw + mouseHeadYawOffset;
+
+        try {
+            entity.setPose(Pose.STANDING);
+            entity.setYRot(targetBodyYaw);
+            entity.yRotO = targetBodyYaw;
+            entity.setXRot(mousePitch);
+            entity.xRotO = mousePitch;
+            entity.yBodyRot = targetBodyYaw;
+            entity.yBodyRotO = targetBodyYaw;
+            entity.yHeadRot = targetHeadYaw;
+            entity.yHeadRotO = targetHeadYaw;
+
+            // 3. Extraer el estado gráfico usando el despachador de renderizado nativo
+            EntityRenderDispatcher dispatcher = this.minecraft.getEntityRenderDispatcher();
+            EntityRenderer<? super LivingEntity, ?> renderer = dispatcher.getRenderer(entity);
+            if (renderer == null) return;
+
+            EntityRenderState state = renderer.createRenderState(entity, 1.0f);
+            if (state == null) return;
+
+            // 4. Suprimir nametags, etiquetas, outlines y sombras en la GUI
+            state.shadowPieces.clear();
+            state.outlineColor = 0;
+            state.nameTag = null;
+            state.scoreText = null;
+
+            // 5. Normalizar mobs estándar / fallback de jugador
+            if (state instanceof LivingEntityRenderState livingState) {
+                livingState.bodyRot = targetBodyYaw;
+                livingState.yRot = targetHeadYaw - targetBodyYaw;
+                livingState.xRot = mousePitch;
+                livingState.pose = Pose.STANDING;
+                livingState.walkAnimationPos = 0.0f;
+                livingState.walkAnimationSpeed = 0.0f;
+                livingState.boundingBoxWidth /= livingState.scale;
+                livingState.boundingBoxHeight /= livingState.scale;
+                livingState.scale = 1.0f;
+            }
+
+            // 6. Geometría y centrado de retrato RPG con técnica "Frame Break"
+            int scale = 58;
+            float entHeight = Math.max(1.2f, state.boundingBoxHeight);
+            float headMargin = 28.0f;
+
+            int topExtend = 36;
+            int rightExtend = 32;
+
+            int x0 = bustX;
+            int y0 = Math.max(0, bustY - topExtend);
+            int actualTopExtend = bustY - y0;
+            int x1 = bustX + bustW + rightExtend;
+            int y1 = bustY + bustH;
+
+            float transX = - ((float) rightExtend / 2.0f) / (float) scale;
+            float transY = entHeight - (headMargin / (float) scale) + ((float) actualTopExtend / 2.0f) / (float) scale;
+
+            this.reusableTranslation.set(transX, transY, 0.0f);
+
+            extractor.entity(
+                state,
+                scale,
+                this.reusableTranslation,
+                BASE_BUST_ROT,
+                IDENTITY_CAMERA_QUAT,
+                x0, y0, x1, y1
+            );
+        } catch (Throwable ignored) {
+            // Protección contra estados de animación no sincronizados en frame 0
+        } finally {
+            entity.setPose(prevPose);
+            entity.setYRot(prevYRot);
+            entity.yRotO = prevYRotO;
+            entity.setXRot(prevXRot);
+            entity.xRotO = prevXRotO;
+            entity.yBodyRot = prevBodyRot;
+            entity.yBodyRotO = prevBodyRotO;
+            entity.yHeadRot = prevHeadRot;
+            entity.yHeadRotO = prevHeadRotO;
+        }
+    }
+
+    private void playClickSound() {
+        if (this.minecraft != null && this.minecraft.player != null) {
+            this.minecraft.player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.4f, 1.2f);
+        }
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
+}

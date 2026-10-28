@@ -18,9 +18,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public class DialogueTreeManager {
     private static final Logger LOGGER = LoggerFactory.getLogger("rpg-dialogue-manager");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final Gson GSON_COMPACT = new Gson();
     private static final Path DIALOGUES_DIR = FabricLoader.getInstance().getConfigDir().resolve("dialogues");
 
     private static final Map<String, DialogueTree> LOADED_TREES = new ConcurrentHashMap<>();
+    private static final Map<String, String> COMPACT_JSON_CACHE = new ConcurrentHashMap<>();
 
     public static void init() {
         try {
@@ -39,6 +41,7 @@ public class DialogueTreeManager {
 
     public static synchronized void loadAll() {
         LOADED_TREES.clear();
+        COMPACT_JSON_CACHE.clear();
         File dir = DIALOGUES_DIR.toFile();
         File[] files = dir.listFiles((d, name) -> name.endsWith(".json"));
         if (files == null) return;
@@ -84,6 +87,7 @@ public class DialogueTreeManager {
                 GSON.toJson(tree, writer);
             }
             LOADED_TREES.put(tree.getId(), tree);
+            COMPACT_JSON_CACHE.remove(tree.getId());
             LOGGER.info("Guardado con exito arbol de dialogo: {}", tree.getId());
             return true;
         } catch (Exception e) {
@@ -95,6 +99,7 @@ public class DialogueTreeManager {
     public static synchronized boolean deleteTree(String id) {
         if (id == null || id.isBlank()) return false;
         LOADED_TREES.remove(id);
+        COMPACT_JSON_CACHE.remove(id);
         Path filePath = DIALOGUES_DIR.resolve(id + ".json");
         try {
             return Files.deleteIfExists(filePath);
@@ -130,9 +135,18 @@ public class DialogueTreeManager {
         return GSON.toJson(tree);
     }
 
+    public static String toCompactJson(DialogueTree tree) {
+        if (tree == null) return "{}";
+        String id = tree.getId();
+        if (id != null && !id.isBlank()) {
+            return COMPACT_JSON_CACHE.computeIfAbsent(id, k -> GSON_COMPACT.toJson(tree));
+        }
+        return GSON_COMPACT.toJson(tree);
+    }
+
     public static DialogueTree fromJson(String json) {
         try {
-            DialogueTree tree = GSON.fromJson(json, DialogueTree.class);
+            DialogueTree tree = GSON_COMPACT.fromJson(json, DialogueTree.class);
             if (tree != null) {
                 validateAndClean(tree);
             }

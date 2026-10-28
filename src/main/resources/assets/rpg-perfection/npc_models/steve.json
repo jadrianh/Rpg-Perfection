@@ -1,12 +1,12 @@
 {
-  "id": "rpg_perfection:player",
+  "id": "rpg-perfection:player",
   "display_name": "Humanoide Base (Steve/Alex)",
-  "geo_path": "rpg_perfection:geo/player.geo.json",
-  "animation_path": "rpg_perfection:animations/player.animation.json",
-  "default_texture": "rpg_perfection:textures/entity/npc/steve_npc.png",
+  "geo_path": "rpg-perfection:geo/player.geo.json",
+  "animation_path": "rpg-perfection:animations/player.animation.json",
+  "default_texture": "rpg-perfection:textures/entity/npc/steve_npc.png",
   "available_textures": [
-    "rpg_perfection:textures/entity/npc/steve_npc.png",
-    "rpg_perfection:textures/entity/npc/alex_npc.png"
+    "rpg-perfection:textures/entity/npc/steve_npc.png",
+    "rpg-perfection:textures/entity/npc/alex_npc.png"
   ],
   "scale": 1.0,
   "shadow_radius": 0.5,
