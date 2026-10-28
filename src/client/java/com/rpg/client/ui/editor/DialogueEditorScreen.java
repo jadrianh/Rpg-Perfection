@@ -123,9 +123,9 @@ public class DialogueEditorScreen extends Screen {
     private List<DropdownItem> getActionPresets() {
         List<DropdownItem> list = new ArrayList<>();
         list.add(new DropdownItem("§7[Ninguno] §8(Vaciar)", "", "Sin comando ni acción"));
+        list.add(new DropdownItem("§e§lscreen:gravestones §8(Tumbas)", "screen:gravestones", "Abrir interfaz de Tumbas Activas"));
         list.add(new DropdownItem("§6screen:blacksmith §8(Forja)", "screen:blacksmith", "Abrir la Forja del Herrero"));
         list.add(new DropdownItem("§bscreen:salvage §8(Reciclaje)", "screen:salvage", "Abrir Reciclaje de ítems"));
-        list.add(new DropdownItem("§ascreen:bank §8(Banco)", "screen:bank", "Abrir interfaz del Banco"));
         list.add(new DropdownItem("§dcmd:say ¡Hola aventurero!", "cmd:say ¡Hola aventurero!", "Ejecutar comando del servidor"));
         list.add(new DropdownItem("§dcmd:give @p emerald 5", "cmd:give @p emerald 5", "Ejemplo de recompensa /give"));
         return list;

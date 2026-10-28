@@ -56,11 +56,39 @@ public final class ClientDialogueNetcode {
             });
         });
 
+        // Receptor para abrir el menú de tumbas activas
+        ClientPlayNetworking.registerGlobalReceiver(Payloads.OpenGravestonesScreenPayload.TYPE, (payload, context) -> {
+            context.client().execute(() -> {
+                context.client().gui.setScreen(new com.rpg.client.ui.gravestone.GravestonesScreen(payload.graves()));
+            });
+        });
+
+        // Receptor para animación y efectos del Totem of Keeping
+        ClientPlayNetworking.registerGlobalReceiver(Payloads.TotemActivatedPayload.TYPE, (payload, context) -> {
+            context.client().execute(() -> {
+                var mc = context.client();
+                if (mc.player != null) {
+                    mc.player.displayItemActivation(new net.minecraft.world.item.ItemStack(com.rpg.item.RpgItems.TOTEM_OF_KEEPING));
+                    mc.particleEngine.createTrackingEmitter(mc.player, net.minecraft.core.particles.ParticleTypes.TOTEM_OF_UNDYING, 30);
+                    if (mc.level != null) {
+                        mc.level.playLocalSound(
+                            mc.player.getX(), mc.player.getY(), mc.player.getZ(),
+                            net.minecraft.sounds.SoundEvents.TOTEM_USE,
+                            mc.player.getSoundSource(),
+                            1.0f, 1.0f, false
+                        );
+                    }
+                }
+            });
+        });
+
         // Receptor para abrir pantallas genéricas por identificador
         ClientPlayNetworking.registerGlobalReceiver(Payloads.OpenScreenPayload.TYPE, (payload, context) -> {
             context.client().execute(() -> {
                 if ("npc_create".equalsIgnoreCase(payload.screenId())) {
                     context.client().gui.setScreen(new NpcSpawnScreen());
+                } else if ("gravestones".equalsIgnoreCase(payload.screenId())) {
+                    context.client().gui.setScreen(new com.rpg.client.ui.gravestone.GravestonesScreen(java.util.List.of()));
                 }
             });
         });

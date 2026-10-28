@@ -1,4 +1,6 @@
 {
   "item.rpg-perfection.npc_axe": "Hacha de Gestión NPC",
+  "item.rpg-perfection.totem_of_keeping": "Tótem de Preservación",
+  "block.rpg-perfection.gravestone": "Lápida Funeraria",
   "entity.rpg-perfection.npc": "NPC Personalizado"
 }

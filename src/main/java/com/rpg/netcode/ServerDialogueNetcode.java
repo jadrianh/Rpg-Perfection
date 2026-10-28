@@ -22,7 +22,17 @@ public final class ServerDialogueNetcode {
                 String act = action.trim();
                 if (act.startsWith("screen:")) {
                     String screenId = act.substring(7).trim();
-                    ServerPlayNetworking.send(player, new Payloads.OpenScreenPayload(screenId));
+                    if ("gravestones".equalsIgnoreCase(screenId)) {
+                        List<com.rpg.gravestone.GravestoneManager.GraveRecord> graves = com.rpg.gravestone.GravestoneManager.getGraves(player.getUUID());
+                        List<Payloads.GraveSummary> summaries = new ArrayList<>();
+                        for (int i = 0; i < graves.size(); i++) {
+                            var g = graves.get(i);
+                            summaries.add(new Payloads.GraveSummary(i, g.dimension(), g.x(), g.y(), g.z(), g.timestamp()));
+                        }
+                        ServerPlayNetworking.send(player, new Payloads.OpenGravestonesScreenPayload(summaries));
+                    } else {
+                        ServerPlayNetworking.send(player, new Payloads.OpenScreenPayload(screenId));
+                    }
                 } else if (act.startsWith("cmd:") || act.startsWith("/")) {
                     String command = act.startsWith("/") ? act.substring(1) : act.substring(4);
                     context.server().getCommands().performPrefixedCommand(player.createCommandSourceStack(), command.trim());
@@ -211,6 +221,14 @@ public final class ServerDialogueNetcode {
             ServerPlayer player = context.player();
             context.server().execute(() -> {
                 com.rpg.economy.EmeraldBankManager.syncBalance(player);
+            });
+        });
+
+        // Receptor para teletransportar a una tumba pagando 250 esmeraldas
+        ServerPlayNetworking.registerGlobalReceiver(Payloads.RequestGraveTeleportPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                com.rpg.gravestone.GravestoneManager.teleportToGrave(player, payload.graveIndex());
             });
         });
     }

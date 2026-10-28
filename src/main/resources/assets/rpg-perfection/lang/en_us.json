@@ -1,4 +1,6 @@
 {
   "item.rpg-perfection.npc_axe": "NPC Management Axe",
+  "item.rpg-perfection.totem_of_keeping": "Totem of Keeping",
+  "block.rpg-perfection.gravestone": "Gravestone",
   "entity.rpg-perfection.npc": "Custom NPC"
 }

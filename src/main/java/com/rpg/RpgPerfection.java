@@ -5,12 +5,17 @@ import com.rpg.command.RpgNpcCommands;
 import com.rpg.economy.EmeraldBankManager;
 import com.rpg.entity.npc.NpcEntity;
 import com.rpg.entity.npc.NpcManager;
+import com.rpg.gravestone.GravestoneBlock;
+import com.rpg.gravestone.GravestoneBlockEntity;
+import com.rpg.gravestone.GravestoneManager;
 import com.rpg.item.RpgItems;
+import com.rpg.item.TotemOfKeepingItem;
 import com.rpg.netcode.Payloads;
 import com.rpg.netcode.ServerDialogueNetcode;
 import com.rpg.system.dialogue.DialogueTreeManager;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -19,10 +24,19 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.portal.TeleportTransition;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.Set;
 
 public class RpgPerfection implements ModInitializer {
     public static final String MOD_ID = "rpg-perfection";
@@ -41,6 +55,35 @@ public class RpgPerfection implements ModInitializer {
             .build(NPC_ENTITY_KEY)
     );
 
+    public static final ResourceKey<Block> GRAVESTONE_BLOCK_KEY = ResourceKey.create(
+        Registries.BLOCK,
+        Identifier.fromNamespaceAndPath(MOD_ID, "gravestone")
+    );
+
+    public static final GravestoneBlock GRAVESTONE_BLOCK = Registry.register(
+        BuiltInRegistries.BLOCK,
+        GRAVESTONE_BLOCK_KEY,
+        new GravestoneBlock(
+            BlockBehaviour.Properties.of()
+                .setId(GRAVESTONE_BLOCK_KEY)
+                .destroyTime(-1.0f)
+                .explosionResistance(3600000.0f)
+                .pushReaction(PushReaction.IMMOVEABLE)
+                .noOcclusion()
+        )
+    );
+
+    public static final ResourceKey<BlockEntityType<?>> GRAVESTONE_BE_KEY = ResourceKey.create(
+        Registries.BLOCK_ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(MOD_ID, "gravestone")
+    );
+
+    public static final BlockEntityType<GravestoneBlockEntity> GRAVESTONE_BLOCK_ENTITY = Registry.register(
+        BuiltInRegistries.BLOCK_ENTITY_TYPE,
+        GRAVESTONE_BE_KEY,
+        new BlockEntityType<>(GravestoneBlockEntity::new, Set.of(GRAVESTONE_BLOCK))
+    );
+
     @Override
     public void onInitialize() {
         LOGGER.info("Iniciando RPG Perfection...");
@@ -51,7 +94,43 @@ public class RpgPerfection implements ModInitializer {
         EmeraldBankManager.init();
         NpcManager.init();
         DialogueTreeManager.init();
+        GravestoneManager.init();
         ServerDialogueNetcode.registerReceivers();
+
+        // Manejo de muerte con Totem of Keeping y Gravestones
+        ServerLivingEntityEvents.ALLOW_DEATH.register((entity, damageSource, damageAmount) -> {
+            if (entity instanceof ServerPlayer player) {
+                // Si la regla keepInventory está habilitada, comportamiento vanilla prioritario
+                if (Boolean.TRUE.equals(player.level().getGameRules().get(GameRules.KEEP_INVENTORY))) {
+                    return true;
+                }
+
+                // Si el jugador posee el Totem of Keeping en cualquier slot, consumirlo y cancelar muerte
+                if (TotemOfKeepingItem.tryConsume(player)) {
+                    TeleportTransition transition = player.findRespawnPositionAndUseSpawnBlock(false, TeleportTransition.DO_NOTHING);
+                    player.setHealth(player.getMaxHealth());
+                    player.removeAllEffects();
+                    player.teleportTo(
+                        transition.newLevel(),
+                        transition.position().x(),
+                        transition.position().y(),
+                        transition.position().z(),
+                        Set.of(),
+                        transition.yRot(),
+                        transition.xRot(),
+                        false
+                    );
+                    net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new Payloads.TotemActivatedPayload());
+                    player.level().playSound(player, player.getX(), player.getY(), player.getZ(), net.minecraft.sounds.SoundEvents.TOTEM_USE, net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, 1.0f);
+                    return false; // Cancela la muerte
+                }
+
+                // De lo contrario, generar tumba y transferir inventario + 75% EXP
+                GravestoneManager.handlePlayerDeath(player);
+                return true; // Permitir que proceda la muerte de vanilla (con inventario ya vaciado hacia la tumba)
+            }
+            return true;
+        });
 
         // Ciclo de vida y persistencia de cuentas bancarias
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {

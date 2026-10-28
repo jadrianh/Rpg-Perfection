@@ -522,6 +522,79 @@ public final class Payloads {
         }
     }
 
+    public record GraveSummary(int index, String dimension, int x, int y, int z, long timestamp) {
+        public void write(RegistryFriendlyByteBuf buf) {
+            buf.writeInt(index);
+            buf.writeUtf(dimension);
+            buf.writeInt(x);
+            buf.writeInt(y);
+            buf.writeInt(z);
+            buf.writeLong(timestamp);
+        }
+
+        public static GraveSummary read(RegistryFriendlyByteBuf buf) {
+            return new GraveSummary(
+                buf.readInt(),
+                buf.readUtf(),
+                buf.readInt(),
+                buf.readInt(),
+                buf.readInt(),
+                buf.readLong()
+            );
+        }
+    }
+
+    public record OpenGravestonesScreenPayload(List<GraveSummary> graves) implements CustomPacketPayload {
+        public static final Type<OpenGravestonesScreenPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "open_gravestones_screen"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, OpenGravestonesScreenPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {
+                buf.writeInt(payload.graves().size());
+                for (GraveSummary g : payload.graves()) {
+                    g.write(buf);
+                }
+            },
+            buf -> {
+                int count = buf.readInt();
+                List<GraveSummary> list = new ArrayList<>(count);
+                for (int i = 0; i < count; i++) {
+                    list.add(GraveSummary.read(buf));
+                }
+                return new OpenGravestonesScreenPayload(list);
+            }
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record RequestGraveTeleportPayload(int graveIndex) implements CustomPacketPayload {
+        public static final Type<RequestGraveTeleportPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "request_grave_teleport"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, RequestGraveTeleportPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> buf.writeInt(payload.graveIndex()),
+            buf -> new RequestGraveTeleportPayload(buf.readInt())
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record TotemActivatedPayload() implements CustomPacketPayload {
+        public static final Type<TotemActivatedPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "totem_activated"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, TotemActivatedPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {},
+            buf -> new TotemActivatedPayload()
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public static void registerCommon() {
         // S2C
         PayloadTypeRegistry.clientboundPlay().register(OpenDialoguePlayPayload.TYPE, OpenDialoguePlayPayload.CODEC);
@@ -533,6 +606,8 @@ public final class Payloads {
         PayloadTypeRegistry.clientboundPlay().register(OpenNpcDirectoryPayload.TYPE, OpenNpcDirectoryPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenScreenPayload.TYPE, OpenScreenPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SyncBalancePayload.TYPE, SyncBalancePayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(OpenGravestonesScreenPayload.TYPE, OpenGravestonesScreenPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(TotemActivatedPayload.TYPE, TotemActivatedPayload.CODEC);
 
         // C2S
         PayloadTypeRegistry.serverboundPlay().register(ExecuteDialogueActionPayload.TYPE, ExecuteDialogueActionPayload.CODEC);
@@ -546,5 +621,6 @@ public final class Payloads {
         PayloadTypeRegistry.serverboundPlay().register(RequestNpcEditorPayload.TYPE, RequestNpcEditorPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(TeleportToNpcPayload.TYPE, TeleportToNpcPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(RequestBalancePayload.TYPE, RequestBalancePayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(RequestGraveTeleportPayload.TYPE, RequestGraveTeleportPayload.CODEC);
     }
 }
