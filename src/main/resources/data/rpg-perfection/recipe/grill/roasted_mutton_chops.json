@@ -1,0 +1,12 @@
+{
+  "type": "rpg-perfection:grill",
+  "ingredients": [
+    "minecraft:mutton",
+    "rpg-perfection:eggplant",
+    "rpg-perfection:tomato"
+  ],
+  "result": {
+    "id": "rpg-perfection:roasted_mutton_chops"
+  },
+  "cooking_time": 200
+}

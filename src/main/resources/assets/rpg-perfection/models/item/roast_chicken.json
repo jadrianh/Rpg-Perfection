@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:item/roast_chicken"
+                 },
+    "parent":  "minecraft:item/generated"
+}

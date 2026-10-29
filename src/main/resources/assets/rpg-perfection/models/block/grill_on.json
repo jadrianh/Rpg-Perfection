@@ -1,0 +1,10 @@
+{
+    "textures":  {
+                     "front":  "rpg-perfection:block/grill_front_on",
+                     "bottom":  "rpg-perfection:block/grill_bottom",
+                     "top":  "rpg-perfection:block/grill_top_on",
+                     "side":  "rpg-perfection:block/grill_side",
+                     "particle":  "rpg-perfection:block/grill_front_on"
+                 },
+    "parent":  "minecraft:block/orientable_with_bottom"
+}

@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:item/honey_glazed_ham"
+                 },
+    "parent":  "minecraft:item/generated"
+}

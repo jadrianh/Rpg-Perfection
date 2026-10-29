@@ -1,0 +1,12 @@
+{
+  "type": "rpg-perfection:grill",
+  "ingredients": [
+    "rpg-perfection:onion",
+    "rpg-perfection:lettuce",
+    "minecraft:potato"
+  ],
+  "result": {
+    "id": "rpg-perfection:onion_soup"
+  },
+  "cooking_time": 200
+}

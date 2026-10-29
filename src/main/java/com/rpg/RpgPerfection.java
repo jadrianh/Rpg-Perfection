@@ -8,6 +8,13 @@ import com.rpg.entity.npc.NpcManager;
 import com.rpg.gravestone.GravestoneBlock;
 import com.rpg.gravestone.GravestoneBlockEntity;
 import com.rpg.gravestone.GravestoneManager;
+import com.rpg.registry.ModBlockEntities;
+import com.rpg.registry.ModBlocks;
+import com.rpg.registry.ModItemGroups;
+import com.rpg.registry.ModItems;
+import com.rpg.registry.ModMenuTypes;
+import com.rpg.registry.ModRecipeTypes;
+import com.rpg.worldgen.CropGeneration;
 import com.rpg.item.RpgItems;
 import com.rpg.item.TotemOfKeepingItem;
 import com.rpg.netcode.Payloads;
@@ -87,7 +94,14 @@ public class RpgPerfection implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("Iniciando RPG Perfection...");
+        ModBlocks.init();
+        ModBlockEntities.init();
+        ModRecipeTypes.init();
+        ModMenuTypes.init();
+        ModItems.init();
         RpgItems.init();
+        ModItemGroups.init();
+        CropGeneration.init();
         FabricDefaultAttributeRegistry.register(NPC_ENTITY, NpcEntity.createAttributes());
 
         Payloads.registerCommon();

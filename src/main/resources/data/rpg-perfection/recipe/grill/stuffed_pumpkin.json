@@ -1,0 +1,15 @@
+{
+  "type": "rpg-perfection:grill",
+  "ingredients": [
+    "minecraft:carved_pumpkin",
+    "rpg-perfection:corn",
+    "minecraft:beef"
+  ],
+  "result": {
+    "id": "rpg-perfection:stuffed_pumpkin"
+  },
+  "special_result": {
+    "id": "rpg-perfection:stuffed_pumpkin_special"
+  },
+  "cooking_time": 200
+}

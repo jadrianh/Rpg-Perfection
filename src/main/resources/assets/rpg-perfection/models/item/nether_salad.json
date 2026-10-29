@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:item/nether_salad"
+                 },
+    "parent":  "minecraft:item/generated"
+}

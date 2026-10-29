@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "corn_seeds",
+  "ingredients": [
+    "rpg-perfection:corn"
+  ],
+  "result": {
+    "id": "rpg-perfection:corn_seeds",
+    "count": 1
+  }
+}

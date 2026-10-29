@@ -13,8 +13,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
-
-import java.util.ArrayList;
 import java.util.List;
 
 public class GravestonesScreen extends Screen {

@@ -1,0 +1,15 @@
+{
+  "type": "rpg-perfection:grill",
+  "ingredients": [
+    "minecraft:chicken",
+    "rpg-perfection:orange",
+    "rpg-perfection:lettuce"
+  ],
+  "result": {
+    "id": "rpg-perfection:roast_chicken"
+  },
+  "special_result": {
+    "id": "rpg-perfection:roast_chicken_special"
+  },
+  "cooking_time": 200
+}

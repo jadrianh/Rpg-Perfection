@@ -4,7 +4,10 @@ import com.rpg.RpgPerfection;
 import com.rpg.client.netcode.ClientDialogueNetcode;
 import com.rpg.client.render.npc.DynamicAzNpcRenderer;
 import com.rpg.client.resource.NpcModelReloadListener;
+import com.rpg.client.ui.cooking.GrillScreen;
 import com.rpg.client.ui.hud.EmeraldBadgeRenderer;
+import com.rpg.registry.ModMenuTypes;
+import net.minecraft.client.gui.screens.MenuScreens;
 import com.rpg.client.ui.hud.EmeraldBankHudOverlay;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -27,6 +30,7 @@ public class RpgPerfectionClient implements ClientModInitializer {
 
         // 2. Registro del renderizador de AzureLib para el NPC
         EntityRenderers.register(RpgPerfection.NPC_ENTITY, DynamicAzNpcRenderer::new);
+        MenuScreens.register(ModMenuTypes.GRILL_MENU, GrillScreen::new);
 
         // 3. Receptores de red del cliente para diálogos y banco
         ClientDialogueNetcode.registerReceivers();

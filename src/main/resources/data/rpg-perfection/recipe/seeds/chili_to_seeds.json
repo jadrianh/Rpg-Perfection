@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "chili_seeds",
+  "ingredients": [
+    "rpg-perfection:chili"
+  ],
+  "result": {
+    "id": "rpg-perfection:chili_seeds",
+    "count": 1
+  }
+}

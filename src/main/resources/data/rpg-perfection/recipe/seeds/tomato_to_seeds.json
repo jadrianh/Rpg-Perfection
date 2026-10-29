@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "tomato_seeds",
+  "ingredients": [
+    "rpg-perfection:tomato"
+  ],
+  "result": {
+    "id": "rpg-perfection:tomato_seeds",
+    "count": 1
+  }
+}

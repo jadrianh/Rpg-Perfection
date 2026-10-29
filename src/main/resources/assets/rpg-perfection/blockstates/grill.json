@@ -1,0 +1,34 @@
+{
+    "variants":  {
+                     "facing=west,lit=true":  {
+                                                  "model":  "rpg-perfection:block/grill_on",
+                                                  "y":  270
+                                              },
+                     "facing=north,lit=true":  {
+                                                   "model":  "rpg-perfection:block/grill_on"
+                                               },
+                     "facing=east,lit=true":  {
+                                                  "model":  "rpg-perfection:block/grill_on",
+                                                  "y":  90
+                                              },
+                     "facing=south,lit=true":  {
+                                                   "model":  "rpg-perfection:block/grill_on",
+                                                   "y":  180
+                                               },
+                     "facing=west,lit=false":  {
+                                                   "model":  "rpg-perfection:block/grill",
+                                                   "y":  270
+                                               },
+                     "facing=east,lit=false":  {
+                                                   "model":  "rpg-perfection:block/grill",
+                                                   "y":  90
+                                               },
+                     "facing=north,lit=false":  {
+                                                    "model":  "rpg-perfection:block/grill"
+                                                },
+                     "facing=south,lit=false":  {
+                                                    "model":  "rpg-perfection:block/grill",
+                                                    "y":  180
+                                                }
+                 }
+}

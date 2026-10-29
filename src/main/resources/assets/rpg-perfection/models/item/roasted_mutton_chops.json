@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:item/roasted_mutton_chops"
+                 },
+    "parent":  "minecraft:item/generated"
+}

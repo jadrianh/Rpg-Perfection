@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:item/chocolate_pie"
+                 },
+    "parent":  "minecraft:item/generated"
+}
