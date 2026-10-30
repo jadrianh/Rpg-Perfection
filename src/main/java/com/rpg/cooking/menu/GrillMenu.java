@@ -47,8 +47,8 @@ public class GrillMenu extends AbstractContainerMenu {
         // Fuel: (48, 53)
         this.addSlot(new Slot(container, FUEL_SLOT, 48, 53));
 
-        // Output: (124, 17)
-        this.addSlot(new Slot(container, RESULT_SLOT, 124, 17) {
+        // Output: (126, 35)
+        this.addSlot(new Slot(container, RESULT_SLOT, 126, 35) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;

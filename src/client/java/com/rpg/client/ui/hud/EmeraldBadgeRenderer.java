@@ -23,6 +23,14 @@ public final class EmeraldBadgeRenderer {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
 
+        // Mostrar únicamente en modo Supervivencia o Aventura
+        if (mc.gameMode != null) {
+            net.minecraft.world.level.GameType mode = mc.gameMode.getPlayerMode();
+            if (mode != net.minecraft.world.level.GameType.SURVIVAL && mode != net.minecraft.world.level.GameType.ADVENTURE) {
+                return;
+            }
+        }
+
         long balance = ClientBankData.getBalance();
 
         int x;
@@ -48,22 +56,22 @@ public final class EmeraldBadgeRenderer {
     public static void renderAt(GuiGraphicsExtractor extractor, int x, int y, int mouseX, int mouseY, long balance) {
         Minecraft mc = Minecraft.getInstance();
 
-        // Caja rectangular oscura (0xCC101520) con contorno (0xFF2E3D52)
-        extractor.fill(x, y, x + BADGE_WIDTH, y + BADGE_HEIGHT, 0xCC101520);
-        extractor.outline(x, y, BADGE_WIDTH, BADGE_HEIGHT, 0xFF2E3D52);
-        extractor.outline(x + 1, y + 1, BADGE_WIDTH - 2, BADGE_HEIGHT - 2, 0xFF1A2330);
+        // Caja rectangular gris oscuro/neutro con contorno sutil
+        extractor.fill(x, y, x + BADGE_WIDTH, y + BADGE_HEIGHT, 0xCC1E1E1E);
+        extractor.outline(x, y, BADGE_WIDTH, BADGE_HEIGHT, 0xFF4A4A4A);
+        extractor.outline(x + 1, y + 1, BADGE_WIDTH - 2, BADGE_HEIGHT - 2, 0xFF2B2B2B);
 
-        // Blit 2D de la esmeralda
+        // Blit 2D de la esmeralda preservando aspect ratio 11:15 (u=2..13, v=0..15, tamaño 9x12 centrado verticalmente)
         float u0 = 2.0f / 15.0f;
         float u1 = 13.0f / 15.0f;
-        float v0 = 1.0f / 15.0f;
-        float v1 = 14.0f / 15.0f;
-        extractor.blit(EMERALD_ICON, x + 5, y + 4, x + 13, y + 14, u0, u1, v0, v1);
+        float v0 = 0.0f / 15.0f;
+        float v1 = 15.0f / 15.0f;
+        extractor.blit(EMERALD_ICON, x + 5, y + 3, x + 14, y + 15, u0, u1, v0, v1);
 
-        // Saldo compacto en fuente vanilla blanca con sombra
+        // Saldo compacto en fuente vanilla blanco/gris claro con sombra
         String formatted = ClientBankData.formatCompact(balance);
         Component textComponent = Component.literal(formatted);
-        extractor.text(mc.font, textComponent, x + 17, y + 5, 0xFFFFFFFF, true);
+        extractor.text(mc.font, textComponent, x + 18, y + 5, 0xFFE0E0E0, true);
 
         // Tooltip al pasar el cursor
         if (mouseX >= x && mouseX <= x + BADGE_WIDTH && mouseY >= y && mouseY <= y + BADGE_HEIGHT) {

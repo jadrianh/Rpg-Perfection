@@ -10,9 +10,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.GameType;
 
 public class EmeraldBankHudOverlay implements HudElement {
     private static final Identifier EMERALD_ICON = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "textures/gui/common/emerald_icon.png");
+
+    private static final int ICON_WIDTH = 12;
+    private static final int ICON_HEIGHT = 12;
+    private static final int TEXT_ICON_GAP = 0; // Margen entre el número y el icono
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor extractor, DeltaTracker deltaTracker) {
@@ -21,7 +26,15 @@ public class EmeraldBankHudOverlay implements HudElement {
             return;
         }
 
-        // Solicitar el saldo al servidor en el primer frame si aún no ha sincronizado
+        // Mostrar únicamente en modo Supervivencia o Aventura
+        if (mc.gameMode != null) {
+            GameType mode = mc.gameMode.getPlayerMode();
+            if (mode != GameType.SURVIVAL && mode != GameType.ADVENTURE) {
+                return;
+            }
+        }
+
+        // Solicitar el saldo al servidor de forma segura
         ClientBankData.ensureRequested();
 
         int screenWidth = mc.getWindow().getGuiScaledWidth();
@@ -29,14 +42,15 @@ public class EmeraldBankHudOverlay implements HudElement {
         int midX = screenWidth / 2;
 
         boolean hasHunger = mc.gameMode != null && mc.gameMode.canHurtPlayer();
-        // Separación vertical de 2px respecto a la barra de hambre
         int y = screenHeight - (hasHunger ? 51 : 41);
 
-        // Desplazamiento si hay burbujas de aire o barra de vida de montura
-        boolean hasAir = mc.player.isEyeInFluid(FluidTags.WATER) || mc.player.getAirSupply() < mc.player.getMaxAirSupply();
+        // Ajuste acumulativo si coexisten montura y burbujas de oxígeno
         boolean hasMount = mc.player.getVehicle() instanceof LivingEntity living && living.isAlive();
-        if (hasHunger && (hasAir || hasMount)) {
-            y -= 10;
+        boolean hasAir = mc.player.isEyeInFluid(FluidTags.WATER) || mc.player.getAirSupply() < mc.player.getMaxAirSupply();
+
+        if (hasHunger) {
+            if (hasMount) y -= 10;
+            if (hasAir) y -= 10;
         }
 
         long balance = ClientBankData.getBalance();
@@ -44,20 +58,16 @@ public class EmeraldBankHudOverlay implements HudElement {
         Component textComponent = Component.literal(formatted);
         int textWidth = mc.font.width(textComponent);
 
-        // Alineado a la derecha de la barra de comida (borde derecho en midX + 91)
-        int iconW = 9;
-        int iconH = 11;
-        int iconX = midX + 91 - iconW;
-        int textX = iconX - textWidth - 3;
+        // Posiciones horizontales
+        int iconX = midX + 91 - ICON_WIDTH;
+        int textX = iconX - textWidth - TEXT_ICON_GAP;
 
-        // Texto blanco con sombra
-        extractor.text(mc.font, textComponent, textX, y, 0xFFFFFFFF, true);
+        // Centrado vertical: texto en 'y', icono 2 píxeles arriba
+        int textY = y;
+        int iconY = y - 2;
 
-        // Renderizado del icono 2D de esmeralda
-        float u0 = 3.0f / 15.0f;
-        float u1 = 12.0f / 15.0f;
-        float v0 = 1.0f / 15.0f;
-        float v1 = 14.0f / 15.0f;
-        extractor.blit(EMERALD_ICON, iconX, y - 1, iconX + iconW, y - 1 + iconH, u0, u1, v0, v1);
+        // Renderizado
+        extractor.text(mc.font, textComponent, textX, textY, 0xFFFFFFFF, true);
+        extractor.blit(EMERALD_ICON, iconX, iconY, iconX + ICON_WIDTH, iconY + ICON_HEIGHT, 0.0f, 1.0f, 0.0f, 1.0f);
     }
 }

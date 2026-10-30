@@ -24,6 +24,12 @@ public class GrillScreen extends AbstractContainerScreen<GrillMenu> {
     }
 
     @Override
+    protected void init() {
+        super.init();
+        this.titleLabelX = (this.imageWidth - this.font.width(this.title)) / 2;
+    }
+
+    @Override
     public void extractBackground(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         super.extractBackground(extractor, mouseX, mouseY, partialTick);
         int x = this.leftPos;
@@ -55,7 +61,7 @@ public class GrillScreen extends AbstractContainerScreen<GrillMenu> {
                 RenderPipelines.GUI_TEXTURED,
                 ARROW_TEXTURE,
                 x + 89,
-                y + 17,
+                y + 35,
                 0.0f,
                 0.0f,
                 arrowWidth,

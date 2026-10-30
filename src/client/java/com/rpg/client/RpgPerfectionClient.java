@@ -14,7 +14,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
@@ -32,19 +32,19 @@ public class RpgPerfectionClient implements ClientModInitializer {
         EntityRenderers.register(RpgPerfection.NPC_ENTITY, DynamicAzNpcRenderer::new);
         MenuScreens.register(ModMenuTypes.GRILL_MENU, GrillScreen::new);
 
-        // 3. Receptores de red del cliente para diálogos y banco
+        // 3. Receptores de red del cliente para dialogos y banco
         ClientDialogueNetcode.registerReceivers();
 
-        // 4. Inyección del HUD de esmeraldas en la interfaz del juego
+        // 4. Inyeccion del HUD de esmeraldas en la interfaz del juego
         HudElementRegistry.attachElementAfter(
             VanillaHudElements.HOTBAR,
             Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "emerald_hud"),
             new EmeraldBankHudOverlay()
         );
 
-        // 5. Inyección del badge de saldo en contenedores, inventario y aldeanos
+        // 5. Inyeccion del badge de saldo exclusivamente en el inventario del jugador (survival)
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
-            if (screen instanceof AbstractContainerScreen<?>) {
+            if (screen instanceof InventoryScreen) {
                 ScreenEvents.afterExtract(screen).register((scr, extractor, mouseX, mouseY, delta) -> {
                     EmeraldBadgeRenderer.render(extractor, scr, mouseX, mouseY);
                 });
