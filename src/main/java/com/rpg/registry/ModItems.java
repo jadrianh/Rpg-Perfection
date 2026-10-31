@@ -3,12 +3,19 @@ package com.rpg.registry;
 import com.rpg.RpgPerfection;
 import com.rpg.cooking.item.PreparedFoodItem;
 import com.rpg.cooking.item.PreparedFoodItem.EffectEntry;
+import com.rpg.item.BearFurItem;
+import com.rpg.item.CrocodileChestplateItem;
 import com.rpg.item.RpgItems;
+import com.rpg.item.TigerFurItem;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -17,11 +24,18 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.TypedEntityData;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
 import java.util.List;
+import java.util.Map;
 
 public class ModItems {
     // --- Delegados de Cultivos Vanilla/Existentes ---
@@ -49,6 +63,101 @@ public class ModItems {
     public static final Item GRILL = registerItem(
         GRILL_KEY,
         new BlockItem(ModBlocks.GRILL, new Item.Properties().setId(GRILL_KEY).stacksTo(64))
+    );
+
+    // --- Ítems Derivados del Tigre ---
+    public static final ResourceKey<Item> TIGER_FUR_KEY = itemKey("tiger_fur");
+    public static final Item TIGER_FUR = registerItem(
+        TIGER_FUR_KEY,
+        new TigerFurItem(new Item.Properties().setId(TIGER_FUR_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> TIGER_SPAWN_EGG_KEY = itemKey("tiger_spawn_egg");
+    public static final Item TIGER_SPAWN_EGG = registerItem(
+        TIGER_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(TIGER_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.TIGER, new CompoundTag()))
+        )
+    );
+
+    // --- Ítems Derivados del Oso Grizzly ---
+    public static final ResourceKey<Item> BEAR_FUR_KEY = itemKey("bear_fur");
+    public static final Item BEAR_FUR = registerItem(
+        BEAR_FUR_KEY,
+        new BearFurItem(new Item.Properties().setId(BEAR_FUR_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> GRIZZLY_BEAR_SPAWN_EGG_KEY = itemKey("grizzly_bear_spawn_egg");
+    public static final Item GRIZZLY_BEAR_SPAWN_EGG = registerItem(
+        GRIZZLY_BEAR_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(GRIZZLY_BEAR_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.GRIZZLY_BEAR, new CompoundTag()))
+        )
+    );
+
+    // --- Ítems Derivados del Cocodrilo ---
+    public static final ResourceKey<EquipmentAsset> CROCODILE_EQUIPMENT_ASSET = ResourceKey.create(
+        EquipmentAssets.ROOT_ID,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "crocodile")
+    );
+
+    public static final TagKey<Item> REPAIRS_CROCODILE_ARMOR = TagKey.create(
+        Registries.ITEM,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "repairs_crocodile_armor")
+    );
+
+    public static final ArmorMaterial CROCODILE_ARMOR_MATERIAL = new ArmorMaterial(
+        22,
+        Map.of(
+            ArmorType.CHESTPLATE, 7,
+            ArmorType.BOOTS, 2,
+            ArmorType.LEGGINGS, 5,
+            ArmorType.HELMET, 3,
+            ArmorType.BODY, 7
+        ),
+        25,
+        SoundEvents.ARMOR_EQUIP_TURTLE,
+        1.0F,
+        0.0F,
+        REPAIRS_CROCODILE_ARMOR,
+        CROCODILE_EQUIPMENT_ASSET
+    );
+
+    public static final ResourceKey<Item> CROCODILE_SCUTE_KEY = itemKey("crocodile_scute");
+    public static final Item CROCODILE_SCUTE = registerItem(
+        CROCODILE_SCUTE_KEY,
+        new Item(new Item.Properties().setId(CROCODILE_SCUTE_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> CROCODILE_CHESTPLATE_KEY = itemKey("crocodile_chestplate");
+    public static final Item CROCODILE_CHESTPLATE = registerItem(
+        CROCODILE_CHESTPLATE_KEY,
+        new CrocodileChestplateItem(
+            new Item.Properties()
+                .setId(CROCODILE_CHESTPLATE_KEY)
+                .humanoidArmor(CROCODILE_ARMOR_MATERIAL, ArmorType.CHESTPLATE)
+                .repairable(REPAIRS_CROCODILE_ARMOR)
+        )
+    );
+
+    public static final ResourceKey<Item> CROCODILE_EGG_KEY = itemKey("crocodile_egg");
+    public static final Item CROCODILE_EGG = registerItem(
+        CROCODILE_EGG_KEY,
+        new BlockItem(ModBlocks.CROCODILE_EGG, new Item.Properties().setId(CROCODILE_EGG_KEY).stacksTo(16))
+    );
+
+    public static final ResourceKey<Item> CROCODILE_SPAWN_EGG_KEY = itemKey("crocodile_spawn_egg");
+    public static final Item CROCODILE_SPAWN_EGG = registerItem(
+        CROCODILE_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(CROCODILE_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.CROCODILE, new CompoundTag()))
+        )
     );
 
     // --- Platos Preparados y Consumibles ---

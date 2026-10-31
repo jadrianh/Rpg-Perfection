@@ -1,6 +1,7 @@
 package com.rpg.registry;
 
 import com.rpg.RpgPerfection;
+import com.rpg.block.CrocodileEggBlock;
 import com.rpg.cooking.block.BaseCropBlock;
 import com.rpg.cooking.block.FruitLeavesBlock;
 import com.rpg.cooking.block.GrillBlock;
@@ -14,6 +15,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public class ModBlocks {
@@ -118,6 +120,20 @@ public class ModBlocks {
                 .strength(3.5F)
                 .sound(SoundType.STONE)
                 .lightLevel(state -> state.getValue(GrillBlock.LIT) ? 13 : 0)
+        )
+    );
+
+    public static final ResourceKey<Block> CROCODILE_EGG_KEY = key("crocodile_egg");
+    public static final CrocodileEggBlock CROCODILE_EGG = registerBlock(
+        CROCODILE_EGG_KEY,
+        new CrocodileEggBlock(
+            BlockBehaviour.Properties.of()
+                .setId(CROCODILE_EGG_KEY)
+                .mapColor(MapColor.SAND)
+                .strength(0.5F)
+                .sound(SoundType.METAL)
+                .randomTicks()
+                .noOcclusion()
         )
     );
 

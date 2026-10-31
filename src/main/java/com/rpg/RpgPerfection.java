@@ -10,10 +10,13 @@ import com.rpg.gravestone.GravestoneBlockEntity;
 import com.rpg.gravestone.GravestoneManager;
 import com.rpg.registry.ModBlockEntities;
 import com.rpg.registry.ModBlocks;
+import com.rpg.registry.ModEffects;
+import com.rpg.registry.ModEntities;
 import com.rpg.registry.ModItemGroups;
 import com.rpg.registry.ModItems;
 import com.rpg.registry.ModMenuTypes;
 import com.rpg.registry.ModRecipeTypes;
+import com.rpg.registry.ModSoundEvents;
 import com.rpg.worldgen.CropGeneration;
 import com.rpg.item.RpgItems;
 import com.rpg.item.TotemOfKeepingItem;
@@ -94,10 +97,13 @@ public class RpgPerfection implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("Iniciando RPG Perfection...");
+        ModSoundEvents.init();
+        ModEffects.init();
         ModBlocks.init();
         ModBlockEntities.init();
         ModRecipeTypes.init();
         ModMenuTypes.init();
+        ModEntities.init();
         ModItems.init();
         RpgItems.init();
         ModItemGroups.init();
@@ -114,7 +120,7 @@ public class RpgPerfection implements ModInitializer {
         // Manejo de muerte con Totem of Keeping y Gravestones
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, damageSource, damageAmount) -> {
             if (entity instanceof ServerPlayer player) {
-                // Si la regla keepInventory está habilitada, comportamiento vanilla prioritario
+                // Si la regla keepInventory estÃ¡ habilitada, comportamiento vanilla prioritario
                 if (Boolean.TRUE.equals(player.level().getGameRules().get(GameRules.KEEP_INVENTORY))) {
                     return true;
                 }

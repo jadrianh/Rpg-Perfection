@@ -24,6 +24,21 @@ public class ModItemGroups {
         Identifier.withDefaultNamespace("functional_blocks")
     );
 
+    public static final ResourceKey<CreativeModeTab> SPAWN_EGGS = ResourceKey.create(
+        Registries.CREATIVE_MODE_TAB,
+        Identifier.withDefaultNamespace("spawn_eggs")
+    );
+
+    public static final ResourceKey<CreativeModeTab> INGREDIENTS = ResourceKey.create(
+        Registries.CREATIVE_MODE_TAB,
+        Identifier.withDefaultNamespace("ingredients")
+    );
+
+    public static final ResourceKey<CreativeModeTab> COMBAT = ResourceKey.create(
+        Registries.CREATIVE_MODE_TAB,
+        Identifier.withDefaultNamespace("combat")
+    );
+
     public static void init() {
         // Alimentos en Comida y Bebida
         CreativeModeTabEvents.modifyOutputEvent(FOOD_AND_DRINKS).register(output -> {
@@ -63,7 +78,7 @@ public class ModItemGroups {
             output.accept(ModItems.GRILL);
         });
 
-        // Semillas y plantones ÚNICAMENTE en Bloques Naturales (comportamiento idéntico a Vanilla: trigo, saplings, etc.)
+        // Semillas y plantones ÃšNICAMENTE en Bloques Naturales (comportamiento idÃ©ntico a Vanilla: trigo, saplings, etc.)
         CreativeModeTabEvents.modifyOutputEvent(NATURAL_BLOCKS).register(output -> {
             output.accept(RpgItems.TOMATO_SEEDS);
             output.accept(RpgItems.CHILI_SEEDS);
@@ -74,6 +89,23 @@ public class ModItemGroups {
             output.accept(RpgItems.CORN_SEEDS);
             output.accept(RpgItems.ORANGE_SEEDS);
             output.accept(RpgItems.BANANA_SEEDS);
+            output.accept(ModItems.CROCODILE_EGG);
+        });
+
+        CreativeModeTabEvents.modifyOutputEvent(SPAWN_EGGS).register(output -> {
+            output.accept(ModItems.TIGER_SPAWN_EGG);
+            output.accept(ModItems.GRIZZLY_BEAR_SPAWN_EGG);
+            output.accept(ModItems.CROCODILE_SPAWN_EGG);
+        });
+
+        CreativeModeTabEvents.modifyOutputEvent(INGREDIENTS).register(output -> {
+            output.accept(ModItems.TIGER_FUR);
+            output.accept(ModItems.BEAR_FUR);
+            output.accept(ModItems.CROCODILE_SCUTE);
+        });
+
+        CreativeModeTabEvents.modifyOutputEvent(COMBAT).register(output -> {
+            output.accept(ModItems.CROCODILE_CHESTPLATE);
         });
     }
 }

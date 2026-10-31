@@ -1,0 +1,112 @@
+{
+  "tiger_idle": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "rpg-perfection:tiger_idle_0"
+      },
+      {
+        "name": "rpg-perfection:tiger_idle_1"
+      },
+      {
+        "name": "rpg-perfection:tiger_idle_2"
+      },
+      {
+        "name": "rpg-perfection:tiger_idle_3"
+      }
+    ],
+    "subtitle": "subtitles.rpg-perfection.tiger_idle"
+  },
+  "tiger_hurt": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "rpg-perfection:tiger_hurt_0"
+      },
+      {
+        "name": "rpg-perfection:tiger_hurt_1"
+      },
+      {
+        "name": "rpg-perfection:tiger_hurt_2"
+      }
+    ],
+    "subtitle": "subtitles.rpg-perfection.tiger_hurt"
+  },
+  "tiger_angry": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "rpg-perfection:tiger_angry_0"
+      },
+      {
+        "name": "rpg-perfection:tiger_angry_1"
+      },
+      {
+        "name": "rpg-perfection:tiger_angry_2"
+      }
+    ],
+    "subtitle": "subtitles.rpg-perfection.tiger_angry"
+  },
+  "grizzly_bear_idle": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "rpg-perfection:grizzly_bear_idle_0" },
+      { "name": "rpg-perfection:grizzly_bear_idle_1" },
+      { "name": "rpg-perfection:grizzly_bear_idle_2" },
+      { "name": "rpg-perfection:grizzly_bear_idle_3" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.grizzly_bear_idle"
+  },
+  "grizzly_bear_hurt": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "rpg-perfection:grizzly_bear_hurt_0" },
+      { "name": "rpg-perfection:grizzly_bear_hurt_1" },
+      { "name": "rpg-perfection:grizzly_bear_hurt_2" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.grizzly_bear_hurt"
+  },
+  "grizzly_bear_die": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "rpg-perfection:grizzly_bear_die_0" },
+      { "name": "rpg-perfection:grizzly_bear_die_1" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.grizzly_bear_die"
+  },
+  "crocodile_idle": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "rpg-perfection:crocodile_idle_0" },
+      { "name": "rpg-perfection:crocodile_idle_1" },
+      { "name": "rpg-perfection:crocodile_idle_2" },
+      { "name": "rpg-perfection:crocodile_idle_3" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.crocodile_idle"
+  },
+  "crocodile_hurt": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "rpg-perfection:crocodile_hurt_0" },
+      { "name": "rpg-perfection:crocodile_hurt_1" },
+      { "name": "rpg-perfection:crocodile_hurt_2" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.crocodile_hurt"
+  },
+  "crocodile_bite": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "rpg-perfection:crocodile_bite_0" },
+      { "name": "rpg-perfection:crocodile_bite_1" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.crocodile_bite"
+  },
+  "crocodile_baby": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "rpg-perfection:crocodile_baby_0" },
+      { "name": "rpg-perfection:crocodile_baby_1" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.crocodile_baby"
+  }
+}

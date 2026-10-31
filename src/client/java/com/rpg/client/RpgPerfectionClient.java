@@ -2,11 +2,20 @@ package com.rpg.client;
 
 import com.rpg.RpgPerfection;
 import com.rpg.client.netcode.ClientDialogueNetcode;
+import com.rpg.client.render.bear.GrizzlyBearModel;
+import com.rpg.client.render.bear.GrizzlyBearRenderer;
+import com.rpg.client.render.crocodile.CrocodileModel;
+import com.rpg.client.render.crocodile.CrocodileRenderer;
 import com.rpg.client.render.npc.DynamicAzNpcRenderer;
+import com.rpg.client.render.tiger.ModModelLayers;
+import com.rpg.client.render.tiger.TigerModel;
+import com.rpg.client.render.tiger.TigerRenderer;
 import com.rpg.client.resource.NpcModelReloadListener;
 import com.rpg.client.ui.cooking.GrillScreen;
 import com.rpg.client.ui.hud.EmeraldBadgeRenderer;
+import com.rpg.registry.ModEntities;
 import com.rpg.registry.ModMenuTypes;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
 import com.rpg.client.ui.hud.EmeraldBankHudOverlay;
 import net.fabricmc.api.ClientModInitializer;
@@ -28,7 +37,13 @@ public class RpgPerfectionClient implements ClientModInitializer {
             new NpcModelReloadListener()
         );
 
-        // 2. Registro del renderizador de AzureLib para el NPC
+        // 2. Registro del renderizador de AzureLib para el NPC y renderizador nativo del Tigre, Oso Grizzly y Cocodrilo
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.TIGER, TigerModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.GRIZZLY_BEAR, GrizzlyBearModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.CROCODILE, CrocodileModel::createBodyLayer);
+        EntityRenderers.register(ModEntities.TIGER, TigerRenderer::new);
+        EntityRenderers.register(ModEntities.GRIZZLY_BEAR, GrizzlyBearRenderer::new);
+        EntityRenderers.register(ModEntities.CROCODILE, CrocodileRenderer::new);
         EntityRenderers.register(RpgPerfection.NPC_ENTITY, DynamicAzNpcRenderer::new);
         MenuScreens.register(ModMenuTypes.GRILL_MENU, GrillScreen::new);
 

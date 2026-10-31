@@ -1,0 +1,25 @@
+package com.rpg.client.render.tiger;
+
+import com.rpg.RpgPerfection;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.resources.Identifier;
+
+@Environment(EnvType.CLIENT)
+public class ModModelLayers {
+    public static final ModelLayerLocation TIGER = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "tiger"),
+        "main"
+    );
+
+    public static final ModelLayerLocation GRIZZLY_BEAR = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "grizzly_bear"),
+        "main"
+    );
+
+    public static final ModelLayerLocation CROCODILE = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "crocodile"),
+        "main"
+    );
+}
