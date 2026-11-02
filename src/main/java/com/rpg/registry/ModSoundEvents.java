@@ -37,6 +37,21 @@ public class ModSoundEvents {
     public static final Identifier CROCODILE_BABY_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "crocodile_baby");
     public static final SoundEvent CROCODILE_BABY = SoundEvent.createVariableRangeEvent(CROCODILE_BABY_ID);
 
+    public static final Identifier BOOTS_OF_SWIFTNESS_USE_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "boots_of_swiftness_use");
+    public static final SoundEvent BOOTS_OF_SWIFTNESS_USE = SoundEvent.createVariableRangeEvent(BOOTS_OF_SWIFTNESS_USE_ID);
+
+    public static final Identifier BOOTS_OF_SWIFTNESS_EQUIP_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "boots_of_swiftness_equip");
+    public static final SoundEvent BOOTS_OF_SWIFTNESS_EQUIP = SoundEvent.createVariableRangeEvent(BOOTS_OF_SWIFTNESS_EQUIP_ID);
+
+    public static final Identifier SOUL_LANTERN_USE_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "soul_lantern_use");
+    public static final SoundEvent SOUL_LANTERN_USE = SoundEvent.createVariableRangeEvent(SOUL_LANTERN_USE_ID);
+
+    public static final Identifier SOUL_LANTERN_EQUIP_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "soul_lantern_equip");
+    public static final SoundEvent SOUL_LANTERN_EQUIP = SoundEvent.createVariableRangeEvent(SOUL_LANTERN_EQUIP_ID);
+
+    public static final Identifier ARTIFACT_LEVEL_UP_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "artifact_level_up");
+    public static final SoundEvent ARTIFACT_LEVEL_UP = SoundEvent.createVariableRangeEvent(ARTIFACT_LEVEL_UP_ID);
+
     public static void init() {
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_IDLE_ID, TIGER_IDLE);
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_HURT_ID, TIGER_HURT);
@@ -50,6 +65,12 @@ public class ModSoundEvents {
         Registry.register(BuiltInRegistries.SOUND_EVENT, CROCODILE_HURT_ID, CROCODILE_HURT);
         Registry.register(BuiltInRegistries.SOUND_EVENT, CROCODILE_BITE_ID, CROCODILE_BITE);
         Registry.register(BuiltInRegistries.SOUND_EVENT, CROCODILE_BABY_ID, CROCODILE_BABY);
+
+        Registry.register(BuiltInRegistries.SOUND_EVENT, BOOTS_OF_SWIFTNESS_USE_ID, BOOTS_OF_SWIFTNESS_USE);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, BOOTS_OF_SWIFTNESS_EQUIP_ID, BOOTS_OF_SWIFTNESS_EQUIP);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, SOUL_LANTERN_USE_ID, SOUL_LANTERN_USE);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, SOUL_LANTERN_EQUIP_ID, SOUL_LANTERN_EQUIP);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, ARTIFACT_LEVEL_UP_ID, ARTIFACT_LEVEL_UP);
 
         RpgPerfection.LOGGER.info("ModSoundEvents inicializado: Sonidos registrados.");
     }

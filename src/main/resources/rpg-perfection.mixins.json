@@ -6,7 +6,11 @@
 		"ExampleMixin",
 		"AbstractFurnaceBlockEntityMixin",
 		"CampfireBlockEntityMixin",
-		"FoodComponentsMixin"
+		"FoodComponentsMixin",
+		"PlayerEntityArtifactMixin",
+		"PlayerEntityPresetMixin",
+		"PlayerInventoryMenuMixin",
+		"AnvilMenuMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

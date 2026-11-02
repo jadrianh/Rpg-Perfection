@@ -5,6 +5,11 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import com.rpg.RpgPerfection;
 import com.rpg.economy.EmeraldBankManager;
+import com.rpg.equipment.preset.EquipmentPresetManager;
+import com.rpg.equipment.preset.IEquipmentPresetHolder;
+import com.rpg.equipment.preset.PresetData;
+import com.rpg.inventory.artifact.ArtifactInventory;
+import com.rpg.inventory.artifact.IArtifactHolder;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,6 +24,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Prediction;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -99,6 +105,29 @@ public final class GravestoneManager {
     }
 
     public static void handlePlayerDeath(ServerPlayer player) {
+        EquipmentPresetManager presetManager = null;
+        if (player instanceof IEquipmentPresetHolder holder) {
+            presetManager = holder.rpg$getPresetManager();
+        }
+        ArtifactInventory activeArtifacts = null;
+        if (player instanceof IArtifactHolder artifactHolder) {
+            activeArtifacts = artifactHolder.rpg$getArtifactInventory();
+        }
+
+        int activeIndex = 0;
+        if (presetManager != null) {
+            activeIndex = presetManager.getActivePresetIndex();
+            PresetData activePreset = presetManager.getPreset(activeIndex);
+            // Sincronizar armadura viva y artefactos activos en el perfil activo
+            activePreset.setArmor(EquipmentSlot.HEAD, player.getItemBySlot(EquipmentSlot.HEAD));
+            activePreset.setArmor(EquipmentSlot.CHEST, player.getItemBySlot(EquipmentSlot.CHEST));
+            activePreset.setArmor(EquipmentSlot.LEGS, player.getItemBySlot(EquipmentSlot.LEGS));
+            activePreset.setArmor(EquipmentSlot.FEET, player.getItemBySlot(EquipmentSlot.FEET));
+            if (activeArtifacts != null) {
+                activePreset.getArtifacts().copyFrom(activeArtifacts);
+            }
+        }
+
         ServerLevel level = player.level();
         BlockPos deathPos = player.blockPosition();
 
@@ -107,6 +136,13 @@ public final class GravestoneManager {
             deathPos = new BlockPos(deathPos.getX(), level.getMinY() + 2, deathPos.getZ());
             level.setBlockAndUpdate(deathPos.below(), Blocks.STONE.defaultBlockState());
         } else {
+            // Asegurar que la tumba no quede enterrada dentro de un bloque sólido del suelo (ej. dirt path, losa, o impacto)
+            if (!level.getBlockState(deathPos).isAir() && !level.getBlockState(deathPos).canBeReplaced()) {
+                if (level.getBlockState(deathPos.above()).isAir() || level.getBlockState(deathPos.above()).canBeReplaced()) {
+                    deathPos = deathPos.above();
+                }
+            }
+
             // 2. Manejo de fluidos: lava (obsidiana) y agua (coral azul)
             if (level.getFluidState(deathPos).is(FluidTags.LAVA) || level.getFluidState(deathPos.below()).is(FluidTags.LAVA)) {
                 level.setBlockAndUpdate(deathPos.below(), Blocks.OBSIDIAN.defaultBlockState());
@@ -124,14 +160,76 @@ public final class GravestoneManager {
             .setValue(GravestoneBlock.FACING, facing)
             .setValue(GravestoneBlock.VARIANT, variant);
 
-        level.setBlockAndUpdate(deathPos, state);
+        boolean placed = level.setBlockAndUpdate(deathPos, state);
+        net.minecraft.world.level.block.entity.BlockEntity be = level.getBlockEntity(deathPos);
 
-        // 4. Poblar BlockEntity con inventario y 75% EXP
-        if (level.getBlockEntity(deathPos) instanceof GravestoneBlockEntity grave) {
-            grave.populateFromPlayer(player);
+        // Si falló colocarlo en deathPos, intentar en deathPos.above() antes del fallback
+        if (!placed || !(be instanceof GravestoneBlockEntity)) {
+            deathPos = deathPos.above();
+            if (level.getBlockState(deathPos.below()).isAir() || level.getBlockState(deathPos.below()).canBeReplaced()) {
+                level.setBlockAndUpdate(deathPos.below(), Blocks.COBBLESTONE.defaultBlockState());
+            }
+            placed = level.setBlockAndUpdate(deathPos, state);
+            be = level.getBlockEntity(deathPos);
         }
 
-        // 5. Registrar en la cola de tumbas
+        // Fallback contra pérdida si no se pudo colocar físicamente la tumba
+        if (!placed || !(be instanceof GravestoneBlockEntity grave)) {
+            player.getInventory().dropAll();
+
+            if (presetManager != null) {
+                for (int p = 0; p < EquipmentPresetManager.PRESET_COUNT; p++) {
+                    PresetData pData = presetManager.getPreset(p);
+                    for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+                        ItemStack armor = pData.getArmor(slot);
+                        if (!armor.isEmpty()) {
+                            player.drop(armor.copy(), true, Prediction.SERVER_ONLY);
+                        }
+                    }
+                    var arts = pData.getArtifacts();
+                    for (int a = 0; a < arts.getContainerSize(); a++) {
+                        ItemStack art = arts.getItem(a);
+                        if (!art.isEmpty()) {
+                            player.drop(art.copy(), true, Prediction.SERVER_ONLY);
+                        }
+                    }
+                }
+            }
+
+            if (activeArtifacts != null) {
+                activeArtifacts.removeAllModifiers();
+                activeArtifacts.clearContent();
+            }
+            for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+                player.setItemSlot(slot, ItemStack.EMPTY);
+            }
+            if (presetManager != null) {
+                presetManager.clearAllPresets();
+            }
+            return;
+        }
+
+        // 4. Poblar BlockEntity con inventario general, presets y 75% EXP
+        grave.populateFromPlayer(player, presetManager, activeIndex);
+
+        // 5. Desconexión de modificadores y purga en el jugador
+        if (activeArtifacts != null) {
+            activeArtifacts.removeAllModifiers();
+            activeArtifacts.clearContent();
+        }
+        for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+            player.setItemSlot(slot, ItemStack.EMPTY);
+        }
+        player.getInventory().clearContent();
+        player.totalExperience = 0;
+        player.experienceLevel = 0;
+        player.experienceProgress = 0.0f;
+
+        if (presetManager != null) {
+            presetManager.clearAllPresets();
+        }
+
+        // 6. Registrar en la cola de tumbas
         addGrave(player.level().getServer(), player.getUUID(), level.dimension().identifier().toString(), deathPos);
     }
 

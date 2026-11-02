@@ -2,7 +2,6 @@ package com.rpg.client.ui.hud;
 
 import com.rpg.RpgPerfection;
 import com.rpg.client.economy.ClientBankData;
-import com.rpg.client.mixin.AbstractContainerScreenAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -16,6 +15,7 @@ public final class EmeraldBadgeRenderer {
 
     public static final int BADGE_WIDTH = 70;
     public static final int BADGE_HEIGHT = 18;
+    public static final int SCREEN_MARGIN = 5;
 
     private EmeraldBadgeRenderer() {}
 
@@ -33,22 +33,9 @@ public final class EmeraldBadgeRenderer {
 
         long balance = ClientBankData.getBalance();
 
-        int x;
-        int y;
-
-        if (screen instanceof AbstractContainerScreenAccessor container) {
-            x = container.getLeftPos() + container.getImageWidth() - BADGE_WIDTH;
-            y = container.getTopPos() - BADGE_HEIGHT - 3;
-            if (y < 4) {
-                // Si la pantalla está muy arriba, ubicarlo en la esquina superior derecha del panel
-                y = container.getTopPos() + 4;
-            }
-        } else {
-            int windowX = (screen.width - 176) / 2;
-            int windowY = (screen.height - 166) / 2;
-            x = windowX + 176 - BADGE_WIDTH;
-            y = windowY - BADGE_HEIGHT - 3;
-        }
+        // Ubicación en la esquina superior izquierda de la pantalla
+        int x = SCREEN_MARGIN;
+        int y = SCREEN_MARGIN;
 
         renderAt(extractor, x, y, mouseX, mouseY, balance);
     }

@@ -79,5 +79,21 @@
     "subtitles.rpg-perfection.crocodile_idle": "Crocodile growls",
     "subtitles.rpg-perfection.crocodile_hurt": "Crocodile hurts",
     "subtitles.rpg-perfection.crocodile_bite": "Crocodile snaps",
-    "subtitles.rpg-perfection.crocodile_baby": "Baby crocodile chirps"
+    "subtitles.rpg-perfection.crocodile_baby": "Baby crocodile chirps",
+    "rpg.gui.artifacts": "Artifacts",
+    "rpg.gui.artifacts.expand": "Show Artifacts",
+    "rpg.gui.artifacts.collapse": "Hide Artifacts",
+    "item.rpg-perfection.boots_of_swiftness": "Boots of Swiftness",
+    "item.rpg-perfection.soul_lantern": "Soul Lantern",
+    "item.rpg-perfection.copper_spyglass": "Copper Spyglass",
+    "attribute.name.rpg.artifact_cooldown_reduction": "Artifact Cooldown Reduction",
+    "key.categories.rpg_artifacts": "RPG Perfection: Artifacts",
+    "key.rpg_artifacts.slot_0": "Artifact Slot 1",
+    "key.rpg_artifacts.slot_1": "Artifact Slot 2",
+    "key.rpg_artifacts.slot_2": "Artifact Slot 3",
+    "key.rpg_artifacts.slot_3": "Artifact Slot 4",
+    "subtitles.rpg-perfection.boots_of_swiftness_use": "Boots of Swiftness activate",
+    "subtitles.rpg-perfection.boots_of_swiftness_equip": "Boots equipped",
+    "subtitles.rpg-perfection.soul_lantern_use": "Soul Lantern glimmers",
+    "subtitles.rpg-perfection.soul_lantern_equip": "Soul Lantern equipped"
 }

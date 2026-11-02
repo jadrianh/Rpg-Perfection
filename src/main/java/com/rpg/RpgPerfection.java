@@ -37,6 +37,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -97,7 +98,10 @@ public class RpgPerfection implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("Iniciando RPG Perfection...");
+        com.rpg.config.RpgConfig.load();
         ModSoundEvents.init();
+        com.rpg.registry.ModAttributes.init();
+        com.rpg.registry.ModDataComponents.init();
         ModEffects.init();
         ModBlocks.init();
         ModBlockEntities.init();
@@ -152,10 +156,78 @@ public class RpgPerfection implements ModInitializer {
             return true;
         });
 
-        // Ciclo de vida y persistencia de cuentas bancarias
+        // Ciclo de vida y persistencia de cuentas bancarias y artefactos
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            EmeraldBankManager.loadPlayer(handler.getPlayer().getUUID());
-            EmeraldBankManager.syncBalance(handler.getPlayer());
+            ServerPlayer player = handler.getPlayer();
+            EmeraldBankManager.loadPlayer(player.getUUID());
+            EmeraldBankManager.syncBalance(player);
+            if (player instanceof com.rpg.inventory.artifact.IArtifactHolder holder) {
+                var inv = holder.rpg$getArtifactInventory();
+                java.util.List<net.minecraft.world.item.ItemStack> items = new java.util.ArrayList<>();
+                for (int i = 0; i < inv.getContainerSize(); i++) {
+                    items.add(inv.getItem(i).copy());
+                }
+                net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new com.rpg.netcode.Payloads.SyncArtifactInventoryPayload(items));
+            }
+            if (player instanceof com.rpg.equipment.preset.IEquipmentPresetHolder presetHolder) {
+                presetHolder.rpg$getPresetManager().syncToClient(player);
+            }
+        });
+
+        net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
+            if (oldPlayer instanceof com.rpg.inventory.artifact.IArtifactHolder oldHolder && newPlayer instanceof com.rpg.inventory.artifact.IArtifactHolder newHolder) {
+                newHolder.rpg$getArtifactInventory().copyFrom(oldHolder.rpg$getArtifactInventory());
+                if (alive) {
+                    newHolder.rpg$getArtifactInventory().reapplyModifiers();
+                }
+            }
+            if (oldPlayer instanceof com.rpg.equipment.preset.IEquipmentPresetHolder oldPresetHolder && newPlayer instanceof com.rpg.equipment.preset.IEquipmentPresetHolder newPresetHolder) {
+                newPresetHolder.rpg$getPresetManager().copyFrom(oldPresetHolder.rpg$getPresetManager());
+            }
+            if (newPlayer instanceof ServerPlayer serverNewPlayer) {
+                if (newPlayer instanceof com.rpg.equipment.preset.IEquipmentPresetHolder holder) {
+                    holder.rpg$getPresetManager().syncToClient(serverNewPlayer);
+                }
+                if (newPlayer instanceof com.rpg.inventory.artifact.IArtifactHolder artHolder) {
+                    java.util.List<ItemStack> artifactStacks = new java.util.ArrayList<>();
+                    var inv = artHolder.rpg$getArtifactInventory();
+                    for (int i = 0; i < inv.getContainerSize(); i++) {
+                        artifactStacks.add(inv.getItem(i).copy());
+                    }
+                    net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(serverNewPlayer, new Payloads.SyncArtifactInventoryPayload(artifactStacks));
+                }
+            }
+        });
+
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(com.rpg.network.payload.SwitchPresetC2SPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                if (player instanceof com.rpg.equipment.preset.IEquipmentPresetHolder holder) {
+                    holder.rpg$getPresetManager().switchPreset(player, payload.targetIndex());
+                }
+            });
+        });
+
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(com.rpg.network.payload.TriggerArtifactC2SPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                if (player instanceof com.rpg.inventory.artifact.IArtifactHolder holder) {
+                    var inv = holder.rpg$getArtifactInventory();
+                    int slot = payload.slotIndex();
+                    if (slot >= 0 && slot < inv.getContainerSize()) {
+                        ItemStack stack = inv.getItem(slot);
+                        if (!stack.isEmpty() && stack.getItem() instanceof com.rpg.api.artifact.ArtifactItem artifact && artifact.hasActiveAbility(stack)) {
+                            if (payload.actionType() == com.rpg.network.payload.TriggerArtifactC2SPayload.ACTION_PRESS) {
+                                if (!inv.isCoolingDown(slot)) {
+                                    artifact.onKeyTriggered(stack, player, slot);
+                                }
+                            } else if (payload.actionType() == com.rpg.network.payload.TriggerArtifactC2SPayload.ACTION_RELEASE) {
+                                artifact.onKeyReleased(stack, player, slot);
+                            }
+                        }
+                    }
+                }
+            });
         });
 
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {

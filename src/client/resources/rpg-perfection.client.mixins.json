@@ -4,7 +4,15 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"ExampleClientMixin",
-		"AbstractContainerScreenAccessor"
+		"AbstractContainerScreenAccessor",
+		"ScreenInvoker",
+		"InventoryScreenArtifactMixin",
+		"AbstractRecipeBookScreenArtifactMixin",
+		"AbstractClientPlayerMixin",
+		"LightEngineMixin",
+		"AvatarRendererMixin",
+		"ClientTooltipComponentMixin",
+		"CreativeModeInventoryScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

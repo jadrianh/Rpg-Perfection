@@ -108,5 +108,40 @@
       { "name": "rpg-perfection:crocodile_baby_1" }
     ],
     "subtitle": "subtitles.rpg-perfection.crocodile_baby"
+  },
+  "boots_of_swiftness_use": {
+    "category": "players",
+    "sounds": [
+      { "name": "rpg-perfection:boots_of_swiftness_use" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.boots_of_swiftness_use"
+  },
+  "boots_of_swiftness_equip": {
+    "category": "players",
+    "sounds": [
+      { "name": "rpg-perfection:boots_of_swiftness_equip" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.boots_of_swiftness_equip"
+  },
+  "soul_lantern_use": {
+    "category": "players",
+    "sounds": [
+      { "name": "rpg-perfection:soul_lantern_use" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.soul_lantern_use"
+  },
+  "soul_lantern_equip": {
+    "category": "players",
+    "sounds": [
+      { "name": "rpg-perfection:soul_lantern_equip" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.soul_lantern_equip"
+  },
+  "artifact_level_up": {
+    "category": "players",
+    "sounds": [
+      { "name": "rpg-perfection:artifact_level_up" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.artifact_level_up"
   }
 }

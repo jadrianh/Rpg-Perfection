@@ -5,7 +5,12 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
 import com.rpg.RpgPerfection;
+import com.rpg.network.payload.ArtifactCooldownSyncS2CPayload;
+import com.rpg.network.payload.SwitchPresetC2SPayload;
+import com.rpg.network.payload.SyncPresetDataS2CPayload;
+import com.rpg.network.payload.TriggerArtifactC2SPayload;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -595,8 +600,35 @@ public final class Payloads {
         }
     }
 
+    public record SyncArtifactInventoryPayload(List<ItemStack> items) implements CustomPacketPayload {
+        public static final Type<SyncArtifactInventoryPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "sync_artifact_inventory"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, SyncArtifactInventoryPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {
+                buf.writeVarInt(payload.items().size());
+                for (ItemStack stack : payload.items()) {
+                    ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, stack);
+                }
+            },
+            buf -> {
+                int count = buf.readVarInt();
+                List<ItemStack> list = new ArrayList<>(count);
+                for (int i = 0; i < count; i++) {
+                    list.add(ItemStack.OPTIONAL_STREAM_CODEC.decode(buf));
+                }
+                return new SyncArtifactInventoryPayload(list);
+            }
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public static void registerCommon() {
         // S2C
+        PayloadTypeRegistry.clientboundPlay().register(SyncPresetDataS2CPayload.TYPE, SyncPresetDataS2CPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SyncArtifactInventoryPayload.TYPE, SyncArtifactInventoryPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenDialoguePlayPayload.TYPE, OpenDialoguePlayPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenDialogueEditorPayload.TYPE, OpenDialogueEditorPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(DialogueTreeSavedPayload.TYPE, DialogueTreeSavedPayload.CODEC);
@@ -608,8 +640,11 @@ public final class Payloads {
         PayloadTypeRegistry.clientboundPlay().register(SyncBalancePayload.TYPE, SyncBalancePayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenGravestonesScreenPayload.TYPE, OpenGravestonesScreenPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(TotemActivatedPayload.TYPE, TotemActivatedPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(ArtifactCooldownSyncS2CPayload.TYPE, ArtifactCooldownSyncS2CPayload.CODEC);
 
         // C2S
+        PayloadTypeRegistry.serverboundPlay().register(SwitchPresetC2SPayload.TYPE, SwitchPresetC2SPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(TriggerArtifactC2SPayload.TYPE, TriggerArtifactC2SPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ExecuteDialogueActionPayload.TYPE, ExecuteDialogueActionPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(RequestDialogueEditorPayload.TYPE, RequestDialogueEditorPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SaveDialogueTreePayload.TYPE, SaveDialogueTreePayload.CODEC);

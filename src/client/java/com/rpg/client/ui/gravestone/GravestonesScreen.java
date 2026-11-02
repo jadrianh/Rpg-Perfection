@@ -146,7 +146,8 @@ public class GravestonesScreen extends Screen {
         extractor.blit(exitTex, ex, ey, ex + EXIT_W, ey + EXIT_H, 0.0f, 1.0f, 0.0f, 1.0f);
         if (exitHovered) {
             activeTooltip = List.of(
-                new ActionPromptTooltipComponent(TEXTURE_L_CLICK, Component.literal("§cCerrar"))
+                ClientTooltipComponent.create(Component.literal("§c§lCerrar").getVisualOrderText()),
+                new ActionPromptTooltipComponent(TEXTURE_L_CLICK, Component.literal("§eSalir del menú"))
             );
         }
 

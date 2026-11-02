@@ -58,6 +58,12 @@ public class ModItems {
     public static final Item BANANA = RpgItems.BANANA;
     public static final Item BANANA_SEEDS = RpgItems.BANANA_SEEDS;
 
+    // --- Artefactos Base (SPEC-08) ---
+    public static final Item BOOTS_OF_SWIFTNESS = RpgItems.BOOTS_OF_SWIFTNESS;
+    public static final Item SOUL_LANTERN = RpgItems.SOUL_LANTERN;
+    public static final Item COPPER_SPYGLASS = RpgItems.COPPER_SPYGLASS;
+    public static final Item TOTEM_OF_KEEPING = RpgItems.TOTEM_OF_KEEPING;
+
     // --- Bloques Items ---
     public static final ResourceKey<Item> GRILL_KEY = itemKey("grill");
     public static final Item GRILL = registerItem(

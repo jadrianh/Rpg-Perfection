@@ -22,4 +22,9 @@ public class ModModelLayers {
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "crocodile"),
         "main"
     );
+
+    public static final ModelLayerLocation ARTIFACT_LANTERN = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "artifact_lantern"),
+        "main"
+    );
 }

@@ -39,6 +39,11 @@ public class ModItemGroups {
         Identifier.withDefaultNamespace("combat")
     );
 
+    public static final ResourceKey<CreativeModeTab> TOOLS_AND_UTILITIES = ResourceKey.create(
+        Registries.CREATIVE_MODE_TAB,
+        Identifier.withDefaultNamespace("tools_and_utilities")
+    );
+
     public static void init() {
         // Alimentos en Comida y Bebida
         CreativeModeTabEvents.modifyOutputEvent(FOOD_AND_DRINKS).register(output -> {
@@ -106,6 +111,13 @@ public class ModItemGroups {
 
         CreativeModeTabEvents.modifyOutputEvent(COMBAT).register(output -> {
             output.accept(ModItems.CROCODILE_CHESTPLATE);
+        });
+
+        CreativeModeTabEvents.modifyOutputEvent(TOOLS_AND_UTILITIES).register(output -> {
+            output.accept(ModItems.COPPER_SPYGLASS);
+            output.accept(ModItems.BOOTS_OF_SWIFTNESS);
+            output.accept(ModItems.SOUL_LANTERN);
+            output.accept(ModItems.TOTEM_OF_KEEPING);
         });
     }
 }

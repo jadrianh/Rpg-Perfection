@@ -1,6 +1,13 @@
 package com.rpg.gravestone;
 
 import com.rpg.RpgPerfection;
+import com.rpg.equipment.preset.EquipmentPresetManager;
+import com.rpg.equipment.preset.IEquipmentPresetHolder;
+import com.rpg.equipment.preset.PresetData;
+import com.rpg.inventory.artifact.ArtifactInventory;
+import com.rpg.inventory.artifact.IArtifactHolder;
+import com.rpg.netcode.Payloads;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -11,6 +18,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -19,11 +27,15 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public class GravestoneBlockEntity extends BlockEntity {
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(41, ItemStack.EMPTY);
+    private final List<PresetSnapshot> presetSnapshots = new ArrayList<>();
+    private int activePresetIndex = 0;
     private UUID ownerUuid = null;
     private String ownerName = "Jugador";
     private int storedExp = 0;
@@ -32,6 +44,9 @@ public class GravestoneBlockEntity extends BlockEntity {
 
     public GravestoneBlockEntity(BlockPos pos, BlockState blockState) {
         super(RpgPerfection.GRAVESTONE_BLOCK_ENTITY, pos, blockState);
+        for (int i = 0; i < EquipmentPresetManager.PRESET_COUNT; i++) {
+            this.presetSnapshots.add(new PresetSnapshot());
+        }
     }
 
     @Override
@@ -47,8 +62,17 @@ public class GravestoneBlockEntity extends BlockEntity {
         this.storedExp = input.getIntOr("stored_exp", 0);
         this.deathTime = input.getLongOr("death_time", 0L);
         this.deathDimension = input.getStringOr("death_dimension", "minecraft:overworld");
-        this.items.clear();
+        java.util.Collections.fill(this.items, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(input, this.items);
+
+        ValueInput equipmentInput = input.childOrEmpty("RpgEquipmentData");
+        this.activePresetIndex = Math.clamp(equipmentInput.getIntOr("ActivePresetIndex", 0), 0, 2);
+        this.presetSnapshots.clear();
+        for (int i = 0; i < EquipmentPresetManager.PRESET_COUNT; i++) {
+            PresetSnapshot snapshot = new PresetSnapshot();
+            snapshot.load(equipmentInput.childOrEmpty("Preset_" + i));
+            this.presetSnapshots.add(snapshot);
+        }
     }
 
     @Override
@@ -62,18 +86,57 @@ public class GravestoneBlockEntity extends BlockEntity {
         output.putLong("death_time", this.deathTime);
         output.putString("death_dimension", this.deathDimension);
         ContainerHelper.saveAllItems(output, this.items);
+
+        ValueOutput equipmentOutput = output.child("RpgEquipmentData");
+        equipmentOutput.putInt("ActivePresetIndex", this.activePresetIndex);
+        for (int i = 0; i < this.presetSnapshots.size(); i++) {
+            ValueOutput presetOut = equipmentOutput.child("Preset_" + i);
+            this.presetSnapshots.get(i).save(presetOut);
+        }
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return this.saveCustomOnly(registries);
     }
 
     public void populateFromPlayer(ServerPlayer player) {
+        EquipmentPresetManager presetManager = null;
+        if (player instanceof IEquipmentPresetHolder holder) {
+            presetManager = holder.rpg$getPresetManager();
+        }
+        int activeIndex = presetManager != null ? presetManager.getActivePresetIndex() : 0;
+        this.populateFromPlayer(player, presetManager, activeIndex);
+    }
+
+    public void populateFromPlayer(ServerPlayer player, EquipmentPresetManager presetManager, int activeIndex) {
         var inv = player.getInventory();
         for (int i = 0; i < Math.min(this.items.size(), inv.getContainerSize()); i++) {
+            // Evitar duplicar armadura viva en el inventario general de la tumba
+            if (i >= 36 && i <= 39) {
+                continue;
+            }
             ItemStack stack = inv.getItem(i);
             if (!stack.isEmpty()) {
                 this.items.set(i, stack.copy());
             }
         }
 
-        // Almacena el 75% de la experiencia real calculada desde niveles y progreso
+        this.activePresetIndex = Math.clamp(activeIndex, 0, EquipmentPresetManager.PRESET_COUNT - 1);
+        this.presetSnapshots.clear();
+        for (int i = 0; i < EquipmentPresetManager.PRESET_COUNT; i++) {
+            PresetSnapshot snapshot = new PresetSnapshot();
+            if (presetManager != null) {
+                snapshot.copyFrom(presetManager.getPreset(i));
+            }
+            this.presetSnapshots.add(snapshot);
+        }
+
         int totalExp = calculateTotalExperience(player.experienceLevel, player.experienceProgress, player.getXpNeededForNextLevel());
         if (totalExp <= 0 && player.totalExperience > 0) {
             totalExp = player.totalExperience;
@@ -84,13 +147,10 @@ public class GravestoneBlockEntity extends BlockEntity {
         this.deathTime = System.currentTimeMillis();
         this.deathDimension = player.level().dimension().identifier().toString();
 
-        // Vacía el inventario y la experiencia del jugador para que no caigan al suelo en vanilla
-        inv.clearContent();
-        player.totalExperience = 0;
-        player.experienceLevel = 0;
-        player.experienceProgress = 0.0f;
-
         this.setChanged();
+        if (player.level() instanceof ServerLevel serverLevel) {
+            serverLevel.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
+        }
     }
 
     public static int calculateTotalExperience(int level, float progress, int xpNeededForNext) {
@@ -109,7 +169,7 @@ public class GravestoneBlockEntity extends BlockEntity {
     public void reclaim(ServerPlayer player, BlockPos pos) {
         var inv = player.getInventory();
 
-        // Reequipar respetando slots originales
+        // 1. Reequipar inventario general (0..35 y 40)
         for (int i = 0; i < this.items.size(); i++) {
             ItemStack stack = this.items.get(i);
             if (stack.isEmpty()) continue;
@@ -124,7 +184,88 @@ public class GravestoneBlockEntity extends BlockEntity {
         }
         this.items.clear();
 
-        // Restituir directamente el 75% de la experiencia al jugador
+        // 2. Reconstrucción de perfiles en el jugador
+        EquipmentPresetManager presetManager = null;
+        if (player instanceof IEquipmentPresetHolder holder) {
+            presetManager = holder.rpg$getPresetManager();
+        }
+        ArtifactInventory activeArtifacts = null;
+        if (player instanceof IArtifactHolder artifactHolder) {
+            activeArtifacts = artifactHolder.rpg$getArtifactInventory();
+        }
+
+        if (presetManager != null && !this.presetSnapshots.isEmpty()) {
+            presetManager.setActivePresetIndex(this.activePresetIndex);
+
+            // Perfiles inactivos
+            for (int i = 0; i < EquipmentPresetManager.PRESET_COUNT && i < this.presetSnapshots.size(); i++) {
+                if (i != this.activePresetIndex) {
+                    PresetSnapshot snapshot = this.presetSnapshots.get(i);
+                    PresetData targetPreset = presetManager.getPreset(i);
+                    snapshot.applyTo(targetPreset);
+                }
+            }
+
+            // Perfil activo
+            PresetSnapshot activeSnapshot = this.presetSnapshots.get(this.activePresetIndex);
+            PresetData activePresetData = presetManager.getPreset(this.activePresetIndex);
+            activeSnapshot.applyTo(activePresetData);
+
+            // Restaura sus artefactos en el ArtifactInventory activo
+            if (activeArtifacts != null) {
+                for (int slot = 0; slot < activeArtifacts.getContainerSize(); slot++) {
+                    ItemStack current = activeArtifacts.getItem(slot);
+                    ItemStack restored = slot < activeSnapshot.getArtifactItems().size() ? activeSnapshot.getArtifactItems().get(slot) : ItemStack.EMPTY;
+                    if (!current.isEmpty() && !restored.isEmpty()) {
+                        if (!player.getInventory().add(current)) {
+                            player.drop(current, false, Prediction.SERVER_ONLY);
+                        }
+                    }
+                }
+                activeArtifacts.removeAllModifiers();
+                activeArtifacts.clearContent();
+                for (int slot = 0; slot < Math.min(activeSnapshot.getArtifactItems().size(), activeArtifacts.getContainerSize()); slot++) {
+                    ItemStack artifactStack = activeSnapshot.getArtifactItems().get(slot).copy();
+                    if (!artifactStack.isEmpty()) {
+                        activeArtifacts.setItem(slot, artifactStack);
+                    }
+                }
+            }
+
+            // Restaura las 4 piezas de armadura directamente en player.getInventory().armor
+            for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+                ItemStack currentArmor = player.getItemBySlot(slot);
+                ItemStack restoredArmor = activeSnapshot.getArmor(slot);
+                if (!currentArmor.isEmpty() && !restoredArmor.isEmpty()) {
+                    if (!player.getInventory().add(currentArmor)) {
+                        player.drop(currentArmor, false, Prediction.SERVER_ONLY);
+                    }
+                }
+                player.setItemSlot(slot, restoredArmor);
+            }
+        }
+
+        // 3. Sincronización de red
+        if (presetManager != null) {
+            presetManager.syncToClient(player);
+        }
+        if (activeArtifacts != null) {
+            List<ItemStack> artifactStacks = new ArrayList<>();
+            for (int i = 0; i < activeArtifacts.getContainerSize(); i++) {
+                artifactStacks.add(activeArtifacts.getItem(i).copy());
+            }
+            ServerPlayNetworking.send(player, new Payloads.SyncArtifactInventoryPayload(artifactStacks));
+        }
+        player.inventoryMenu.sendAllDataToRemote();
+        if (player.containerMenu != null && player.containerMenu != player.inventoryMenu) {
+            player.containerMenu.sendAllDataToRemote();
+        }
+        player.inventoryMenu.broadcastChanges();
+        if (player.containerMenu != null && player.containerMenu != player.inventoryMenu) {
+            player.containerMenu.broadcastChanges();
+        }
+
+        // 4. Restituir directamente el 75% de la experiencia al jugador
         if (this.storedExp > 0) {
             int awarded = this.storedExp;
             player.giveExperiencePoints(awarded);
@@ -132,9 +273,12 @@ public class GravestoneBlockEntity extends BlockEntity {
             this.storedExp = 0;
         }
 
+        // 5. Purgar datos de la tumba
+        this.clearPresets();
+        this.setChanged();
+
         player.level().playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.8f, 1.0f);
         player.sendSystemMessage(Component.literal("§7Has recuperado todas tus pertenencias y el 75% de tu experiencia."));
-        this.setChanged();
     }
 
     public void dropAllToWorld(ServerLevel level, BlockPos pos) {
@@ -145,6 +289,20 @@ public class GravestoneBlockEntity extends BlockEntity {
         }
         this.items.clear();
 
+        for (PresetSnapshot snapshot : this.presetSnapshots) {
+            for (ItemStack armor : snapshot.getArmorItems()) {
+                if (!armor.isEmpty()) {
+                    Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, armor);
+                }
+            }
+            for (ItemStack artifact : snapshot.getArtifactItems()) {
+                if (!artifact.isEmpty()) {
+                    Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, artifact);
+                }
+            }
+            snapshot.clear();
+        }
+
         if (this.storedExp > 0) {
             ExperienceOrb.award(level, Vec3.atCenterOf(pos), this.storedExp);
             this.storedExp = 0;
@@ -152,27 +310,42 @@ public class GravestoneBlockEntity extends BlockEntity {
         this.setChanged();
     }
 
+    public void clearPresets() {
+        this.activePresetIndex = 0;
+        for (PresetSnapshot snapshot : this.presetSnapshots) {
+            snapshot.clear();
+        }
+    }
+
+    public List<PresetSnapshot> getPresetSnapshots() {
+        return this.presetSnapshots;
+    }
+
+    public int getActivePresetIndex() {
+        return this.activePresetIndex;
+    }
+
     public UUID getOwnerUuid() {
-        return ownerUuid;
+        return this.ownerUuid;
     }
 
     public String getOwnerName() {
-        return ownerName;
+        return this.ownerName;
     }
 
     public int getStoredExp() {
-        return storedExp;
+        return this.storedExp;
     }
 
     public long getDeathTime() {
-        return deathTime;
+        return this.deathTime;
     }
 
     public String getDeathDimension() {
-        return deathDimension;
+        return this.deathDimension;
     }
 
     public NonNullList<ItemStack> getItems() {
-        return items;
+        return this.items;
     }
 }

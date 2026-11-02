@@ -3,7 +3,9 @@ package com.rpg.item;
 import com.rpg.RpgPerfection;
 import com.rpg.cooking.item.CropSeedItem;
 import com.rpg.cooking.item.RawFoodItem;
+import com.rpg.equipment.artifact.ArtifactRarity;
 import com.rpg.registry.ModBlocks;
+import com.rpg.registry.ModDataComponents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -28,13 +30,41 @@ public class RpgItems {
     public static final ResourceKey<Item> TOTEM_OF_KEEPING_KEY = itemKey("totem_of_keeping");
     public static final Item TOTEM_OF_KEEPING = registerItem(
         TOTEM_OF_KEEPING_KEY,
-        new TotemOfKeepingItem(new Item.Properties().setId(TOTEM_OF_KEEPING_KEY).stacksTo(1).rarity(Rarity.UNCOMMON))
+        new TotemOfKeepingItem(new Item.Properties().setId(TOTEM_OF_KEEPING_KEY).stacksTo(1).rarity(Rarity.UNCOMMON).component(ModDataComponents.RARITY, ArtifactRarity.SPECIAL))
     );
 
     public static final ResourceKey<Item> GRAVESTONE_ITEM_KEY = itemKey("gravestone");
     public static final Item GRAVESTONE_ITEM = registerItem(
         GRAVESTONE_ITEM_KEY,
         new BlockItem(RpgPerfection.GRAVESTONE_BLOCK, new Item.Properties().setId(GRAVESTONE_ITEM_KEY).stacksTo(64))
+    );
+
+    // --- Artefactos Base (SPEC-08) ---
+    public static final ResourceKey<Item> BOOTS_OF_SWIFTNESS_KEY = itemKey("boots_of_swiftness");
+    public static final Item BOOTS_OF_SWIFTNESS = registerItem(
+        BOOTS_OF_SWIFTNESS_KEY,
+        new com.rpg.item.artifact.BootsOfSwiftnessItem(new Item.Properties().setId(BOOTS_OF_SWIFTNESS_KEY).stacksTo(1).durability(240)
+            .component(ModDataComponents.RARITY, ArtifactRarity.RARE)
+            .component(ModDataComponents.ARTIFACT_LEVEL, 1)
+            .component(ModDataComponents.ARTIFACT_XP, 0))
+    );
+
+    public static final ResourceKey<Item> SOUL_LANTERN_KEY = itemKey("soul_lantern");
+    public static final Item SOUL_LANTERN = registerItem(
+        SOUL_LANTERN_KEY,
+        new com.rpg.item.artifact.SoulLanternItem(new Item.Properties().setId(SOUL_LANTERN_KEY).stacksTo(1)
+            .component(ModDataComponents.RARITY, ArtifactRarity.COMMON)
+            .component(ModDataComponents.ARTIFACT_LEVEL, 1)
+            .component(ModDataComponents.ARTIFACT_XP, 0))
+    );
+
+    public static final ResourceKey<Item> COPPER_SPYGLASS_KEY = itemKey("copper_spyglass");
+    public static final Item COPPER_SPYGLASS = registerItem(
+        COPPER_SPYGLASS_KEY,
+        new com.rpg.item.artifact.CopperSpyglassItem(new Item.Properties().setId(COPPER_SPYGLASS_KEY).stacksTo(1)
+            .component(ModDataComponents.RARITY, ArtifactRarity.COMMON)
+            .component(ModDataComponents.ARTIFACT_LEVEL, 1)
+            .component(ModDataComponents.ARTIFACT_XP, 0))
     );
 
     // --- Frutas y Verduras Crudas ---

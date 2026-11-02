@@ -79,5 +79,21 @@
     "subtitles.rpg-perfection.crocodile_idle": "Cocodrilo gruñe",
     "subtitles.rpg-perfection.crocodile_hurt": "Cocodrilo herido",
     "subtitles.rpg-perfection.crocodile_bite": "Cocodrilo muerde",
-    "subtitles.rpg-perfection.crocodile_baby": "Cría de cocodrilo chilla"
+    "subtitles.rpg-perfection.crocodile_baby": "Cría de cocodrilo chilla",
+    "rpg.gui.artifacts": "Artefactos",
+    "rpg.gui.artifacts.expand": "Mostrar Artefactos",
+    "rpg.gui.artifacts.collapse": "Ocultar Artefactos",
+    "item.rpg-perfection.boots_of_swiftness": "Botas de Celeridad",
+    "item.rpg-perfection.soul_lantern": "Linterna de Almas",
+    "item.rpg-perfection.copper_spyglass": "Catalejo de Cobre",
+    "attribute.name.rpg.artifact_cooldown_reduction": "Reducción de Recarga de Artefactos",
+    "key.categories.rpg_artifacts": "RPG Perfection: Artefactos",
+    "key.rpg_artifacts.slot_0": "Ranura de Artefacto 1",
+    "key.rpg_artifacts.slot_1": "Ranura de Artefacto 2",
+    "key.rpg_artifacts.slot_2": "Ranura de Artefacto 3",
+    "key.rpg_artifacts.slot_3": "Ranura de Artefacto 4",
+    "subtitles.rpg-perfection.boots_of_swiftness_use": "Botas de Celeridad se activan",
+    "subtitles.rpg-perfection.boots_of_swiftness_equip": "Botas equipadas",
+    "subtitles.rpg-perfection.soul_lantern_use": "Linterna de Almas resplandece",
+    "subtitles.rpg-perfection.soul_lantern_equip": "Linterna de Almas equipada"
 }
