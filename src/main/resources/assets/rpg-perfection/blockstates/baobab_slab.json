@@ -1,0 +1,13 @@
+﻿{
+  "variants": {
+    "type=bottom": {
+      "model": "rpg-perfection:block/baobab_slab"
+    },
+    "type=double": {
+      "model": "rpg-perfection:block/baobab_planks"
+    },
+    "type=top": {
+      "model": "rpg-perfection:block/baobab_slab_top"
+    }
+  }
+}

@@ -10,7 +10,8 @@
 		"PlayerEntityArtifactMixin",
 		"PlayerEntityPresetMixin",
 		"PlayerInventoryMenuMixin",
-		"AnvilMenuMixin"
+		"AnvilMenuMixin",
+		"ItemEntityMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

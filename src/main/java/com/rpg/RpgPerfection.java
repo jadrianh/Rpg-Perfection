@@ -18,6 +18,8 @@ import com.rpg.registry.ModMenuTypes;
 import com.rpg.registry.ModRecipeTypes;
 import com.rpg.registry.ModSoundEvents;
 import com.rpg.worldgen.CropGeneration;
+import com.rpg.worldgen.BaobabGeneration;
+import com.rpg.registry.ModFeatures;
 import com.rpg.item.RpgItems;
 import com.rpg.item.TotemOfKeepingItem;
 import com.rpg.netcode.Payloads;
@@ -103,6 +105,8 @@ public class RpgPerfection implements ModInitializer {
         com.rpg.registry.ModAttributes.init();
         com.rpg.registry.ModDataComponents.init();
         ModEffects.init();
+        com.rpg.registry.ModParticleTypes.init();
+        ModFeatures.init();
         ModBlocks.init();
         ModBlockEntities.init();
         ModRecipeTypes.init();
@@ -112,6 +116,7 @@ public class RpgPerfection implements ModInitializer {
         RpgItems.init();
         ModItemGroups.init();
         CropGeneration.init();
+        BaobabGeneration.init();
         FabricDefaultAttributeRegistry.register(NPC_ENTITY, NpcEntity.createAttributes());
 
         Payloads.registerCommon();

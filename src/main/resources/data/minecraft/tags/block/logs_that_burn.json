@@ -1,0 +1,9 @@
+﻿{
+  "replace": false,
+  "values": [
+    "rpg-perfection:baobab_log",
+    "rpg-perfection:stripped_baobab_log",
+    "rpg-perfection:baobab_wood",
+    "rpg-perfection:stripped_baobab_wood"
+  ]
+}

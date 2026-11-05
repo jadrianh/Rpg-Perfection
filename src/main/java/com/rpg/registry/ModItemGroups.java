@@ -44,6 +44,16 @@ public class ModItemGroups {
         Identifier.withDefaultNamespace("tools_and_utilities")
     );
 
+    public static final ResourceKey<CreativeModeTab> BUILDING_BLOCKS = ResourceKey.create(
+        Registries.CREATIVE_MODE_TAB,
+        Identifier.withDefaultNamespace("building_blocks")
+    );
+
+    public static final ResourceKey<CreativeModeTab> REDSTONE_BLOCKS = ResourceKey.create(
+        Registries.CREATIVE_MODE_TAB,
+        Identifier.withDefaultNamespace("redstone_blocks")
+    );
+
     public static void init() {
         // Alimentos en Comida y Bebida
         CreativeModeTabEvents.modifyOutputEvent(FOOD_AND_DRINKS).register(output -> {
@@ -78,12 +88,18 @@ public class ModItemGroups {
             output.accept(ModItems.STUFFED_PUMPKIN_SPECIAL);
         });
 
-        // Bloques funcionales (Parrilla)
+        // Bloques funcionales (Parrilla y Capullo de Voras)
         CreativeModeTabEvents.modifyOutputEvent(FUNCTIONAL_BLOCKS).register(output -> {
             output.accept(ModItems.GRILL);
+            output.accept(ModItems.VORAS_COCOON);
+            output.accept(ModItems.VORAS_WEB1_BLOCK);
+            output.accept(ModItems.BAOBAB_PAPER_LANTERN);
+            output.accept(ModItems.BAOBAB_FENCE_GATE);
+            output.accept(ModItems.BAOBAB_DOOR);
+            output.accept(ModItems.BAOBAB_TRAPDOOR);
         });
 
-        // Semillas y plantones ÃšNICAMENTE en Bloques Naturales (comportamiento idÃ©ntico a Vanilla: trigo, saplings, etc.)
+        // Semillas y plantones ÚNICAMENTE en Bloques Naturales (comportamiento idéntico a Vanilla: trigo, saplings, etc.)
         CreativeModeTabEvents.modifyOutputEvent(NATURAL_BLOCKS).register(output -> {
             output.accept(RpgItems.TOMATO_SEEDS);
             output.accept(RpgItems.CHILI_SEEDS);
@@ -95,22 +111,61 @@ public class ModItemGroups {
             output.accept(RpgItems.ORANGE_SEEDS);
             output.accept(RpgItems.BANANA_SEEDS);
             output.accept(ModItems.CROCODILE_EGG);
+            output.accept(ModItems.VORAS_WEB1_BLOCK);
+            output.accept(ModItems.BAOBAB_LOG);
+            output.accept(ModItems.BAOBAB_LEAVES);
+            output.accept(ModItems.BAOBAB_SAPLING);
+        });
+
+        // Bloques de Construcción
+        CreativeModeTabEvents.modifyOutputEvent(BUILDING_BLOCKS).register(output -> {
+            output.accept(ModItems.BAOBAB_LOG);
+            output.accept(ModItems.STRIPPED_BAOBAB_LOG);
+            output.accept(ModItems.BAOBAB_WOOD);
+            output.accept(ModItems.STRIPPED_BAOBAB_WOOD);
+            output.accept(ModItems.BAOBAB_PLANKS);
+            output.accept(ModItems.BAOBAB_PLANKS_CARVED);
+            output.accept(ModItems.VERTICAL_BAOBAB_PLANKS);
+            output.accept(ModItems.BAOBAB_BEAM);
+            output.accept(ModItems.BAOBAB_STAIRS);
+            output.accept(ModItems.BAOBAB_SLAB);
+            output.accept(ModItems.BAOBAB_FENCE);
+            output.accept(ModItems.BAOBAB_FENCE_GATE);
+            output.accept(ModItems.BAOBAB_DOOR);
+            output.accept(ModItems.BAOBAB_TRAPDOOR);
+            output.accept(ModItems.BAOBAB_PRESSURE_PLATE);
+            output.accept(ModItems.BAOBAB_BUTTON);
+        });
+
+        // Bloques de Redstone
+        CreativeModeTabEvents.modifyOutputEvent(REDSTONE_BLOCKS).register(output -> {
+            output.accept(ModItems.BAOBAB_PRESSURE_PLATE);
+            output.accept(ModItems.BAOBAB_BUTTON);
+            output.accept(ModItems.BAOBAB_DOOR);
+            output.accept(ModItems.BAOBAB_TRAPDOOR);
+            output.accept(ModItems.BAOBAB_FENCE_GATE);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(SPAWN_EGGS).register(output -> {
             output.accept(ModItems.TIGER_SPAWN_EGG);
             output.accept(ModItems.GRIZZLY_BEAR_SPAWN_EGG);
             output.accept(ModItems.CROCODILE_SPAWN_EGG);
+            output.accept(ModItems.SOUL_CORRUPTED_ZOMBIE_SPAWN_EGG);
+            output.accept(ModItems.SOUL_CORRUPTED_SKELETON_SPAWN_EGG);
+            output.accept(ModItems.SOUL_CORRUPTED_CREEPER_SPAWN_EGG);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(INGREDIENTS).register(output -> {
             output.accept(ModItems.TIGER_FUR);
             output.accept(ModItems.BEAR_FUR);
             output.accept(ModItems.CROCODILE_SCUTE);
+            output.accept(ModItems.SOUL_SHARD);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(COMBAT).register(output -> {
             output.accept(ModItems.CROCODILE_CHESTPLATE);
+            output.accept(ModItems.VORAS_BOW);
+            output.accept(ModItems.VORAS_TOMBSTONE_SHIELD);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(TOOLS_AND_UTILITIES).register(output -> {

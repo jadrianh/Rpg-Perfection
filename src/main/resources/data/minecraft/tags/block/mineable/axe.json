@@ -1,0 +1,22 @@
+﻿{
+  "replace": false,
+  "values": [
+    "rpg-perfection:baobab_log",
+    "rpg-perfection:stripped_baobab_log",
+    "rpg-perfection:baobab_wood",
+    "rpg-perfection:stripped_baobab_wood",
+    "rpg-perfection:baobab_planks",
+    "rpg-perfection:baobab_planks_carved",
+    "rpg-perfection:vertical_baobab_planks",
+    "rpg-perfection:baobab_beam",
+    "rpg-perfection:baobab_stairs",
+    "rpg-perfection:baobab_slab",
+    "rpg-perfection:baobab_fence",
+    "rpg-perfection:baobab_fence_gate",
+    "rpg-perfection:baobab_door",
+    "rpg-perfection:baobab_trapdoor",
+    "rpg-perfection:baobab_pressure_plate",
+    "rpg-perfection:baobab_button",
+    "rpg-perfection:baobab_paper_lantern"
+  ]
+}

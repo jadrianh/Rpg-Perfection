@@ -2,7 +2,19 @@ package com.rpg.registry;
 
 import com.rpg.RpgPerfection;
 import com.rpg.entity.bear.GrizzlyBearEntity;
+import com.rpg.entity.boss.voras.VorasBabyEntity;
+import com.rpg.entity.boss.voras.VorasBossEntity;
+import com.rpg.entity.boss.voras.VorasCrateEntity;
+import com.rpg.entity.boss.voras.VorasEggSacEntity;
+import com.rpg.entity.boss.voras.VorasLegEntity;
+import com.rpg.entity.boss.voras.VorasTombstoneEntity;
+import com.rpg.entity.boss.voras.VorasUndeadBossEntity;
+import com.rpg.entity.boss.voras.VorasVenomProjectileEntity;
+import com.rpg.entity.boss.voras.VorasWebProjectileEntity;
 import com.rpg.entity.crocodile.CrocodileEntity;
+import com.rpg.entity.soul_corrupted.SoulCorruptedCreeperEntity;
+import com.rpg.entity.soul_corrupted.SoulCorruptedSkeletonEntity;
+import com.rpg.entity.soul_corrupted.SoulCorruptedZombieEntity;
 import com.rpg.entity.tiger.TigerEntity;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -59,10 +71,235 @@ public class ModEntities {
             .build(CROCODILE_KEY)
     );
 
+    // --- Soul Corrupted Mobs ---
+    public static final ResourceKey<EntityType<?>> SOUL_CORRUPTED_ZOMBIE_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "soul_corrupted_zombie")
+    );
+    public static final EntityType<SoulCorruptedZombieEntity> SOUL_CORRUPTED_ZOMBIE = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        SOUL_CORRUPTED_ZOMBIE_KEY,
+        EntityType.Builder.<SoulCorruptedZombieEntity>of(SoulCorruptedZombieEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.95F)
+            .eyeHeight(1.74F)
+            .build(SOUL_CORRUPTED_ZOMBIE_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> SOUL_CORRUPTED_SKELETON_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "soul_corrupted_skeleton")
+    );
+    public static final EntityType<SoulCorruptedSkeletonEntity> SOUL_CORRUPTED_SKELETON = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        SOUL_CORRUPTED_SKELETON_KEY,
+        EntityType.Builder.<SoulCorruptedSkeletonEntity>of(SoulCorruptedSkeletonEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.99F)
+            .eyeHeight(1.74F)
+            .build(SOUL_CORRUPTED_SKELETON_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> SOUL_CORRUPTED_CREEPER_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "soul_corrupted_creeper")
+    );
+    public static final EntityType<SoulCorruptedCreeperEntity> SOUL_CORRUPTED_CREEPER = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        SOUL_CORRUPTED_CREEPER_KEY,
+        EntityType.Builder.<SoulCorruptedCreeperEntity>of(SoulCorruptedCreeperEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.7F)
+            .eyeHeight(1.275F)
+            .build(SOUL_CORRUPTED_CREEPER_KEY)
+    );
+
+    // --- Voras Minions, Projectiles & Reward Entities ---
+    public static final ResourceKey<EntityType<?>> VORAS_VENOM_PROJECTILE_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_venom_projectile")
+    );
+    public static final EntityType<VorasVenomProjectileEntity> VORAS_VENOM_PROJECTILE = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        VORAS_VENOM_PROJECTILE_KEY,
+        EntityType.Builder.<VorasVenomProjectileEntity>of(VorasVenomProjectileEntity::new, MobCategory.MISC)
+            .sized(0.3F, 0.3F)
+            .clientTrackingRange(4)
+            .updateInterval(10)
+            .build(VORAS_VENOM_PROJECTILE_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> VORAS_WEB_PROJECTILE_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_web_projectile")
+    );
+    public static final EntityType<VorasWebProjectileEntity> VORAS_WEB_PROJECTILE = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        VORAS_WEB_PROJECTILE_KEY,
+        EntityType.Builder.<VorasWebProjectileEntity>of(VorasWebProjectileEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(4)
+            .updateInterval(10)
+            .build(VORAS_WEB_PROJECTILE_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> VORAS_EGG_SAC_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_eggsac")
+    );
+    public static final EntityType<VorasEggSacEntity> VORAS_EGG_SAC = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        VORAS_EGG_SAC_KEY,
+        EntityType.Builder.<VorasEggSacEntity>of(VorasEggSacEntity::new, MobCategory.MONSTER)
+            .sized(0.8F, 0.8F)
+            .eyeHeight(0.4F)
+            .build(VORAS_EGG_SAC_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> VORAS_BABY_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_baby")
+    );
+    public static final EntityType<VorasBabyEntity> VORAS_BABY = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        VORAS_BABY_KEY,
+        EntityType.Builder.<VorasBabyEntity>of(VorasBabyEntity::new, MobCategory.MONSTER)
+            .sized(0.5F, 0.4F)
+            .eyeHeight(0.3F)
+            .build(VORAS_BABY_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> VORAS_LEG_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_leg")
+    );
+    public static final EntityType<VorasLegEntity> VORAS_LEG = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        VORAS_LEG_KEY,
+        EntityType.Builder.<VorasLegEntity>of(VorasLegEntity::new, MobCategory.MISC)
+            .sized(0.8F, 0.8F)
+            .eyeHeight(0.4F)
+            .build(VORAS_LEG_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> VORAS_TOMBSTONE_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_tombstone")
+    );
+    public static final EntityType<VorasTombstoneEntity> VORAS_TOMBSTONE = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        VORAS_TOMBSTONE_KEY,
+        EntityType.Builder.<VorasTombstoneEntity>of(VorasTombstoneEntity::new, MobCategory.MISC)
+            .sized(1.2F, 1.5F)
+            .eyeHeight(1.0F)
+            .build(VORAS_TOMBSTONE_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> VORAS_CRATE_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_crate")
+    );
+    public static final EntityType<VorasCrateEntity> VORAS_CRATE = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        VORAS_CRATE_KEY,
+        EntityType.Builder.<VorasCrateEntity>of(VorasCrateEntity::new, MobCategory.MISC)
+            .sized(1.0F, 1.0F)
+            .eyeHeight(0.5F)
+            .build(VORAS_CRATE_KEY)
+    );
+
+    // --- Voras Boss (Fase 1 y Fase 2 Undead) ---
+    public static final ResourceKey<EntityType<?>> VORAS_BOSS_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras")
+    );
+    public static final EntityType<VorasBossEntity> VORAS_BOSS = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        VORAS_BOSS_KEY,
+        EntityType.Builder.<VorasBossEntity>of(VorasBossEntity::new, MobCategory.MONSTER)
+            .sized(3.0F, 2.2F)
+            .eyeHeight(1.6F)
+            .build(VORAS_BOSS_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> VORAS_UNDEAD_BOSS_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_undead")
+    );
+    public static final EntityType<VorasUndeadBossEntity> VORAS_UNDEAD_BOSS = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        VORAS_UNDEAD_BOSS_KEY,
+        EntityType.Builder.<VorasUndeadBossEntity>of(VorasUndeadBossEntity::new, MobCategory.MONSTER)
+            .sized(3.0F, 2.0F)
+            .eyeHeight(1.5F)
+            .build(VORAS_UNDEAD_BOSS_KEY)
+    );
+
     public static void init() {
         FabricDefaultAttributeRegistry.register(TIGER, TigerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(GRIZZLY_BEAR, GrizzlyBearEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(CROCODILE, CrocodileEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(VORAS_EGG_SAC, VorasEggSacEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(VORAS_BABY, VorasBabyEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(VORAS_LEG, VorasLegEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(VORAS_TOMBSTONE, VorasTombstoneEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(VORAS_CRATE, VorasCrateEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(VORAS_BOSS, VorasBossEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(VORAS_UNDEAD_BOSS, VorasUndeadBossEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SOUL_CORRUPTED_ZOMBIE, SoulCorruptedZombieEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SOUL_CORRUPTED_SKELETON, SoulCorruptedSkeletonEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SOUL_CORRUPTED_CREEPER, SoulCorruptedCreeperEntity.createAttributes());
+
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
+            MobCategory.MONSTER,
+            SOUL_CORRUPTED_ZOMBIE,
+            12,
+            1,
+            1
+        );
+
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
+            MobCategory.MONSTER,
+            SOUL_CORRUPTED_SKELETON,
+            12,
+            1,
+            1
+        );
+
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
+            MobCategory.MONSTER,
+            SOUL_CORRUPTED_CREEPER,
+            12,
+            1,
+            1
+        );
+
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_NETHER),
+            MobCategory.MONSTER,
+            SOUL_CORRUPTED_ZOMBIE,
+            25,
+            1,
+            1
+        );
+
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_NETHER),
+            MobCategory.MONSTER,
+            SOUL_CORRUPTED_SKELETON,
+            25,
+            1,
+            1
+        );
+
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_NETHER),
+            MobCategory.MONSTER,
+            SOUL_CORRUPTED_CREEPER,
+            25,
+            1,
+            1
+        );
 
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_JUNGLE),

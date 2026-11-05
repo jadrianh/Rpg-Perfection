@@ -4,9 +4,19 @@ import com.rpg.RpgPerfection;
 import com.rpg.client.netcode.ClientDialogueNetcode;
 import com.rpg.client.render.bear.GrizzlyBearModel;
 import com.rpg.client.render.bear.GrizzlyBearRenderer;
+import com.rpg.client.render.boss.voras.VorasBabyRenderer;
+import com.rpg.client.render.boss.voras.VorasBossRenderer;
+import com.rpg.client.render.boss.voras.VorasCrateRenderer;
+import com.rpg.client.render.boss.voras.VorasEggSacRenderer;
+import com.rpg.client.render.boss.voras.VorasLegRenderer;
+import com.rpg.client.render.boss.voras.VorasTombstoneRenderer;
+import com.rpg.client.render.boss.voras.VorasUndeadBossRenderer;
 import com.rpg.client.render.crocodile.CrocodileModel;
 import com.rpg.client.render.crocodile.CrocodileRenderer;
 import com.rpg.client.render.npc.DynamicAzNpcRenderer;
+import com.rpg.client.render.soul_corrupted.SoulCorruptedCreeperRenderer;
+import com.rpg.client.render.soul_corrupted.SoulCorruptedSkeletonRenderer;
+import com.rpg.client.render.soul_corrupted.SoulCorruptedZombieRenderer;
 import com.rpg.client.render.tiger.ModModelLayers;
 import com.rpg.client.render.tiger.TigerModel;
 import com.rpg.client.render.tiger.TigerRenderer;
@@ -14,9 +24,13 @@ import com.rpg.client.resource.NpcModelReloadListener;
 import com.rpg.client.ui.cooking.GrillScreen;
 import com.rpg.client.ui.hud.EmeraldBadgeRenderer;
 import com.rpg.registry.ModEntities;
+import com.rpg.registry.ModBlocks;
 import com.rpg.registry.ModMenuTypes;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.gui.screens.MenuScreens;
+import java.util.List;
 import com.rpg.client.ui.hud.EmeraldBankHudOverlay;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -25,6 +39,7 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 
@@ -46,7 +61,36 @@ public class RpgPerfectionClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.GRIZZLY_BEAR, GrizzlyBearRenderer::new);
         EntityRenderers.register(ModEntities.CROCODILE, CrocodileRenderer::new);
         EntityRenderers.register(RpgPerfection.NPC_ENTITY, DynamicAzNpcRenderer::new);
+
+        // Registro de Mobs Corruptos de Alma
+        EntityRenderers.register(ModEntities.SOUL_CORRUPTED_ZOMBIE, SoulCorruptedZombieRenderer::new);
+        EntityRenderers.register(ModEntities.SOUL_CORRUPTED_SKELETON, SoulCorruptedSkeletonRenderer::new);
+        EntityRenderers.register(ModEntities.SOUL_CORRUPTED_CREEPER, SoulCorruptedCreeperRenderer::new);
+
+        // Registro de partÃ­cula de alma ascendente
+        net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(
+            com.rpg.registry.ModParticleTypes.SOUL_ASCENDING,
+            com.rpg.client.particle.SoulAscendingParticle.Provider::new
+        );
+
+        // Registro de proyectiles y entidades de Voras (Fase 2)
+        EntityRenderers.register(ModEntities.VORAS_VENOM_PROJECTILE, NoopRenderer::new);
+        EntityRenderers.register(ModEntities.VORAS_WEB_PROJECTILE, NoopRenderer::new);
+        EntityRenderers.register(ModEntities.VORAS_EGG_SAC, VorasEggSacRenderer::new);
+        EntityRenderers.register(ModEntities.VORAS_BABY, VorasBabyRenderer::new);
+        EntityRenderers.register(ModEntities.VORAS_LEG, VorasLegRenderer::new);
+        EntityRenderers.register(ModEntities.VORAS_TOMBSTONE, VorasTombstoneRenderer::new);
+        EntityRenderers.register(ModEntities.VORAS_CRATE, VorasCrateRenderer::new);
+        EntityRenderers.register(ModEntities.VORAS_BOSS, VorasBossRenderer::new);
+        EntityRenderers.register(ModEntities.VORAS_UNDEAD_BOSS, VorasUndeadBossRenderer::new);
+
         MenuScreens.register(ModMenuTypes.GRILL_MENU, GrillScreen::new);
+
+        // Tintado por bioma para las hojas de Baobab
+        BlockColorRegistry.register(
+            List.of(BlockTintSources.foliage()),
+            ModBlocks.BAOBAB_LEAVES
+        );
 
         // 3. Receptores de red del cliente para dialogos, banco y artefactos
         ClientDialogueNetcode.registerReceivers();

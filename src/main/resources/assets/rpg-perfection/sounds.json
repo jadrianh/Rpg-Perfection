@@ -143,5 +143,124 @@
       { "name": "rpg-perfection:artifact_level_up" }
     ],
     "subtitle": "subtitles.rpg-perfection.artifact_level_up"
+  },
+  "voras_death": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/death" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.death"
+  },
+  "voras_eggsac_break": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/eggsac_break" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.eggsac_break"
+  },
+  "voras_eggsac_land": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/eggsac_land" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.eggsac_land"
+  },
+  "voras_leg_impact": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/leg_impact1" },
+      { "name": "rpg-perfection:voras/leg_impact2" },
+      { "name": "rpg-perfection:voras/leg_impact3" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.leg_impact"
+  },
+  "voras_leg_remove": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/leg_remove" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.leg_remove"
+  },
+  "voras_rumble_near": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/rumble_loop_near" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.rumble_near"
+  },
+  "voras_rumble_far": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/rumble_loop_far" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.rumble_far"
+  },
+  "voras_magic_poof_large": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/magic_poof_large" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.magic_poof_large"
+  },
+  "voras_magic_poof_small": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/magic_poof_small1" },
+      { "name": "rpg-perfection:voras/magic_poof_small2" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.magic_poof_small"
+  },
+  "voras_death_scream": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/voras_death_scream" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.death_scream"
+  },
+  "voras_death_scream2": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/voras_death_scream2" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.death_scream2"
+  },
+  "voras_idle": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/voras_idle1" },
+      { "name": "rpg-perfection:voras/voras_idle2" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.idle"
+  },
+  "voras_scream": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/voras_scream1" },
+      { "name": "rpg-perfection:voras/voras_scream2" },
+      { "name": "rpg-perfection:voras/voras_scream3" },
+      { "name": "rpg-perfection:voras/voras_scream4" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.scream"
+  },
+  "voras_acid_burn": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/voras_acid_burn" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.acid_burn"
+  },
+  "voras_swing": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/voras_swing" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.swing"
+  },
+  "voras_webs": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:voras/voras_webs" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.voras.webs"
   }
 }

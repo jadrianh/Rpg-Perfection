@@ -52,6 +52,55 @@ public class ModSoundEvents {
     public static final Identifier ARTIFACT_LEVEL_UP_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "artifact_level_up");
     public static final SoundEvent ARTIFACT_LEVEL_UP = SoundEvent.createVariableRangeEvent(ARTIFACT_LEVEL_UP_ID);
 
+    // --- Voras Boss Sounds ---
+    public static final Identifier VORAS_DEATH_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_death");
+    public static final SoundEvent VORAS_DEATH = SoundEvent.createVariableRangeEvent(VORAS_DEATH_ID);
+
+    public static final Identifier VORAS_EGGSAC_BREAK_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_eggsac_break");
+    public static final SoundEvent VORAS_EGGSAC_BREAK = SoundEvent.createVariableRangeEvent(VORAS_EGGSAC_BREAK_ID);
+
+    public static final Identifier VORAS_EGGSAC_LAND_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_eggsac_land");
+    public static final SoundEvent VORAS_EGGSAC_LAND = SoundEvent.createVariableRangeEvent(VORAS_EGGSAC_LAND_ID);
+
+    public static final Identifier VORAS_LEG_IMPACT_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_leg_impact");
+    public static final SoundEvent VORAS_LEG_IMPACT = SoundEvent.createVariableRangeEvent(VORAS_LEG_IMPACT_ID);
+
+    public static final Identifier VORAS_LEG_REMOVE_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_leg_remove");
+    public static final SoundEvent VORAS_LEG_REMOVE = SoundEvent.createVariableRangeEvent(VORAS_LEG_REMOVE_ID);
+
+    public static final Identifier VORAS_RUMBLE_NEAR_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_rumble_near");
+    public static final SoundEvent VORAS_RUMBLE_NEAR = SoundEvent.createVariableRangeEvent(VORAS_RUMBLE_NEAR_ID);
+
+    public static final Identifier VORAS_RUMBLE_FAR_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_rumble_far");
+    public static final SoundEvent VORAS_RUMBLE_FAR = SoundEvent.createVariableRangeEvent(VORAS_RUMBLE_FAR_ID);
+
+    public static final Identifier VORAS_MAGIC_POOF_LARGE_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_magic_poof_large");
+    public static final SoundEvent VORAS_MAGIC_POOF_LARGE = SoundEvent.createVariableRangeEvent(VORAS_MAGIC_POOF_LARGE_ID);
+
+    public static final Identifier VORAS_MAGIC_POOF_SMALL_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_magic_poof_small");
+    public static final SoundEvent VORAS_MAGIC_POOF_SMALL = SoundEvent.createVariableRangeEvent(VORAS_MAGIC_POOF_SMALL_ID);
+
+    public static final Identifier VORAS_DEATH_SCREAM_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_death_scream");
+    public static final SoundEvent VORAS_DEATH_SCREAM = SoundEvent.createVariableRangeEvent(VORAS_DEATH_SCREAM_ID);
+
+    public static final Identifier VORAS_DEATH_SCREAM2_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_death_scream2");
+    public static final SoundEvent VORAS_DEATH_SCREAM2 = SoundEvent.createVariableRangeEvent(VORAS_DEATH_SCREAM2_ID);
+
+    public static final Identifier VORAS_IDLE_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_idle");
+    public static final SoundEvent VORAS_IDLE = SoundEvent.createVariableRangeEvent(VORAS_IDLE_ID);
+
+    public static final Identifier VORAS_SCREAM_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_scream");
+    public static final SoundEvent VORAS_SCREAM = SoundEvent.createVariableRangeEvent(VORAS_SCREAM_ID);
+
+    public static final Identifier VORAS_ACID_BURN_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_acid_burn");
+    public static final SoundEvent VORAS_ACID_BURN = SoundEvent.createVariableRangeEvent(VORAS_ACID_BURN_ID);
+
+    public static final Identifier VORAS_SWING_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_swing");
+    public static final SoundEvent VORAS_SWING = SoundEvent.createVariableRangeEvent(VORAS_SWING_ID);
+
+    public static final Identifier VORAS_WEBS_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_webs");
+    public static final SoundEvent VORAS_WEBS = SoundEvent.createVariableRangeEvent(VORAS_WEBS_ID);
+
     public static void init() {
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_IDLE_ID, TIGER_IDLE);
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_HURT_ID, TIGER_HURT);
@@ -71,6 +120,23 @@ public class ModSoundEvents {
         Registry.register(BuiltInRegistries.SOUND_EVENT, SOUL_LANTERN_USE_ID, SOUL_LANTERN_USE);
         Registry.register(BuiltInRegistries.SOUND_EVENT, SOUL_LANTERN_EQUIP_ID, SOUL_LANTERN_EQUIP);
         Registry.register(BuiltInRegistries.SOUND_EVENT, ARTIFACT_LEVEL_UP_ID, ARTIFACT_LEVEL_UP);
+
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_DEATH_ID, VORAS_DEATH);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_EGGSAC_BREAK_ID, VORAS_EGGSAC_BREAK);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_EGGSAC_LAND_ID, VORAS_EGGSAC_LAND);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_LEG_IMPACT_ID, VORAS_LEG_IMPACT);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_LEG_REMOVE_ID, VORAS_LEG_REMOVE);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_RUMBLE_NEAR_ID, VORAS_RUMBLE_NEAR);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_RUMBLE_FAR_ID, VORAS_RUMBLE_FAR);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_MAGIC_POOF_LARGE_ID, VORAS_MAGIC_POOF_LARGE);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_MAGIC_POOF_SMALL_ID, VORAS_MAGIC_POOF_SMALL);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_DEATH_SCREAM_ID, VORAS_DEATH_SCREAM);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_DEATH_SCREAM2_ID, VORAS_DEATH_SCREAM2);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_IDLE_ID, VORAS_IDLE);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_SCREAM_ID, VORAS_SCREAM);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_ACID_BURN_ID, VORAS_ACID_BURN);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_SWING_ID, VORAS_SWING);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_WEBS_ID, VORAS_WEBS);
 
         RpgPerfection.LOGGER.info("ModSoundEvents inicializado: Sonidos registrados.");
     }

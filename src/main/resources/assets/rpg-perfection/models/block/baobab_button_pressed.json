@@ -1,0 +1,6 @@
+﻿{
+  "parent": "minecraft:block/button_pressed",
+  "textures": {
+    "texture": "rpg-perfection:block/baobab_planks"
+  }
+}

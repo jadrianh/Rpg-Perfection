@@ -15,16 +15,24 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.equipment.ArmorMaterial;
@@ -33,9 +41,11 @@ import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class ModItems {
     // --- Delegados de Cultivos Vanilla/Existentes ---
@@ -163,6 +173,43 @@ public class ModItems {
             new Item.Properties()
                 .setId(CROCODILE_SPAWN_EGG_KEY)
                 .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.CROCODILE, new CompoundTag()))
+        )
+    );
+
+    // --- Soul Corrupted Mobs & Drops ---
+    public static final ResourceKey<Item> SOUL_SHARD_KEY = itemKey("soul_shard");
+    public static final Item SOUL_SHARD = registerItem(
+        SOUL_SHARD_KEY,
+        new Item(new Item.Properties().setId(SOUL_SHARD_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> SOUL_CORRUPTED_ZOMBIE_SPAWN_EGG_KEY = itemKey("soul_corrupted_zombie_spawn_egg");
+    public static final Item SOUL_CORRUPTED_ZOMBIE_SPAWN_EGG = registerItem(
+        SOUL_CORRUPTED_ZOMBIE_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(SOUL_CORRUPTED_ZOMBIE_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.SOUL_CORRUPTED_ZOMBIE, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> SOUL_CORRUPTED_SKELETON_SPAWN_EGG_KEY = itemKey("soul_corrupted_skeleton_spawn_egg");
+    public static final Item SOUL_CORRUPTED_SKELETON_SPAWN_EGG = registerItem(
+        SOUL_CORRUPTED_SKELETON_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(SOUL_CORRUPTED_SKELETON_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.SOUL_CORRUPTED_SKELETON, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> SOUL_CORRUPTED_CREEPER_SPAWN_EGG_KEY = itemKey("soul_corrupted_creeper_spawn_egg");
+    public static final Item SOUL_CORRUPTED_CREEPER_SPAWN_EGG = registerItem(
+        SOUL_CORRUPTED_CREEPER_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(SOUL_CORRUPTED_CREEPER_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.SOUL_CORRUPTED_CREEPER, new CompoundTag()))
         )
     );
 
@@ -369,6 +416,114 @@ public class ModItems {
             List.of(new EffectEntry(MobEffects.SATURATION, 2400, 1))
         )
     );
+
+    // --- Voras Boss Rewards ---
+    public static final ResourceKey<Item> VORAS_BOW_KEY = itemKey("voras_bow");
+    public static final Item VORAS_BOW = registerItem(
+        VORAS_BOW_KEY,
+        new BowItem(new Item.Properties().setId(VORAS_BOW_KEY).durability(600).enchantable(1).rarity(Rarity.EPIC))
+    );
+
+    public static final ResourceKey<Item> VORAS_TOMBSTONE_SHIELD_KEY = itemKey("voras_tombstone_shield");
+    public static final Item VORAS_TOMBSTONE_SHIELD = registerItem(
+        VORAS_TOMBSTONE_SHIELD_KEY,
+        new ShieldItem(
+            new Item.Properties()
+                .setId(VORAS_TOMBSTONE_SHIELD_KEY)
+                .durability(650)
+                .rarity(Rarity.EPIC)
+                .component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY)
+                .repairable(ItemTags.WOODEN_TOOL_MATERIALS)
+                .equippableUnswappable(EquipmentSlot.OFFHAND)
+                .delayedComponent(DataComponents.BLOCKS_ATTACKS, lookupProvider -> new BlocksAttacks(
+                    0.25f,
+                    1.0f,
+                    List.of(new BlocksAttacks.DamageReduction(90.0f, Optional.empty(), 0.0f, 1.0f)),
+                    new BlocksAttacks.ItemDamageFunction(3.0f, 1.0f, 1.0f),
+                    Optional.of(lookupProvider.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)),
+                    Optional.of(SoundEvents.SHIELD_BLOCK),
+                    Optional.of(SoundEvents.SHIELD_BREAK)
+                ))
+                .component(DataComponents.BREAK_SOUND, SoundEvents.SHIELD_BREAK)
+        )
+    );
+
+    public static final ResourceKey<Item> VORAS_COCOON_KEY = itemKey("voras_cocoon");
+    public static final Item VORAS_COCOON = registerItem(
+        VORAS_COCOON_KEY,
+        new BlockItem(ModBlocks.VORAS_COCOON, new Item.Properties().setId(VORAS_COCOON_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> VORAS_WEB1_BLOCK_KEY = itemKey("voras_web1_block");
+    public static final Item VORAS_WEB1_BLOCK = registerItem(
+        VORAS_WEB1_BLOCK_KEY,
+        new BlockItem(ModBlocks.VORAS_WEB1_BLOCK, new Item.Properties().setId(VORAS_WEB1_BLOCK_KEY).stacksTo(64))
+    );
+
+    // --- Baobab Wood Set Items ---
+    public static final ResourceKey<Item> BAOBAB_LOG_KEY = itemKey("baobab_log");
+    public static final Item BAOBAB_LOG = registerBlockItem(BAOBAB_LOG_KEY, ModBlocks.BAOBAB_LOG);
+
+    public static final ResourceKey<Item> STRIPPED_BAOBAB_LOG_KEY = itemKey("stripped_baobab_log");
+    public static final Item STRIPPED_BAOBAB_LOG = registerBlockItem(STRIPPED_BAOBAB_LOG_KEY, ModBlocks.STRIPPED_BAOBAB_LOG);
+
+    public static final ResourceKey<Item> BAOBAB_WOOD_KEY = itemKey("baobab_wood");
+    public static final Item BAOBAB_WOOD = registerBlockItem(BAOBAB_WOOD_KEY, ModBlocks.BAOBAB_WOOD);
+
+    public static final ResourceKey<Item> STRIPPED_BAOBAB_WOOD_KEY = itemKey("stripped_baobab_wood");
+    public static final Item STRIPPED_BAOBAB_WOOD = registerBlockItem(STRIPPED_BAOBAB_WOOD_KEY, ModBlocks.STRIPPED_BAOBAB_WOOD);
+
+    public static final ResourceKey<Item> BAOBAB_PLANKS_KEY = itemKey("baobab_planks");
+    public static final Item BAOBAB_PLANKS = registerBlockItem(BAOBAB_PLANKS_KEY, ModBlocks.BAOBAB_PLANKS);
+
+    public static final ResourceKey<Item> BAOBAB_PLANKS_CARVED_KEY = itemKey("baobab_planks_carved");
+    public static final Item BAOBAB_PLANKS_CARVED = registerBlockItem(BAOBAB_PLANKS_CARVED_KEY, ModBlocks.BAOBAB_PLANKS_CARVED);
+
+    public static final ResourceKey<Item> VERTICAL_BAOBAB_PLANKS_KEY = itemKey("vertical_baobab_planks");
+    public static final Item VERTICAL_BAOBAB_PLANKS = registerBlockItem(VERTICAL_BAOBAB_PLANKS_KEY, ModBlocks.VERTICAL_BAOBAB_PLANKS);
+
+    public static final ResourceKey<Item> BAOBAB_BEAM_KEY = itemKey("baobab_beam");
+    public static final Item BAOBAB_BEAM = registerBlockItem(BAOBAB_BEAM_KEY, ModBlocks.BAOBAB_BEAM);
+
+    public static final ResourceKey<Item> BAOBAB_LEAVES_KEY = itemKey("baobab_leaves");
+    public static final Item BAOBAB_LEAVES = registerBlockItem(BAOBAB_LEAVES_KEY, ModBlocks.BAOBAB_LEAVES);
+
+    public static final ResourceKey<Item> BAOBAB_SAPLING_KEY = itemKey("baobab_sapling");
+    public static final Item BAOBAB_SAPLING = registerBlockItem(BAOBAB_SAPLING_KEY, ModBlocks.BAOBAB_SAPLING);
+
+    public static final ResourceKey<Item> BAOBAB_PAPER_LANTERN_KEY = itemKey("baobab_paper_lantern");
+    public static final Item BAOBAB_PAPER_LANTERN = registerBlockItem(BAOBAB_PAPER_LANTERN_KEY, ModBlocks.BAOBAB_PAPER_LANTERN);
+
+    public static final ResourceKey<Item> BAOBAB_STAIRS_KEY = itemKey("baobab_stairs");
+    public static final Item BAOBAB_STAIRS = registerBlockItem(BAOBAB_STAIRS_KEY, ModBlocks.BAOBAB_STAIRS);
+
+    public static final ResourceKey<Item> BAOBAB_SLAB_KEY = itemKey("baobab_slab");
+    public static final Item BAOBAB_SLAB = registerBlockItem(BAOBAB_SLAB_KEY, ModBlocks.BAOBAB_SLAB);
+
+    public static final ResourceKey<Item> BAOBAB_FENCE_KEY = itemKey("baobab_fence");
+    public static final Item BAOBAB_FENCE = registerBlockItem(BAOBAB_FENCE_KEY, ModBlocks.BAOBAB_FENCE);
+
+    public static final ResourceKey<Item> BAOBAB_FENCE_GATE_KEY = itemKey("baobab_fence_gate");
+    public static final Item BAOBAB_FENCE_GATE = registerBlockItem(BAOBAB_FENCE_GATE_KEY, ModBlocks.BAOBAB_FENCE_GATE);
+
+    public static final ResourceKey<Item> BAOBAB_DOOR_KEY = itemKey("baobab_door");
+    public static final Item BAOBAB_DOOR = registerItem(
+        BAOBAB_DOOR_KEY,
+        new DoubleHighBlockItem(ModBlocks.BAOBAB_DOOR, new Item.Properties().setId(BAOBAB_DOOR_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> BAOBAB_TRAPDOOR_KEY = itemKey("baobab_trapdoor");
+    public static final Item BAOBAB_TRAPDOOR = registerBlockItem(BAOBAB_TRAPDOOR_KEY, ModBlocks.BAOBAB_TRAPDOOR);
+
+    public static final ResourceKey<Item> BAOBAB_PRESSURE_PLATE_KEY = itemKey("baobab_pressure_plate");
+    public static final Item BAOBAB_PRESSURE_PLATE = registerBlockItem(BAOBAB_PRESSURE_PLATE_KEY, ModBlocks.BAOBAB_PRESSURE_PLATE);
+
+    public static final ResourceKey<Item> BAOBAB_BUTTON_KEY = itemKey("baobab_button");
+    public static final Item BAOBAB_BUTTON = registerBlockItem(BAOBAB_BUTTON_KEY, ModBlocks.BAOBAB_BUTTON);
+
+    private static Item registerBlockItem(ResourceKey<Item> key, Block block) {
+        return registerItem(key, new BlockItem(block, new Item.Properties().setId(key).stacksTo(64)));
+    }
 
     private static ResourceKey<Item> itemKey(String name) {
         return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, name));
