@@ -213,6 +213,16 @@ public class ModItems {
         )
     );
 
+    public static final ResourceKey<Item> DUNGEON_SPIDER_SPAWN_EGG_KEY = itemKey("dungeon_spider_spawn_egg");
+    public static final Item DUNGEON_SPIDER_SPAWN_EGG = registerItem(
+        DUNGEON_SPIDER_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(DUNGEON_SPIDER_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.DUNGEON_SPIDER, new CompoundTag()))
+        )
+    );
+
     // --- Platos Preparados y Consumibles ---
 
     // 1. Fried Egg

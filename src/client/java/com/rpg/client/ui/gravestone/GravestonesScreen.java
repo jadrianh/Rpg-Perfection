@@ -1,6 +1,7 @@
 package com.rpg.client.ui.gravestone;
 
 import com.rpg.RpgPerfection;
+import com.rpg.client.ui.tooltip.ActionPromptTooltipComponent;
 import com.rpg.netcode.Payloads;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.Font;
@@ -56,19 +57,6 @@ public class GravestonesScreen extends Screen {
     private static final Identifier TEXTURE_INFO_HOVER = Identifier.fromNamespaceAndPath(
         RpgPerfection.MOD_ID,
         "textures/gui/common/info_hover.png"
-    );
-
-    private static final Identifier TEXTURE_L_CLICK = Identifier.fromNamespaceAndPath(
-        RpgPerfection.MOD_ID,
-        "textures/gui/tooltip/l-click.png"
-    );
-    private static final Identifier TEXTURE_R_CLICK = Identifier.fromNamespaceAndPath(
-        RpgPerfection.MOD_ID,
-        "textures/gui/tooltip/r-click.png"
-    );
-    private static final Identifier TEXTURE_R_CLICK_SHIFT = Identifier.fromNamespaceAndPath(
-        RpgPerfection.MOD_ID,
-        "textures/gui/tooltip/r-click_shift.png"
     );
 
     private static final int MENU_WIDTH = 176;
@@ -147,7 +135,7 @@ public class GravestonesScreen extends Screen {
         if (exitHovered) {
             activeTooltip = List.of(
                 ClientTooltipComponent.create(Component.literal("§c§lCerrar").getVisualOrderText()),
-                new ActionPromptTooltipComponent(TEXTURE_L_CLICK, Component.literal("§eSalir del menú"))
+                ActionPromptTooltipComponent.leftClick("Salir del menú")
             );
         }
 
@@ -190,7 +178,7 @@ public class GravestonesScreen extends Screen {
                         ClientTooltipComponent.create(Component.literal("§7Posición: §fX=" + grave.x() + " Y=" + grave.y() + " Z=" + grave.z()).getVisualOrderText()),
                         ClientTooltipComponent.create(Component.literal("§7Dimensión: §f" + formatDimension(grave.dimension())).getVisualOrderText()),
                         ClientTooltipComponent.create(Component.literal("§aCosto de viaje: §2250 Esmeraldas").getVisualOrderText()),
-                        new ActionPromptTooltipComponent(TEXTURE_L_CLICK, Component.literal("§eViajar cerca de la tumba"))
+                        ActionPromptTooltipComponent.leftClick("Viajar cerca de la tumba")
                     );
                 }
             } else {
@@ -285,42 +273,5 @@ public class GravestonesScreen extends Screen {
         if (rawDim.contains("the_end")) return "The End";
         if (rawDim.contains("overworld")) return "Overworld";
         return rawDim;
-    }
-
-    /**
-     * Componente personalizado de tooltip que renderiza el botón de acción (icono PNG visual)
-     * seguido de su texto explicativo, evitando el uso de emojis o caracteres planos.
-     */
-    private static class ActionPromptTooltipComponent implements ClientTooltipComponent {
-        private final Identifier icon;
-        private final Component text;
-
-        public ActionPromptTooltipComponent(Identifier icon, Component text) {
-            this.icon = icon;
-            this.text = text;
-        }
-
-        @Override
-        public int getHeight(Font font) {
-            return 12;
-        }
-
-        @Override
-        public int getWidth(Font font) {
-            int iconWidth = (this.icon == TEXTURE_R_CLICK_SHIFT) ? 13 : 5;
-            return iconWidth + 4 + font.width(this.text);
-        }
-
-        @Override
-        public void extractImage(Font font, int x, int y, int width, int height, GuiGraphicsExtractor extractor) {
-            int iconWidth = (this.icon == TEXTURE_R_CLICK_SHIFT) ? 13 : 5;
-            extractor.blit(this.icon, x, y + 2, x + iconWidth, y + 2 + 7, 0.0f, 1.0f, 0.0f, 1.0f);
-        }
-
-        @Override
-        public void extractText(GuiGraphicsExtractor extractor, Font font, int x, int y) {
-            int iconWidth = (this.icon == TEXTURE_R_CLICK_SHIFT) ? 13 : 5;
-            extractor.text(font, this.text, x + iconWidth + 4, y + 2, 0xFFFFFFFF, true);
-        }
     }
 }

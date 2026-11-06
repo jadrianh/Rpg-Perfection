@@ -11,15 +11,91 @@ import java.util.List;
 
 public final class ServerDialogueNetcode {
 
+    private static boolean hasAdminPermission(net.minecraft.server.MinecraftServer server, ServerPlayer player) {
+        if (server == null || player == null) return false;
+        return server.getPlayerList().isOp(player.nameAndId());
+    }
+
     public static void registerReceivers() {
-        // Ejecucion de acciones
+        // Ejecucion de acciones con validacion autoritativa y proteccion anti-spoofing
         ServerPlayNetworking.registerGlobalReceiver(Payloads.ExecuteDialogueActionPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
-            String action = payload.actionId();
-            if (action == null || action.isBlank()) return;
 
             context.server().execute(() -> {
-                String act = action.trim();
+                // 1. Validacion de Entidad y Distancia
+                String authoritativeTreeId = payload.treeId();
+                if (payload.entityId() >= 0) {
+                    var entity = player.level().getEntity(payload.entityId());
+                    if (entity == null) {
+                        RpgPerfection.LOGGER.warn("Accion de dialogo rechazada: Entidad {} no encontrada para {}", payload.entityId(), player.getName().getString());
+                        return;
+                    }
+
+                    if (entity instanceof com.rpg.entity.npc.NpcEntity npc) {
+                        int range = npc.getCustomActivationRange();
+                        if (range <= 0) range = 6;
+                        double maxDist = range + 4.0;
+                        if (player.distanceToSqr(npc) > maxDist * maxDist) {
+                            RpgPerfection.LOGGER.warn("Accion de dialogo rechazada: Jugador {} fuera de rango del NPC {} ({})",
+                                player.getName().getString(), npc.getNpcName(), payload.entityId());
+                            return;
+                        }
+                        if (npc.getDialogueTreeId() != null && !npc.getDialogueTreeId().isBlank()) {
+                            authoritativeTreeId = npc.getDialogueTreeId();
+                        }
+                    } else {
+                        if (player.distanceToSqr(entity) > 100.0) {
+                            return;
+                        }
+                    }
+                } else {
+                    // Previsualizacion desde el editor (entityId < 0) solo permitida a administradores
+                    if (!hasAdminPermission(context.server(), player)) {
+                        RpgPerfection.LOGGER.warn("Accion de dialogo rechazada: Jugador {} sin permisos intento ejecutar previsualizacion", player.getName().getString());
+                        return;
+                    }
+                }
+
+                // 2. Validacion Autoritativa del Arbol y Nodo en el Servidor
+                if (authoritativeTreeId == null || authoritativeTreeId.isBlank()) {
+                    return;
+                }
+                DialogueTree tree = DialogueTreeManager.getTree(authoritativeTreeId);
+                if (tree == null) {
+                    RpgPerfection.LOGGER.warn("Accion de dialogo rechazada: Arbol {} no encontrado en el servidor", authoritativeTreeId);
+                    return;
+                }
+
+                var node = tree.getNode(payload.nodeId());
+                if (node == null) {
+                    RpgPerfection.LOGGER.warn("Accion de dialogo rechazada: Nodo {} no existe en arbol {}", payload.nodeId(), authoritativeTreeId);
+                    return;
+                }
+
+                // 3. Resolucion autoritativa de la accion (ignora payload.actionId arbitrario del cliente)
+                String actionToExecute = null;
+                if (payload.optionId() != null && !payload.optionId().isBlank()) {
+                    for (com.rpg.system.dialogue.DialogueOption opt : node.getResponses()) {
+                        if (payload.optionId().equals(opt.getId())) {
+                            actionToExecute = opt.getActionId();
+                            break;
+                        }
+                    }
+                    if (actionToExecute == null) {
+                        RpgPerfection.LOGGER.warn("Accion de dialogo rechazada: Opcion {} no encontrada en nodo {}", payload.optionId(), payload.nodeId());
+                        return;
+                    }
+                } else {
+                    // Accion al entrar al nodo
+                    actionToExecute = node.getActionId();
+                }
+
+                if (actionToExecute == null || actionToExecute.isBlank()) {
+                    return;
+                }
+
+                // 4. Ejecucion controlada en el servidor
+                String act = actionToExecute.trim();
                 if (act.startsWith("screen:")) {
                     String screenId = act.substring(7).trim();
                     if ("gravestones".equalsIgnoreCase(screenId)) {
@@ -30,12 +106,35 @@ public final class ServerDialogueNetcode {
                             summaries.add(new Payloads.GraveSummary(i, g.dimension(), g.x(), g.y(), g.z(), g.timestamp()));
                         }
                         ServerPlayNetworking.send(player, new Payloads.OpenGravestonesScreenPayload(summaries));
+                    } else if ("blacksmith".equalsIgnoreCase(screenId) || "forge".equalsIgnoreCase(screenId)) {
+                        player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                            (containerId, playerInv, p) -> new com.rpg.blacksmith.menu.BlacksmithMenu(containerId, playerInv, com.rpg.blacksmith.menu.BlacksmithMenu.TAB_FORGE),
+                            net.minecraft.network.chat.Component.translatable("gui.rpg-perfection.blacksmith")
+                        ));
+                    } else if ("salvage".equalsIgnoreCase(screenId)) {
+                        player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                            (containerId, playerInv, p) -> new com.rpg.blacksmith.menu.BlacksmithMenu(containerId, playerInv, com.rpg.blacksmith.menu.BlacksmithMenu.TAB_SALVAGE),
+                            net.minecraft.network.chat.Component.translatable("gui.rpg-perfection.blacksmith")
+                        ));
+                    } else if ("shop".equalsIgnoreCase(screenId) || screenId.startsWith("shop:")) {
+                        String shopId = screenId.equalsIgnoreCase("shop") ? "default" : screenId.substring(5).trim();
+                        com.rpg.shop.ShopManager.openShop(player, shopId);
                     } else {
                         ServerPlayNetworking.send(player, new Payloads.OpenScreenPayload(screenId));
                     }
+                } else if (act.startsWith("shop:")) {
+                    String shopId = act.substring(5).trim();
+                    com.rpg.shop.ShopManager.openShop(player, shopId);
                 } else if (act.startsWith("cmd:") || act.startsWith("/")) {
                     String command = act.startsWith("/") ? act.substring(1) : act.substring(4);
-                    context.server().getCommands().performPrefixedCommand(player.createCommandSourceStack(), command.trim());
+                    command = command.replace("{player}", player.getName().getString());
+                    var server = context.server();
+                    var stack = server.createCommandSourceStack()
+                        .withEntity(player)
+                        .withPosition(player.position())
+                        .withRotation(player.getRotationVector())
+                        .withLevel(player.level());
+                    server.getCommands().performPrefixedCommand(stack, command.trim());
                 } else {
                     RpgPerfection.LOGGER.warn("Accion de dialogo no reconocida: {}", act);
                 }
@@ -45,6 +144,11 @@ public final class ServerDialogueNetcode {
         // Guardar arboles
         ServerPlayNetworking.registerGlobalReceiver(Payloads.SaveDialogueTreePayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
+            if (!hasAdminPermission(context.server(), player)) {
+                RpgPerfection.LOGGER.warn("Jugador sin permisos {} intento guardar arbol de dialogo", player.getName().getString());
+                ServerPlayNetworking.send(player, new Payloads.DialogueTreeSavedPayload(false, "Permisos insuficientes."));
+                return;
+            }
             context.server().execute(() -> {
                 DialogueTree tree = DialogueTreeManager.fromJson(payload.treeJson());
                 boolean ok = false;
@@ -62,6 +166,7 @@ public final class ServerDialogueNetcode {
         // Solicitar lista
         ServerPlayNetworking.registerGlobalReceiver(Payloads.RequestDialogueListPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
+            if (!hasAdminPermission(context.server(), player)) return;
             context.server().execute(() -> {
                 List<DialogueTree> trees = DialogueTreeManager.getAllTrees();
                 List<String> ids = new ArrayList<>();
@@ -77,6 +182,7 @@ public final class ServerDialogueNetcode {
         // Solicitar editor
         ServerPlayNetworking.registerGlobalReceiver(Payloads.RequestDialogueEditorPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
+            if (!hasAdminPermission(context.server(), player)) return;
             context.server().execute(() -> {
                 String treeId = payload.treeId();
                 if (treeId == null || treeId.isBlank()) {
@@ -95,6 +201,8 @@ public final class ServerDialogueNetcode {
 
         // Receptor para aplicar cambios guardados desde NpcEditorScreen
         ServerPlayNetworking.registerGlobalReceiver(Payloads.SaveNpcEditorPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            if (!hasAdminPermission(context.server(), player)) return;
             context.server().execute(() -> {
                 var entry = com.rpg.entity.npc.NpcManager.getNpcs().get(payload.npcId());
                 if (entry != null) {
@@ -107,7 +215,10 @@ public final class ServerDialogueNetcode {
                     entry.setActivationRange(payload.activationRange());
                     entry.setScale(payload.scale());
                     entry.setYaw(payload.yaw());
+                    entry.setPitch(payload.pitch());
                     entry.setLookAtPlayer(payload.lookAtPlayer());
+                    entry.setNameplateMode(payload.nameplateMode());
+                    entry.setNoGravity(payload.noGravity());
                     entry.setInteractionSound(payload.interactionSound());
 
                     com.rpg.entity.npc.NpcManager.saveNpcs();
@@ -124,7 +235,10 @@ public final class ServerDialogueNetcode {
                         liveEntity.setCustomActivationRange(payload.activationRange());
                         liveEntity.setNpcScale(payload.scale());
                         liveEntity.setNpcYaw(payload.yaw());
+                        liveEntity.setNpcPitch(payload.pitch());
                         liveEntity.setLookAtPlayer(payload.lookAtPlayer());
+                        liveEntity.setNameplateMode(payload.nameplateMode());
+                        liveEntity.setNoGravity(payload.noGravity());
                         liveEntity.setInteractionSound(payload.interactionSound());
                     }
                 }
@@ -133,6 +247,8 @@ public final class ServerDialogueNetcode {
 
         // Receptor para eliminar NPC desde el editor
         ServerPlayNetworking.registerGlobalReceiver(Payloads.DeleteNpcPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            if (!hasAdminPermission(context.server(), player)) return;
             context.server().execute(() -> {
                 com.rpg.entity.npc.NpcManager.removeNpc(payload.npcId());
             });
@@ -141,21 +257,47 @@ public final class ServerDialogueNetcode {
         // Receptor para crear e instanciar un nuevo NPC en el mundo
         ServerPlayNetworking.registerGlobalReceiver(Payloads.SpawnNpcAtTargetPayload.TYPE, (payload, context) -> {
             var player = context.player();
+            if (!hasAdminPermission(context.server(), player)) return;
             context.server().execute(() -> {
                 var level = player.level();
 
+                String npcId = payload.customId();
+                if (npcId == null || npcId.isBlank()) {
+                    npcId = java.util.UUID.randomUUID().toString();
+                }
+
+                String treeId = payload.dialogueTreeId();
+                if (treeId == null || treeId.isBlank() || "dialogue_default".equals(treeId)) {
+                    treeId = npcId + "_tree";
+                }
+
+                // Asegurar que el árbol desacoplado existe en disco para este NPC
+                DialogueTree tree = DialogueTreeManager.getTree(treeId);
+                if (tree == null) {
+                    String npcDisplayName = (payload.name() != null && !payload.name().isBlank()) ? payload.name() : "NPC";
+                    tree = new DialogueTree(treeId, "Diálogo: " + npcDisplayName);
+                    com.rpg.system.dialogue.DialogueNodeData root = new com.rpg.system.dialogue.DialogueNodeData("start", "¡Hola! Soy " + npcDisplayName + ", ¿en qué puedo ayudarte?", 120, 100);
+                    root.addResponse(new com.rpg.system.dialogue.DialogueOption("opt_exit", "Adiós.", "[EXIT]"));
+                    tree.getNodes().put("start", root);
+                    tree.setRootNodeId("start");
+                    DialogueTreeManager.saveTree(tree);
+                }
+
                 com.rpg.entity.npc.model.NpcConfigEntry entry = new com.rpg.entity.npc.model.NpcConfigEntry();
-                entry.setId(payload.customId());
+                entry.setId(npcId);
                 entry.setName(payload.name());
                 entry.setTitle(payload.title() != null ? payload.title() : "");
-                entry.setDialogueTreeId(payload.dialogueTreeId());
+                entry.setDialogueTreeId(treeId);
                 entry.setModel(payload.model());
                 entry.setTexture(payload.texture());
                 entry.setGroup(payload.group() != null ? payload.group() : "default");
-                entry.setActivationRange(6);
+                entry.setActivationRange(payload.activationRange());
                 entry.setScale(payload.scale());
                 entry.setYaw(payload.yaw());
+                entry.setPitch(payload.pitch());
                 entry.setLookAtPlayer(payload.lookAtPlayer());
+                entry.setNameplateMode(payload.nameplateMode());
+                entry.setNoGravity(payload.noGravity());
                 entry.setInteractionSound(payload.interactionSound() != null ? payload.interactionSound() : "default");
                 entry.setDimension(payload.dimension());
                 entry.setX(payload.x());
@@ -168,30 +310,35 @@ public final class ServerDialogueNetcode {
                 entity.setPos(payload.x(), payload.y(), payload.z());
                 entity.setYRot(payload.yaw());
                 entity.setYHeadRot(payload.yaw());
+                entity.setXRot(payload.pitch());
 
-                entity.setNpcConfigId(payload.customId());
+                entity.setNpcConfigId(npcId);
                 entity.setNpcName(payload.name());
                 entity.setNpcTitle(payload.title() != null ? payload.title() : "");
-                entity.setDialogueTreeId(payload.dialogueTreeId());
+                entity.setDialogueTreeId(treeId);
                 entity.setModelId(payload.model());
                 entity.setTextureId(payload.texture());
                 entity.setNpcScale(payload.scale());
                 entity.setNpcYaw(payload.yaw());
-                entity.setCustomActivationRange(6);
+                entity.setNpcPitch(payload.pitch());
+                entity.setCustomActivationRange(payload.activationRange());
                 entity.setLookAtPlayer(payload.lookAtPlayer());
+                entity.setNameplateMode(payload.nameplateMode());
+                entity.setNoGravity(payload.noGravity());
                 entity.setNpcGroup(payload.group() != null ? payload.group() : "default");
                 entity.setInteractionSound(payload.interactionSound() != null ? payload.interactionSound() : "default");
 
                 level.addFreshEntity(entity);
-                com.rpg.entity.npc.NpcManager.registerLiveEntity(payload.customId(), entity);
+                com.rpg.entity.npc.NpcManager.registerLiveEntity(npcId, entity);
 
-                RpgPerfection.LOGGER.info("NPC creado y desplegado: {} en [{}, {}, {}]", payload.name(), payload.x(), payload.y(), payload.z());
+                RpgPerfection.LOGGER.info("NPC creado y desplegado: {} ({}) en [{}, {}, {}]", payload.name(), npcId, payload.x(), payload.y(), payload.z());
             });
         });
 
         // Receptor para abrir el editor de un NPC solicitado desde el directorio
         ServerPlayNetworking.registerGlobalReceiver(Payloads.RequestNpcEditorPayload.TYPE, (payload, context) -> {
             var player = context.player();
+            if (!hasAdminPermission(context.server(), player)) return;
             context.server().execute(() -> {
                 com.rpg.entity.npc.NpcManager.openEditorForPlayer(player, payload.npcId());
             });
@@ -200,6 +347,7 @@ public final class ServerDialogueNetcode {
         // Receptor para teletransportar al jugador a la ubicación de un NPC
         ServerPlayNetworking.registerGlobalReceiver(Payloads.TeleportToNpcPayload.TYPE, (payload, context) -> {
             var player = context.player();
+            if (!hasAdminPermission(context.server(), player)) return;
             context.server().execute(() -> {
                 var entry = com.rpg.entity.npc.NpcManager.getNpcs().get(payload.npcId());
                 if (entry != null) {
@@ -229,6 +377,69 @@ public final class ServerDialogueNetcode {
             ServerPlayer player = context.player();
             context.server().execute(() -> {
                 com.rpg.gravestone.GravestoneManager.teleportToGrave(player, payload.graveIndex());
+            });
+        });
+
+        // Receptor para cambio de pestaña en la Forja / Desguace
+        ServerPlayNetworking.registerGlobalReceiver(Payloads.SwitchBlacksmithTabPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                if (player.containerMenu instanceof com.rpg.blacksmith.menu.BlacksmithMenu menu) {
+                    menu.setActiveTab(payload.tabIndex());
+                }
+            });
+        });
+
+        // Receptor para ejecutar la acción de desguace
+        ServerPlayNetworking.registerGlobalReceiver(Payloads.ExecuteSalvagePayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                if (player.containerMenu instanceof com.rpg.blacksmith.menu.BlacksmithMenu menu) {
+                    menu.executeSalvage(player);
+                }
+            });
+        });
+
+        // Receptores para el sistema de Comercio / Tienda
+        ServerPlayNetworking.registerGlobalReceiver(Payloads.ShopBuyPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                com.rpg.shop.ShopManager.buy(player, payload.shopId(), payload.slotIndex());
+            });
+        });
+
+        ServerPlayNetworking.registerGlobalReceiver(Payloads.ShopSellPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                com.rpg.shop.ShopManager.sell(player, payload.shopId(), payload.slotIndex(), payload.sellAll());
+            });
+        });
+
+        ServerPlayNetworking.registerGlobalReceiver(Payloads.ShopUnlockPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                com.rpg.shop.ShopManager.unlock(player, payload.shopId(), payload.slotIndex());
+            });
+        });
+
+        ServerPlayNetworking.registerGlobalReceiver(Payloads.RequestOpenShopEditorPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            if (!hasAdminPermission(context.server(), player)) return;
+            context.server().execute(() -> {
+                var cfg = com.rpg.shop.ShopManager.getShop(payload.shopId());
+                ServerPlayNetworking.send(player, new Payloads.OpenShopEditorPayload(cfg.getId(), cfg.getTitle(), cfg.getTradesList()));
+            });
+        });
+
+        ServerPlayNetworking.registerGlobalReceiver(Payloads.SaveShopConfigPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            if (!hasAdminPermission(context.server(), player)) return;
+            context.server().execute(() -> {
+                var cfg = com.rpg.shop.ShopManager.getShop(payload.shopId());
+                cfg.setTitle(payload.title());
+                cfg.setTradesFromList(payload.trades());
+                com.rpg.shop.ShopManager.saveShop(cfg);
+                RpgPerfection.LOGGER.info("Tienda {} actualizada y guardada en disco por {}", payload.shopId(), player.getName().getString());
             });
         });
     }

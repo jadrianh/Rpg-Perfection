@@ -153,6 +153,7 @@ public class ModItemGroups {
             output.accept(ModItems.SOUL_CORRUPTED_ZOMBIE_SPAWN_EGG);
             output.accept(ModItems.SOUL_CORRUPTED_SKELETON_SPAWN_EGG);
             output.accept(ModItems.SOUL_CORRUPTED_CREEPER_SPAWN_EGG);
+            output.accept(ModItems.DUNGEON_SPIDER_SPAWN_EGG);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(INGREDIENTS).register(output -> {

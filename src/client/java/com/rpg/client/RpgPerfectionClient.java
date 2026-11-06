@@ -17,10 +17,17 @@ import com.rpg.client.render.npc.DynamicAzNpcRenderer;
 import com.rpg.client.render.soul_corrupted.SoulCorruptedCreeperRenderer;
 import com.rpg.client.render.soul_corrupted.SoulCorruptedSkeletonRenderer;
 import com.rpg.client.render.soul_corrupted.SoulCorruptedZombieRenderer;
+import com.rpg.client.render.spider.DungeonSpiderRenderer;
+import com.rpg.client.render.spider.SpiderModelLayers;
+import com.rpg.client.render.spider.SpiderWebModel;
+import com.rpg.client.render.spider.SpiderWebProjectileModel;
+import com.rpg.client.render.spider.SpiderWebProjectileRenderer;
+import com.rpg.client.render.spider.SpiderWebRenderer;
 import com.rpg.client.render.tiger.ModModelLayers;
 import com.rpg.client.render.tiger.TigerModel;
 import com.rpg.client.render.tiger.TigerRenderer;
 import com.rpg.client.resource.NpcModelReloadListener;
+import com.rpg.client.ui.blacksmith.BlacksmithScreen;
 import com.rpg.client.ui.cooking.GrillScreen;
 import com.rpg.client.ui.hud.EmeraldBadgeRenderer;
 import com.rpg.registry.ModEntities;
@@ -57,9 +64,14 @@ public class RpgPerfectionClient implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(ModModelLayers.GRIZZLY_BEAR, GrizzlyBearModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.CROCODILE, CrocodileModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.ARTIFACT_LANTERN, com.rpg.client.render.artifact.SoulLanternModel::createLayer);
+        ModelLayerRegistry.registerModelLayer(SpiderModelLayers.SPIDER_WEB, SpiderWebModel::getTexturedModelData);
+        ModelLayerRegistry.registerModelLayer(SpiderModelLayers.SPIDER_WEB_PROJECTILE, SpiderWebProjectileModel::getTexturedModelData);
         EntityRenderers.register(ModEntities.TIGER, TigerRenderer::new);
         EntityRenderers.register(ModEntities.GRIZZLY_BEAR, GrizzlyBearRenderer::new);
         EntityRenderers.register(ModEntities.CROCODILE, CrocodileRenderer::new);
+        EntityRenderers.register(ModEntities.DUNGEON_SPIDER, DungeonSpiderRenderer::new);
+        EntityRenderers.register(ModEntities.SPIDER_WEB, SpiderWebRenderer::new);
+        EntityRenderers.register(ModEntities.SPIDER_WEB_PROJECTILE, SpiderWebProjectileRenderer::new);
         EntityRenderers.register(RpgPerfection.NPC_ENTITY, DynamicAzNpcRenderer::new);
 
         // Registro de Mobs Corruptos de Alma
@@ -85,6 +97,8 @@ public class RpgPerfectionClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.VORAS_UNDEAD_BOSS, VorasUndeadBossRenderer::new);
 
         MenuScreens.register(ModMenuTypes.GRILL_MENU, GrillScreen::new);
+        MenuScreens.register(ModMenuTypes.BLACKSMITH_MENU, BlacksmithScreen::new);
+        MenuScreens.register(ModMenuTypes.SHOP_MENU, com.rpg.client.ui.shop.ShopScreen::new);
 
         // Tintado por bioma para las hojas de Baobab
         BlockColorRegistry.register(

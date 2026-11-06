@@ -19,15 +19,15 @@ public class DialogueTreeManager {
     private static final Logger LOGGER = LoggerFactory.getLogger("rpg-dialogue-manager");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Gson GSON_COMPACT = new Gson();
-    private static final Path DIALOGUES_DIR = FabricLoader.getInstance().getConfigDir().resolve("dialogues");
+    private static Path dialoguesDir = FabricLoader.getInstance().getConfigDir().resolve("dialogues");
 
     private static final Map<String, DialogueTree> LOADED_TREES = new ConcurrentHashMap<>();
     private static final Map<String, String> COMPACT_JSON_CACHE = new ConcurrentHashMap<>();
 
     public static void init() {
         try {
-            if (!Files.exists(DIALOGUES_DIR)) {
-                Files.createDirectories(DIALOGUES_DIR);
+            if (!Files.exists(dialoguesDir)) {
+                Files.createDirectories(dialoguesDir);
             }
             loadAll();
 
@@ -39,10 +39,51 @@ public class DialogueTreeManager {
         }
     }
 
+    public static void setStorageDir(Path worldDataDir) {
+        if (worldDataDir == null) return;
+        dialoguesDir = worldDataDir.resolve("dialogues");
+        try {
+            if (!Files.exists(dialoguesDir)) {
+                Files.createDirectories(dialoguesDir);
+            }
+            // Auto-migración o copia de plantillas desde config/dialogues si está vacío
+            Path templateDir = FabricLoader.getInstance().getConfigDir().resolve("dialogues");
+            if (Files.exists(templateDir) && Files.isDirectory(templateDir)) {
+                try (var stream = Files.list(dialoguesDir)) {
+                    if (stream.findAny().isEmpty()) {
+                        try (var templateStream = Files.list(templateDir)) {
+                            templateStream.forEach(f -> {
+                                if (f.getFileName().toString().endsWith(".json")) {
+                                    try {
+                                        Files.copy(f, dialoguesDir.resolve(f.getFileName()), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                                    } catch (Exception ex) {
+                                        LOGGER.error("Error al copiar plantilla de diálogo: {}", f, ex);
+                                    }
+                                }
+                            });
+                        }
+                        LOGGER.info("Plantillas de diálogos copiadas al mundo desde: {}", templateDir);
+                    }
+                }
+            }
+            loadAll();
+            if (LOADED_TREES.isEmpty()) {
+                createDefaultDialogue();
+            }
+        } catch (Exception e) {
+            LOGGER.error("Error al inicializar los diálogos del mundo", e);
+        }
+    }
+
+    public static void reset() {
+        LOADED_TREES.clear();
+        COMPACT_JSON_CACHE.clear();
+    }
+
     public static synchronized void loadAll() {
         LOADED_TREES.clear();
         COMPACT_JSON_CACHE.clear();
-        File dir = DIALOGUES_DIR.toFile();
+        File dir = dialoguesDir.toFile();
         File[] files = dir.listFiles((d, name) -> name.endsWith(".json"));
         if (files == null) return;
 
@@ -79,10 +120,10 @@ public class DialogueTreeManager {
         }
         validateAndClean(tree);
         try {
-            if (!Files.exists(DIALOGUES_DIR)) {
-                Files.createDirectories(DIALOGUES_DIR);
+            if (!Files.exists(dialoguesDir)) {
+                Files.createDirectories(dialoguesDir);
             }
-            Path filePath = DIALOGUES_DIR.resolve(tree.getId() + ".json");
+            Path filePath = dialoguesDir.resolve(tree.getId() + ".json");
             try (Writer writer = Files.newBufferedWriter(filePath, StandardCharsets.UTF_8)) {
                 GSON.toJson(tree, writer);
             }
@@ -100,7 +141,7 @@ public class DialogueTreeManager {
         if (id == null || id.isBlank()) return false;
         LOADED_TREES.remove(id);
         COMPACT_JSON_CACHE.remove(id);
-        Path filePath = DIALOGUES_DIR.resolve(id + ".json");
+        Path filePath = dialoguesDir.resolve(id + ".json");
         try {
             return Files.deleteIfExists(filePath);
         } catch (Exception e) {

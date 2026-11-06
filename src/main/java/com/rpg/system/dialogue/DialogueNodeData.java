@@ -2,6 +2,7 @@ package com.rpg.system.dialogue;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class DialogueNodeData {
     private String id;
@@ -12,7 +13,7 @@ public class DialogueNodeData {
     private List<DialogueOption> responses = new ArrayList<>();
 
     public DialogueNodeData() {
-        this.id = "node_" + System.currentTimeMillis() % 10000;
+        this.id = "node_" + UUID.randomUUID().toString().substring(0, 8);
         this.npcText = "Texto del diálogo...";
         this.actionId = "";
         this.editorX = 100;

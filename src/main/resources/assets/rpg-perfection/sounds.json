@@ -262,5 +262,21 @@
       { "name": "rpg-perfection:voras/voras_webs" }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.webs"
+  },
+  "web_throw": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:web_throw" },
+      { "name": "rpg-perfection:web_throw_2" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.web_throw"
+  },
+  "web_land": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:web_land" },
+      { "name": "rpg-perfection:web_land_2" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.web_land"
   }
 }

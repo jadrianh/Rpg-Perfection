@@ -15,6 +15,9 @@ import com.rpg.entity.crocodile.CrocodileEntity;
 import com.rpg.entity.soul_corrupted.SoulCorruptedCreeperEntity;
 import com.rpg.entity.soul_corrupted.SoulCorruptedSkeletonEntity;
 import com.rpg.entity.soul_corrupted.SoulCorruptedZombieEntity;
+import com.rpg.entity.spider.DungeonSpiderEntity;
+import com.rpg.entity.spider.SpiderWebEntity;
+import com.rpg.entity.spider.SpiderWebProjectileEntity;
 import com.rpg.entity.tiger.TigerEntity;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -232,6 +235,48 @@ public class ModEntities {
             .build(VORAS_UNDEAD_BOSS_KEY)
     );
 
+    // --- Dungeon Spider & Web Entities ---
+    public static final ResourceKey<EntityType<?>> DUNGEON_SPIDER_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "dungeon_spider")
+    );
+    public static final EntityType<DungeonSpiderEntity> DUNGEON_SPIDER = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        DUNGEON_SPIDER_KEY,
+        EntityType.Builder.<DungeonSpiderEntity>of(DungeonSpiderEntity::new, MobCategory.MONSTER)
+            .sized(1.4F, 0.9F)
+            .eyeHeight(0.65F)
+            .clientTrackingRange(8)
+            .build(DUNGEON_SPIDER_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> SPIDER_WEB_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "spider_web")
+    );
+    public static final EntityType<SpiderWebEntity> SPIDER_WEB = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        SPIDER_WEB_KEY,
+        EntityType.Builder.<SpiderWebEntity>of(SpiderWebEntity::new, MobCategory.MISC)
+            .sized(2.5F, 0.9F)
+            .clientTrackingRange(8)
+            .build(SPIDER_WEB_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> SPIDER_WEB_PROJECTILE_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "spider_web_projectile")
+    );
+    public static final EntityType<SpiderWebProjectileEntity> SPIDER_WEB_PROJECTILE = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        SPIDER_WEB_PROJECTILE_KEY,
+        EntityType.Builder.<SpiderWebProjectileEntity>of(SpiderWebProjectileEntity::new, MobCategory.MISC)
+            .sized(0.3125F, 0.3125F)
+            .clientTrackingRange(4)
+            .updateInterval(10)
+            .build(SPIDER_WEB_PROJECTILE_KEY)
+    );
+
     public static void init() {
         FabricDefaultAttributeRegistry.register(TIGER, TigerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(GRIZZLY_BEAR, GrizzlyBearEntity.createAttributes());
@@ -246,6 +291,7 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(SOUL_CORRUPTED_ZOMBIE, SoulCorruptedZombieEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(SOUL_CORRUPTED_SKELETON, SoulCorruptedSkeletonEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(SOUL_CORRUPTED_CREEPER, SoulCorruptedCreeperEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(DUNGEON_SPIDER, DungeonSpiderEntity.createAttributes());
 
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),

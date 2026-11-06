@@ -47,7 +47,7 @@ public final class GravestoneManager {
 
     private static final Logger LOGGER = LoggerFactory.getLogger("rpg-gravestones");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("rpg_gravestones.json");
+    private static Path configPath = FabricLoader.getInstance().getConfigDir().resolve("rpg_gravestones.json");
 
     public record GraveRecord(
         UUID ownerUuid,
@@ -67,11 +67,36 @@ public final class GravestoneManager {
         LOGGER.info("GravestoneManager inicializado correctamente.");
     }
 
+    public static void setStorageDir(Path worldDataDir) {
+        if (worldDataDir == null) return;
+        configPath = worldDataDir.resolve("gravestones.json");
+        try {
+            if (!Files.exists(configPath)) {
+                Path legacyFile = FabricLoader.getInstance().getConfigDir().resolve("rpg_gravestones.json");
+                if (Files.exists(legacyFile)) {
+                    if (configPath.getParent() != null && !Files.exists(configPath.getParent())) {
+                        Files.createDirectories(configPath.getParent());
+                    }
+                    Files.copy(legacyFile, configPath, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    LOGGER.info("Datos legacy de tumbas migrados exitosamente a: {}", configPath);
+                }
+            }
+            load();
+        } catch (Exception e) {
+            LOGGER.error("Error al inicializar la ruta de almacenamiento de tumbas del mundo", e);
+        }
+    }
+
+    public static void reset() {
+        save();
+        PLAYER_GRAVES.clear();
+    }
+
     public static synchronized void load() {
         PLAYER_GRAVES.clear();
-        if (!Files.exists(CONFIG_PATH)) return;
+        if (!Files.exists(configPath)) return;
 
-        try (Reader reader = Files.newBufferedReader(CONFIG_PATH)) {
+        try (Reader reader = Files.newBufferedReader(configPath)) {
             Type mapType = new TypeToken<Map<String, List<GraveRecord>>>(){}.getType();
             Map<String, List<GraveRecord>> loaded = GSON.fromJson(reader, mapType);
             if (loaded != null) {
@@ -83,24 +108,24 @@ public final class GravestoneManager {
                 }
             }
         } catch (Exception e) {
-            LOGGER.error("Error al cargar rpg_gravestones.json", e);
+            LOGGER.error("Error al cargar {}", configPath, e);
         }
     }
 
     public static synchronized void save() {
         try {
-            if (CONFIG_PATH.getParent() != null) {
-                Files.createDirectories(CONFIG_PATH.getParent());
+            if (configPath.getParent() != null) {
+                Files.createDirectories(configPath.getParent());
             }
             Map<String, List<GraveRecord>> serialized = new HashMap<>();
             for (var entry : PLAYER_GRAVES.entrySet()) {
                 serialized.put(entry.getKey().toString(), new ArrayList<>(entry.getValue()));
             }
-            try (Writer writer = Files.newBufferedWriter(CONFIG_PATH)) {
+            try (Writer writer = Files.newBufferedWriter(configPath)) {
                 GSON.toJson(serialized, writer);
             }
         } catch (Exception e) {
-            LOGGER.error("Error al guardar rpg_gravestones.json", e);
+            LOGGER.error("Error al guardar {}", configPath, e);
         }
     }
 

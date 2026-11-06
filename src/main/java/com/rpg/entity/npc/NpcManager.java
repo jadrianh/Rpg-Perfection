@@ -31,7 +31,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class NpcManager {
     private static final Logger LOGGER = LoggerFactory.getLogger("rpg-npc-manager");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("rpg_npcs.json");
+    private static Path configPath = FabricLoader.getInstance().getConfigDir().resolve("rpg_npcs.json");
 
     private static final Map<String, NpcConfigEntry> NPCS = new ConcurrentHashMap<>();
     private static final Map<String, NpcEntity> LIVE_ENTITIES = new ConcurrentHashMap<>();
@@ -39,6 +39,33 @@ public class NpcManager {
     public static void init() {
         loadNpcs();
         LOGGER.info("NpcManager inicializado con sistema desacoplado.");
+    }
+
+    public static void setStorageDir(Path worldDataDir) {
+        if (worldDataDir == null) return;
+        configPath = worldDataDir.resolve("npcs.json");
+        try {
+            if (!Files.exists(configPath)) {
+                // Auto-migración desde legacy config/rpg_npcs.json si existe
+                Path legacyFile = FabricLoader.getInstance().getConfigDir().resolve("rpg_npcs.json");
+                if (Files.exists(legacyFile)) {
+                    if (configPath.getParent() != null && !Files.exists(configPath.getParent())) {
+                        Files.createDirectories(configPath.getParent());
+                    }
+                    Files.copy(legacyFile, configPath, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    LOGGER.info("Datos legacy de NPCs migrados exitosamente a: {}", configPath);
+                }
+            }
+            loadNpcs();
+        } catch (Exception e) {
+            LOGGER.error("Error al inicializar la ruta de almacenamiento de NPCs del mundo", e);
+        }
+    }
+
+    public static void reset() {
+        saveNpcs();
+        NPCS.clear();
+        LIVE_ENTITIES.clear();
     }
 
     public static void registerLiveEntity(String id, NpcEntity entity) {
@@ -71,6 +98,14 @@ public class NpcManager {
             if (entity != null && entity.isAlive()) {
                 entity.discard();
             }
+            // Limpieza de árbol de diálogo huérfano si era exclusivo de este NPC
+            String treeId = removed.getDialogueTreeId();
+            if (treeId != null && !treeId.isBlank() && !"dialogue_default".equals(treeId)) {
+                boolean isShared = NPCS.values().stream().anyMatch(e -> treeId.equals(e.getDialogueTreeId()));
+                if (!isShared) {
+                    DialogueTreeManager.deleteTree(treeId);
+                }
+            }
             return true;
         }
         return false;
@@ -94,7 +129,10 @@ public class NpcManager {
                 entry.getActivationRange(),
                 entry.getScale(),
                 entry.getYaw(),
+                entry.getPitch(),
                 entry.isLookAtPlayer(),
+                entry.getNameplateMode(),
+                entry.isNoGravity(),
                 entry.getInteractionSound()
             ));
         }
@@ -118,7 +156,7 @@ public class NpcManager {
         float yaw = (float) (Math.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0f;
         String dim = player.level().dimension().identifier().toString();
 
-        ServerPlayNetworking.send(player, new Payloads.OpenNpcSpawnerPayload(targetX, targetY, targetZ, yaw, dim));
+        ServerPlayNetworking.send(player, new Payloads.OpenNpcSpawnerPayload(targetX, targetY, targetZ, yaw, 0.0f, dim));
     }
 
     public static void openSpawnerAtPlayer(ServerPlayer player) {
@@ -126,9 +164,10 @@ public class NpcManager {
         double y = player.getY();
         double z = player.getZ();
         float yaw = player.getYRot();
+        float pitch = player.getXRot();
         String dim = player.level().dimension().identifier().toString();
 
-        ServerPlayNetworking.send(player, new Payloads.OpenNpcSpawnerPayload(x, y, z, yaw, dim));
+        ServerPlayNetworking.send(player, new Payloads.OpenNpcSpawnerPayload(x, y, z, yaw, pitch, dim));
     }
 
     public static void handleNpcInteraction(ServerPlayer player, String npcId, int entityId) {
@@ -138,7 +177,13 @@ public class NpcManager {
         String treeId = entry.getDialogueTreeId();
         DialogueTree tree = DialogueTreeManager.getTree(treeId);
         if (tree == null) {
-            tree = DialogueTreeManager.getTree("dialogue_default");
+            // Garantizar árbol exclusivo desacoplado si no existe en disco
+            tree = new DialogueTree(treeId, "Diálogo: " + entry.getName());
+            com.rpg.system.dialogue.DialogueNodeData root = new com.rpg.system.dialogue.DialogueNodeData("start", "¡Hola! Soy " + entry.getName() + ", ¿en qué puedo ayudarte?", 120, 100);
+            root.addResponse(new com.rpg.system.dialogue.DialogueOption("opt_exit", "Adiós.", "[EXIT]"));
+            tree.getNodes().put("start", root);
+            tree.setRootNodeId("start");
+            DialogueTreeManager.saveTree(tree);
         }
 
         String json = tree != null ? DialogueTreeManager.toCompactJson(tree) : "{}";
@@ -173,9 +218,9 @@ public class NpcManager {
 
     public static void loadNpcs() {
         NPCS.clear();
-        if (!Files.exists(CONFIG_PATH)) return;
+        if (!Files.exists(configPath)) return;
 
-        try (Reader reader = Files.newBufferedReader(CONFIG_PATH)) {
+        try (Reader reader = Files.newBufferedReader(configPath)) {
             Type listType = new TypeToken<List<NpcConfigEntry>>(){}.getType();
             List<NpcConfigEntry> list = GSON.fromJson(reader, listType);
             if (list != null) {
@@ -184,20 +229,20 @@ public class NpcManager {
                 }
             }
         } catch (Exception e) {
-            LOGGER.error("Error al cargar rpg_npcs.json", e);
+            LOGGER.error("Error al cargar {}", configPath, e);
         }
     }
 
     public static void saveNpcs() {
         try {
-            if (CONFIG_PATH.getParent() != null) {
-                Files.createDirectories(CONFIG_PATH.getParent());
+            if (configPath.getParent() != null) {
+                Files.createDirectories(configPath.getParent());
             }
-            try (Writer writer = Files.newBufferedWriter(CONFIG_PATH)) {
+            try (Writer writer = Files.newBufferedWriter(configPath)) {
                 GSON.toJson(new ArrayList<>(NPCS.values()), writer);
             }
         } catch (Exception e) {
-            LOGGER.error("Error al guardar rpg_npcs.json", e);
+            LOGGER.error("Error al guardar {}", configPath, e);
         }
     }
 

@@ -16,6 +16,7 @@ import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class NpcSpawnScreen extends Screen {
 
@@ -39,10 +40,14 @@ public class NpcSpawnScreen extends Screen {
     private String currentName = "NPC";
     private String currentTitle = "";
     private String currentId = "";
-    private String dialogueTreeId = "dialogue_default";
+    private String dialogueTreeId = "";
     private float scale = 1.0f;
     private float yaw;
+    private float pitch = 0.0f;
+    private int activationRange = 6;
     private boolean lookAtPlayer = true;
+    private int nameplateMode = 0; // 0: Siempre visible, 1: Al apuntar (Hover), 2: Oculta
+    private boolean noGravity = false;
     private String selectedGroup = "default";
     private String selectedSound = "default";
 
@@ -56,7 +61,10 @@ public class NpcSpawnScreen extends Screen {
         this.targetY = payload.y();
         this.targetZ = payload.z();
         this.yaw = payload.yaw();
+        this.pitch = payload.pitch();
         this.dimension = payload.dimension();
+        this.currentId = UUID.randomUUID().toString();
+        this.dialogueTreeId = this.currentId + "_tree";
         this.nameColorOption = TextColorOption.fromText(this.currentName);
         this.titleColorOption = TextColorOption.fromText(this.currentTitle);
     }
@@ -69,14 +77,18 @@ public class NpcSpawnScreen extends Screen {
             this.targetY = mc.player.getY();
             this.targetZ = mc.player.getZ();
             this.yaw = mc.player.getYRot();
+            this.pitch = mc.player.getXRot();
             this.dimension = mc.player.level().dimension().identifier().toString();
         } else {
             this.targetX = 0;
             this.targetY = 64;
             this.targetZ = 0;
             this.yaw = 0;
+            this.pitch = 0;
             this.dimension = "minecraft:overworld";
         }
+        this.currentId = UUID.randomUUID().toString();
+        this.dialogueTreeId = this.currentId + "_tree";
         this.nameColorOption = TextColorOption.fromText(this.currentName);
         this.titleColorOption = TextColorOption.fromText(this.currentTitle);
     }
@@ -86,7 +98,10 @@ public class NpcSpawnScreen extends Screen {
         int centerX = this.width / 2;
 
         if (this.currentId.isEmpty()) {
-            this.currentId = "npc_" + (System.currentTimeMillis() % 100000);
+            this.currentId = UUID.randomUUID().toString();
+        }
+        if (this.dialogueTreeId.isEmpty() || "dialogue_default".equals(this.dialogueTreeId)) {
+            this.dialogueTreeId = this.currentId + "_tree";
         }
         if (this.nameColorOption == null) {
             this.nameColorOption = TextColorOption.fromText(this.currentName);
@@ -95,12 +110,12 @@ public class NpcSpawnScreen extends Screen {
             this.titleColorOption = TextColorOption.fromText(this.currentTitle);
         }
 
-        // ==================== Navigation Tabs ====================
+        // ==================== Pestañas Superiores ====================
         int tabWidth = 104;
         int tabGap = 6;
         int totalTabsWidth = (tabWidth * 3) + (tabGap * 2);
         int tabStartX = centerX - (totalTabsWidth / 2);
-        int tabY = 24;
+        int tabY = 22;
 
         // Tab 1: General
         Component genLabel = Component.literal(this.currentTab == Tab.GENERAL ? "§f§lGeneral" : "§7General");
@@ -117,10 +132,10 @@ public class NpcSpawnScreen extends Screen {
         this.addRenderableWidget(Button.builder(behLabel, btn -> switchTab(Tab.BEHAVIOR))
             .bounds(tabStartX + (tabWidth + tabGap) * 2, tabY, tabWidth, 20).build());
 
-        // ==================== Tab Contents ====================
-        int contentStartY = 54;
-        int spacing = 36;
-        int fieldWidth = 220;
+        // ==================== Contenido de la Pestaña ====================
+        int contentStartY = 48;
+        int spacing = 34;
+        int fieldWidth = 240;
         int fieldX = centerX - (fieldWidth / 2);
 
         switch (this.currentTab) {
@@ -129,15 +144,15 @@ public class NpcSpawnScreen extends Screen {
             case BEHAVIOR -> initBehaviorTab(fieldX, contentStartY, spacing, fieldWidth);
         }
 
-        // ==================== Bottom Global Action Bar ====================
-        int actionY = this.height - 28;
-        int spawnBtnWidth = 120;
+        // ==================== Barra Global Inferior ====================
+        int actionY = this.height - 26;
+        int spawnBtnWidth = 130;
         int cancelBtnWidth = 80;
         int actionGap = 8;
         int totalActionWidth = spawnBtnWidth + cancelBtnWidth + actionGap;
         int actionStartX = centerX - (totalActionWidth / 2);
 
-        this.addRenderableWidget(Button.builder(Component.literal("Colocar NPC"), btn -> spawnAndClose())
+        this.addRenderableWidget(Button.builder(Component.literal("§aColocar NPC"), btn -> spawnAndClose())
             .bounds(actionStartX, actionY, spawnBtnWidth, 20).build());
 
         this.addRenderableWidget(Button.builder(Component.literal("Cancelar"), btn -> this.onClose())
@@ -156,7 +171,7 @@ public class NpcSpawnScreen extends Screen {
         int inputWidth = width - 55;
         int colorBtnWidth = 50;
 
-        // 1. Name input + Lateral Color Picker Button
+        // 1. Nombre visible + Selector lateral de color
         EditBox nameBox = new EditBox(this.font, x, startY + 11, inputWidth, rowHeight, Component.literal("Nombre"));
         nameBox.setValue(this.currentName);
         nameBox.setMaxLength(64);
@@ -175,7 +190,7 @@ public class NpcSpawnScreen extends Screen {
         }).bounds(x + inputWidth + 5, startY + 11, colorBtnWidth, rowHeight).build();
         this.addRenderableWidget(nameColorBtn);
 
-        // 2. Title Tag input + Lateral Color Picker Button
+        // 2. Subtítulo / Rol + Selector lateral de color
         EditBox titleBox = new EditBox(this.font, x, startY + spacing + 11, inputWidth, rowHeight, Component.literal("Subtítulo"));
         titleBox.setValue(this.currentTitle);
         titleBox.setMaxLength(64);
@@ -194,27 +209,60 @@ public class NpcSpawnScreen extends Screen {
         }).bounds(x + inputWidth + 5, startY + spacing + 11, colorBtnWidth, rowHeight).build();
         this.addRenderableWidget(titleColorBtn);
 
-        // 3. ID input + Dialogue Tree Button
-        int idInputWidth = width - 75;
-        EditBox idBox = new EditBox(this.font, x, startY + spacing * 2 + 11, idInputWidth, rowHeight, Component.literal("ID"));
+        // 3. ID Único (UUID) + Botón Regenerar UUID
+        int uuidBtnWidth = 50;
+        int uuidBoxWidth = width - uuidBtnWidth - 5;
+        EditBox idBox = new EditBox(this.font, x, startY + spacing * 2 + 11, uuidBoxWidth, rowHeight, Component.literal("UUID"));
         idBox.setValue(this.currentId);
-        idBox.setMaxLength(32);
-        idBox.setResponder(val -> this.currentId = val);
+        idBox.setMaxLength(64);
+        idBox.setResponder(val -> {
+            this.currentId = val;
+            if (this.dialogueTreeId == null || this.dialogueTreeId.isBlank() || this.dialogueTreeId.endsWith("_tree")) {
+                this.dialogueTreeId = val.trim() + "_tree";
+            }
+        });
         this.addRenderableWidget(idBox);
+
+        this.addRenderableWidget(Button.builder(Component.literal("UUID"), btn -> {
+            String freshUuid = UUID.randomUUID().toString();
+            this.currentId = freshUuid;
+            idBox.setValue(freshUuid);
+            this.dialogueTreeId = freshUuid + "_tree";
+            this.rebuildWidgets();
+        }).bounds(x + uuidBoxWidth + 5, startY + spacing * 2 + 11, uuidBtnWidth, rowHeight).build());
+
+        // 4. Árbol de Diálogo + Botón [✏ Árbol]
+        int treeBtnWidth = 70;
+        int treeBoxWidth = width - treeBtnWidth - 5;
+        EditBox treeBox = new EditBox(this.font, x, startY + spacing * 3 + 11, treeBoxWidth, rowHeight, Component.literal("Árbol"));
+        treeBox.setValue(this.dialogueTreeId);
+        treeBox.setMaxLength(128);
+        treeBox.setResponder(val -> this.dialogueTreeId = val);
+        this.addRenderableWidget(treeBox);
 
         Button treeBtn = Button.builder(Component.literal("§e✏ Árbol"), btn -> {
             String effectiveId = (this.currentId != null && !this.currentId.isBlank())
-                ? this.currentId.trim().toLowerCase()
-                : ("npc_" + (System.currentTimeMillis() % 10000));
+                ? this.currentId.trim()
+                : UUID.randomUUID().toString();
             if (this.currentId == null || this.currentId.isBlank()) {
                 this.currentId = effectiveId;
                 idBox.setValue(effectiveId);
             }
-            String treeId = effectiveId + "_tree";
+            String treeId = (this.dialogueTreeId != null && !this.dialogueTreeId.isBlank())
+                ? this.dialogueTreeId.trim()
+                : (effectiveId + "_tree");
             this.dialogueTreeId = treeId;
+            treeBox.setValue(treeId);
             ClientPlayNetworking.send(new Payloads.RequestDialogueEditorPayload(treeId));
-        }).bounds(x + idInputWidth + 5, startY + spacing * 2 + 11, 70, rowHeight).build();
+        }).bounds(x + treeBoxWidth + 5, startY + spacing * 3 + 11, treeBtnWidth, rowHeight).build();
         this.addRenderableWidget(treeBtn);
+
+        // 5. Grupo / Etiqueta organizativa
+        List<String> groups = List.of("default", "plaza", "interior", "exterior", "guardias", "comercio", "taberna");
+        CycleButton<String> groupBtn = CycleButton.<String>builder(g -> Component.literal(g.toUpperCase()), this.selectedGroup)
+            .withValues(groups)
+            .create(x, startY + spacing * 4 + 11, width, rowHeight, Component.literal("Grupo"), (btn, val) -> this.selectedGroup = val);
+        this.addRenderableWidget(groupBtn);
     }
 
     private void initAppearanceTab(int x, int startY, int spacing, int width) {
@@ -266,9 +314,11 @@ public class NpcSpawnScreen extends Screen {
             .create(x, startY + spacing * 2 + 11, width, rowHeight, Component.literal("Tamaño"), (btn, val) -> this.scale = val);
         this.addRenderableWidget(scaleBtn);
 
-        // 4. Input Yaw + Botón de paso rápido +45°
-        int yawBoxWidth = 160;
-        int btnStepWidth = width - yawBoxWidth - 5;
+        // 4. Rotación Yaw (Horizontal) + Botón [+45°] + Botón [Mirar a mí]
+        int yawBoxWidth = 75;
+        int stepBtnWidth = 45;
+        int lookAtMeBtnWidth = width - yawBoxWidth - stepBtnWidth - 8;
+
         EditBox yawBox = new EditBox(this.font, x, startY + spacing * 3 + 11, yawBoxWidth, rowHeight, Component.literal("Yaw"));
         yawBox.setValue(String.valueOf(Math.round(this.yaw)));
         yawBox.setMaxLength(6);
@@ -282,43 +332,101 @@ public class NpcSpawnScreen extends Screen {
             if (next < 0) next += 360.0f;
             this.yaw = next;
             yawBox.setValue(String.valueOf(Math.round(next)));
-        }).bounds(x + yawBoxWidth + 5, startY + spacing * 3 + 11, btnStepWidth, rowHeight).build());
+        }).bounds(x + yawBoxWidth + 4, startY + spacing * 3 + 11, stepBtnWidth, rowHeight).build());
+
+        this.addRenderableWidget(Button.builder(Component.literal("Mirar a mí"), btn -> {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player != null) {
+                double dx = mc.player.getX() - this.targetX;
+                double dz = mc.player.getZ() - this.targetZ;
+                float angle = (float) (Math.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0f;
+                angle = (angle % 360.0f + 360.0f) % 360.0f;
+                this.yaw = angle;
+                yawBox.setValue(String.valueOf(Math.round(angle)));
+            }
+        }).bounds(x + yawBoxWidth + stepBtnWidth + 8, startY + spacing * 3 + 11, lookAtMeBtnWidth, rowHeight).build());
+
+        // 5. Inclinación Pitch (Vertical) + Botones rápidos [-15°], [0°], [+15°]
+        int pitchBoxWidth = 75;
+        int pitchBtnWidth = (width - pitchBoxWidth - 12) / 3;
+
+        EditBox pitchBox = new EditBox(this.font, x, startY + spacing * 4 + 11, pitchBoxWidth, rowHeight, Component.literal("Pitch"));
+        pitchBox.setValue(String.valueOf(Math.round(this.pitch)));
+        pitchBox.setMaxLength(6);
+        pitchBox.setResponder(val -> {
+            try { this.pitch = Float.parseFloat(val.trim()); } catch (Exception ignored) {}
+        });
+        this.addRenderableWidget(pitchBox);
+
+        this.addRenderableWidget(Button.builder(Component.literal("-15°"), btn -> {
+            this.pitch = Math.max(-45.0f, this.pitch - 15.0f);
+            pitchBox.setValue(String.valueOf(Math.round(this.pitch)));
+        }).bounds(x + pitchBoxWidth + 4, startY + spacing * 4 + 11, pitchBtnWidth, rowHeight).build());
+
+        this.addRenderableWidget(Button.builder(Component.literal("0°"), btn -> {
+            this.pitch = 0.0f;
+            pitchBox.setValue("0");
+        }).bounds(x + pitchBoxWidth + 4 + pitchBtnWidth + 4, startY + spacing * 4 + 11, pitchBtnWidth, rowHeight).build());
+
+        this.addRenderableWidget(Button.builder(Component.literal("+15°"), btn -> {
+            this.pitch = Math.min(45.0f, this.pitch + 15.0f);
+            pitchBox.setValue(String.valueOf(Math.round(this.pitch)));
+        }).bounds(x + pitchBoxWidth + 4 + (pitchBtnWidth + 4) * 2, startY + spacing * 4 + 11, pitchBtnWidth, rowHeight).build());
     }
 
     private void initBehaviorTab(int x, int startY, int spacing, int width) {
         int rowHeight = 20;
 
         // 1. Modo Mirada
-        CycleButton<Boolean> lookModeBtn = CycleButton.<Boolean>builder(b -> Component.literal(b ? "Mirar al jugador" : "Estático"), this.lookAtPlayer)
+        CycleButton<Boolean> lookModeBtn = CycleButton.<Boolean>builder(b -> Component.literal(b ? "Seguir al jugador" : "Estático (Fijo)"), this.lookAtPlayer)
             .withValues(List.of(true, false))
             .create(x, startY + 11, width, rowHeight, Component.literal("Modo Mirada"), (btn, val) -> this.lookAtPlayer = val);
         this.addRenderableWidget(lookModeBtn);
 
-        // 2. Grupo de Reposo (Smart Sleep)
-        List<String> groups = List.of("default", "indoor", "outdoor", "plaza");
-        CycleButton<String> groupBtn = CycleButton.<String>builder(g -> Component.literal(g.toUpperCase()), this.selectedGroup)
-            .withValues(groups)
-            .create(x, startY + spacing + 11, width, rowHeight, Component.literal("Grupo Reposo"), (btn, val) -> this.selectedGroup = val);
-        this.addRenderableWidget(groupBtn);
+        // 2. Rango de Activación / Detección (Bloques)
+        List<Integer> rangeOptions = List.of(2, 4, 6, 8, 12, 16);
+        CycleButton<Integer> rangeBtn = CycleButton.<Integer>builder(r -> Component.literal(r + " bloques"), this.activationRange)
+            .withValues(rangeOptions)
+            .create(x, startY + spacing + 11, width, rowHeight, Component.literal("Rango"), (btn, val) -> this.activationRange = val);
+        this.addRenderableWidget(rangeBtn);
 
-        // 3. Sonido al interactuar + Botón Preview
-        int soundBtnWidth = width - 32;
-        int previewBtnWidth = 28;
+        // 3. Visibilidad de Placa de Nombre
+        List<Integer> nameplateOptions = List.of(0, 1, 2);
+        CycleButton<Integer> nameplateBtn = CycleButton.<Integer>builder(m -> {
+            return switch (m) {
+                case 1 -> Component.literal("Al Apuntar (Hover)");
+                case 2 -> Component.literal("Oculta");
+                default -> Component.literal("Siempre Visible");
+            };
+        }, this.nameplateMode)
+            .withValues(nameplateOptions)
+            .create(x, startY + spacing * 2 + 11, width, rowHeight, Component.literal("Placa"), (btn, val) -> this.nameplateMode = val);
+        this.addRenderableWidget(nameplateBtn);
+
+        // 4. Estado de Gravedad
+        CycleButton<Boolean> gravityBtn = CycleButton.<Boolean>builder(g -> Component.literal(g ? "Sin Gravedad (Flotante)" : "Con Gravedad"), this.noGravity)
+            .withValues(List.of(false, true))
+            .create(x, startY + spacing * 3 + 11, width, rowHeight, Component.literal("Gravedad"), (btn, val) -> this.noGravity = val);
+        this.addRenderableWidget(gravityBtn);
+
+        // 5. Sonido al interactuar + Botón Preview
+        int previewBtnWidth = 32;
+        int soundBtnWidth = width - previewBtnWidth - 4;
         NpcSoundRegistry.SoundEntry currentSound = NpcSoundRegistry.getById(this.selectedSound);
 
         CycleButton<NpcSoundRegistry.SoundEntry> soundBtn = CycleButton.<NpcSoundRegistry.SoundEntry>builder(
                 entry -> Component.literal(entry.label()), currentSound)
             .withValues(NpcSoundRegistry.PRESETS)
-            .create(x, startY + spacing * 2 + 11, soundBtnWidth, rowHeight, Component.literal("Sonido"), (btn, val) -> {
+            .create(x, startY + spacing * 4 + 11, soundBtnWidth, rowHeight, Component.literal("Sonido"), (btn, val) -> {
                 this.selectedSound = val.id();
                 NpcClientSoundHelper.playPreview(val);
             });
         this.addRenderableWidget(soundBtn);
 
-        this.addRenderableWidget(Button.builder(Component.literal("🔊"), btn -> {
+        this.addRenderableWidget(Button.builder(Component.literal("Play"), btn -> {
             NpcSoundRegistry.SoundEntry entry = NpcSoundRegistry.getById(this.selectedSound);
             NpcClientSoundHelper.playPreview(entry);
-        }).bounds(x + soundBtnWidth + 4, startY + spacing * 2 + 11, previewBtnWidth, rowHeight).build());
+        }).bounds(x + soundBtnWidth + 4, startY + spacing * 4 + 11, previewBtnWidth, rowHeight).build());
     }
 
     private void updateTextures() {
@@ -339,11 +447,11 @@ public class NpcSpawnScreen extends Screen {
     private void spawnAndClose() {
         String effectiveId = (this.currentId != null && !this.currentId.isBlank()) 
             ? this.currentId.trim() 
-            : ("npc_" + (System.currentTimeMillis() % 100000));
+            : UUID.randomUUID().toString();
 
         String effectiveTree = (this.dialogueTreeId != null && !this.dialogueTreeId.isBlank())
             ? this.dialogueTreeId.trim()
-            : "dialogue_default";
+            : (effectiveId + "_tree");
 
         Payloads.SpawnNpcAtTargetPayload spawnPayload = new Payloads.SpawnNpcAtTargetPayload(
             effectiveId,
@@ -356,10 +464,14 @@ public class NpcSpawnScreen extends Screen {
             this.targetY,
             this.targetZ,
             this.yaw,
+            this.pitch,
             this.dimension,
             this.scale,
             this.lookAtPlayer,
             this.selectedGroup,
+            this.activationRange,
+            this.nameplateMode,
+            this.noGravity,
             this.selectedSound
         );
 
@@ -373,40 +485,38 @@ public class NpcSpawnScreen extends Screen {
         extractor.fill(0, 0, this.width, this.height, 0xD8101010);
 
         int centerX = this.width / 2;
-        int contentStartY = 54;
-        int spacing = 36;
-        int fieldWidth = 220;
+        int contentStartY = 48;
+        int spacing = 34;
+        int fieldWidth = 240;
         int labelX = centerX - (fieldWidth / 2);
 
         // Título sobrio centrado
         extractor.centeredText(this.font, Component.literal("§f§lColocar NPC"), centerX, 7, 0xFFFFFFFF);
 
         // Subtítulo con destino y pestaña activa
-        extractor.centeredText(this.font, Component.literal(String.format(java.util.Locale.US, "§7Destino: §f%.1f, %.1f, %.1f §8| §7Pestaña: §f%s", targetX, targetY, targetZ, this.currentTab.getLabel())), centerX, 16, 0xFFAAAAAA);
+        extractor.centeredText(this.font, Component.literal(String.format(java.util.Locale.US, "§7Destino: §f%.1f, %.1f, %.1f §8| §7Pestaña: §f%s", targetX, targetY, targetZ, this.currentTab.getLabel())), centerX, 15, 0xFFAAAAAA);
 
         switch (this.currentTab) {
             case GENERAL -> {
                 extractor.text(this.font, Component.literal("§7Nombre visible:"), labelX, contentStartY, 0xFFFFFFFF);
                 extractor.text(this.font, Component.literal("§7Subtítulo / Rol (Opcional):"), labelX, contentStartY + spacing, 0xFFFFFFFF);
-                extractor.text(this.font, Component.literal("§7ID único y Árbol de Diálogo:"), labelX, contentStartY + spacing * 2, 0xFFFFFFFF);
-
-                // Recuadro informativo inferior
-                int infoY = contentStartY + spacing * 3 + 4;
-                extractor.fill(labelX, infoY, labelX + fieldWidth, infoY + 28, 0x55000000);
-                extractor.text(this.font, Component.literal(String.format(java.util.Locale.US, "§7Bloque: §fX: %.1f  Y: %.1f  Z: %.1f", targetX, targetY, targetZ)), labelX + 6, infoY + 5, 0xFFFFFFFF);
-                extractor.text(this.font, Component.literal("§7Dimensión: §7" + dimension), labelX + 6, infoY + 16, 0xFFAAAAAA);
+                extractor.text(this.font, Component.literal("§7Identificador único (UUID):"), labelX, contentStartY + spacing * 2, 0xFFFFFFFF);
+                extractor.text(this.font, Component.literal("§7Árbol de Diálogo desacoplado:"), labelX, contentStartY + spacing * 3, 0xFFFFFFFF);
+                extractor.text(this.font, Component.literal("§7Grupo / Categoría:"), labelX, contentStartY + spacing * 4, 0xFFFFFFFF);
             }
             case APPEARANCE -> {
                 extractor.text(this.font, Component.literal("§7Modelo 3D (AzureLib):"), labelX, contentStartY, 0xFFFFFFFF);
-                extractor.text(this.font, Component.literal("§7Textura:"), labelX, contentStartY + spacing, 0xFFFFFFFF);
-                extractor.text(this.font, Component.literal("§7Tamaño / Escala:"), labelX, contentStartY + spacing * 2, 0xFFFFFFFF);
-                extractor.text(this.font, Component.literal("§7Rotación inicial (Yaw °):"), labelX, contentStartY + spacing * 3, 0xFFFFFFFF);
+                extractor.text(this.font, Component.literal("§7Textura del modelo:"), labelX, contentStartY + spacing, 0xFFFFFFFF);
+                extractor.text(this.font, Component.literal("§7Tamaño / Escala del NPC:"), labelX, contentStartY + spacing * 2, 0xFFFFFFFF);
+                extractor.text(this.font, Component.literal("§7Rotación Horizontal (Yaw °):"), labelX, contentStartY + spacing * 3, 0xFFFFFFFF);
+                extractor.text(this.font, Component.literal("§7Inclinación Vertical (Pitch °):"), labelX, contentStartY + spacing * 4, 0xFFFFFFFF);
             }
             case BEHAVIOR -> {
                 extractor.text(this.font, Component.literal("§7Modo de seguimiento de mirada:"), labelX, contentStartY, 0xFFFFFFFF);
-                extractor.text(this.font, Component.literal("§7Grupo de reposo (Smart Sleep):"), labelX, contentStartY + spacing, 0xFFFFFFFF);
-                extractor.text(this.font, Component.literal("§7Sonido al interactuar:"), labelX, contentStartY + spacing * 2, 0xFFFFFFFF);
-                extractor.centeredText(this.font, Component.literal("§8Sonido emitido al interactuar con el NPC en el mundo"), centerX, contentStartY + spacing * 2 + 34, 0xFF888888);
+                extractor.text(this.font, Component.literal("§7Rango de detección / activación:"), labelX, contentStartY + spacing, 0xFFFFFFFF);
+                extractor.text(this.font, Component.literal("§7Visibilidad de la placa de nombre:"), labelX, contentStartY + spacing * 2, 0xFFFFFFFF);
+                extractor.text(this.font, Component.literal("§7Física / Gravedad:"), labelX, contentStartY + spacing * 3, 0xFFFFFFFF);
+                extractor.text(this.font, Component.literal("§7Sonido al interactuar con el NPC:"), labelX, contentStartY + spacing * 4, 0xFFFFFFFF);
             }
         }
 

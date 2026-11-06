@@ -122,5 +122,31 @@ public final class ClientDialogueNetcode {
                 }
             });
         });
+
+        // Receptores para el sistema de Comercio / Tienda
+        ClientPlayNetworking.registerGlobalReceiver(Payloads.SyncShopDataPayload.TYPE, (payload, context) -> {
+            context.client().execute(() -> {
+                var mc = context.client();
+                if (mc.player != null && mc.player.containerMenu instanceof com.rpg.shop.menu.ShopMenu menu) {
+                    menu.setShopData(payload.shopId(), payload.title(), payload.trades(), payload.unlockedSlots());
+                }
+            });
+        });
+
+        ClientPlayNetworking.registerGlobalReceiver(Payloads.ShopSyncUnlocksPayload.TYPE, (payload, context) -> {
+            context.client().execute(() -> {
+                var mc = context.client();
+                if (mc.player != null && mc.player.containerMenu instanceof com.rpg.shop.menu.ShopMenu menu) {
+                    menu.updateUnlockedSlots(payload.unlockedSlots());
+                }
+            });
+        });
+
+        ClientPlayNetworking.registerGlobalReceiver(Payloads.OpenShopEditorPayload.TYPE, (payload, context) -> {
+            context.client().execute(() -> {
+                Screen current = context.client().gui.screen();
+                context.client().gui.setScreen(new com.rpg.client.ui.editor.ShopEditorScreen(payload.shopId(), payload.title(), payload.trades(), current));
+            });
+        });
     }
 }

@@ -128,10 +128,7 @@ public class PresetTabButton extends AbstractWidget {
                 Component.literal("§7Perfil de equipamiento activo").getVisualOrderText()
             ));
         } else {
-            components.add(new ActionPromptTooltipComponent(
-                ActionPromptTooltipComponent.TEXTURE_L_CLICK,
-                Component.literal("§eEquipar perfil")
-            ));
+            components.add(ActionPromptTooltipComponent.leftClick("Equipar perfil"));
         }
 
         extractor.tooltip(

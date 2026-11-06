@@ -1,7 +1,9 @@
 package com.rpg.registry;
 
 import com.rpg.RpgPerfection;
+import com.rpg.blacksmith.menu.BlacksmithMenu;
 import com.rpg.cooking.menu.GrillMenu;
+import com.rpg.shop.menu.ShopMenu;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -13,6 +15,18 @@ public class ModMenuTypes {
         BuiltInRegistries.MENU,
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "grill"),
         new MenuType<>(GrillMenu::new, FeatureFlagSet.of())
+    );
+
+    public static final MenuType<BlacksmithMenu> BLACKSMITH_MENU = Registry.register(
+        BuiltInRegistries.MENU,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "blacksmith"),
+        new MenuType<>(BlacksmithMenu::new, FeatureFlagSet.of())
+    );
+
+    public static final MenuType<ShopMenu> SHOP_MENU = Registry.register(
+        BuiltInRegistries.MENU,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "shop"),
+        new MenuType<>(ShopMenu::new, FeatureFlagSet.of())
     );
 
     public static void init() {

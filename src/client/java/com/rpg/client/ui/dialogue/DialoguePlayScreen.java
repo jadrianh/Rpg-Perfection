@@ -18,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.FormattedCharSink;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
@@ -40,10 +41,20 @@ public class DialoguePlayScreen extends Screen {
     private DialogueNodeData currentNode;
     private LivingEntity cachedEntity;
 
-    // Typewriter effect state
-    private long nodeStartTime = 0;
-    private boolean instantReveal = false;
+    // Typewriter effect & pagination state
+    private static final int MAX_LINES_PER_PAGE = 4;
     private static final int CHARS_PER_SECOND = 40;
+    private long pageStartTime = 0;
+    private boolean instantReveal = false;
+    private int lastSoundCharIndex = 0;
+
+    private int currentPage = 0;
+    private int totalPages = 1;
+    private List<List<FormattedCharSequence>> dialoguePages = List.of();
+    private int cachedTextW = -1;
+
+    // Keyboard option navigation state
+    private int selectedOptionIndex = 0;
 
     // Buffer warmup counter to ensure pristine GPU texture setup before 3D bust blit
     private int renderTicks = 0;
@@ -51,11 +62,6 @@ public class DialoguePlayScreen extends Screen {
     // Zero-allocation caches
     private Component cachedSpeakerComponent;
     private final Vector3f reusableTranslation = new Vector3f();
-
-    // Text splitting cache
-    private List<FormattedCharSequence> cachedLines = List.of();
-    private int lastSplitCharCount = -1;
-    private int lastSplitTextW = -1;
 
     // Option render cache (avoids String/Component allocations per frame)
     private record OptionRenderEntry(
@@ -82,8 +88,9 @@ public class DialoguePlayScreen extends Screen {
                 this.currentNode = this.tree.getNodes().values().iterator().next();
             }
         }
-        this.nodeStartTime = System.currentTimeMillis();
+        this.pageStartTime = System.currentTimeMillis();
         this.instantReveal = false;
+        this.lastSoundCharIndex = 0;
         this.renderTicks = 0;
 
         rebuildSpeakerComponent();
@@ -97,6 +104,101 @@ public class DialoguePlayScreen extends Screen {
         this.cachedSpeakerComponent = comp;
     }
 
+    private static FormattedCharSequence trimSequence(FormattedCharSequence sequence, int maxChars) {
+        if (maxChars <= 0) return FormattedCharSequence.EMPTY;
+        return sink -> {
+            int[] counter = new int[]{0};
+            return sequence.accept((index, style, cp) -> {
+                if (counter[0] < maxChars) {
+                    counter[0]++;
+                    return sink.accept(index, style, cp);
+                }
+                return false;
+            });
+        };
+    }
+
+    private static int countChars(FormattedCharSequence sequence) {
+        if (sequence == null) return 0;
+        int[] counter = new int[]{0};
+        sequence.accept((index, style, cp) -> {
+            counter[0]++;
+            return true;
+        });
+        return counter[0];
+    }
+
+    private int getCurrentPageTotalChars() {
+        if (this.dialoguePages.isEmpty() || this.currentPage >= this.dialoguePages.size()) return 0;
+        List<FormattedCharSequence> lines = this.dialoguePages.get(this.currentPage);
+        int total = 0;
+        for (FormattedCharSequence l : lines) {
+            total += countChars(l);
+        }
+        return total;
+    }
+
+    private boolean isCurrentPageRevealed() {
+        if (this.instantReveal) return true;
+        int pageTotal = getCurrentPageTotalChars();
+        if (pageTotal <= 0) return true;
+        long elapsedMs = Math.max(0L, System.currentTimeMillis() - this.pageStartTime);
+        long chars = (elapsedMs * CHARS_PER_SECOND) / 1000L;
+        return chars >= pageTotal;
+    }
+
+    private int getCurrentPageVisibleCharCount() {
+        int pageTotal = getCurrentPageTotalChars();
+        if (this.instantReveal) return pageTotal;
+        if (pageTotal <= 0) return 0;
+        long elapsedMs = Math.max(0L, System.currentTimeMillis() - this.pageStartTime);
+        long chars = (elapsedMs * CHARS_PER_SECOND) / 1000L;
+        return (int) Math.min(pageTotal, Math.max(0L, chars));
+    }
+
+    private void rebuildPages(int textW) {
+        if (this.font == null || textW <= 20) return;
+        this.cachedTextW = textW;
+        String fullText = (this.currentNode != null && this.currentNode.getNpcText() != null) ? this.currentNode.getNpcText() : "";
+        if (fullText.isEmpty()) {
+            this.dialoguePages = List.of(List.of());
+            this.totalPages = 1;
+            this.currentPage = 0;
+            return;
+        }
+
+        List<FormattedCharSequence> allLines = this.font.split(Component.literal(fullText), textW);
+        List<List<FormattedCharSequence>> pages = new ArrayList<>();
+        List<FormattedCharSequence> curPage = new ArrayList<>();
+
+        for (FormattedCharSequence line : allLines) {
+            curPage.add(line);
+            if (curPage.size() >= MAX_LINES_PER_PAGE) {
+                pages.add(curPage);
+                curPage = new ArrayList<>();
+            }
+        }
+        if (!curPage.isEmpty() || pages.isEmpty()) {
+            pages.add(curPage);
+        }
+
+        this.dialoguePages = pages;
+        this.totalPages = pages.size();
+        if (this.currentPage >= this.totalPages) {
+            this.currentPage = 0;
+        }
+    }
+
+    private void advancePage() {
+        if (this.currentPage < this.totalPages - 1) {
+            this.currentPage++;
+            this.pageStartTime = System.currentTimeMillis();
+            this.instantReveal = false;
+            this.lastSoundCharIndex = 0;
+            playClickSound();
+        }
+    }
+
     private void rebuildOptionCache() {
         if (this.font == null) return;
         List<DialogueOption> options = (this.currentNode != null) ? this.currentNode.getResponses() : List.of();
@@ -105,6 +207,7 @@ public class DialoguePlayScreen extends Screen {
             this.cachedOptionEntries = List.of();
             this.cachedOptionsMaxWidth = 140;
             this.cachedOptionsTotalHeight = 0;
+            this.selectedOptionIndex = 0;
             return;
         }
 
@@ -115,11 +218,12 @@ public class DialoguePlayScreen extends Screen {
 
         for (int i = 0; i < optCount; i++) {
             DialogueOption opt = options.get(i);
-            String itemText = (i + 1) + ". " + opt.getPlayerText();
-            Component normal = Component.literal("§7> §f" + itemText);
-            Component hovered = Component.literal("§e> §f" + itemText);
+            String keyBadge = (i < 9) ? "§6[" + (i + 1) + "] " : "§8[-] ";
+            String optText = opt.getPlayerText();
+            Component normal = Component.literal(keyBadge + "§f" + optText);
+            Component hovered = Component.literal(keyBadge + "§e§l" + optText);
 
-            int w = this.font.width("> " + itemText) + 20;
+            int w = this.font.width(keyBadge + optText) + 24;
             if (w > maxW) {
                 maxW = w;
             }
@@ -129,15 +233,23 @@ public class DialoguePlayScreen extends Screen {
         this.cachedOptionEntries = entries;
         this.cachedOptionsMaxWidth = maxW;
         this.cachedOptionsTotalHeight = optCount * (optH + optGap);
+        if (this.selectedOptionIndex >= optCount) {
+            this.selectedOptionIndex = 0;
+        }
     }
 
     private void updateNode(DialogueNodeData node) {
         this.currentNode = node;
-        this.nodeStartTime = System.currentTimeMillis();
+        this.currentPage = 0;
+        this.pageStartTime = System.currentTimeMillis();
         this.instantReveal = false;
-        this.lastSplitCharCount = -1;
-        this.lastSplitTextW = -1;
-        this.cachedLines = List.of();
+        this.lastSoundCharIndex = 0;
+        this.selectedOptionIndex = 0;
+        this.cachedTextW = -1;
+        int bannerW = Math.min((int) (this.width * 0.82), 480);
+        int bustW = 68;
+        int textW = bannerW - (bustW + 24);
+        rebuildPages(textW);
         rebuildOptionCache();
     }
 
@@ -147,31 +259,11 @@ public class DialoguePlayScreen extends Screen {
         this.renderTicks = 0;
         resolveEntity();
         rebuildSpeakerComponent();
+        int bannerW = Math.min((int) (this.width * 0.82), 480);
+        int bustW = 68;
+        int textW = bannerW - (bustW + 24);
+        rebuildPages(textW);
         rebuildOptionCache();
-        this.lastSplitCharCount = -1;
-    }
-
-    @Override
-    public void extractBackground(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
-        // Sobrescrito vacío: Mantiene el mundo 3D nítido e inmersivo sin oscurecimiento ni blur de fondo
-    }
-
-    private boolean isTextRevealed(String fullText) {
-        if (this.instantReveal || fullText == null || fullText.isEmpty()) {
-            return true;
-        }
-        long elapsedMs = Math.max(0L, System.currentTimeMillis() - this.nodeStartTime);
-        long chars = (elapsedMs * CHARS_PER_SECOND) / 1000L;
-        return chars >= fullText.length();
-    }
-
-    private int getVisibleCharCount(String fullText) {
-        if (this.instantReveal || fullText == null || fullText.isEmpty()) {
-            return fullText != null ? fullText.length() : 0;
-        }
-        long elapsedMs = Math.max(0L, System.currentTimeMillis() - this.nodeStartTime);
-        long chars = (elapsedMs * CHARS_PER_SECOND) / 1000L;
-        return (int) Math.min(fullText.length(), Math.max(0L, chars));
     }
 
     private void resolveEntity() {
@@ -235,50 +327,87 @@ public class DialoguePlayScreen extends Screen {
             extractor.text(this.font, this.cachedSpeakerComponent, textX, textY, 0xFFFFFFFF, false);
         }
 
-        // Texto con efecto máquina de escribir (Caché inteligente de líneas)
-        String fullText = (this.currentNode != null && this.currentNode.getNpcText() != null) ? this.currentNode.getNpcText() : "";
-        int visibleChars = getVisibleCharCount(fullText);
-        boolean isTextFullyRevealed = isTextRevealed(fullText);
-
-        if (visibleChars != this.lastSplitCharCount || textW != this.lastSplitTextW) {
-            this.lastSplitCharCount = visibleChars;
-            this.lastSplitTextW = textW;
-            String visibleSubText = (visibleChars >= fullText.length()) ? fullText : fullText.substring(0, visibleChars);
-            this.cachedLines = this.font.split(Component.literal(visibleSubText), textW);
+        if (textW != this.cachedTextW) {
+            rebuildPages(textW);
         }
 
-        for (int i = 0; i < this.cachedLines.size(); i++) {
-            extractor.text(this.font, this.cachedLines.get(i), textX, textY + 15 + i * 11, 0xFFFFFFFF, false);
+        // Renderizado del texto por páginas con efecto máquina de escribir
+        boolean isLastPage = (this.currentPage == this.totalPages - 1);
+        boolean pageDone = isCurrentPageRevealed();
+
+        if (!this.dialoguePages.isEmpty() && this.currentPage < this.dialoguePages.size()) {
+            List<FormattedCharSequence> pageLines = this.dialoguePages.get(this.currentPage);
+            int visibleBudget = getCurrentPageVisibleCharCount();
+
+            // Audio sutil de máquina de escribir cada 2 caracteres
+            if (!pageDone && visibleBudget > this.lastSoundCharIndex) {
+                if (visibleBudget - this.lastSoundCharIndex >= 2) {
+                    playTypewriterSound(visibleBudget);
+                    this.lastSoundCharIndex = visibleBudget;
+                }
+            }
+
+            int lineY = textY + 15;
+            for (FormattedCharSequence line : pageLines) {
+                if (pageDone) {
+                    extractor.text(this.font, line, textX, lineY, 0xFFFFFFFF, false);
+                } else {
+                    int lineLen = countChars(line);
+                    if (visibleBudget >= lineLen) {
+                        extractor.text(this.font, line, textX, lineY, 0xFFFFFFFF, false);
+                        visibleBudget -= lineLen;
+                    } else if (visibleBudget > 0) {
+                        extractor.text(this.font, trimSequence(line, visibleBudget), textX, lineY, 0xFFFFFFFF, false);
+                        visibleBudget = 0;
+                    }
+                }
+                lineY += 11;
+            }
+
+            // Indicador de paginación o diamante final
+            if (!isLastPage) {
+                if (pageDone) {
+                    int blinkAlpha = (int) (180 + 75 * Math.sin(System.currentTimeMillis() * 0.007));
+                    int pageColor = (blinkAlpha << 24) | 0xFFBE37;
+                    String pageIndicator = "§6[" + (this.currentPage + 1) + "/" + this.totalPages + "] §eContinuar ▶ §7(Espacio / Clic)";
+                    extractor.text(this.font, Component.literal(pageIndicator), bannerX + bannerW - this.font.width(pageIndicator) - 14, bannerY + bannerH - 12, pageColor, false);
+                }
+            } else {
+                if (pageDone) {
+                    int blinkAlpha = (int) (180 + 75 * Math.sin(System.currentTimeMillis() * 0.007));
+                    int jewelColor = (blinkAlpha << 24) | 0xFFBE37;
+                    extractor.text(this.font, DIAMOND_COMPONENT, bannerX + bannerW - 14, bannerY + bannerH - 12, jewelColor, false);
+                }
+            }
         }
 
-        // 5. Diamante parpadeante cuando termina de revelarse el texto
-        if (isTextFullyRevealed) {
-            int blinkAlpha = (int) (180 + 75 * Math.sin(System.currentTimeMillis() * 0.007));
-            int jewelColor = (blinkAlpha << 24) | 0xFFBE37;
-            extractor.text(this.font, DIAMOND_COMPONENT, bannerX + bannerW - 14, bannerY + bannerH - 12, jewelColor, false);
-        }
+        // 5. Opciones de respuesta: Se muestran únicamente en la última página una vez finalizado el texto
+        if (isLastPage && pageDone) {
+            int optCount = this.cachedOptionEntries.size();
+            if (optCount > 0) {
+                int optH = 18;
+                int optGap = 4;
+                int optStartY = bannerY - this.cachedOptionsTotalHeight - 6;
+                int maxW = Math.min(this.cachedOptionsMaxWidth, bannerW - 40);
+                int optX = bannerX + bannerW - maxW;
 
-        // 6. Opciones de respuesta flotantes sobre el banner a la derecha (Precomputadas)
-        int optCount = this.cachedOptionEntries.size();
-        if (optCount > 0) {
-            int optH = 18;
-            int optGap = 4;
-            int optStartY = bannerY - this.cachedOptionsTotalHeight - 6;
-            int maxW = Math.min(this.cachedOptionsMaxWidth, bannerW - 40);
-            int optX = bannerX + bannerW - maxW;
+                for (int i = 0; i < optCount; i++) {
+                    OptionRenderEntry entry = this.cachedOptionEntries.get(i);
+                    int oy = optStartY + i * (optH + optGap);
+                    boolean hovered = (mouseX >= optX && mouseX <= optX + maxW && mouseY >= oy && mouseY <= oy + optH);
+                    if (hovered) {
+                        this.selectedOptionIndex = i;
+                    }
+                    boolean isSelected = (this.selectedOptionIndex == i);
 
-            for (int i = 0; i < optCount; i++) {
-                OptionRenderEntry entry = this.cachedOptionEntries.get(i);
-                int oy = optStartY + i * (optH + optGap);
-                boolean hovered = (mouseX >= optX && mouseX <= optX + maxW && mouseY >= oy && mouseY <= oy + optH);
+                    int bg = isSelected ? 0xDD1C2638 : 0x99111622;
+                    int border = isSelected ? 0xFFFFD700 : 0xAA48586A;
 
-                int bg = hovered ? 0xDD1C2638 : 0x99111622;
-                int border = hovered ? 0xFFFFD700 : 0xAA48586A;
+                    extractor.fill(optX, oy, optX + maxW, oy + optH, bg);
+                    extractor.outline(optX, oy, maxW, optH, border);
 
-                extractor.fill(optX, oy, optX + maxW, oy + optH, bg);
-                extractor.outline(optX, oy, maxW, optH, border);
-
-                extractor.text(this.font, hovered ? entry.hoveredText() : entry.normalText(), optX + 8, oy + 5, 0xFFFFFFFF, false);
+                    extractor.text(this.font, isSelected ? entry.hoveredText() : entry.normalText(), optX + 8, oy + 5, 0xFFFFFFFF, false);
+                }
             }
         }
 
@@ -290,16 +419,23 @@ public class DialoguePlayScreen extends Screen {
         double mx = event.x();
         double my = event.y();
 
-        String fullText = (this.currentNode != null && this.currentNode.getNpcText() != null) ? this.currentNode.getNpcText() : "";
+        boolean isLastPage = (this.currentPage == this.totalPages - 1);
+        boolean pageDone = isCurrentPageRevealed();
 
-        // Si el texto aún se está escribiendo y el jugador hace clic: revelar instantáneamente
-        if (!isTextRevealed(fullText)) {
+        // 1. Si la página actual aún se está escribiendo: revelar instantáneamente
+        if (!pageDone) {
             this.instantReveal = true;
             playClickSound();
             return true;
         }
 
-        // Clic en opciones usando dimensiones cacheadas
+        // 2. Si no es la última página y ya terminó: avanzar de página
+        if (!isLastPage) {
+            advancePage();
+            return true;
+        }
+
+        // 3. Última página revelada: comprobar clics en opciones
         int optCount = this.cachedOptionEntries.size();
         if (optCount > 0) {
             int bannerW = Math.min((int) (this.width * 0.82), 480);
@@ -316,15 +452,20 @@ public class DialoguePlayScreen extends Screen {
             for (int i = 0; i < optCount; i++) {
                 int oy = optStartY + i * (optH + optGap);
                 if (mx >= optX && mx <= optX + maxW && my >= oy && my <= oy + optH) {
+                    this.selectedOptionIndex = i;
                     selectOption(this.cachedOptionEntries.get(i).option());
                     return true;
                 }
             }
         }
 
-        // Si no hay opciones o solo hay una opción de salida, hacer clic avanza/cierra
-        if (optCount == 0 || (optCount == 1 && this.cachedOptionEntries.get(0).option().isExit())) {
+        // Si no hay opciones o solo hay una opción de salida, hacer clic en cualquier lugar avanza/cierra
+        if (optCount == 0) {
             this.onClose();
+            return true;
+        }
+        if (optCount == 1 && this.cachedOptionEntries.get(0).option().isExit()) {
+            selectOption(this.cachedOptionEntries.get(0).option());
             return true;
         }
 
@@ -334,34 +475,65 @@ public class DialoguePlayScreen extends Screen {
     @Override
     public boolean keyPressed(KeyEvent event) {
         int key = event.key();
-
-        // Teclas 1 al 9 para selección inmediata
+        boolean isLastPage = (this.currentPage == this.totalPages - 1);
+        boolean pageDone = isCurrentPageRevealed();
         int optCount = this.cachedOptionEntries.size();
-        if (key >= 49 && key <= 57) { // 49 = '1', 57 = '9'
+
+        // 1. Teclas 1 al 9 para selección inmediata en la última página
+        if (isLastPage && pageDone && key >= 49 && key <= 57) { // 49 = '1', 57 = '9'
             int idx = key - 49;
             if (idx < optCount) {
+                this.selectedOptionIndex = idx;
                 selectOption(this.cachedOptionEntries.get(idx).option());
                 return true;
             }
         }
 
-        // Tecla Espacio (32) o Enter (257)
-        if (key == 32 || key == 257) {
-            String fullText = (this.currentNode != null && this.currentNode.getNpcText() != null) ? this.currentNode.getNpcText() : "";
+        // 2. Navegación con teclado: Flechas (Arriba 265 / Abajo 264) y Tab (258)
+        if (isLastPage && pageDone && optCount > 0) {
+            if (key == 265) { // Flecha Arriba
+                this.selectedOptionIndex = (this.selectedOptionIndex - 1 + optCount) % optCount;
+                playNavSound();
+                return true;
+            }
+            if (key == 264) { // Flecha Abajo
+                this.selectedOptionIndex = (this.selectedOptionIndex + 1) % optCount;
+                playNavSound();
+                return true;
+            }
+            if (key == 258) { // Tab
+                boolean shift = event.hasShiftDown();
+                this.selectedOptionIndex = shift
+                    ? (this.selectedOptionIndex - 1 + optCount) % optCount
+                    : (this.selectedOptionIndex + 1) % optCount;
+                playNavSound();
+                return true;
+            }
+        }
 
-            if (!isTextRevealed(fullText)) {
+        // 3. Tecla Espacio (32) o Enter (257 / 335)
+        if (key == 32 || key == 257 || key == 335) {
+            if (!pageDone) {
                 this.instantReveal = true;
                 playClickSound();
                 return true;
             }
 
-            if (optCount == 1) {
-                selectOption(this.cachedOptionEntries.get(0).option());
+            if (!isLastPage) {
+                advancePage();
+                return true;
+            }
+
+            if (optCount > 0 && this.selectedOptionIndex >= 0 && this.selectedOptionIndex < optCount) {
+                selectOption(this.cachedOptionEntries.get(this.selectedOptionIndex).option());
+                return true;
+            } else if (optCount == 0) {
+                this.onClose();
                 return true;
             }
         }
 
-        // Tecla Escape (256)
+        // 4. Tecla Escape (256)
         if (key == 256) {
             this.onClose();
             return true;
@@ -466,7 +638,15 @@ public class DialoguePlayScreen extends Screen {
             state.nameTag = null;
             state.scoreText = null;
 
-            // 5. Normalizar mobs estándar / fallback de jugador
+            // 5. Normalizar mobs estándar / fallback de jugador y adaptar escala
+            float npcScale = 1.0f;
+            if (entity instanceof com.rpg.entity.npc.NpcEntity npc) {
+                float s = npc.getNpcScale();
+                if (s > 0.05f) npcScale = s;
+            } else if (entity.getScale() > 0.05f) {
+                npcScale = entity.getScale();
+            }
+
             if (state instanceof LivingEntityRenderState livingState) {
                 livingState.bodyRot = targetBodyYaw;
                 livingState.yRot = targetHeadYaw - targetBodyYaw;
@@ -479,8 +659,9 @@ public class DialoguePlayScreen extends Screen {
                 livingState.scale = 1.0f;
             }
 
-            // 6. Geometría y centrado de retrato RPG con técnica "Frame Break"
-            int scale = 58;
+            // 6. Geometría y centrado de retrato RPG con técnica "Frame Break" y escalado normalizado
+            float boundedNpcScale = Math.max(0.4f, Math.min(3.0f, npcScale));
+            int scale = Math.round(58.0f / boundedNpcScale);
             float entHeight = Math.max(1.2f, state.boundingBoxHeight);
             float headMargin = 28.0f;
 
@@ -521,9 +702,22 @@ public class DialoguePlayScreen extends Screen {
         }
     }
 
+    private void playTypewriterSound(int visibleChars) {
+        if (this.minecraft != null && this.minecraft.player != null) {
+            float pitch = 1.7f + (visibleChars % 4) * 0.08f;
+            this.minecraft.player.playSound(SoundEvents.CHICKEN_STEP.value(), 0.15f, pitch);
+        }
+    }
+
+    private void playNavSound() {
+        if (this.minecraft != null && this.minecraft.player != null) {
+            this.minecraft.player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.25f, 1.4f);
+        }
+    }
+
     private void playClickSound() {
         if (this.minecraft != null && this.minecraft.player != null) {
-            this.minecraft.player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.4f, 1.2f);
+            this.minecraft.player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.4f, 1.0f);
         }
     }
 

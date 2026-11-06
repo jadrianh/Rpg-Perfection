@@ -101,6 +101,13 @@ public class ModSoundEvents {
     public static final Identifier VORAS_WEBS_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "voras_webs");
     public static final SoundEvent VORAS_WEBS = SoundEvent.createVariableRangeEvent(VORAS_WEBS_ID);
 
+    // --- Dungeon Spider Sounds ---
+    public static final Identifier WEB_THROW_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "web_throw");
+    public static final SoundEvent WEB_THROW = SoundEvent.createVariableRangeEvent(WEB_THROW_ID);
+
+    public static final Identifier WEB_LAND_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "web_land");
+    public static final SoundEvent WEB_LAND = SoundEvent.createVariableRangeEvent(WEB_LAND_ID);
+
     public static void init() {
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_IDLE_ID, TIGER_IDLE);
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_HURT_ID, TIGER_HURT);
@@ -137,6 +144,9 @@ public class ModSoundEvents {
         Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_ACID_BURN_ID, VORAS_ACID_BURN);
         Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_SWING_ID, VORAS_SWING);
         Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_WEBS_ID, VORAS_WEBS);
+
+        Registry.register(BuiltInRegistries.SOUND_EVENT, WEB_THROW_ID, WEB_THROW);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, WEB_LAND_ID, WEB_LAND);
 
         RpgPerfection.LOGGER.info("ModSoundEvents inicializado: Sonidos registrados.");
     }

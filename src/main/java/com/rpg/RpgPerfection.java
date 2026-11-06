@@ -46,9 +46,11 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.level.storage.LevelResource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.nio.file.Path;
 import java.util.Set;
 
 public class RpgPerfection implements ModInitializer {
@@ -124,6 +126,7 @@ public class RpgPerfection implements ModInitializer {
         NpcManager.init();
         DialogueTreeManager.init();
         GravestoneManager.init();
+        com.rpg.shop.ShopManager.init();
         ServerDialogueNetcode.registerReceivers();
 
         // Manejo de muerte con Totem of Keeping y Gravestones
@@ -239,8 +242,23 @@ public class RpgPerfection implements ModInitializer {
             EmeraldBankManager.unloadPlayer(handler.getPlayer().getUUID());
         });
 
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+            Path worldDataDir = server.getWorldPath(LevelResource.ROOT).resolve("rpg_data");
+            LOGGER.info("Inicializando almacenamiento de datos RPG en el mundo: {}", worldDataDir);
+            EmeraldBankManager.setStorageDir(worldDataDir);
+            NpcManager.setStorageDir(worldDataDir);
+            GravestoneManager.setStorageDir(worldDataDir);
+            com.rpg.shop.ShopManager.setStorageDir(worldDataDir);
+            DialogueTreeManager.setStorageDir(worldDataDir);
+        });
+
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
-            EmeraldBankManager.saveAll();
+            LOGGER.info("Guardando y cerrando almacenamiento de datos RPG del mundo...");
+            EmeraldBankManager.reset();
+            NpcManager.reset();
+            GravestoneManager.reset();
+            com.rpg.shop.ShopManager.reset();
+            DialogueTreeManager.reset();
         });
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {

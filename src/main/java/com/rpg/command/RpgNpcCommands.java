@@ -112,6 +112,44 @@ public class RpgNpcCommands {
                 )
             );
 
+        // /npc shop [shopId]
+        root.then(Commands.literal("shop")
+            .executes(context -> {
+                ServerPlayer player = context.getSource().getPlayerOrException();
+                com.rpg.shop.ShopManager.openShop(player, "default");
+                return 1;
+            })
+            .then(Commands.argument("shopId", StringArgumentType.string())
+                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(com.rpg.shop.ShopManager.getAllShopIds(), builder))
+                .executes(context -> {
+                    ServerPlayer player = context.getSource().getPlayerOrException();
+                    String shopId = StringArgumentType.getString(context, "shopId");
+                    com.rpg.shop.ShopManager.openShop(player, shopId);
+                    return 1;
+                })
+            )
+        );
+
+        // /npc shopedit [shopId]
+        root.then(Commands.literal("shopedit")
+            .executes(context -> {
+                ServerPlayer player = context.getSource().getPlayerOrException();
+                var cfg = com.rpg.shop.ShopManager.getShop("default");
+                ServerPlayNetworking.send(player, new Payloads.OpenShopEditorPayload(cfg.getId(), cfg.getTitle(), cfg.getTradesList()));
+                return 1;
+            })
+            .then(Commands.argument("shopId", StringArgumentType.string())
+                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(com.rpg.shop.ShopManager.getAllShopIds(), builder))
+                .executes(context -> {
+                    ServerPlayer player = context.getSource().getPlayerOrException();
+                    String shopId = StringArgumentType.getString(context, "shopId");
+                    var cfg = com.rpg.shop.ShopManager.getShop(shopId);
+                    ServerPlayNetworking.send(player, new Payloads.OpenShopEditorPayload(cfg.getId(), cfg.getTitle(), cfg.getTradesList()));
+                    return 1;
+                })
+            )
+        );
+
         dispatcher.register(root);
         RpgPerfection.LOGGER.info("Nodo /npc registrado exitosamente en el dispatcher.");
     }

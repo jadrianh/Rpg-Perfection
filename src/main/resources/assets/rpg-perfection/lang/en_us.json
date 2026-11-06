@@ -170,5 +170,12 @@
     "block.rpg-perfection.baobab_pressure_plate": "Baobab Pressure Plate",
     "item.rpg-perfection.baobab_pressure_plate": "Baobab Pressure Plate",
     "block.rpg-perfection.baobab_button": "Baobab Button",
-    "item.rpg-perfection.baobab_button": "Baobab Button"
+    "item.rpg-perfection.baobab_button": "Baobab Button",
+    "entity.rpg-perfection.dungeon_spider": "Dungeon Spider",
+    "entity.rpg-perfection.spider_web": "Spider Web",
+    "entity.rpg-perfection.spider_web_projectile": "Spider Web",
+    "item.rpg-perfection.dungeon_spider_spawn_egg": "Dungeon Spider Spawn Egg",
+    "effect.rpg-perfection.webbed": "Webbed",
+    "subtitles.rpg-perfection.web_throw": "Web thrown",
+    "subtitles.rpg-perfection.web_land": "Web lands"
 }

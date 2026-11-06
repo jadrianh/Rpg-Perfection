@@ -11,9 +11,12 @@ import com.rpg.network.payload.ArtifactCooldownSyncS2CPayload;
 import com.rpg.network.payload.SwitchPresetC2SPayload;
 import com.rpg.network.payload.SyncPresetDataS2CPayload;
 import com.rpg.network.payload.TriggerArtifactC2SPayload;
+import com.rpg.shop.ShopItemTrade;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public final class Payloads {
 
@@ -124,7 +127,10 @@ public final class Payloads {
         int activationRange,
         float scale,
         float yaw,
+        float pitch,
         boolean lookAtPlayer,
+        int nameplateMode,
+        boolean noGravity,
         String interactionSound
     ) implements CustomPacketPayload {
         public static final Type<OpenNpcEditorPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "open_npc_editor"));
@@ -140,7 +146,10 @@ public final class Payloads {
                 buf.writeInt(payload.activationRange());
                 buf.writeFloat(payload.scale());
                 buf.writeFloat(payload.yaw());
+                buf.writeFloat(payload.pitch());
                 buf.writeBoolean(payload.lookAtPlayer());
+                buf.writeInt(payload.nameplateMode());
+                buf.writeBoolean(payload.noGravity());
                 buf.writeUtf(payload.interactionSound() != null ? payload.interactionSound() : "default");
             },
             buf -> new OpenNpcEditorPayload(
@@ -154,6 +163,9 @@ public final class Payloads {
                 buf.readInt(),
                 buf.readFloat(),
                 buf.readFloat(),
+                buf.readFloat(),
+                buf.readBoolean(),
+                buf.readInt(),
                 buf.readBoolean(),
                 buf.readUtf()
             )
@@ -170,6 +182,7 @@ public final class Payloads {
         double y,
         double z,
         float yaw,
+        float pitch,
         String dimension
     ) implements CustomPacketPayload {
         public static final Type<OpenNpcSpawnerPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "open_npc_spawner"));
@@ -179,12 +192,14 @@ public final class Payloads {
                 buf.writeDouble(payload.y());
                 buf.writeDouble(payload.z());
                 buf.writeFloat(payload.yaw());
+                buf.writeFloat(payload.pitch());
                 buf.writeUtf(payload.dimension());
             },
             buf -> new OpenNpcSpawnerPayload(
                 buf.readDouble(),
                 buf.readDouble(),
                 buf.readDouble(),
+                buf.readFloat(),
                 buf.readFloat(),
                 buf.readUtf()
             )
@@ -373,7 +388,10 @@ public final class Payloads {
         int activationRange,
         float scale,
         float yaw,
+        float pitch,
         boolean lookAtPlayer,
+        int nameplateMode,
+        boolean noGravity,
         String interactionSound
     ) implements CustomPacketPayload {
         public static final Type<SaveNpcEditorPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "save_npc_editor"));
@@ -389,7 +407,10 @@ public final class Payloads {
                 buf.writeInt(payload.activationRange());
                 buf.writeFloat(payload.scale());
                 buf.writeFloat(payload.yaw());
+                buf.writeFloat(payload.pitch());
                 buf.writeBoolean(payload.lookAtPlayer());
+                buf.writeInt(payload.nameplateMode());
+                buf.writeBoolean(payload.noGravity());
                 buf.writeUtf(payload.interactionSound() != null ? payload.interactionSound() : "default");
             },
             buf -> new SaveNpcEditorPayload(
@@ -403,6 +424,9 @@ public final class Payloads {
                 buf.readInt(),
                 buf.readFloat(),
                 buf.readFloat(),
+                buf.readFloat(),
+                buf.readBoolean(),
+                buf.readInt(),
                 buf.readBoolean(),
                 buf.readUtf()
             )
@@ -438,10 +462,14 @@ public final class Payloads {
         double y,
         double z,
         float yaw,
+        float pitch,
         String dimension,
         float scale,
         boolean lookAtPlayer,
         String group,
+        int activationRange,
+        int nameplateMode,
+        boolean noGravity,
         String interactionSound
     ) implements CustomPacketPayload {
         public static final Type<SpawnNpcAtTargetPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "spawn_npc_at_target"));
@@ -457,10 +485,14 @@ public final class Payloads {
                 buf.writeDouble(payload.y());
                 buf.writeDouble(payload.z());
                 buf.writeFloat(payload.yaw());
+                buf.writeFloat(payload.pitch());
                 buf.writeUtf(payload.dimension());
                 buf.writeFloat(payload.scale());
                 buf.writeBoolean(payload.lookAtPlayer());
                 buf.writeUtf(payload.group() != null ? payload.group() : "default");
+                buf.writeInt(payload.activationRange());
+                buf.writeInt(payload.nameplateMode());
+                buf.writeBoolean(payload.noGravity());
                 buf.writeUtf(payload.interactionSound() != null ? payload.interactionSound() : "default");
             },
             buf -> new SpawnNpcAtTargetPayload(
@@ -474,10 +506,14 @@ public final class Payloads {
                 buf.readDouble(),
                 buf.readDouble(),
                 buf.readFloat(),
+                buf.readFloat(),
                 buf.readUtf(),
                 buf.readFloat(),
                 buf.readBoolean(),
                 buf.readUtf(),
+                buf.readInt(),
+                buf.readInt(),
+                buf.readBoolean(),
                 buf.readUtf()
             )
         );
@@ -625,6 +661,224 @@ public final class Payloads {
         }
     }
 
+    public record SwitchBlacksmithTabPayload(int tabIndex) implements CustomPacketPayload {
+        public static final Type<SwitchBlacksmithTabPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "switch_blacksmith_tab"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, SwitchBlacksmithTabPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> buf.writeInt(payload.tabIndex()),
+            buf -> new SwitchBlacksmithTabPayload(buf.readInt())
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record ExecuteSalvagePayload() implements CustomPacketPayload {
+        public static final Type<ExecuteSalvagePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "execute_salvage"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, ExecuteSalvagePayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {},
+            buf -> new ExecuteSalvagePayload()
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    // --- Shop Payloads ---
+
+    public record SyncShopDataPayload(
+        String shopId,
+        String title,
+        List<ShopItemTrade> trades,
+        Set<Integer> unlockedSlots
+    ) implements CustomPacketPayload {
+        public static final Type<SyncShopDataPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "sync_shop_data"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, SyncShopDataPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {
+                buf.writeUtf(payload.shopId());
+                buf.writeUtf(payload.title());
+                buf.writeVarInt(payload.trades().size());
+                for (ShopItemTrade trade : payload.trades()) {
+                    ShopItemTrade.STREAM_CODEC.encode(buf, trade);
+                }
+                buf.writeVarInt(payload.unlockedSlots().size());
+                for (int slot : payload.unlockedSlots()) {
+                    buf.writeVarInt(slot);
+                }
+            },
+            buf -> {
+                String shopId = buf.readUtf();
+                String title = buf.readUtf();
+                int tradeCount = buf.readVarInt();
+                List<ShopItemTrade> trades = new ArrayList<>(tradeCount);
+                for (int i = 0; i < tradeCount; i++) {
+                    trades.add(ShopItemTrade.STREAM_CODEC.decode(buf));
+                }
+                int unlockCount = buf.readVarInt();
+                Set<Integer> unlocked = new HashSet<>(unlockCount);
+                for (int i = 0; i < unlockCount; i++) {
+                    unlocked.add(buf.readVarInt());
+                }
+                return new SyncShopDataPayload(shopId, title, trades, unlocked);
+            }
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record ShopSyncUnlocksPayload(String shopId, Set<Integer> unlockedSlots) implements CustomPacketPayload {
+        public static final Type<ShopSyncUnlocksPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "shop_sync_unlocks"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, ShopSyncUnlocksPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {
+                buf.writeUtf(payload.shopId());
+                buf.writeVarInt(payload.unlockedSlots().size());
+                for (int slot : payload.unlockedSlots()) {
+                    buf.writeVarInt(slot);
+                }
+            },
+            buf -> {
+                String shopId = buf.readUtf();
+                int count = buf.readVarInt();
+                Set<Integer> unlocked = new HashSet<>(count);
+                for (int i = 0; i < count; i++) {
+                    unlocked.add(buf.readVarInt());
+                }
+                return new ShopSyncUnlocksPayload(shopId, unlocked);
+            }
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record OpenShopEditorPayload(String shopId, String title, List<ShopItemTrade> trades) implements CustomPacketPayload {
+        public static final Type<OpenShopEditorPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "open_shop_editor"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, OpenShopEditorPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {
+                buf.writeUtf(payload.shopId());
+                buf.writeUtf(payload.title());
+                buf.writeVarInt(payload.trades().size());
+                for (ShopItemTrade trade : payload.trades()) {
+                    ShopItemTrade.STREAM_CODEC.encode(buf, trade);
+                }
+            },
+            buf -> {
+                String shopId = buf.readUtf();
+                String title = buf.readUtf();
+                int count = buf.readVarInt();
+                List<ShopItemTrade> trades = new ArrayList<>(count);
+                for (int i = 0; i < count; i++) {
+                    trades.add(ShopItemTrade.STREAM_CODEC.decode(buf));
+                }
+                return new OpenShopEditorPayload(shopId, title, trades);
+            }
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record ShopBuyPayload(String shopId, int slotIndex) implements CustomPacketPayload {
+        public static final Type<ShopBuyPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "shop_buy"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, ShopBuyPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {
+                buf.writeUtf(payload.shopId());
+                buf.writeVarInt(payload.slotIndex());
+            },
+            buf -> new ShopBuyPayload(buf.readUtf(), buf.readVarInt())
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record ShopSellPayload(String shopId, int slotIndex, boolean sellAll) implements CustomPacketPayload {
+        public static final Type<ShopSellPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "shop_sell"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, ShopSellPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {
+                buf.writeUtf(payload.shopId());
+                buf.writeVarInt(payload.slotIndex());
+                buf.writeBoolean(payload.sellAll());
+            },
+            buf -> new ShopSellPayload(buf.readUtf(), buf.readVarInt(), buf.readBoolean())
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record ShopUnlockPayload(String shopId, int slotIndex) implements CustomPacketPayload {
+        public static final Type<ShopUnlockPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "shop_unlock"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, ShopUnlockPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {
+                buf.writeUtf(payload.shopId());
+                buf.writeVarInt(payload.slotIndex());
+            },
+            buf -> new ShopUnlockPayload(buf.readUtf(), buf.readVarInt())
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record RequestOpenShopEditorPayload(String shopId) implements CustomPacketPayload {
+        public static final Type<RequestOpenShopEditorPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "request_open_shop_editor"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, RequestOpenShopEditorPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> buf.writeUtf(payload.shopId()),
+            buf -> new RequestOpenShopEditorPayload(buf.readUtf())
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record SaveShopConfigPayload(String shopId, String title, List<ShopItemTrade> trades) implements CustomPacketPayload {
+        public static final Type<SaveShopConfigPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "save_shop_config"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, SaveShopConfigPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {
+                buf.writeUtf(payload.shopId());
+                buf.writeUtf(payload.title());
+                buf.writeVarInt(payload.trades().size());
+                for (ShopItemTrade trade : payload.trades()) {
+                    ShopItemTrade.STREAM_CODEC.encode(buf, trade);
+                }
+            },
+            buf -> {
+                String shopId = buf.readUtf();
+                String title = buf.readUtf();
+                int count = buf.readVarInt();
+                List<ShopItemTrade> trades = new ArrayList<>(count);
+                for (int i = 0; i < count; i++) {
+                    trades.add(ShopItemTrade.STREAM_CODEC.decode(buf));
+                }
+                return new SaveShopConfigPayload(shopId, title, trades);
+            }
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public static void registerCommon() {
         // S2C
         PayloadTypeRegistry.clientboundPlay().register(SyncPresetDataS2CPayload.TYPE, SyncPresetDataS2CPayload.CODEC);
@@ -641,6 +895,9 @@ public final class Payloads {
         PayloadTypeRegistry.clientboundPlay().register(OpenGravestonesScreenPayload.TYPE, OpenGravestonesScreenPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(TotemActivatedPayload.TYPE, TotemActivatedPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(ArtifactCooldownSyncS2CPayload.TYPE, ArtifactCooldownSyncS2CPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SyncShopDataPayload.TYPE, SyncShopDataPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(ShopSyncUnlocksPayload.TYPE, ShopSyncUnlocksPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(OpenShopEditorPayload.TYPE, OpenShopEditorPayload.CODEC);
 
         // C2S
         PayloadTypeRegistry.serverboundPlay().register(SwitchPresetC2SPayload.TYPE, SwitchPresetC2SPayload.CODEC);
@@ -657,5 +914,12 @@ public final class Payloads {
         PayloadTypeRegistry.serverboundPlay().register(TeleportToNpcPayload.TYPE, TeleportToNpcPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(RequestBalancePayload.TYPE, RequestBalancePayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(RequestGraveTeleportPayload.TYPE, RequestGraveTeleportPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(SwitchBlacksmithTabPayload.TYPE, SwitchBlacksmithTabPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ExecuteSalvagePayload.TYPE, ExecuteSalvagePayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ShopBuyPayload.TYPE, ShopBuyPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ShopSellPayload.TYPE, ShopSellPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ShopUnlockPayload.TYPE, ShopUnlockPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(RequestOpenShopEditorPayload.TYPE, RequestOpenShopEditorPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(SaveShopConfigPayload.TYPE, SaveShopConfigPayload.CODEC);
     }
 }

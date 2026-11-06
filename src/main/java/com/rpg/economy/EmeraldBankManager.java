@@ -31,7 +31,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class EmeraldBankManager {
     private static final Logger LOGGER = LoggerFactory.getLogger("rpg-bank");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path STORAGE_DIR = FabricLoader.getInstance().getConfigDir().resolve("rpg_bank_data");
+    private static Path storageDir = FabricLoader.getInstance().getConfigDir().resolve("rpg_bank_data");
 
     // Caché en memoria indexada estrictamente por UUID para no retener instancias de ServerPlayer
     private static final Map<UUID, Long> BALANCES = new ConcurrentHashMap<>();
@@ -41,16 +41,53 @@ public final class EmeraldBankManager {
 
     public static void init() {
         try {
-            if (!Files.exists(STORAGE_DIR)) {
-                Files.createDirectories(STORAGE_DIR);
+            if (!Files.exists(storageDir)) {
+                Files.createDirectories(storageDir);
             }
         } catch (Exception e) {
             LOGGER.error("Error al inicializar el directorio de almacenamiento de banco", e);
         }
     }
 
+    public static void setStorageDir(Path worldDataDir) {
+        if (worldDataDir == null) return;
+        storageDir = worldDataDir.resolve("bank");
+        try {
+            if (!Files.exists(storageDir)) {
+                Files.createDirectories(storageDir);
+            }
+            // Auto-migración desde legacy config/rpg_bank_data si la carpeta del mundo está vacía
+            Path legacyDir = FabricLoader.getInstance().getConfigDir().resolve("rpg_bank_data");
+            if (Files.exists(legacyDir) && Files.isDirectory(legacyDir)) {
+                try (var stream = Files.list(storageDir)) {
+                    if (stream.findAny().isEmpty()) {
+                        try (var legacyStream = Files.list(legacyDir)) {
+                            legacyStream.forEach(f -> {
+                                if (f.getFileName().toString().endsWith(".json")) {
+                                    try {
+                                        Files.copy(f, storageDir.resolve(f.getFileName()), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                                    } catch (Exception ex) {
+                                        LOGGER.error("Error al migrar archivo de banco legacy: {}", f, ex);
+                                    }
+                                }
+                            });
+                        }
+                        LOGGER.info("Datos legacy de banco migrados exitosamente a: {}", storageDir);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            LOGGER.error("Error al inicializar el directorio de almacenamiento de banco del mundo", e);
+        }
+    }
+
+    public static void reset() {
+        saveAll();
+        BALANCES.clear();
+    }
+
     public static void loadPlayer(UUID uuid) {
-        Path playerFile = STORAGE_DIR.resolve(uuid.toString() + ".json");
+        Path playerFile = storageDir.resolve(uuid.toString() + ".json");
         if (!Files.exists(playerFile)) {
             BALANCES.put(uuid, 0L);
             return;
@@ -73,7 +110,7 @@ public final class EmeraldBankManager {
         Long balance = BALANCES.get(uuid);
         if (balance == null) return;
 
-        Path playerFile = STORAGE_DIR.resolve(uuid.toString() + ".json");
+        Path playerFile = storageDir.resolve(uuid.toString() + ".json");
         try {
             JsonObject json = new JsonObject();
             json.addProperty("uuid", uuid.toString());
@@ -212,6 +249,76 @@ public final class EmeraldBankManager {
         );
 
         return actualDeposited;
+    }
+
+    /**
+     * Cuenta el total de esmeraldas físicas en el inventario del jugador (incluyendo bloques x9).
+     */
+    public static int countPhysicalEmeralds(ServerPlayer player) {
+        if (player == null) return 0;
+        Inventory inv = player.getInventory();
+        int totalFound = 0;
+        for (int i = 0; i < 36; i++) {
+            ItemStack stack = inv.getItem(i);
+            if (stack.is(Items.EMERALD)) {
+                totalFound += stack.getCount();
+            } else if (stack.is(Items.EMERALD_BLOCK)) {
+                totalFound += stack.getCount() * 9;
+            }
+        }
+        return totalFound;
+    }
+
+    /**
+     * Consume una cantidad exacta de esmeraldas físicas del inventario del jugador,
+     * descomponiendo bloques y devolviendo el cambio si es necesario.
+     * @return true si se consumió la cantidad solicitada con éxito, false si no tenía suficientes.
+     */
+    public static boolean consumePhysicalEmeralds(ServerPlayer player, int amount) {
+        if (amount <= 0) return true;
+        if (player == null) return false;
+
+        int available = countPhysicalEmeralds(player);
+        if (available < amount) {
+            return false;
+        }
+
+        Inventory inv = player.getInventory();
+        int remainingToDeduct = amount;
+
+        for (int i = 0; i < 36 && remainingToDeduct > 0; i++) {
+            ItemStack stack = inv.getItem(i);
+            if (stack.is(Items.EMERALD)) {
+                int count = stack.getCount();
+                int take = Math.min(count, remainingToDeduct);
+                stack.shrink(take);
+                remainingToDeduct -= take;
+            } else if (stack.is(Items.EMERALD_BLOCK)) {
+                int count = stack.getCount();
+                int blockValue = count * 9;
+                if (blockValue <= remainingToDeduct) {
+                    stack.shrink(count);
+                    remainingToDeduct -= blockValue;
+                } else {
+                    int blocksToTake = remainingToDeduct / 9;
+                    int leftoverEmeralds = remainingToDeduct % 9;
+                    stack.shrink(blocksToTake);
+                    remainingToDeduct -= (blocksToTake * 9);
+
+                    if (leftoverEmeralds > 0 && stack.getCount() > 0) {
+                        stack.shrink(1);
+                        int returnEmeralds = 9 - leftoverEmeralds;
+                        ItemStack change = new ItemStack(Items.EMERALD, returnEmeralds);
+                        if (!inv.add(change)) {
+                            player.drop(change, false, Prediction.SERVER_ONLY);
+                        }
+                        remainingToDeduct = 0;
+                    }
+                }
+            }
+        }
+
+        return remainingToDeduct == 0;
     }
 
     /**
