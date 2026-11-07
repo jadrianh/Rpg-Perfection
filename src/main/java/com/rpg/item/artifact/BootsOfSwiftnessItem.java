@@ -47,7 +47,7 @@ public class BootsOfSwiftnessItem extends Item implements ArtifactItem {
         int base = switch (rarity) {
             case COMMON -> 120; // 6.0s
             case RARE -> 100;   // 5.0s
-            case SPECIAL -> 80; // 4.0s
+            case SPECIAL, UNIQUE -> 80; // 4.0s
         };
         int level = stack.getOrDefault(ModDataComponents.ARTIFACT_LEVEL, 1);
         if (level >= 2) {
@@ -82,7 +82,7 @@ public class BootsOfSwiftnessItem extends Item implements ArtifactItem {
         int durationTicks = switch (rarity) {
             case COMMON -> 120;  // 6.0s
             case RARE -> 160;    // 8.0s
-            case SPECIAL -> 200; // 10.0s
+            case SPECIAL, UNIQUE -> 200; // 10.0s
         };
         int level = stack.getOrDefault(ModDataComponents.ARTIFACT_LEVEL, 1);
         if (level >= 3) {
@@ -91,7 +91,7 @@ public class BootsOfSwiftnessItem extends Item implements ArtifactItem {
         int amplifier = switch (rarity) {
             case COMMON -> 1;    // Velocidad II
             case RARE -> 2;      // Velocidad III
-            case SPECIAL -> 3;   // Velocidad IV
+            case SPECIAL, UNIQUE -> 3;   // Velocidad IV
         };
 
         // Desgaste activo: menor desgaste en rarezas superiores
@@ -164,7 +164,7 @@ public class BootsOfSwiftnessItem extends Item implements ArtifactItem {
         int durationSec = switch (rarity) {
             case COMMON -> 6;
             case RARE -> 8;
-            case SPECIAL -> 10;
+            case SPECIAL, UNIQUE -> 10;
         };
         if (level >= 3) {
             durationSec += 5;
@@ -173,14 +173,14 @@ public class BootsOfSwiftnessItem extends Item implements ArtifactItem {
         String speedName = switch (rarity) {
             case COMMON -> "Velocidad II";
             case RARE -> "Velocidad III";
-            case SPECIAL -> "Velocidad IV";
+            case SPECIAL, UNIQUE -> "Velocidad IV";
         };
         String propText = speedName + " " + durationSec + "s";
 
         int cdSec = switch (rarity) {
             case COMMON -> 6;
             case RARE -> 5;
-            case SPECIAL -> 4;
+            case SPECIAL, UNIQUE -> 4;
         };
         if (level >= 2) {
             cdSec -= 1;

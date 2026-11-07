@@ -95,6 +95,7 @@ public class NpcSpawnScreen extends Screen {
 
     @Override
     protected void init() {
+        NpcModelRegistry.ensureLoaded();
         int centerX = this.width / 2;
 
         if (this.currentId.isEmpty()) {
@@ -290,7 +291,7 @@ public class NpcSpawnScreen extends Screen {
         var modelDef = NpcModelRegistry.getModel(this.selectedModel);
         List<String> textures = new ArrayList<>();
         for (var tex : modelDef.availableTextures()) {
-            textures.add(tex.toString());
+            textures.add(tex.id().toString());
         }
         if (textures.isEmpty() || !textures.contains(this.selectedTexture)) {
             if (!textures.contains(this.selectedTexture)) {
@@ -298,7 +299,7 @@ public class NpcSpawnScreen extends Screen {
             }
         }
 
-        CycleButton<String> textureBtn = CycleButton.<String>builder(t -> Component.literal(cleanTextureLabel(t)), this.selectedTexture)
+        CycleButton<String> textureBtn = CycleButton.<String>builder(t -> Component.literal(modelDef.getTextureDisplayName(t)), this.selectedTexture)
             .withValues(textures)
             .create(x, startY + spacing + 11, width, rowHeight, Component.literal("Textura"), (btn, val) -> this.selectedTexture = val);
         this.addRenderableWidget(textureBtn);
@@ -433,7 +434,7 @@ public class NpcSpawnScreen extends Screen {
         var modelDef = NpcModelRegistry.getModel(this.selectedModel);
         var textures = modelDef.availableTextures();
         if (!textures.isEmpty()) {
-            this.selectedTexture = textures.get(0).toString();
+            this.selectedTexture = textures.get(0).id().toString();
         }
     }
 
@@ -503,6 +504,24 @@ public class NpcSpawnScreen extends Screen {
                 extractor.text(this.font, Component.literal("§7Identificador único (UUID):"), labelX, contentStartY + spacing * 2, 0xFFFFFFFF);
                 extractor.text(this.font, Component.literal("§7Árbol de Diálogo desacoplado:"), labelX, contentStartY + spacing * 3, 0xFFFFFFFF);
                 extractor.text(this.font, Component.literal("§7Grupo / Categoría:"), labelX, contentStartY + spacing * 4, 0xFFFFFFFF);
+
+                // Tarjeta de Vista Previa de Placa Flotante (2 Líneas)
+                int previewBoxY = contentStartY + spacing * 5 + 4;
+                if (previewBoxY + 34 < this.height - 28) {
+                    int pBoxW = fieldWidth;
+                    int pBoxX = centerX - (pBoxW / 2);
+                    extractor.fill(pBoxX, previewBoxY, pBoxX + pBoxW, previewBoxY + 32, 0x80000000);
+                    extractor.outline(pBoxX, previewBoxY, pBoxW, 32, 0x40FFFFFF);
+                    extractor.text(this.font, Component.literal("§8[Vista previa de Placa 3D]"), pBoxX + 4, previewBoxY + 3, 0xFF888888, false);
+
+                    String nameText = (this.currentName != null && !this.currentName.isBlank()) ? this.currentName : "NPC";
+                    extractor.centeredText(this.font, Component.literal(nameText), centerX, previewBoxY + 11, 0xFFFFFFFF);
+
+                    String titleText = (this.currentTitle != null && !this.currentTitle.isBlank())
+                        ? (this.currentTitle.startsWith("§") ? this.currentTitle : ("§7[" + this.currentTitle + "]"))
+                        : "§8(Sin subtítulo)";
+                    extractor.centeredText(this.font, Component.literal(titleText), centerX, previewBoxY + 21, 0xFFAAAAAA);
+                }
             }
             case APPEARANCE -> {
                 extractor.text(this.font, Component.literal("§7Modelo 3D (AzureLib):"), labelX, contentStartY, 0xFFFFFFFF);

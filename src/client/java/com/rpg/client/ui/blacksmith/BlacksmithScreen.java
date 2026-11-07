@@ -262,6 +262,19 @@ public class BlacksmithScreen extends AbstractContainerScreen<BlacksmithMenu> {
             }
         }
 
+        // 6. Costo de mejora de mochila en Modo Forja
+        if (currentTab == BlacksmithMenu.TAB_FORGE && this.menu.isBackpackUpgrade()) {
+            int cost = this.menu.getActiveBackpackUpgradeCost();
+            long balance = com.rpg.client.economy.ClientBankData.getBalance();
+            boolean canAfford = balance >= cost;
+            Component costText = Component.translatable(
+                "blacksmith.rpg-perfection.backpack_upgrade_cost",
+                cost
+            ).withStyle(canAfford ? net.minecraft.ChatFormatting.GREEN : net.minecraft.ChatFormatting.RED);
+            int textWidth = this.font.width(costText);
+            extractor.text(this.font, costText, this.leftPos + 88 - textWidth / 2, this.topPos + 72, 0xFFFFFFFF, true);
+        }
+
         // Renderizado del tooltip si está sobre algún botón y no sobre un ítem con tooltip
         if (activeTooltip != null && this.hoveredSlot == null) {
             extractor.tooltip(this.font, activeTooltip, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);

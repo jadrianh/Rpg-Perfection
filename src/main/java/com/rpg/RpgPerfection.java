@@ -117,6 +117,7 @@ public class RpgPerfection implements ModInitializer {
         ModItems.init();
         RpgItems.init();
         ModItemGroups.init();
+        com.rpg.equipment.armorset.ArmorSetRegistry.init();
         CropGeneration.init();
         BaobabGeneration.init();
         FabricDefaultAttributeRegistry.register(NPC_ENTITY, NpcEntity.createAttributes());
@@ -185,6 +186,7 @@ public class RpgPerfection implements ModInitializer {
         net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
             if (oldPlayer instanceof com.rpg.inventory.artifact.IArtifactHolder oldHolder && newPlayer instanceof com.rpg.inventory.artifact.IArtifactHolder newHolder) {
                 newHolder.rpg$getArtifactInventory().copyFrom(oldHolder.rpg$getArtifactInventory());
+                newHolder.rpg$copyCosmeticsFrom(oldHolder);
                 if (alive) {
                     newHolder.rpg$getArtifactInventory().reapplyModifiers();
                 }
@@ -238,6 +240,27 @@ public class RpgPerfection implements ModInitializer {
             });
         });
 
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Payloads.OpenEquippedBackpackPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                if (player.isAlive() && player instanceof com.rpg.inventory.artifact.IArtifactHolder holder) {
+                    var inv = holder.rpg$getArtifactInventory();
+                    if (inv != null) {
+                        ItemStack backpack = inv.getItem(com.rpg.inventory.artifact.ArtifactInventory.BACK_SLOT);
+                        if (!backpack.isEmpty() && backpack.getItem() instanceof com.rpg.item.BackpackItem) {
+                            player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                                (containerId, playerInventory, p) -> new com.rpg.inventory.backpack.BackpackMenu(containerId, playerInventory, backpack, -1),
+                                backpack.getHoverName()
+                            ));
+                            player.level().playSound(null, player.getX(), player.getY(), player.getZ(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.85F, 1.1F);
+                        } else {
+                            player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("backpack.rpg-perfection.no_backpack_equipped").withStyle(net.minecraft.ChatFormatting.RED), true);
+                        }
+                    }
+                }
+            });
+        });
+
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             EmeraldBankManager.unloadPlayer(handler.getPlayer().getUUID());
         });
@@ -265,5 +288,9 @@ public class RpgPerfection implements ModInitializer {
             RpgNpcCommands.register(dispatcher);
             BankCommand.register(dispatcher);
         });
+
+        // Inicializacion del sistema de pickpocketing para comerciantes ambulantes
+        com.rpg.system.backpack.TraderPickpocketManager.init();
+        com.rpg.cosmetics.backpack.BackpackUnlockListeners.init();
     }
 }

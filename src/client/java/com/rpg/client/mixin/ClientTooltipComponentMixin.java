@@ -1,7 +1,9 @@
 package com.rpg.client.mixin;
 
 import com.rpg.client.ui.tooltip.ClientArtifactTooltipComponent;
+import com.rpg.client.ui.tooltip.ClientRarityTagTooltipComponent;
 import com.rpg.equipment.artifact.ArtifactTooltipData;
+import com.rpg.equipment.artifact.RarityTagTooltipData;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,6 +18,8 @@ public interface ClientTooltipComponentMixin {
     private static void rpg$createArtifactTooltip(TooltipComponent visualTooltipComponent, CallbackInfoReturnable<ClientTooltipComponent> cir) {
         if (visualTooltipComponent instanceof ArtifactTooltipData data) {
             cir.setReturnValue(new ClientArtifactTooltipComponent(data));
+        } else if (visualTooltipComponent instanceof RarityTagTooltipData data) {
+            cir.setReturnValue(new ClientRarityTagTooltipComponent(data));
         }
     }
 }

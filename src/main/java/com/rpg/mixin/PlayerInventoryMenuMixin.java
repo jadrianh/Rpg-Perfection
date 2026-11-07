@@ -29,7 +29,7 @@ public abstract class PlayerInventoryMenuMixin extends AbstractContainerMenu {
     private void rpg$injectArtifactSlots(Inventory playerInventory, boolean active, Player player, CallbackInfo ci) {
         if (player instanceof IArtifactHolder holder) {
             ArtifactInventory artifactInventory = holder.rpg$getArtifactInventory();
-            int slotCount = RpgConfig.getArtifactSlots();
+            int slotCount = ArtifactInventory.TOTAL_SLOTS;
             for (int i = 0; i < slotCount; i++) {
                 this.addSlot(new ArtifactSlot(artifactInventory, player, i, -25, 8 + (i * 18)));
             }

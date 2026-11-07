@@ -29,6 +29,9 @@ public class ClientArtifactTooltipComponent implements ClientTooltipComponent {
     public static final Identifier TEXTURE_TAG_SPECIAL = Identifier.fromNamespaceAndPath(
         RpgPerfection.MOD_ID, "textures/gui/tooltip/special_tag.png"
     );
+    public static final Identifier TEXTURE_TAG_UNIQUE = Identifier.fromNamespaceAndPath(
+        RpgPerfection.MOD_ID, "textures/gui/tooltip/unique_tag.png"
+    );
     public static final Identifier TEXTURE_XP_CONTAINER = Identifier.fromNamespaceAndPath(
         RpgPerfection.MOD_ID, "textures/gui/tooltip/xp_container.png"
     );
@@ -64,6 +67,7 @@ public class ClientArtifactTooltipComponent implements ClientTooltipComponent {
         return switch (this.data.rarity()) {
             case RARE -> TEXTURE_TAG_RARE;
             case SPECIAL -> TEXTURE_TAG_SPECIAL;
+            case UNIQUE -> TEXTURE_TAG_UNIQUE;
             default -> TEXTURE_TAG_COMMON;
         };
     }
@@ -72,6 +76,7 @@ public class ClientArtifactTooltipComponent implements ClientTooltipComponent {
         return switch (this.data.rarity()) {
             case RARE -> 27;
             case SPECIAL -> 45;
+            case UNIQUE -> 39;
             default -> 39;
         };
     }

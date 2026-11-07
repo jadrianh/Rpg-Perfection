@@ -2,8 +2,13 @@ package com.rpg.blacksmith.menu;
 
 import com.rpg.api.artifact.ArtifactItem;
 import com.rpg.economy.EmeraldBankManager;
+import com.rpg.equipment.armorset.ArmorSetRegistry;
+import com.rpg.item.BackpackItem;
 import com.rpg.registry.ModDataComponents;
+import com.rpg.registry.ModItems;
 import com.rpg.registry.ModMenuTypes;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -20,7 +25,11 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
+import java.util.function.LongSupplier;
+
 public class BlacksmithMenu extends AbstractContainerMenu {
+
+    public static LongSupplier clientBalanceSupplier = () -> 0L;
 
     public static final int TAB_FORGE = 0;
     public static final int TAB_SALVAGE = 1;
@@ -108,7 +117,7 @@ public class BlacksmithMenu extends AbstractContainerMenu {
         });
 
         // Result: (134, 45)
-        this.addSlot(new Slot(this.forgeResult, 2, 134, 45) {
+        this.addSlot(new Slot(this.forgeResult, 0, 134, 45) {
             @Override
             public boolean isActive() {
                 return BlacksmithMenu.this.getActiveTab() == TAB_FORGE;
@@ -117,6 +126,11 @@ public class BlacksmithMenu extends AbstractContainerMenu {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
+            }
+
+            @Override
+            public boolean mayPickup(Player p) {
+                return BlacksmithMenu.this.canTakeForgeResult(p);
             }
 
             @Override
@@ -218,15 +232,100 @@ public class BlacksmithMenu extends AbstractContainerMenu {
     }
 
     /**
-     * Forja: Base estructural sin funcionalidad por ahora.
+     * Forja: Evalúa la combinación de runa + armadura base o mochila + slot_rune y previsualiza el resultado.
      */
     private void updateForgeResult() {
-        this.forgeResult.setItem(0, ItemStack.EMPTY);
+        ItemStack input1 = this.forgeInput.getItem(0);
+        ItemStack input2 = this.forgeInput.getItem(1);
+
+        // 1. Armaduras de Set (Caballero Barril, etc.)
+        ItemStack result = ArmorSetRegistry.getTransformationResult(input1, input2);
+
+        // 2. Mejora de Mochila con Runa de Casilla
+        if (result.isEmpty()) {
+            ItemStack backpack = ItemStack.EMPTY;
+            ItemStack rune = ItemStack.EMPTY;
+            if (input1.getItem() instanceof BackpackItem && input2.is(ModItems.SLOT_RUNE)) {
+                backpack = input1;
+                rune = input2;
+            } else if (input2.getItem() instanceof BackpackItem && input1.is(ModItems.SLOT_RUNE)) {
+                backpack = input2;
+                rune = input1;
+            }
+
+            if (!backpack.isEmpty() && !rune.isEmpty()) {
+                int currentSlots = BackpackItem.getUnlockedSlots(backpack);
+                int nextSlots = BackpackItem.getNextSlotTier(currentSlots);
+                if (nextSlots > currentSlots) {
+                    result = backpack.copy();
+                    result.setCount(1);
+                    BackpackItem.setUnlockedSlots(result, nextSlots);
+                }
+            }
+        }
+
+        this.forgeResult.setItem(0, result);
         this.broadcastChanges();
     }
 
+    public boolean isBackpackUpgrade() {
+        return getActiveBackpackUpgradeCost() > 0;
+    }
+
+    public int getActiveBackpackUpgradeCost() {
+        ItemStack input1 = this.forgeInput.getItem(0);
+        ItemStack input2 = this.forgeInput.getItem(1);
+        ItemStack backpack = ItemStack.EMPTY;
+        ItemStack rune = ItemStack.EMPTY;
+        if (input1.getItem() instanceof BackpackItem && input2.is(ModItems.SLOT_RUNE)) {
+            backpack = input1;
+            rune = input2;
+        } else if (input2.getItem() instanceof BackpackItem && input1.is(ModItems.SLOT_RUNE)) {
+            backpack = input2;
+            rune = input1;
+        }
+
+        if (!backpack.isEmpty() && !rune.isEmpty()) {
+            int currentSlots = BackpackItem.getUnlockedSlots(backpack);
+            return BackpackItem.getUpgradeCost(currentSlots);
+        }
+        return -1;
+    }
+
+    public boolean canTakeForgeResult(Player p) {
+        if (this.isBackpackUpgrade()) {
+            int cost = this.getActiveBackpackUpgradeCost();
+            if (cost <= 0) return false;
+            long balance = (p.level().isClientSide()) ? clientBalanceSupplier.getAsLong() : EmeraldBankManager.getBalance(p.getUUID());
+            return balance >= cost;
+        }
+        return true;
+    }
+
     private void onTakeForgeResult(Player p, ItemStack stack) {
-        // Reservado para la futura implementación de forja
+        if (this.isBackpackUpgrade()) {
+            int cost = this.getActiveBackpackUpgradeCost();
+            if (cost > 0) {
+                if (!p.level().isClientSide() && p instanceof ServerPlayer serverPlayer) {
+                    boolean deducted = EmeraldBankManager.removeBalance(serverPlayer.getUUID(), cost);
+                    if (deducted) {
+                        EmeraldBankManager.syncBalance(serverPlayer);
+                        int newSlots = BackpackItem.getUnlockedSlots(stack);
+                        serverPlayer.sendSystemMessage(Component.translatable("blacksmith.rpg-perfection.backpack_upgraded", newSlots, cost).withStyle(ChatFormatting.GREEN));
+                        serverPlayer.level().playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.75F, 1.2F);
+                    }
+                }
+            }
+        }
+
+        this.forgeInput.removeItem(0, 1);
+        this.forgeInput.removeItem(1, 1);
+
+        if (p.level() != null && !p.level().isClientSide()) {
+            p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.85F, 1.0F);
+        }
+
+        this.updateForgeResult();
     }
 
     /**
@@ -355,6 +454,9 @@ public class BlacksmithMenu extends AbstractContainerMenu {
             }
             // Clic desde Resultados de Forja
             else if (index == SLOT_FORGE_RESULT) {
+                if (!slot.mayPickup(player)) {
+                    return ItemStack.EMPTY;
+                }
                 if (!this.moveItemStackTo(slotStack, INV_SLOT_START, HOTBAR_SLOT_END, true)) {
                     return ItemStack.EMPTY;
                 }

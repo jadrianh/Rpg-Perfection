@@ -269,11 +269,7 @@ public class NpcEntity extends PathfinderMob {
             return;
         }
         String name = entityData.get(NPC_NAME);
-        String title = entityData.get(NPC_TITLE);
         String display = (name != null && !name.isBlank()) ? name : "NPC";
-        if (title != null && !title.isBlank()) {
-            display = display + " §7[" + title + "]";
-        }
         this.setCustomName(Component.literal(display));
         this.setCustomNameVisible(mode == 0);
     }

@@ -45,6 +45,8 @@ public class DialoguePlayScreen extends Screen {
     private static final int MAX_LINES_PER_PAGE = 4;
     private static final int CHARS_PER_SECOND = 40;
     private long pageStartTime = 0;
+    private long lastActionTime = 0;
+    private static final long DEBOUNCE_DELAY_MS = 250L;
     private boolean instantReveal = false;
     private int lastSoundCharIndex = 0;
 
@@ -61,6 +63,7 @@ public class DialoguePlayScreen extends Screen {
 
     // Zero-allocation caches
     private Component cachedSpeakerComponent;
+    private Component cachedSpeakerTitleComponent;
     private final Vector3f reusableTranslation = new Vector3f();
 
     // Option render cache (avoids String/Component allocations per frame)
@@ -89,6 +92,7 @@ public class DialoguePlayScreen extends Screen {
             }
         }
         this.pageStartTime = System.currentTimeMillis();
+        this.lastActionTime = System.currentTimeMillis();
         this.instantReveal = false;
         this.lastSoundCharIndex = 0;
         this.renderTicks = 0;
@@ -97,11 +101,12 @@ public class DialoguePlayScreen extends Screen {
     }
 
     private void rebuildSpeakerComponent() {
-        MutableComponent comp = Component.literal(this.speakerName).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
+        this.cachedSpeakerComponent = Component.literal(this.speakerName).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
         if (this.speakerTitle != null && !this.speakerTitle.isBlank()) {
-            comp.append(Component.literal("  [" + this.speakerTitle + "]").withStyle(ChatFormatting.DARK_AQUA));
+            this.cachedSpeakerTitleComponent = Component.literal(this.speakerTitle).withStyle(ChatFormatting.GRAY);
+        } else {
+            this.cachedSpeakerTitleComponent = null;
         }
-        this.cachedSpeakerComponent = comp;
     }
 
     private static FormattedCharSequence trimSequence(FormattedCharSequence sequence, int maxChars) {
@@ -193,6 +198,7 @@ public class DialoguePlayScreen extends Screen {
         if (this.currentPage < this.totalPages - 1) {
             this.currentPage++;
             this.pageStartTime = System.currentTimeMillis();
+            this.lastActionTime = System.currentTimeMillis();
             this.instantReveal = false;
             this.lastSoundCharIndex = 0;
             playClickSound();
@@ -220,10 +226,10 @@ public class DialoguePlayScreen extends Screen {
             DialogueOption opt = options.get(i);
             String keyBadge = (i < 9) ? "§6[" + (i + 1) + "] " : "§8[-] ";
             String optText = opt.getPlayerText();
-            Component normal = Component.literal(keyBadge + "§f" + optText);
-            Component hovered = Component.literal(keyBadge + "§e§l" + optText);
+            Component normal = Component.literal(keyBadge + "§7" + optText);
+            Component hovered = Component.literal("§e▶ " + keyBadge + "§f§l" + optText);
 
-            int w = this.font.width(keyBadge + optText) + 24;
+            int w = this.font.width("§e▶ " + keyBadge + optText) + 20;
             if (w > maxW) {
                 maxW = w;
             }
@@ -242,6 +248,7 @@ public class DialoguePlayScreen extends Screen {
         this.currentNode = node;
         this.currentPage = 0;
         this.pageStartTime = System.currentTimeMillis();
+        this.lastActionTime = System.currentTimeMillis();
         this.instantReveal = false;
         this.lastSoundCharIndex = 0;
         this.selectedOptionIndex = 0;
@@ -295,37 +302,54 @@ public class DialoguePlayScreen extends Screen {
         int bannerX = (this.width - bannerW) / 2;
         int bannerY = this.height - bannerH - 12;
 
-        // 1. Fondo del banner de diálogo (Translúcido y estilizado)
-        extractor.fill(bannerX, bannerY, bannerX + bannerW, bannerY + bannerH, 0x800C111A);
+        // 1. Fondo del banner de diálogo: Carbón profundo translúcido (85% opacidad)
+        extractor.fill(bannerX, bannerY, bannerX + bannerW, bannerY + bannerH, 0xD8101014);
 
-        // 2. Marco del retrato 3D (Izquierda)
+        // 2. Marco exterior sutil en gris piedra/pizarra
+        extractor.outline(bannerX, bannerY, bannerW, bannerH, 0xFF383840);
+
+        // Bisel interno suave (luz superior/izquierda y sombra tenue inferior/derecha)
+        extractor.fill(bannerX + 1, bannerY + 1, bannerX + bannerW - 1, bannerY + 2, 0x2860606E);
+        extractor.fill(bannerX + 1, bannerY + 1, bannerX + 2, bannerY + bannerH - 1, 0x2860606E);
+        extractor.fill(bannerX + 1, bannerY + bannerH - 2, bannerX + bannerW - 1, bannerY + bannerH - 1, 0x4008080C);
+
+        // 3. Casilla del retrato 3D (Izquierda, estilo Slot Vanilla con hendidura)
         int bustX = bannerX + 5;
         int bustY = bannerY + 5;
         int bustW = 68;
         int bustH = 68;
 
-        extractor.fill(bustX, bustY, bustX + bustW, bustY + bustH, 0xCC090D14);
-        extractor.outline(bustX, bustY, bustW, bustH, 0xFF9E7A3E);
-        extractor.outline(bustX + 1, bustY + 1, bustW - 2, bustH - 2, 0x44B8863A);
+        extractor.fill(bustX, bustY, bustX + bustW, bustY + bustH, 0xF00D0D10);
+        extractor.outline(bustX, bustY, bustW, bustH, 0xFF2A2A32);
+        // Hendidura de sombra interior superior/izquierda
+        extractor.fill(bustX + 1, bustY + 1, bustX + bustW - 1, bustY + 2, 0xFF141418);
+        extractor.fill(bustX + 1, bustY + 1, bustX + 2, bustY + bustH - 1, 0xFF141418);
+        // Resalte tenue inferior/derecha
+        extractor.fill(bustX + 1, bustY + bustH - 2, bustX + bustW - 1, bustY + bustH - 1, 0xFF3C3C46);
+        extractor.fill(bustX + bustW - 2, bustY + 1, bustX + bustW - 1, bustY + bustH - 1, 0xFF3C3C46);
 
-        // Joya decorativa cian/dorada en el borde exterior
-        int jewelY = bustY + bustH / 2;
-        extractor.fill(bustX - 2, jewelY - 2, bustX + 3, jewelY + 3, 0xFF38D5D5);
-        extractor.fill(bustX - 1, jewelY - 1, bustX + 2, jewelY + 2, 0xFFFFBE37);
-
-        // 3. Renderizado del modelo 3D con Two-Phase Rendering nativo (tras 1 frame de inicialización de texturas PiP)
+        // 4. Renderizado del modelo 3D con Two-Phase Rendering nativo (tras 1 frame de inicialización de texturas PiP)
         if (this.renderTicks > 1) {
             renderNpcBust(extractor, bustX, bustY, bustW, bustH, mouseX, mouseY);
         }
 
-        // 4. Nombre del interlocutor y texto
+        // 5. Nombre del interlocutor, título/rol debajo, línea separadora y texto
         int textX = bustX + bustW + 12;
-        int textY = bannerY + 8;
+        int textY = bannerY + 6;
         int textW = bannerW - (bustW + 24);
 
         if (this.cachedSpeakerComponent != null) {
             extractor.text(this.font, this.cachedSpeakerComponent, textX, textY, 0xFFFFFFFF, false);
         }
+
+        boolean hasTitle = this.cachedSpeakerTitleComponent != null;
+        if (hasTitle) {
+            extractor.text(this.font, this.cachedSpeakerTitleComponent, textX, textY + 10, 0xFFAAAAAA, false);
+        }
+
+        int dividerY = textY + (hasTitle ? 20 : 11);
+        // Línea divisoria horizontal tenue
+        extractor.fill(textX, dividerY, textX + textW, dividerY + 1, 0x24FFFFFF);
 
         if (textW != this.cachedTextW) {
             rebuildPages(textW);
@@ -347,7 +371,7 @@ public class DialoguePlayScreen extends Screen {
                 }
             }
 
-            int lineY = textY + 15;
+            int lineY = dividerY + 5;
             for (FormattedCharSequence line : pageLines) {
                 if (pageDone) {
                     extractor.text(this.font, line, textX, lineY, 0xFFFFFFFF, false);
@@ -367,21 +391,21 @@ public class DialoguePlayScreen extends Screen {
             // Indicador de paginación o diamante final
             if (!isLastPage) {
                 if (pageDone) {
-                    int blinkAlpha = (int) (180 + 75 * Math.sin(System.currentTimeMillis() * 0.007));
-                    int pageColor = (blinkAlpha << 24) | 0xFFBE37;
-                    String pageIndicator = "§6[" + (this.currentPage + 1) + "/" + this.totalPages + "] §eContinuar ▶ §7(Espacio / Clic)";
+                    int blinkAlpha = (int) (180 + 75 * Math.sin(System.currentTimeMillis() * 0.006));
+                    int pageColor = (blinkAlpha << 24) | 0xE0E0E8;
+                    String pageIndicator = "§7[" + (this.currentPage + 1) + "/" + this.totalPages + "] §fContinuar §e▶ §8(Espacio / Clic)";
                     extractor.text(this.font, Component.literal(pageIndicator), bannerX + bannerW - this.font.width(pageIndicator) - 14, bannerY + bannerH - 12, pageColor, false);
                 }
             } else {
                 if (pageDone) {
-                    int blinkAlpha = (int) (180 + 75 * Math.sin(System.currentTimeMillis() * 0.007));
-                    int jewelColor = (blinkAlpha << 24) | 0xFFBE37;
-                    extractor.text(this.font, DIAMOND_COMPONENT, bannerX + bannerW - 14, bannerY + bannerH - 12, jewelColor, false);
+                    int blinkAlpha = (int) (160 + 80 * Math.sin(System.currentTimeMillis() * 0.006));
+                    int dotColor = (blinkAlpha << 24) | 0xFFA834;
+                    extractor.text(this.font, DIAMOND_COMPONENT, bannerX + bannerW - 14, bannerY + bannerH - 12, dotColor, false);
                 }
             }
         }
 
-        // 5. Opciones de respuesta: Se muestran únicamente en la última página una vez finalizado el texto
+        // 6. Opciones de respuesta: Se muestran únicamente en la última página una vez finalizado el texto
         if (isLastPage && pageDone) {
             int optCount = this.cachedOptionEntries.size();
             if (optCount > 0) {
@@ -400,13 +424,18 @@ public class DialoguePlayScreen extends Screen {
                     }
                     boolean isSelected = (this.selectedOptionIndex == i);
 
-                    int bg = isSelected ? 0xDD1C2638 : 0x99111622;
-                    int border = isSelected ? 0xFFFFD700 : 0xAA48586A;
+                    int bg = isSelected ? 0xF022222A : 0xC8141418;
+                    int border = isSelected ? 0xFFFFFFFF : 0x88484854;
 
                     extractor.fill(optX, oy, optX + maxW, oy + optH, bg);
                     extractor.outline(optX, oy, maxW, optH, border);
 
-                    extractor.text(this.font, isSelected ? entry.hoveredText() : entry.normalText(), optX + 8, oy + 5, 0xFFFFFFFF, false);
+                    if (isSelected) {
+                        extractor.fill(optX + 1, oy + 1, optX + maxW - 1, oy + 2, 0x30FFFFFF);
+                    }
+
+                    int textIndent = isSelected ? 6 : 8;
+                    extractor.text(this.font, isSelected ? entry.hoveredText() : entry.normalText(), optX + textIndent, oy + 5, 0xFFFFFFFF, false);
                 }
             }
         }
@@ -425,6 +454,7 @@ public class DialoguePlayScreen extends Screen {
         // 1. Si la página actual aún se está escribiendo: revelar instantáneamente
         if (!pageDone) {
             this.instantReveal = true;
+            this.lastActionTime = System.currentTimeMillis();
             playClickSound();
             return true;
         }
@@ -436,6 +466,11 @@ public class DialoguePlayScreen extends Screen {
         }
 
         // 3. Última página revelada: comprobar clics en opciones
+        // Cooldown para evitar que el clic que reveló el texto o un doble clic rápido active una opción por accidente
+        if (System.currentTimeMillis() - this.lastActionTime < DEBOUNCE_DELAY_MS) {
+            return true;
+        }
+
         int optCount = this.cachedOptionEntries.size();
         if (optCount > 0) {
             int bannerW = Math.min((int) (this.width * 0.82), 480);
@@ -459,13 +494,9 @@ public class DialoguePlayScreen extends Screen {
             }
         }
 
-        // Si no hay opciones o solo hay una opción de salida, hacer clic en cualquier lugar avanza/cierra
+        // Si NO hay opciones disponibles en absoluto, hacer clic en cualquier lugar cierra la conversación
         if (optCount == 0) {
             this.onClose();
-            return true;
-        }
-        if (optCount == 1 && this.cachedOptionEntries.get(0).option().isExit()) {
-            selectOption(this.cachedOptionEntries.get(0).option());
             return true;
         }
 
@@ -481,6 +512,9 @@ public class DialoguePlayScreen extends Screen {
 
         // 1. Teclas 1 al 9 para selección inmediata en la última página
         if (isLastPage && pageDone && key >= 49 && key <= 57) { // 49 = '1', 57 = '9'
+            if (System.currentTimeMillis() - this.lastActionTime < DEBOUNCE_DELAY_MS) {
+                return true;
+            }
             int idx = key - 49;
             if (idx < optCount) {
                 this.selectedOptionIndex = idx;
@@ -515,12 +549,17 @@ public class DialoguePlayScreen extends Screen {
         if (key == 32 || key == 257 || key == 335) {
             if (!pageDone) {
                 this.instantReveal = true;
+                this.lastActionTime = System.currentTimeMillis();
                 playClickSound();
                 return true;
             }
 
             if (!isLastPage) {
                 advancePage();
+                return true;
+            }
+
+            if (System.currentTimeMillis() - this.lastActionTime < DEBOUNCE_DELAY_MS) {
                 return true;
             }
 
@@ -719,6 +758,16 @@ public class DialoguePlayScreen extends Screen {
         if (this.minecraft != null && this.minecraft.player != null) {
             this.minecraft.player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.4f, 1.0f);
         }
+    }
+
+    @Override
+    public boolean isInGameUi() {
+        return true;
+    }
+
+    @Override
+    public void extractBackground(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
+        // No-op: elimina cualquier desenfoque (blur), degradado o atenuado del fondo
     }
 
     @Override

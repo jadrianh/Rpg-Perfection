@@ -44,12 +44,14 @@ public class ArtifactProgressionManager {
                 case COMMON -> 1500;
                 case RARE -> 2500;
                 case SPECIAL -> 3500;
+                case UNIQUE -> 5000;
             };
         } else if (currentLevel == 2) {
             return switch (rarity) {
                 case COMMON -> 7500;
                 case RARE -> 10000;
                 case SPECIAL -> 12500;
+                case UNIQUE -> 15000;
             };
         }
         return Integer.MAX_VALUE;
@@ -83,7 +85,7 @@ public class ArtifactProgressionManager {
 
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
             ItemStack stack = inventory.getItem(slot);
-            if (stack.isEmpty() || !(stack.getItem() instanceof ArtifactItem)) {
+            if (stack.isEmpty() || !(stack.getItem() instanceof ArtifactItem) || stack.getItem() instanceof com.rpg.item.BackpackItem) {
                 continue;
             }
 

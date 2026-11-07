@@ -1,0 +1,118 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "rpg-perfection:backpack_cosmetic",
+    "cases": [
+      {
+        "when": ["rpg-perfection:classic", "classic"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/classic"
+        }
+      },
+      {
+        "when": ["rpg-perfection:standard", "standard"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/standard"
+        }
+      },
+      {
+        "when": ["rpg-perfection:bamboo_basket", "bamboo_basket"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/bamboo_basket"
+        }
+      },
+      {
+        "when": ["rpg-perfection:cardboard_box", "cardboard_box"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/cardboard_box"
+        }
+      },
+      {
+        "when": ["rpg-perfection:cogwheel", "cogwheel"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/cogwheel"
+        }
+      },
+      {
+        "when": ["rpg-perfection:end_crystal", "end_crystal"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/end_crystal"
+        }
+      },
+      {
+        "when": ["rpg-perfection:honey_jar", "honey_jar"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/honey_jar"
+        }
+      },
+      {
+        "when": ["rpg-perfection:mini_chest", "mini_chest"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/mini_chest"
+        }
+      },
+      {
+        "when": ["rpg-perfection:piglin_pack", "piglin_pack"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/piglin_pack"
+        }
+      },
+      {
+        "when": ["rpg-perfection:rocket", "rocket"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/rocket"
+        }
+      },
+      {
+        "when": ["rpg-perfection:sheep_plush", "sheep_plush"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/sheep_plush"
+        }
+      },
+      {
+        "when": ["rpg-perfection:trash_can", "trash_can"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/trash_can"
+        }
+      },
+      {
+        "when": ["rpg-perfection:turtle_shell", "turtle_shell"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/turtle_shell"
+        }
+      },
+      {
+        "when": ["rpg-perfection:vintage", "vintage"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/vintage"
+        }
+      },
+      {
+        "when": ["rpg-perfection:wandering_bag", "wandering_bag"],
+        "model": {
+          "type": "minecraft:model",
+          "model": "rpg-perfection:backpack/wandering_bag"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "rpg-perfection:backpack/classic"
+    }
+  }
+}

@@ -90,6 +90,7 @@ public class EquipmentPresetManager {
         }
 
         // 1. Guardar armadura y artefactos actuales en el preset activo saliente
+        // NOTA: El slot de mochila (BACK_SLOT = 4) es global y no pertenece al preset.
         PresetData outgoingPreset = this.presets[this.activePresetIndex];
         outgoingPreset.setArmor(EquipmentSlot.HEAD, player.getItemBySlot(EquipmentSlot.HEAD));
         outgoingPreset.setArmor(EquipmentSlot.CHEST, player.getItemBySlot(EquipmentSlot.CHEST));
@@ -99,7 +100,9 @@ public class EquipmentPresetManager {
         ArtifactInventory activeArtifacts = null;
         if (player instanceof IArtifactHolder holder) {
             activeArtifacts = holder.rpg$getArtifactInventory();
-            outgoingPreset.getArtifacts().copyFrom(activeArtifacts);
+            for (int i = 0; i < ArtifactInventory.ARTIFACT_SLOTS; i++) {
+                outgoingPreset.getArtifacts().setItem(i, activeArtifacts.getItem(i).copy());
+            }
         }
 
         // 2. Desactivar modificadores de atributos del perfil saliente y vaciar temporalmente ranuras activas
@@ -118,9 +121,10 @@ public class EquipmentPresetManager {
         player.setItemSlot(EquipmentSlot.LEGS, incomingPreset.getArmor(EquipmentSlot.LEGS));
         player.setItemSlot(EquipmentSlot.FEET, incomingPreset.getArmor(EquipmentSlot.FEET));
 
-        // 5. Cargar artefactos del nuevo preset en la columna activa
+        // 5. Cargar sólo artefactos (0..3) del nuevo preset en la columna activa.
+        // La mochila (BACK_SLOT = 4) permanece intacta en el jugador (es global).
         if (activeArtifacts != null) {
-            for (int i = 0; i < activeArtifacts.getContainerSize(); i++) {
+            for (int i = 0; i < ArtifactInventory.ARTIFACT_SLOTS; i++) {
                 activeArtifacts.setItem(i, incomingPreset.getArtifacts().getItem(i).copy());
             }
         }
@@ -175,7 +179,10 @@ public class EquipmentPresetManager {
         activePreset.setArmor(EquipmentSlot.LEGS, player.getItemBySlot(EquipmentSlot.LEGS));
         activePreset.setArmor(EquipmentSlot.FEET, player.getItemBySlot(EquipmentSlot.FEET));
         if (player instanceof IArtifactHolder holder) {
-            activePreset.getArtifacts().copyFrom(holder.rpg$getArtifactInventory());
+            ArtifactInventory activeArtifacts = holder.rpg$getArtifactInventory();
+            for (int i = 0; i < ArtifactInventory.ARTIFACT_SLOTS; i++) {
+                activePreset.getArtifacts().setItem(i, activeArtifacts.getItem(i).copy());
+            }
         }
 
         output.putInt("ActivePresetIndex", this.activePresetIndex);

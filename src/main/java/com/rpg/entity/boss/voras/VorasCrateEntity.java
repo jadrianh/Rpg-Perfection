@@ -22,12 +22,16 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.Optional;
 
 public class VorasCrateEntity extends PathfinderMob {
 
@@ -106,24 +110,56 @@ public class VorasCrateEntity extends PathfinderMob {
                         ExperienceOrb.award(serverLevel, pos, 175);
                     }
 
-                    // Expulsión del Voras Bow
-                    ItemEntity bowDrop = this.spawnAtLocation(serverLevel, new ItemStack(ModItems.VORAS_BOW), 0.8F);
-                    if (bowDrop != null) {
-                        bowDrop.setDeltaMovement(
-                            (this.random.nextDouble() - 0.5) * 0.3,
-                            0.45,
-                            (this.random.nextDouble() - 0.5) * 0.3
-                        );
+                    // 1. Recompensas Comunes y Minerales Garantizados
+                    // Diamantes (2 a 5)
+                    this.spawnLootItem(serverLevel, new ItemStack(Items.DIAMOND, 2 + this.random.nextInt(4)));
+                    // Lingotes de Oro (8 a 16)
+                    this.spawnLootItem(serverLevel, new ItemStack(Items.GOLD_INGOT, 8 + this.random.nextInt(9)));
+                    // Lingotes de Hierro (12 a 24)
+                    this.spawnLootItem(serverLevel, new ItemStack(Items.IRON_INGOT, 12 + this.random.nextInt(13)));
+                    // Fragmento de Netherita (35% de probabilidad)
+                    if (this.random.nextFloat() < 0.35F) {
+                        this.spawnLootItem(serverLevel, new ItemStack(Items.NETHERITE_SCRAP, 1));
                     }
 
-                    // Expulsión del Voras Tombstone Shield
-                    ItemEntity shieldDrop = this.spawnAtLocation(serverLevel, new ItemStack(ModItems.VORAS_TOMBSTONE_SHIELD), 0.8F);
-                    if (shieldDrop != null) {
-                        shieldDrop.setDeltaMovement(
-                            (this.random.nextDouble() - 0.5) * 0.3,
-                            0.45,
-                            (this.random.nextDouble() - 0.5) * 0.3
-                        );
+                    // Libro Encantado de alto nivel (Nivel 30)
+                    ItemStack enchantedBook = EnchantmentHelper.enchantItem(
+                        this.random,
+                        new ItemStack(Items.BOOK),
+                        30,
+                        serverLevel.registryAccess(),
+                        Optional.empty()
+                    );
+                    this.spawnLootItem(serverLevel, enchantedBook);
+
+                    // Materiales temáticos de Voras
+                    this.spawnLootItem(serverLevel, new ItemStack(ModItems.SOUL_SHARD, 4 + this.random.nextInt(5)));
+                    this.spawnLootItem(serverLevel, new ItemStack(Items.COBWEB, 3 + this.random.nextInt(4)));
+                    this.spawnLootItem(serverLevel, new ItemStack(Items.FERMENTED_SPIDER_EYE, 2 + this.random.nextInt(3)));
+
+                    // 2. Armas Únicas de Voras y Set Caballero Barril (Filosofía Elden Ring: ~12% de probabilidad total / 1 en 8-10 mazmorras)
+                    double uniqueRoll = this.random.nextDouble();
+                    if (uniqueRoll < 0.12) {
+                        Item[] uniquePool = new Item[]{
+                            ModItems.VORAS_BOW,
+                            ModItems.VORAS_TOMBSTONE_SHIELD,
+                            ModItems.PITCHFORK,
+                            ModItems.WOODEN_WHEEL
+                        };
+                        Item chosenUnique = uniquePool[this.random.nextInt(uniquePool.length)];
+                        ItemStack uniqueWeapon = new ItemStack(chosenUnique);
+
+                        ItemEntity weaponDrop = this.spawnAtLocation(serverLevel, uniqueWeapon, 0.8F);
+                        if (weaponDrop != null) {
+                            weaponDrop.setDeltaMovement(
+                                (this.random.nextDouble() - 0.5) * 0.22,
+                                0.55,
+                                (this.random.nextDouble() - 0.5) * 0.22
+                            );
+                        }
+                        // Feedback audiovisual épico para el drop único
+                        serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.2F, 1.0F);
+                        serverLevel.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, this.getX(), this.getY() + 1.0, this.getZ(), 45, 0.5, 0.6, 0.5, 0.15);
                     }
 
                     // Expulsión de esmeraldas de banco (se depositan directamente en la cuenta virtual del jugador)
@@ -205,5 +241,17 @@ public class VorasCrateEntity extends PathfinderMob {
         super.readAdditionalSaveData(input);
         this.setOpened(input.getBooleanOr("Opened", false));
         this.openProgress = input.getIntOr("OpenProgress", -1);
+    }
+
+    private void spawnLootItem(ServerLevel level, ItemStack stack) {
+        if (stack.isEmpty()) return;
+        ItemEntity drop = this.spawnAtLocation(level, stack, 0.8F);
+        if (drop != null) {
+            drop.setDeltaMovement(
+                (this.random.nextDouble() - 0.5) * 0.32,
+                0.40 + this.random.nextDouble() * 0.18,
+                (this.random.nextDouble() - 0.5) * 0.32
+            );
+        }
     }
 }

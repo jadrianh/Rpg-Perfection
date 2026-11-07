@@ -35,6 +35,7 @@ public class GravestoneBlockEntity extends BlockEntity {
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(41, ItemStack.EMPTY);
     private final List<PresetSnapshot> presetSnapshots = new ArrayList<>();
+    private ItemStack storedBackpack = ItemStack.EMPTY;
     private int activePresetIndex = 0;
     private UUID ownerUuid = null;
     private String ownerName = "Jugador";
@@ -67,6 +68,7 @@ public class GravestoneBlockEntity extends BlockEntity {
 
         ValueInput equipmentInput = input.childOrEmpty("RpgEquipmentData");
         this.activePresetIndex = Math.clamp(equipmentInput.getIntOr("ActivePresetIndex", 0), 0, 2);
+        this.storedBackpack = equipmentInput.read("StoredBackpack", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         this.presetSnapshots.clear();
         for (int i = 0; i < EquipmentPresetManager.PRESET_COUNT; i++) {
             PresetSnapshot snapshot = new PresetSnapshot();
@@ -89,6 +91,9 @@ public class GravestoneBlockEntity extends BlockEntity {
 
         ValueOutput equipmentOutput = output.child("RpgEquipmentData");
         equipmentOutput.putInt("ActivePresetIndex", this.activePresetIndex);
+        if (!this.storedBackpack.isEmpty()) {
+            equipmentOutput.store("StoredBackpack", ItemStack.CODEC, this.storedBackpack);
+        }
         for (int i = 0; i < this.presetSnapshots.size(); i++) {
             ValueOutput presetOut = equipmentOutput.child("Preset_" + i);
             this.presetSnapshots.get(i).save(presetOut);
@@ -128,6 +133,12 @@ public class GravestoneBlockEntity extends BlockEntity {
         }
 
         this.activePresetIndex = Math.clamp(activeIndex, 0, EquipmentPresetManager.PRESET_COUNT - 1);
+        if (player instanceof com.rpg.inventory.artifact.IArtifactHolder artifactHolder) {
+            ArtifactInventory activeArtifacts = artifactHolder.rpg$getArtifactInventory();
+            if (activeArtifacts != null) {
+                this.storedBackpack = activeArtifacts.getBackpack().copy();
+            }
+        }
         this.presetSnapshots.clear();
         for (int i = 0; i < EquipmentPresetManager.PRESET_COUNT; i++) {
             PresetSnapshot snapshot = new PresetSnapshot();
@@ -211,9 +222,9 @@ public class GravestoneBlockEntity extends BlockEntity {
             PresetData activePresetData = presetManager.getPreset(this.activePresetIndex);
             activeSnapshot.applyTo(activePresetData);
 
-            // Restaura sus artefactos en el ArtifactInventory activo
+            // Restaura sus artefactos en el ArtifactInventory activo (0..3)
             if (activeArtifacts != null) {
-                for (int slot = 0; slot < activeArtifacts.getContainerSize(); slot++) {
+                for (int slot = 0; slot < com.rpg.inventory.artifact.ArtifactInventory.ARTIFACT_SLOTS; slot++) {
                     ItemStack current = activeArtifacts.getItem(slot);
                     ItemStack restored = slot < activeSnapshot.getArtifactItems().size() ? activeSnapshot.getArtifactItems().get(slot) : ItemStack.EMPTY;
                     if (!current.isEmpty() && !restored.isEmpty()) {
@@ -222,13 +233,21 @@ public class GravestoneBlockEntity extends BlockEntity {
                         }
                     }
                 }
-                activeArtifacts.removeAllModifiers();
-                activeArtifacts.clearContent();
-                for (int slot = 0; slot < Math.min(activeSnapshot.getArtifactItems().size(), activeArtifacts.getContainerSize()); slot++) {
-                    ItemStack artifactStack = activeSnapshot.getArtifactItems().get(slot).copy();
-                    if (!artifactStack.isEmpty()) {
-                        activeArtifacts.setItem(slot, artifactStack);
+                for (int slot = 0; slot < com.rpg.inventory.artifact.ArtifactInventory.ARTIFACT_SLOTS; slot++) {
+                    ItemStack artifactStack = slot < activeSnapshot.getArtifactItems().size() ? activeSnapshot.getArtifactItems().get(slot).copy() : ItemStack.EMPTY;
+                    activeArtifacts.setItem(slot, artifactStack);
+                }
+
+                // Restaura la mochila global en su ranura BACK_SLOT
+                if (!this.storedBackpack.isEmpty()) {
+                    ItemStack currentBackpack = activeArtifacts.getBackpack();
+                    if (!currentBackpack.isEmpty()) {
+                        if (!player.getInventory().add(currentBackpack)) {
+                            player.drop(currentBackpack, false, Prediction.SERVER_ONLY);
+                        }
                     }
+                    activeArtifacts.setItem(com.rpg.inventory.artifact.ArtifactInventory.BACK_SLOT, this.storedBackpack.copy());
+                    this.storedBackpack = ItemStack.EMPTY;
                 }
             }
 
@@ -301,6 +320,11 @@ public class GravestoneBlockEntity extends BlockEntity {
                 }
             }
             snapshot.clear();
+        }
+
+        if (!this.storedBackpack.isEmpty()) {
+            Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, this.storedBackpack);
+            this.storedBackpack = ItemStack.EMPTY;
         }
 
         if (this.storedExp > 0) {

@@ -10,7 +10,8 @@ import net.minecraft.util.StringRepresentable;
 public enum ArtifactRarity implements StringRepresentable {
     COMMON("common", "§fComún", 0xFFFFFFFF, ChatFormatting.WHITE),
     RARE("rare", "§aRaro", 0xFF55FF55, ChatFormatting.GREEN),
-    SPECIAL("special", "§9Especial", 0xFF5599FF, ChatFormatting.BLUE);
+    SPECIAL("special", "§9Especial", 0xFF5599FF, ChatFormatting.BLUE),
+    UNIQUE("unique", "§6Único", 0xFFFFAA00, ChatFormatting.GOLD);
 
     public static final Codec<ArtifactRarity> CODEC = StringRepresentable.fromEnum(ArtifactRarity::values);
     public static final StreamCodec<ByteBuf, ArtifactRarity> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);

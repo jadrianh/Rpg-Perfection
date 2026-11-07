@@ -451,6 +451,73 @@ public final class Payloads {
         }
     }
 
+    public record OpenEquippedBackpackPayload() implements CustomPacketPayload {
+        public static final Type<OpenEquippedBackpackPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "open_equipped_backpack"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, OpenEquippedBackpackPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {},
+            buf -> new OpenEquippedBackpackPayload()
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record OpenBackpackCustomisePayload(
+        Identifier currentCosmetic,
+        List<Identifier> unlockedCosmetics,
+        java.util.Map<Identifier, Integer> progressMap
+    ) implements CustomPacketPayload {
+        public static final Type<OpenBackpackCustomisePayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "open_backpack_customise"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, OpenBackpackCustomisePayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {
+                buf.writeUtf(payload.currentCosmetic().toString());
+                buf.writeInt(payload.unlockedCosmetics().size());
+                for (Identifier id : payload.unlockedCosmetics()) {
+                    buf.writeUtf(id.toString());
+                }
+                buf.writeInt(payload.progressMap().size());
+                for (java.util.Map.Entry<Identifier, Integer> entry : payload.progressMap().entrySet()) {
+                    buf.writeUtf(entry.getKey().toString());
+                    buf.writeInt(entry.getValue());
+                }
+            },
+            buf -> {
+                Identifier current = Identifier.parse(buf.readUtf());
+                int count = buf.readInt();
+                List<Identifier> list = new ArrayList<>(count);
+                for (int i = 0; i < count; i++) {
+                    list.add(Identifier.parse(buf.readUtf()));
+                }
+                int progressCount = buf.readInt();
+                java.util.Map<Identifier, Integer> progress = new java.util.HashMap<>(progressCount);
+                for (int i = 0; i < progressCount; i++) {
+                    progress.put(Identifier.parse(buf.readUtf()), buf.readInt());
+                }
+                return new OpenBackpackCustomisePayload(current, list, progress);
+            }
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record SelectBackpackCosmeticPayload(Identifier cosmetic) implements CustomPacketPayload {
+        public static final Type<SelectBackpackCosmeticPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "select_backpack_cosmetic"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, SelectBackpackCosmeticPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> buf.writeUtf(payload.cosmetic().toString()),
+            buf -> new SelectBackpackCosmeticPayload(Identifier.parse(buf.readUtf()))
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public record SpawnNpcAtTargetPayload(
         String customId,
         String name,
@@ -898,6 +965,7 @@ public final class Payloads {
         PayloadTypeRegistry.clientboundPlay().register(SyncShopDataPayload.TYPE, SyncShopDataPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(ShopSyncUnlocksPayload.TYPE, ShopSyncUnlocksPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenShopEditorPayload.TYPE, OpenShopEditorPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(OpenBackpackCustomisePayload.TYPE, OpenBackpackCustomisePayload.CODEC);
 
         // C2S
         PayloadTypeRegistry.serverboundPlay().register(SwitchPresetC2SPayload.TYPE, SwitchPresetC2SPayload.CODEC);
@@ -921,5 +989,7 @@ public final class Payloads {
         PayloadTypeRegistry.serverboundPlay().register(ShopUnlockPayload.TYPE, ShopUnlockPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(RequestOpenShopEditorPayload.TYPE, RequestOpenShopEditorPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SaveShopConfigPayload.TYPE, SaveShopConfigPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(OpenEquippedBackpackPayload.TYPE, OpenEquippedBackpackPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(SelectBackpackCosmeticPayload.TYPE, SelectBackpackCosmeticPayload.CODEC);
     }
 }

@@ -3,10 +3,17 @@ package com.rpg.registry;
 import com.rpg.RpgPerfection;
 import com.rpg.cooking.item.PreparedFoodItem;
 import com.rpg.cooking.item.PreparedFoodItem.EffectEntry;
+import com.rpg.equipment.artifact.ArtifactRarity;
+import com.rpg.item.BarrelChestplateItem;
 import com.rpg.item.BearFurItem;
 import com.rpg.item.CrocodileChestplateItem;
 import com.rpg.item.RpgItems;
 import com.rpg.item.TigerFurItem;
+import com.rpg.item.WoodenBucketHelmetItem;
+import com.rpg.item.weapon.PitchforkItem;
+import com.rpg.item.weapon.VorasBowItem;
+import com.rpg.item.weapon.VorasTombstoneShieldItem;
+import com.rpg.item.weapon.WoodenWheelItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -32,6 +39,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.TypedEntityData;
@@ -126,6 +134,16 @@ public class ModItems {
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "repairs_crocodile_armor")
     );
 
+    public static final TagKey<Item> UNIQUE_ITEMS = TagKey.create(
+        Registries.ITEM,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "unique")
+    );
+
+    public static final TagKey<Item> SPECIAL_ITEMS = TagKey.create(
+        Registries.ITEM,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "special")
+    );
+
     public static final ArmorMaterial CROCODILE_ARMOR_MATERIAL = new ArmorMaterial(
         22,
         Map.of(
@@ -173,6 +191,74 @@ public class ModItems {
             new Item.Properties()
                 .setId(CROCODILE_SPAWN_EGG_KEY)
                 .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.CROCODILE, new CompoundTag()))
+        )
+    );
+
+    // --- Set Caballero Barril (Barrel Knight) ---
+    public static final ResourceKey<EquipmentAsset> BARREL_KNIGHT_EQUIPMENT_ASSET = ResourceKey.create(
+        EquipmentAssets.ROOT_ID,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "barrel_knight")
+    );
+
+    public static final ArmorMaterial BARREL_KNIGHT_ARMOR_MATERIAL = new ArmorMaterial(
+        18,
+        Map.of(
+            ArmorType.HELMET, 2,
+            ArmorType.CHESTPLATE, 6,
+            ArmorType.LEGGINGS, 5,
+            ArmorType.BOOTS, 2
+        ),
+        12,
+        SoundEvents.ARMOR_EQUIP_GENERIC,
+        1.0F,
+        0.05F,
+        ItemTags.PLANKS,
+        BARREL_KNIGHT_EQUIPMENT_ASSET
+    );
+
+    public static final ResourceKey<Item> WOODEN_BUCKET_HELMET_KEY = itemKey("wooden_bucket_helmet");
+    public static final Item WOODEN_BUCKET_HELMET = registerItem(
+        WOODEN_BUCKET_HELMET_KEY,
+        new WoodenBucketHelmetItem(
+            new Item.Properties()
+                .setId(WOODEN_BUCKET_HELMET_KEY)
+                .humanoidArmor(BARREL_KNIGHT_ARMOR_MATERIAL, ArmorType.HELMET)
+                .repairable(ItemTags.PLANKS)
+        )
+    );
+
+    public static final ResourceKey<Item> BARREL_CHESTPLATE_KEY = itemKey("barrel_chestplate");
+    public static final Item BARREL_CHESTPLATE = registerItem(
+        BARREL_CHESTPLATE_KEY,
+        new BarrelChestplateItem(
+            new Item.Properties()
+                .setId(BARREL_CHESTPLATE_KEY)
+                .humanoidArmor(BARREL_KNIGHT_ARMOR_MATERIAL, ArmorType.CHESTPLATE)
+                .repairable(ItemTags.PLANKS)
+        )
+    );
+
+    public static final ResourceKey<Item> BARREL_RUNE_KEY = itemKey("barrel_rune");
+    public static final Item BARREL_RUNE = registerItem(
+        BARREL_RUNE_KEY,
+        new Item(new Item.Properties().setId(BARREL_RUNE_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> SLOT_RUNE_KEY = itemKey("slot_rune");
+    public static final Item SLOT_RUNE = registerItem(
+        SLOT_RUNE_KEY,
+        new Item(new Item.Properties().setId(SLOT_RUNE_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> BACKPACK_KEY = itemKey("backpack");
+    public static final Item BACKPACK = registerItem(
+        BACKPACK_KEY,
+        new com.rpg.item.BackpackItem(
+            new Item.Properties()
+                .setId(BACKPACK_KEY)
+                .stacksTo(1)
+                .component(ModDataComponents.BACKPACK_SLOTS, com.rpg.item.BackpackItem.MIN_SLOTS)
+                .component(ModDataComponents.BACKPACK_COSMETIC, com.rpg.item.BackpackItem.DEFAULT_COSMETIC)
         )
     );
 
@@ -431,17 +517,63 @@ public class ModItems {
     public static final ResourceKey<Item> VORAS_BOW_KEY = itemKey("voras_bow");
     public static final Item VORAS_BOW = registerItem(
         VORAS_BOW_KEY,
-        new BowItem(new Item.Properties().setId(VORAS_BOW_KEY).durability(600).enchantable(1).rarity(Rarity.EPIC))
+        new VorasBowItem(
+            new Item.Properties()
+                .setId(VORAS_BOW_KEY)
+                .durability(600)
+                .enchantable(1)
+                .rarity(Rarity.EPIC)
+                .component(ModDataComponents.RARITY, ArtifactRarity.UNIQUE)
+        )
     );
 
     public static final ResourceKey<Item> VORAS_TOMBSTONE_SHIELD_KEY = itemKey("voras_tombstone_shield");
     public static final Item VORAS_TOMBSTONE_SHIELD = registerItem(
         VORAS_TOMBSTONE_SHIELD_KEY,
-        new ShieldItem(
+        new VorasTombstoneShieldItem(
             new Item.Properties()
                 .setId(VORAS_TOMBSTONE_SHIELD_KEY)
                 .durability(650)
                 .rarity(Rarity.EPIC)
+                .component(ModDataComponents.RARITY, ArtifactRarity.UNIQUE)
+                .component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY)
+                .repairable(ItemTags.WOODEN_TOOL_MATERIALS)
+                .equippableUnswappable(EquipmentSlot.OFFHAND)
+                .delayedComponent(DataComponents.BLOCKS_ATTACKS, lookupProvider -> new BlocksAttacks(
+                    0.25f,
+                    1.0f,
+                    List.of(new BlocksAttacks.DamageReduction(90.0f, Optional.empty(), 0.0f, 1.0f)),
+                    new BlocksAttacks.ItemDamageFunction(3.0f, 1.0f, 1.0f),
+                    Optional.of(lookupProvider.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)),
+                    Optional.of(SoundEvents.SHIELD_BLOCK),
+                    Optional.of(SoundEvents.SHIELD_BREAK)
+                ))
+                .component(DataComponents.BREAK_SOUND, SoundEvents.SHIELD_BREAK)
+        )
+    );
+
+    public static final ResourceKey<Item> PITCHFORK_KEY = itemKey("pitchfork");
+    public static final Item PITCHFORK = registerItem(
+        PITCHFORK_KEY,
+        new PitchforkItem(
+            new Item.Properties()
+                .setId(PITCHFORK_KEY)
+                .spear(ToolMaterial.IRON, 0.95f, 0.95f, 0.6f, 2.5f, 11.0f, 6.75f, 5.1f, 11.25f, 4.6f)
+                .durability(550)
+                .rarity(Rarity.RARE)
+                .component(ModDataComponents.RARITY, ArtifactRarity.SPECIAL)
+        )
+    );
+
+    public static final ResourceKey<Item> WOODEN_WHEEL_KEY = itemKey("wooden_wheel");
+    public static final Item WOODEN_WHEEL = registerItem(
+        WOODEN_WHEEL_KEY,
+        new WoodenWheelItem(
+            new Item.Properties()
+                .setId(WOODEN_WHEEL_KEY)
+                .durability(500)
+                .rarity(Rarity.RARE)
+                .component(ModDataComponents.RARITY, ArtifactRarity.SPECIAL)
                 .component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY)
                 .repairable(ItemTags.WOODEN_TOOL_MATERIALS)
                 .equippableUnswappable(EquipmentSlot.OFFHAND)

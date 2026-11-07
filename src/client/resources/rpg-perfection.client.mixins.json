@@ -11,6 +11,7 @@
 		"AbstractClientPlayerMixin",
 		"LightEngineMixin",
 		"AvatarRendererMixin",
+		"CapeLayerMixin",
 		"ClientTooltipComponentMixin",
 		"CreativeModeInventoryScreenMixin"
 	],

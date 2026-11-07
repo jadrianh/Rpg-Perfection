@@ -16,7 +16,7 @@ public abstract class AbstractRecipeBookScreenArtifactMixin {
     private void rpg$handleArtifactPanelClick(double mouseX, double mouseY, int leftPos, int topPos, CallbackInfoReturnable<Boolean> cir) {
         if ((Object) this instanceof InventoryScreen) {
             if (ArtifactClientState.isExpanded()) {
-                int slotCount = RpgConfig.getArtifactSlots();
+                int slotCount = com.rpg.inventory.artifact.ArtifactInventory.TOTAL_SLOTS;
                 int panelHeight = Math.max(76, 8 + (slotCount * 18) + 8);
                 // Protege el área combinada del panel lateral (topPos a topPos + panelHeight) y pestañas (topPos - 12 a topPos)
                 if (mouseX >= (leftPos - 32) && mouseX < leftPos && mouseY >= (topPos - 12) && mouseY < (topPos + panelHeight)) {

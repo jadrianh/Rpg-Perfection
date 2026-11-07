@@ -38,6 +38,33 @@ public class ModDataComponents {
             .build()
     );
 
+    public static final DataComponentType<Identifier> BASE_ARMOR_ID = Registry.register(
+        BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "base_armor_id"),
+        DataComponentType.<Identifier>builder()
+            .persistent(Identifier.CODEC)
+            .networkSynchronized(Identifier.STREAM_CODEC)
+            .build()
+    );
+
+    public static final DataComponentType<Integer> BACKPACK_SLOTS = Registry.register(
+        BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "backpack_slots"),
+        DataComponentType.<Integer>builder()
+            .persistent(Codec.intRange(9, 27))
+            .networkSynchronized(ByteBufCodecs.INT)
+            .build()
+    );
+
+    public static final DataComponentType<Identifier> BACKPACK_COSMETIC = Registry.register(
+        BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "backpack_cosmetic"),
+        DataComponentType.<Identifier>builder()
+            .persistent(Identifier.CODEC)
+            .networkSynchronized(Identifier.STREAM_CODEC)
+            .build()
+    );
+
     public static void init() {
         RpgPerfection.LOGGER.info("ModDataComponents inicializado.");
     }

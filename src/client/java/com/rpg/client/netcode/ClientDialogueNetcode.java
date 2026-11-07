@@ -148,5 +148,16 @@ public final class ClientDialogueNetcode {
                 context.client().gui.setScreen(new com.rpg.client.ui.editor.ShopEditorScreen(payload.shopId(), payload.title(), payload.trades(), current));
             });
         });
+
+        // Receptor para abrir el guardarropa / probador de mochilas
+        ClientPlayNetworking.registerGlobalReceiver(Payloads.OpenBackpackCustomisePayload.TYPE, (payload, context) -> {
+            context.client().execute(() -> {
+                context.client().gui.setScreen(new com.rpg.client.ui.backpack.BackpackCustomiseScreen(
+                    payload.currentCosmetic(),
+                    payload.unlockedCosmetics(),
+                    payload.progressMap()
+                ));
+            });
+        });
     }
 }

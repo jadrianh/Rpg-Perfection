@@ -76,7 +76,30 @@ public class DialogueEditorScreen extends Screen {
     private java.util.function.Consumer<String> dropdownCallback = null;
 
     private String statusMessage = "";
-    private int statusTimer = 0;
+    private long statusEndTime = 0;
+
+    public static boolean isLeftClick(MouseButtonEvent event) {
+        if (event == null) return false;
+        int btn = event.button();
+        return btn == 1 || (event.buttonInfo() != null && event.buttonInfo().button() == 1);
+    }
+
+    public static boolean isRightClick(MouseButtonEvent event) {
+        if (event == null) return false;
+        int btn = event.button();
+        return btn == 3 || (event.buttonInfo() != null && event.buttonInfo().button() == 3);
+    }
+
+    public static boolean isMiddleClick(MouseButtonEvent event) {
+        if (event == null) return false;
+        int btn = event.button();
+        return btn == 2 || (event.buttonInfo() != null && event.buttonInfo().button() == 2);
+    }
+
+    private void setStatus(String message, long durationMs) {
+        this.statusMessage = message;
+        this.statusEndTime = System.currentTimeMillis() + durationMs;
+    }
 
     public DialogueEditorScreen(DialogueTree tree) {
         this(tree, null);
@@ -101,11 +124,10 @@ public class DialogueEditorScreen extends Screen {
         if (success) {
             this.isDirty = false;
             this.exitConfirmed = false;
-            this.statusMessage = "§a[OK] " + message;
+            setStatus("§a[OK] " + message, 4000L);
         } else {
-            this.statusMessage = "§c[ERROR] " + message;
+            setStatus("§c[ERROR] " + message, 5000L);
         }
-        this.statusTimer = 80;
     }
 
     private boolean isOverInspector(double mx, double my) {
@@ -134,13 +156,12 @@ public class DialogueEditorScreen extends Screen {
 
     private List<DropdownItem> getActionPresets() {
         List<DropdownItem> list = new ArrayList<>();
-        list.add(new DropdownItem("§7[Ninguno] §8(Vaciar)", "", "Sin comando ni acción"));
-        list.add(new DropdownItem("§e§lscreen:gravestones §8(Tumbas)", "screen:gravestones", "Abrir interfaz de Tumbas Activas"));
+        list.add(new DropdownItem("§7[Ninguno] §8(Vaciar)", "", "Sin acción"));
+        list.add(new DropdownItem("§a§lscreen:shop:default §8(Tienda)", "screen:shop:default", "Abrir comercio de tienda"));
         list.add(new DropdownItem("§6screen:blacksmith §8(Forja)", "screen:blacksmith", "Abrir la Forja del Herrero"));
         list.add(new DropdownItem("§bscreen:salvage §8(Reciclaje)", "screen:salvage", "Abrir Reciclaje de ítems"));
-        list.add(new DropdownItem("§a§lscreen:shop:default §8(Tienda)", "screen:shop:default", "Abrir comercio de tienda"));
-        list.add(new DropdownItem("§dcmd:say ¡Hola aventurero!", "cmd:say ¡Hola aventurero!", "Ejecutar comando del servidor"));
-        list.add(new DropdownItem("§dcmd:give @p emerald 5", "cmd:give @p emerald 5", "Ejemplo de recompensa /give"));
+        list.add(new DropdownItem("§3§lscreen:backpack_customise §8(Guardarropa)", "screen:backpack_customise", "Abrir el probador y guardarropa de mochilas"));
+        list.add(new DropdownItem("§escreen:gravestones §8(Tumbas)", "screen:gravestones", "Abrir interfaz de Tumbas Activas"));
         return list;
     }
 
@@ -156,29 +177,28 @@ public class DialogueEditorScreen extends Screen {
     }
 
     private void addInspectorWidget(AbstractWidget widget, int wy, int wh) {
-        if (wy >= 48 && wy + wh <= this.height) {
-            this.addRenderableWidget(widget);
+        if (wy >= 49 && wy + wh <= this.height) {
+            widget.visible = true;
+            widget.active = true;
         } else {
             widget.visible = false;
             widget.active = false;
-            this.addRenderableWidget(widget);
         }
+        this.addRenderableWidget(widget);
     }
 
     private void applyNodeRename(DialogueNodeData node, String newRawId) {
         if (node == null) return;
         String clean = newRawId != null ? newRawId.trim().toLowerCase().replaceAll("[^a-z0-9_]", "") : "";
         if (clean.isEmpty()) {
-            this.statusMessage = "§cEl ID no puede estar vacío";
-            this.statusTimer = 60;
+            setStatus("§cEl ID no puede estar vacío", 3000L);
             return;
         }
         if (clean.equals(node.getId())) {
             return;
         }
         if (tree.hasNode(clean)) {
-            this.statusMessage = "§cEl ID '" + clean + "' ya existe";
-            this.statusTimer = 80;
+            setStatus("§cEl ID '" + clean + "' ya existe", 3500L);
             return;
         }
 
@@ -205,14 +225,21 @@ public class DialogueEditorScreen extends Screen {
                 }
             }
         }
-        this.statusMessage = "§aID actualizado a: §e" + clean + (updated > 0 ? " §7(" + updated + " cables)" : "");
-        this.statusTimer = 80;
+        setStatus("§aID actualizado a: §e" + clean + (updated > 0 ? " §7(" + updated + " cables)" : ""), 4000L);
         rebuildWidgets();
     }
 
     private void saveTree() {
-        this.statusMessage = "§eGuardando...";
-        this.statusTimer = 100;
+        // Consolidar renombrado de ID pendiente antes de serializar
+        if (this.selectedNodeId != null && this.pendingNodeIdInput != null && this.tree.hasNode(this.selectedNodeId)) {
+            DialogueNodeData node = this.tree.getNode(this.selectedNodeId);
+            String clean = this.pendingNodeIdInput.trim().toLowerCase().replaceAll("[^a-z0-9_]", "");
+            if (!clean.isEmpty() && !clean.equals(node.getId()) && !this.tree.hasNode(clean)) {
+                applyNodeRename(node, clean);
+            }
+        }
+
+        setStatus("§eGuardando...", 3000L);
         this.isDirty = false;
         this.exitConfirmed = false;
         String json = DialogueTreeManager.toJson(tree);
@@ -227,8 +254,7 @@ public class DialogueEditorScreen extends Screen {
         int centerY = node.getEditorY() + getNodeHeight(node) / 2;
         this.camX = (canvasW / 2.0) - centerX * zoom;
         this.camY = 28 + (canvasH / 2.0) - centerY * zoom;
-        this.statusMessage = "§bCámara centrada en: §f" + node.getId();
-        this.statusTimer = 50;
+        setStatus("§bCámara centrada en: §f" + node.getId(), 2500L);
     }
 
     private void deleteNode(String delId) {
@@ -248,8 +274,7 @@ public class DialogueEditorScreen extends Screen {
         this.isDirty = true;
         this.exitConfirmed = false;
         closeDropdown();
-        this.statusMessage = "§cEliminado: " + delId + (cleaned > 0 ? " §7(" + cleaned + " cables a [EXIT])" : "");
-        this.statusTimer = 80;
+        setStatus("§cEliminado: " + delId + (cleaned > 0 ? " §7(" + cleaned + " cables a [EXIT])" : ""), 4000L);
         rebuildWidgets();
     }
 
@@ -277,8 +302,7 @@ public class DialogueEditorScreen extends Screen {
             this.isDirty = true;
             this.exitConfirmed = false;
             closeDropdown();
-            this.statusMessage = "§aCreado nodo: " + newId;
-            this.statusTimer = 60;
+            setStatus("§aCreado nodo: " + newId, 3000L);
             rebuildWidgets();
         }).bounds(8, 4, 65, 20).build());
 
@@ -301,8 +325,7 @@ public class DialogueEditorScreen extends Screen {
         this.addRenderableWidget(Button.builder(Component.literal("§c[X] Salir"), btn -> {
             if (this.isDirty && !this.exitConfirmed) {
                 this.exitConfirmed = true;
-                this.statusMessage = "§c¡Hay cambios sin guardar! Pulsa Salir de nuevo o Ctrl+S.";
-                this.statusTimer = 120;
+                setStatus("§c¡Hay cambios sin guardar! Pulsa Salir de nuevo o Ctrl+S.", 4000L);
                 return;
             }
             if (this.parentScreen != null && this.minecraft != null) {
@@ -352,8 +375,7 @@ public class DialogueEditorScreen extends Screen {
             } else {
                 Button setRootBtn = Button.builder(Component.literal("Hacer Nodo Inicial"), btn -> {
                     tree.setRootNodeId(node.getId());
-                    this.statusMessage = "§aNodo inicial actualizado a: §e" + node.getId();
-                    this.statusTimer = 80;
+                    setStatus("§aNodo inicial actualizado a: §e" + node.getId(), 3500L);
                     this.isDirty = true;
                     this.exitConfirmed = false;
                     rebuildWidgets();
@@ -445,7 +467,7 @@ public class DialogueEditorScreen extends Screen {
                 targetBox.setValue(opt.getTargetNodeId());
                 targetBox.setResponder(val -> {
                     String clean = val.trim();
-                    if (clean.startsWith("screen:") || clean.startsWith("cmd:") || clean.startsWith("/")) {
+                    if (clean.startsWith("screen:")) {
                         opt.setActionId(clean);
                         opt.setTargetNodeId("[EXIT]");
                     } else {
@@ -467,7 +489,7 @@ public class DialogueEditorScreen extends Screen {
                 addInspectorWidget(targetPresetBtn, curY, 14);
                 curY += 16;
 
-                EditBox optActionBox = new EditBox(this.font, inspX + 38, curY, inspW - 38 - 22, 14, Component.literal("Comando"));
+                EditBox optActionBox = new EditBox(this.font, inspX + 38, curY, inspW - 38 - 22, 14, Component.literal("Acción"));
                 optActionBox.setMaxLength(128);
                 optActionBox.setValue(opt.getActionId() != null ? opt.getActionId() : "");
                 optActionBox.setResponder(val -> {
@@ -550,7 +572,6 @@ public class DialogueEditorScreen extends Screen {
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         double mx = event.x();
         double my = event.y();
-        int btn = event.button();
 
         if (this.isDropdownOpen) {
             int totalH = dropdownItems.size() * 16 + 4;
@@ -576,13 +597,12 @@ public class DialogueEditorScreen extends Screen {
             return true;
         }
 
-        // Panning explícito con Botón Secundario / Derecho (1) o Botón Central (2)
-        if (btn == 1 || btn == 2) {
+        // Panning explícito con Botón Secundario / Derecho o Botón Central
+        if (isRightClick(event) || isMiddleClick(event)) {
             if (this.draggingPinNodeId != null) {
                 this.draggingPinNodeId = null;
                 this.draggingPinOptionIndex = -1;
-                this.statusMessage = "§7Conexión cancelada";
-                this.statusTimer = 40;
+                setStatus("§7Conexión cancelada", 2000L);
                 return true;
             }
             startPanning(mx, my);
@@ -590,55 +610,59 @@ public class DialogueEditorScreen extends Screen {
         }
 
         // Interacciones con Clic Principal (Izquierdo) en coordenadas de mundo
-        double wx = (mx - camX) / zoom;
-        double wy = (my - camY) / zoom;
+        if (isLeftClick(event)) {
+            double wx = (mx - camX) / zoom;
+            double wy = (my - camY) / zoom;
 
-        // 1. Comprobar Pines de Salida (arrastrar cable de conexión)
-        for (DialogueNodeData node : tree.getNodes().values()) {
-            int nx = node.getEditorX();
-            int ny = node.getEditorY();
-            boolean hasAct = node.getActionId() != null && !node.getActionId().isEmpty();
-            int optStartY = ny + 18 + 22 + (hasAct ? 14 : 0);
-            List<DialogueOption> opts = node.getResponses();
+            // 1. Comprobar Pines de Salida (arrastrar cable de conexión)
+            for (DialogueNodeData node : tree.getNodes().values()) {
+                int nx = node.getEditorX();
+                int ny = node.getEditorY();
+                boolean hasAct = node.getActionId() != null && !node.getActionId().isEmpty();
+                int optStartY = ny + 18 + 22 + (hasAct ? 14 : 0);
+                List<DialogueOption> opts = node.getResponses();
 
-            for (int i = 0; i < opts.size(); i++) {
-                int oy = optStartY + i * 18;
-                int pinX = nx + NODE_WIDTH;
-                int pinY = oy + 8;
-                if (wx >= pinX - 16 && wx <= pinX + 12 && wy >= pinY - 9 && wy <= pinY + 9) {
-                    this.draggingPinNodeId = node.getId();
-                    this.draggingPinOptionIndex = i;
-                    this.draggingNodeId = null;
-                    this.isPanning = false;
-                    return true;
+                for (int i = 0; i < opts.size(); i++) {
+                    int oy = optStartY + i * 18;
+                    int pinX = nx + NODE_WIDTH;
+                    int pinY = oy + 8;
+                    if (wx >= pinX - 16 && wx <= pinX + 12 && wy >= pinY - 9 && wy <= pinY + 9) {
+                        this.draggingPinNodeId = node.getId();
+                        this.draggingPinOptionIndex = i;
+                        this.draggingNodeId = null;
+                        this.isPanning = false;
+                        return true;
+                    }
                 }
             }
-        }
 
-        // 2. Comprobar Cuerpo de Nodo (seleccionar e iniciar arrastre del nodo)
-        DialogueNodeData hitNode = getNodeAt(mx, my);
-        if (hitNode != null) {
-            this.draggingNodeId = hitNode.getId();
-            this.nodeDragStartX = hitNode.getEditorX();
-            this.nodeDragStartY = hitNode.getEditorY();
-            this.mouseDragStartX = mx;
-            this.mouseDragStartY = my;
-            this.draggingPinNodeId = null;
-            this.isPanning = false;
+            // 2. Comprobar Cuerpo de Nodo (seleccionar e iniciar arrastre del nodo)
+            DialogueNodeData hitNode = getNodeAt(mx, my);
+            if (hitNode != null) {
+                this.draggingNodeId = hitNode.getId();
+                this.nodeDragStartX = hitNode.getEditorX();
+                this.nodeDragStartY = hitNode.getEditorY();
+                this.mouseDragStartX = mx;
+                this.mouseDragStartY = my;
+                this.draggingPinNodeId = null;
+                this.isPanning = false;
 
-            if (!hitNode.getId().equals(this.selectedNodeId)) {
-                this.selectedNodeId = hitNode.getId();
-                this.confirmingDeleteNodeId = null;
-                this.inspectorScrollY = 0;
-                closeDropdown();
-                rebuildWidgets();
+                if (!hitNode.getId().equals(this.selectedNodeId)) {
+                    this.selectedNodeId = hitNode.getId();
+                    this.confirmingDeleteNodeId = null;
+                    this.inspectorScrollY = 0;
+                    closeDropdown();
+                    rebuildWidgets();
+                }
+                return true;
             }
+
+            // 3. Clic izquierdo en espacio vacío del canvas -> Iniciar desplazamiento (panning)
+            startPanning(mx, my);
             return true;
         }
 
-        // 3. Clic en espacio vacío del canvas -> Iniciar desplazamiento (panning)
-        startPanning(mx, my);
-        return true;
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
@@ -702,8 +726,7 @@ public class DialogueEditorScreen extends Screen {
                 DialogueOption opt = src.getResponses().get(this.draggingPinOptionIndex);
                 if (target != null && !target.getId().equals(this.draggingPinNodeId)) {
                     opt.setTargetNodeId(target.getId());
-                    this.statusMessage = "§a[OK] Conectado a: §e" + target.getId();
-                    this.statusTimer = 80;
+                    setStatus("§a[OK] Conectado a: §e" + target.getId(), 3500L);
                     this.isDirty = true;
                     this.exitConfirmed = false;
                     rebuildWidgets();
@@ -713,8 +736,7 @@ public class DialogueEditorScreen extends Screen {
                     int srcY = src.getEditorY() + 40 + (hasAct ? 14 : 0) + this.draggingPinOptionIndex * 18 + 8;
                     if (Math.hypot(wx - srcX, wy - srcY) > 25) {
                         opt.setTargetNodeId("[EXIT]");
-                        this.statusMessage = "§7Desconectado -> §a[EXIT]";
-                        this.statusTimer = 60;
+                        setStatus("§7Desconectado -> §a[EXIT]", 3000L);
                         this.isDirty = true;
                         this.exitConfirmed = false;
                         rebuildWidgets();
@@ -733,7 +755,7 @@ public class DialogueEditorScreen extends Screen {
 
         if (this.isPanning) {
             double dist = Math.hypot(mx - this.panStartX, my - this.panStartY);
-            if (dist < 4.0 && !isOverInspector(mx, my) && my >= 28) {
+            if (isLeftClick(event) && dist < 4.0 && !isOverInspector(mx, my) && my >= 28) {
                 if (this.selectedNodeId != null) {
                     this.selectedNodeId = null;
                     this.confirmingDeleteNodeId = null;
@@ -784,8 +806,7 @@ public class DialogueEditorScreen extends Screen {
         if (this.draggingPinNodeId != null && event.isEscape()) {
             this.draggingPinNodeId = null;
             this.draggingPinOptionIndex = -1;
-            this.statusMessage = "§7Conexión cancelada";
-            this.statusTimer = 40;
+            setStatus("§7Conexión cancelada", 2000L);
             return true;
         }
 
@@ -833,8 +854,7 @@ public class DialogueEditorScreen extends Screen {
                     deleteNode(selectedNodeId);
                 } else {
                     this.confirmingDeleteNodeId = selectedNodeId;
-                    this.statusMessage = "§c¿Confirmar borrado de " + selectedNodeId + "? Pulsa Supr de nuevo.";
-                    this.statusTimer = 100;
+                    setStatus("§c¿Confirmar borrado de " + selectedNodeId + "? Pulsa Supr de nuevo.", 4000L);
                     rebuildWidgets();
                 }
                 return true;
@@ -845,8 +865,7 @@ public class DialogueEditorScreen extends Screen {
         if (event.isEscape()) {
             if (this.isDirty && !this.exitConfirmed) {
                 this.exitConfirmed = true;
-                this.statusMessage = "§c¡Hay cambios sin guardar! Pulsa Esc de nuevo o Ctrl+S.";
-                this.statusTimer = 120;
+                setStatus("§c¡Hay cambios sin guardar! Pulsa Esc de nuevo o Ctrl+S.", 4000L);
                 return true;
             }
             if (this.parentScreen != null && this.minecraft != null) {
@@ -1045,10 +1064,10 @@ public class DialogueEditorScreen extends Screen {
 
         boolean hasAct = node.getActionId() != null && !node.getActionId().isEmpty();
         if (hasAct) {
-            extractor.fill(nx + 4, optStartY, nx + NODE_WIDTH - 4, optStartY + 12, 0x66331144);
+            extractor.fill(nx + 4, optStartY, nx + NODE_WIDTH - 4, optStartY + 12, 0x66332211);
             String actText = "[ACT] " + node.getActionId();
             if (actText.length() > 18) actText = actText.substring(0, 16) + "..";
-            extractor.text(this.font, Component.literal("§d" + actText), nx + 7, optStartY + 2, 0xFFDDAAEE, false);
+            extractor.text(this.font, Component.literal("§6" + actText), nx + 7, optStartY + 2, 0xFFFFBE37, false);
             optStartY += 14;
         }
 
@@ -1083,7 +1102,7 @@ public class DialogueEditorScreen extends Screen {
 
             if (opt.getActionId() != null && !opt.getActionId().isBlank()) {
                 int badgeX = isExit ? (nx + NODE_WIDTH - 38) : (nx + NODE_WIDTH - 26);
-                extractor.text(this.font, Component.literal("§d[A]"), badgeX, oy + 4, 0xFFFF77FF, false);
+                extractor.text(this.font, Component.literal("§6[A]"), badgeX, oy + 4, 0xFFFFBE37, false);
             }
         }
     }
@@ -1175,7 +1194,7 @@ public class DialogueEditorScreen extends Screen {
             curY += 16;
             extractor.text(this.font, Component.literal("§7Dest:"), inspX + 2, curY + 3, 0xFF888888, false);
             curY += 16;
-            extractor.text(this.font, Component.literal("§dCmd:"), inspX + 2, curY + 3, 0xFFCC88DD, false);
+            extractor.text(this.font, Component.literal("§7Acc:"), inspX + 2, curY + 3, 0xFF888888, false);
             curY += 20;
         }
 
@@ -1203,13 +1222,13 @@ public class DialogueEditorScreen extends Screen {
         int zoomX = Math.max(400, this.width - (selectedNodeId != null && tree.hasNode(selectedNodeId) ? INSPECTOR_WIDTH : 0) - 130);
         extractor.text(this.font, Component.literal(zoomInfo), zoomX, 9, 0xFFDDDDDD, false);
 
-        if (statusTimer > 0 && !statusMessage.isEmpty()) {
-            statusTimer--;
-            int statX = zoomX - this.font.width(statusMessage) - 12;
+        long now = System.currentTimeMillis();
+        if (now < this.statusEndTime && !this.statusMessage.isEmpty()) {
+            int statX = zoomX - this.font.width(this.statusMessage) - 12;
             if (statX > 320) {
-                extractor.text(this.font, Component.literal(statusMessage), statX, 9, 0xFFFFFF55, false);
+                extractor.text(this.font, Component.literal(this.statusMessage), statX, 9, 0xFFFFFF55, false);
             } else {
-                extractor.text(this.font, Component.literal(statusMessage), 232, 19, 0xFFFFFF55, false);
+                extractor.text(this.font, Component.literal(this.statusMessage), 232, 19, 0xFFFFFF55, false);
             }
         }
     }

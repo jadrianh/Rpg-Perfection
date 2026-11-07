@@ -13,7 +13,7 @@ public final class ServerDialogueNetcode {
 
     private static boolean hasAdminPermission(net.minecraft.server.MinecraftServer server, ServerPlayer player) {
         if (server == null || player == null) return false;
-        return server.getPlayerList().isOp(player.nameAndId());
+        return server.isSingleplayerOwner(player.nameAndId()) || server.getPlayerList().isOp(player.nameAndId());
     }
 
     public static void registerReceivers() {
@@ -119,22 +119,16 @@ public final class ServerDialogueNetcode {
                     } else if ("shop".equalsIgnoreCase(screenId) || screenId.startsWith("shop:")) {
                         String shopId = screenId.equalsIgnoreCase("shop") ? "default" : screenId.substring(5).trim();
                         com.rpg.shop.ShopManager.openShop(player, shopId);
+                    } else if ("backpack_customise".equalsIgnoreCase(screenId) || "backpack_cosmetics".equalsIgnoreCase(screenId) || "wardrobe".equalsIgnoreCase(screenId)) {
+                        openBackpackCustomise(player);
                     } else {
                         ServerPlayNetworking.send(player, new Payloads.OpenScreenPayload(screenId));
                     }
+                } else if (act.equalsIgnoreCase("backpack_customise") || act.equalsIgnoreCase("wardrobe")) {
+                    openBackpackCustomise(player);
                 } else if (act.startsWith("shop:")) {
                     String shopId = act.substring(5).trim();
                     com.rpg.shop.ShopManager.openShop(player, shopId);
-                } else if (act.startsWith("cmd:") || act.startsWith("/")) {
-                    String command = act.startsWith("/") ? act.substring(1) : act.substring(4);
-                    command = command.replace("{player}", player.getName().getString());
-                    var server = context.server();
-                    var stack = server.createCommandSourceStack()
-                        .withEntity(player)
-                        .withPosition(player.position())
-                        .withRotation(player.getRotationVector())
-                        .withLevel(player.level());
-                    server.getCommands().performPrefixedCommand(stack, command.trim());
                 } else {
                     RpgPerfection.LOGGER.warn("Accion de dialogo no reconocida: {}", act);
                 }
@@ -442,5 +436,69 @@ public final class ServerDialogueNetcode {
                 RpgPerfection.LOGGER.info("Tienda {} actualizada y guardada en disco por {}", payload.shopId(), player.getName().getString());
             });
         });
+
+        // Receptor para seleccionar y equipar un cosmético de mochila
+        ServerPlayNetworking.registerGlobalReceiver(Payloads.SelectBackpackCosmeticPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                net.minecraft.resources.Identifier cosmetic = com.rpg.cosmetics.backpack.BackpackCosmetics.normalize(payload.cosmetic());
+                if (player instanceof com.rpg.inventory.artifact.IArtifactHolder holder) {
+                    net.minecraft.world.item.ItemStack backpack = holder.rpg$getEquippedBackpack();
+                    boolean isEquippedSlot = true;
+                    if (backpack.isEmpty()) {
+                        if (player.getMainHandItem().getItem() instanceof com.rpg.item.BackpackItem) {
+                            backpack = player.getMainHandItem();
+                            isEquippedSlot = false;
+                        } else if (player.getOffhandItem().getItem() instanceof com.rpg.item.BackpackItem) {
+                            backpack = player.getOffhandItem();
+                            isEquippedSlot = false;
+                        }
+                    }
+
+                    if (!backpack.isEmpty() && backpack.getItem() instanceof com.rpg.item.BackpackItem) {
+                        if (!holder.rpg$isCosmeticUnlocked(cosmetic) && !player.isCreative()) {
+                            player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("backpack.rpg-perfection.cannot_equip").withStyle(net.minecraft.ChatFormatting.RED), true);
+                            return;
+                        }
+                        com.rpg.item.BackpackItem.setCosmetic(backpack, cosmetic);
+                        if (isEquippedSlot && holder.rpg$getArtifactInventory() != null) {
+                            holder.rpg$getArtifactInventory().setItem(com.rpg.inventory.artifact.ArtifactInventory.BACK_SLOT, backpack);
+                            holder.rpg$getArtifactInventory().setChanged();
+                        }
+                        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.85F, 1.1F);
+                        player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("gui.rpg-perfection.backpack.cosmetic_equipped", com.rpg.cosmetics.backpack.BackpackCosmetics.getDisplayName(cosmetic)).withStyle(net.minecraft.ChatFormatting.GREEN), true);
+                    }
+                }
+            });
+        });
+    }
+
+    private static void openBackpackCustomise(ServerPlayer player) {
+        if (player instanceof com.rpg.inventory.artifact.IArtifactHolder holder) {
+            net.minecraft.world.item.ItemStack backpack = holder.rpg$getEquippedBackpack();
+            if (backpack.isEmpty()) {
+                if (player.getMainHandItem().getItem() instanceof com.rpg.item.BackpackItem) {
+                    backpack = player.getMainHandItem();
+                } else if (player.getOffhandItem().getItem() instanceof com.rpg.item.BackpackItem) {
+                    backpack = player.getOffhandItem();
+                }
+            }
+            if (!backpack.isEmpty() && backpack.getItem() instanceof com.rpg.item.BackpackItem) {
+                net.minecraft.resources.Identifier currentCosmetic = com.rpg.item.BackpackItem.getCosmetic(backpack);
+                java.util.List<net.minecraft.resources.Identifier> unlocked;
+                if (player.isCreative()) {
+                    unlocked = new java.util.ArrayList<>(com.rpg.cosmetics.backpack.BackpackCosmetics.ALL);
+                } else {
+                    unlocked = new java.util.ArrayList<>(holder.rpg$getUnlockedCosmetics());
+                }
+                java.util.Map<net.minecraft.resources.Identifier, Integer> progress = new java.util.HashMap<>();
+                for (net.minecraft.resources.Identifier id : com.rpg.cosmetics.backpack.BackpackCosmetics.ALL) {
+                    progress.put(id, holder.rpg$getCosmeticProgress(id));
+                }
+                ServerPlayNetworking.send(player, new Payloads.OpenBackpackCustomisePayload(currentCosmetic, unlocked, progress));
+            } else {
+                player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("gui.rpg-perfection.backpack.no_backpack_equipped").withStyle(net.minecraft.ChatFormatting.RED), true);
+            }
+        }
     }
 }

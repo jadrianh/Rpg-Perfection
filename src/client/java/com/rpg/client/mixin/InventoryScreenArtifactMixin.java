@@ -80,7 +80,7 @@ public abstract class InventoryScreenArtifactMixin {
             return;
         }
 
-        int slotCount = RpgConfig.getArtifactSlots();
+        int slotCount = com.rpg.inventory.artifact.ArtifactInventory.TOTAL_SLOTS;
 
         int panelX = leftPos - 32;
         int panelY = topPos;
@@ -128,7 +128,7 @@ public abstract class InventoryScreenArtifactMixin {
                 AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) this;
                 int leftPos = accessor.getLeftPos();
                 int topPos = accessor.getTopPos();
-                int slotCount = RpgConfig.getArtifactSlots();
+                int slotCount = com.rpg.inventory.artifact.ArtifactInventory.TOTAL_SLOTS;
                 for (int i = 0; i < slotCount; i++) {
                     if (inv.isCoolingDown(i)) {
                         int slotX = leftPos - 26;

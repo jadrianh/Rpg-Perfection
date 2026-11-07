@@ -11,7 +11,10 @@
 		"PlayerEntityPresetMixin",
 		"PlayerInventoryMenuMixin",
 		"AnvilMenuMixin",
-		"ItemEntityMixin"
+		"ItemEntityMixin",
+		"AbstractArrowMixin",
+		"WanderingTraderMixin",
+		"ResultSlotMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

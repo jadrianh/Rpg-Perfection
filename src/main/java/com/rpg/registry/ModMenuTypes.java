@@ -3,6 +3,7 @@ package com.rpg.registry;
 import com.rpg.RpgPerfection;
 import com.rpg.blacksmith.menu.BlacksmithMenu;
 import com.rpg.cooking.menu.GrillMenu;
+import com.rpg.inventory.backpack.BackpackMenu;
 import com.rpg.shop.menu.ShopMenu;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,6 +28,12 @@ public class ModMenuTypes {
         BuiltInRegistries.MENU,
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "shop"),
         new MenuType<>(ShopMenu::new, FeatureFlagSet.of())
+    );
+
+    public static final MenuType<BackpackMenu> BACKPACK_MENU = Registry.register(
+        BuiltInRegistries.MENU,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "backpack"),
+        new MenuType<>(BackpackMenu::new, FeatureFlagSet.of())
     );
 
     public static void init() {

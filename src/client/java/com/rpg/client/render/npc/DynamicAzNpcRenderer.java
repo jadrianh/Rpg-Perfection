@@ -33,4 +33,19 @@ public class DynamicAzNpcRenderer extends AzEntityRenderer<NpcEntity> {
         float modelScale = (def != null) ? def.scale() : 1.0f;
         return entity.getNpcScale() * modelScale;
     }
+
+    @Override
+    public void extractRenderState(NpcEntity entity, mod.azure.azurelib.render.entity.AzEntityRenderState state, float delta) {
+        super.extractRenderState(entity, state, delta);
+
+        if (state.nameTag != null) {
+            String title = entity.getNpcTitle();
+            if (title != null && !title.isBlank()) {
+                String formatted = title.startsWith("§") ? title : ("§7[" + title + "]");
+                state.scoreText = net.minecraft.network.chat.Component.literal(formatted);
+            } else {
+                state.scoreText = null;
+            }
+        }
+    }
 }

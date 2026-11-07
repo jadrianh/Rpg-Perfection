@@ -16,15 +16,28 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 public class ArtifactInventory extends SimpleContainer {
 
+    public static final int ARTIFACT_SLOTS = 4;
+    public static final int BACK_SLOT = 4;
+    public static final int TOTAL_SLOTS = 5;
+
     private final Player player;
     private final int[] cooldownTicks;
     private final int[] maxCooldownTicks;
 
     public ArtifactInventory(Player player) {
-        super(RpgConfig.getArtifactSlots());
+        super(TOTAL_SLOTS);
         this.player = player;
         this.cooldownTicks = new int[this.getContainerSize()];
         this.maxCooldownTicks = new int[this.getContainerSize()];
+    }
+
+    public ItemStack getBackpack() {
+        return this.getItem(BACK_SLOT);
+    }
+
+    public boolean hasBackpack() {
+        ItemStack stack = getBackpack();
+        return !stack.isEmpty() && stack.getItem() instanceof com.rpg.item.BackpackItem;
     }
 
     public boolean isCoolingDown(int slot) {

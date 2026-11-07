@@ -222,6 +222,10 @@ public final class GravestoneManager {
             }
 
             if (activeArtifacts != null) {
+                ItemStack bp = activeArtifacts.getBackpack();
+                if (!bp.isEmpty()) {
+                    player.drop(bp.copy(), true, Prediction.SERVER_ONLY);
+                }
                 activeArtifacts.removeAllModifiers();
                 activeArtifacts.clearContent();
             }

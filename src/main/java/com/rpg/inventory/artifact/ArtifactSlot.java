@@ -13,6 +13,9 @@ public class ArtifactSlot extends Slot {
     public static final Identifier EMPTY_ARTIFACT_SLOT = Identifier.fromNamespaceAndPath(
         RpgPerfection.MOD_ID, "container/slot/artifacts_outline"
     );
+    public static final Identifier EMPTY_BACKPACK_SLOT = Identifier.fromNamespaceAndPath(
+        RpgPerfection.MOD_ID, "container/slot/empty_backpack_slot"
+    );
 
     private final Player player;
     private boolean visible = false;
@@ -24,6 +27,9 @@ public class ArtifactSlot extends Slot {
 
     @Override
     public Identifier getNoItemIcon() {
+        if (this.getContainerSlot() == ArtifactInventory.BACK_SLOT) {
+            return EMPTY_BACKPACK_SLOT;
+        }
         return EMPTY_ARTIFACT_SLOT;
     }
 

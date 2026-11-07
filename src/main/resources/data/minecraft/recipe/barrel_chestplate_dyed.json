@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "group": "dyed_armor",
+  "result": {
+    "id": "rpg-perfection:barrel_chestplate"
+  },
+  "target": "rpg-perfection:barrel_chestplate"
+}

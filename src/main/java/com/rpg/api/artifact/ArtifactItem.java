@@ -2,6 +2,7 @@ package com.rpg.api.artifact;
 
 import com.rpg.inventory.artifact.ArtifactInventory;
 import com.rpg.inventory.artifact.IArtifactHolder;
+import com.rpg.item.BackpackItem;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -39,6 +40,17 @@ public interface ArtifactItem {
         if (stack.isEmpty()) {
             return false;
         }
+
+        // 1. Ranura de Espalda dedicada (índice 4): Exclusiva para mochilas
+        if (targetSlotIndex == ArtifactInventory.BACK_SLOT) {
+            return stack.getItem() instanceof BackpackItem;
+        }
+
+        // 2. Las mochilas no pueden equiparse en ranuras de artefactos estándar (0..3)
+        if (stack.getItem() instanceof BackpackItem) {
+            return false;
+        }
+
         if (!(player instanceof IArtifactHolder holder)) {
             return true;
         }
@@ -48,7 +60,7 @@ public interface ArtifactItem {
         }
 
         Identifier thisId = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        for (int i = 0; i < inventory.getContainerSize(); i++) {
+        for (int i = 0; i < ArtifactInventory.ARTIFACT_SLOTS; i++) {
             if (i == targetSlotIndex) {
                 continue;
             }

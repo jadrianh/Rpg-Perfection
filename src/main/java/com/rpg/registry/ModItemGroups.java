@@ -161,12 +161,18 @@ public class ModItemGroups {
             output.accept(ModItems.BEAR_FUR);
             output.accept(ModItems.CROCODILE_SCUTE);
             output.accept(ModItems.SOUL_SHARD);
+            output.accept(ModItems.BARREL_RUNE);
+            output.accept(ModItems.SLOT_RUNE);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(COMBAT).register(output -> {
             output.accept(ModItems.CROCODILE_CHESTPLATE);
+            output.accept(ModItems.WOODEN_BUCKET_HELMET);
+            output.accept(ModItems.BARREL_CHESTPLATE);
             output.accept(ModItems.VORAS_BOW);
             output.accept(ModItems.VORAS_TOMBSTONE_SHIELD);
+            output.accept(ModItems.PITCHFORK);
+            output.accept(ModItems.WOODEN_WHEEL);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(TOOLS_AND_UTILITIES).register(output -> {
@@ -174,6 +180,7 @@ public class ModItemGroups {
             output.accept(ModItems.BOOTS_OF_SWIFTNESS);
             output.accept(ModItems.SOUL_LANTERN);
             output.accept(ModItems.TOTEM_OF_KEEPING);
+            output.accept(ModItems.BACKPACK);
         });
     }
 }
