@@ -108,6 +108,38 @@ public class ModSoundEvents {
     public static final Identifier WEB_LAND_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "web_land");
     public static final SoundEvent WEB_LAND = SoundEvent.createVariableRangeEvent(WEB_LAND_ID);
 
+    // --- Enchanter Illager Sounds ---
+    public static final Identifier ENCHANTER_IDLE_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "enchanter_idle");
+    public static final SoundEvent ENCHANTER_IDLE = SoundEvent.createVariableRangeEvent(ENCHANTER_IDLE_ID);
+
+    public static final Identifier ENCHANTER_HURT_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "enchanter_hurt");
+    public static final SoundEvent ENCHANTER_HURT = SoundEvent.createVariableRangeEvent(ENCHANTER_HURT_ID);
+
+    public static final Identifier ENCHANTER_DEATH_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "enchanter_death");
+    public static final SoundEvent ENCHANTER_DEATH = SoundEvent.createVariableRangeEvent(ENCHANTER_DEATH_ID);
+
+    public static final Identifier ENCHANTER_ATTACK_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "enchanter_attack");
+    public static final SoundEvent ENCHANTER_ATTACK = SoundEvent.createVariableRangeEvent(ENCHANTER_ATTACK_ID);
+
+    public static final Identifier ENCHANTER_PRE_ATTACK_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "enchanter_pre_attack");
+    public static final SoundEvent ENCHANTER_PRE_ATTACK = SoundEvent.createVariableRangeEvent(ENCHANTER_PRE_ATTACK_ID);
+
+    public static final Identifier ENCHANTER_SPELL_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "enchanter_spell");
+    public static final SoundEvent ENCHANTER_SPELL = SoundEvent.createVariableRangeEvent(ENCHANTER_SPELL_ID);
+
+    public static final Identifier ENCHANTER_BEAM_START_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "enchanter_beam_start");
+    public static final SoundEvent ENCHANTER_BEAM_START = SoundEvent.createVariableRangeEvent(ENCHANTER_BEAM_START_ID);
+
+    public static final Identifier ENCHANTER_BEAM_LOOP_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "enchanter_beam_loop");
+    public static final SoundEvent ENCHANTER_BEAM_LOOP = SoundEvent.createVariableRangeEvent(ENCHANTER_BEAM_LOOP_ID);
+
+    // --- Iceologer / Ice Chunk Sounds ---
+    public static final Identifier ICECHUNK_HIT_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "icechunk_hit");
+    public static final SoundEvent ICECHUNK_HIT = SoundEvent.createVariableRangeEvent(ICECHUNK_HIT_ID);
+
+    public static final Identifier ICECHUNK_SUMMON_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "icechunk_summon");
+    public static final SoundEvent ICECHUNK_SUMMON = SoundEvent.createVariableRangeEvent(ICECHUNK_SUMMON_ID);
+
     public static void init() {
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_IDLE_ID, TIGER_IDLE);
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_HURT_ID, TIGER_HURT);
@@ -147,6 +179,18 @@ public class ModSoundEvents {
 
         Registry.register(BuiltInRegistries.SOUND_EVENT, WEB_THROW_ID, WEB_THROW);
         Registry.register(BuiltInRegistries.SOUND_EVENT, WEB_LAND_ID, WEB_LAND);
+
+        Registry.register(BuiltInRegistries.SOUND_EVENT, ENCHANTER_IDLE_ID, ENCHANTER_IDLE);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, ENCHANTER_HURT_ID, ENCHANTER_HURT);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, ENCHANTER_DEATH_ID, ENCHANTER_DEATH);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, ENCHANTER_ATTACK_ID, ENCHANTER_ATTACK);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, ENCHANTER_PRE_ATTACK_ID, ENCHANTER_PRE_ATTACK);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, ENCHANTER_SPELL_ID, ENCHANTER_SPELL);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, ENCHANTER_BEAM_START_ID, ENCHANTER_BEAM_START);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, ENCHANTER_BEAM_LOOP_ID, ENCHANTER_BEAM_LOOP);
+
+        Registry.register(BuiltInRegistries.SOUND_EVENT, ICECHUNK_HIT_ID, ICECHUNK_HIT);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, ICECHUNK_SUMMON_ID, ICECHUNK_SUMMON);
 
         RpgPerfection.LOGGER.info("ModSoundEvents inicializado: Sonidos registrados.");
     }

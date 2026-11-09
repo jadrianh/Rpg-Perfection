@@ -1,0 +1,493 @@
+{
+  "id": "rpg-perfection:deep_spider_nest",
+  "display_name": "Nido Subterráneo de Voras",
+  "description": "Un abismo subterráneo infestado de arácnidos ancestrales y capullos gigantescos. La reina Voras aguarda en las profundidades tras la puerta sellada.",
+  "banner_texture": "rpg-perfection:textures/gui/dungeon/banner_spider_nest.png",
+  "icon_item": "rpg-perfection:voras_bow",
+  "min_players": 1,
+  "max_players": 4,
+  "time_limit_seconds": 1800,
+  "difficulties": {
+    "NORMAL": {
+      "display_name": "Normal",
+      "health_multiplier": 1.0,
+      "damage_multiplier": 1.0,
+      "loot_multiplier": 1.0,
+      "xp_multiplier": 1.0
+    },
+    "HEROIC": {
+      "display_name": "Heroico",
+      "health_multiplier": 1.5,
+      "damage_multiplier": 1.4,
+      "loot_multiplier": 1.5,
+      "xp_multiplier": 1.5
+    },
+    "MYTHIC": {
+      "display_name": "Mítico",
+      "health_multiplier": 2.5,
+      "damage_multiplier": 2.0,
+      "loot_multiplier": 3.0,
+      "xp_multiplier": 2.5
+    }
+  },
+  "loot_preview": {
+    "boss_loot": [
+      {
+        "item_id": "rpg-perfection:voras_bow",
+        "count": 1,
+        "rarity": "SPECIAL",
+        "display_name": "Arco de Voras",
+        "drop_chance": "15%"
+      },
+      {
+        "item_id": "rpg-perfection:voras_tombstone_shield",
+        "count": 1,
+        "rarity": "SPECIAL",
+        "display_name": "Escudo Lápida de Voras",
+        "drop_chance": "15%"
+      },
+      {
+        "item_id": "rpg-perfection:slot_rune",
+        "count": 1,
+        "rarity": "EPIC",
+        "display_name": "Runa de Ranura",
+        "drop_chance": "35%"
+      }
+    ],
+    "miniboss_loot": [
+      {
+        "item_id": "rpg-perfection:barrel_rune",
+        "count": 1,
+        "rarity": "RARE",
+        "display_name": "Runa de Barril",
+        "drop_chance": "50%"
+      },
+      {
+        "item_id": "rpg-perfection:scrap_shard",
+        "count": 3,
+        "rarity": "UNCOMMON",
+        "display_name": "Fragmento de Desguace",
+        "drop_chance": "80%"
+      },
+      {
+        "item_id": "rpg-perfection:dungeon_key",
+        "count": 1,
+        "rarity": "RARE",
+        "display_name": "Llave de Cripta Antigua",
+        "drop_chance": "60%"
+      },
+      {
+        "item_id": "minecraft:diamond",
+        "count": 2,
+        "rarity": "RARE",
+        "display_name": "Diamante",
+        "drop_chance": "75%"
+      }
+    ],
+    "chest_loot": [
+      {
+        "item_id": "rpg-perfection:broken_totem",
+        "count": 1,
+        "rarity": "COMMON",
+        "display_name": "Tótem Quebrado (Artefacto)",
+        "drop_chance": "60%"
+      },
+      {
+        "item_id": "rpg-perfection:ancient_necklace",
+        "count": 1,
+        "rarity": "RARE",
+        "display_name": "Collar Ancestral (Artefacto)",
+        "drop_chance": "30%"
+      },
+      {
+        "item_id": "rpg-perfection:spider_queen_relic",
+        "count": 1,
+        "rarity": "SPECIAL",
+        "display_name": "Reliquia de la Reina Araña",
+        "drop_chance": "10%"
+      },
+      {
+        "item_id": "minecraft:emerald",
+        "count": 8,
+        "rarity": "UNCOMMON",
+        "display_name": "Esmeralda",
+        "drop_chance": "100%"
+      },
+      {
+        "item_id": "minecraft:golden_apple",
+        "count": 1,
+        "rarity": "RARE",
+        "display_name": "Manzana Dorada",
+        "drop_chance": "40%"
+      }
+    ],
+    "mob_loot": [
+      {
+        "item_id": "minecraft:string",
+        "count": 4,
+        "rarity": "COMMON",
+        "display_name": "Hilo",
+        "drop_chance": "100%"
+      },
+      {
+        "item_id": "minecraft:spider_eye",
+        "count": 2,
+        "rarity": "COMMON",
+        "display_name": "Ojo de Araña",
+        "drop_chance": "80%"
+      },
+      {
+        "item_id": "rpg-perfection:soul_shard",
+        "count": 1,
+        "rarity": "UNCOMMON",
+        "display_name": "Fragmento de Alma",
+        "drop_chance": "25%"
+      }
+    ]
+  },
+  "boss_unlock_conditions": {
+    "mode": "ALL",
+    "requirements": [
+      {
+        "type": "kill_named_targets",
+        "target_keys": [
+          "matriarch_left",
+          "matriarch_right"
+        ]
+      }
+    ]
+  },
+  "layouts": [
+    {
+      "variant_id": "crypt",
+      "display_subtitle": "Cripta Ancestral",
+      "weight": 50,
+      "structure": "rpg-perfection:dungeon/spider_crypt",
+      "entry_point": [10.0, 2.0, 10.0],
+      "boss_door_marker_tag": "boss_door",
+      "rooms": [
+        {
+          "id": "spider_cave_left",
+          "trigger_marker": "trigger_cave_left",
+          "trigger_radius": 15.0,
+          "is_locked_arena": false,
+          "on_enter": [
+            {
+              "type": "send_title",
+              "title": "§c§lAla Oeste: Caverna Tóxica",
+              "subtitle": "§7La matriarca acecha en las telarañas"
+            }
+          ],
+          "waves": [
+            {
+              "delay_ticks": 20,
+              "spawns": [
+                {
+                  "marker_tag": "sp_cave_left",
+                  "entity_type": "rpg-perfection:dungeon_spider",
+                  "count": 4
+                },
+                {
+                  "marker_tag": "sp_matriarch_left",
+                  "entity_type": "rpg-perfection:soul_corrupted_skeleton",
+                  "count": 1,
+                  "target_key": "matriarch_left"
+                }
+              ]
+            }
+          ],
+          "on_cleared": [
+            {
+              "type": "send_title",
+              "title": "§a§l¡Matriarca Caída!",
+              "subtitle": "§7Un sello de la puerta central se ha quebrado"
+            }
+          ]
+        },
+        {
+          "id": "spider_cave_right",
+          "trigger_marker": "trigger_cave_right",
+          "trigger_radius": 15.0,
+          "is_locked_arena": false,
+          "on_enter": [
+            {
+              "type": "send_title",
+              "title": "§c§lAla Este: Galería de Capullos",
+              "subtitle": "§7La matriarca guarda la entrada oriental"
+            }
+          ],
+          "waves": [
+            {
+              "delay_ticks": 20,
+              "spawns": [
+                {
+                  "marker_tag": "sp_cave_right",
+                  "entity_type": "rpg-perfection:dungeon_spider",
+                  "count": 4
+                },
+                {
+                  "marker_tag": "sp_matriarch_right",
+                  "entity_type": "rpg-perfection:soul_corrupted_zombie",
+                  "count": 1,
+                  "target_key": "matriarch_right"
+                }
+              ]
+            }
+          ],
+          "on_cleared": [
+            {
+              "type": "send_title",
+              "title": "§a§l¡Matriarca Caída!",
+              "subtitle": "§7Un sello de la puerta central se ha quebrado"
+            }
+          ]
+        },
+        {
+          "id": "boss_arena",
+          "trigger_marker": "trigger_boss_arena",
+          "trigger_radius": 20.0,
+          "is_locked_arena": true,
+          "on_enter": [
+            {
+              "type": "lock_door",
+              "marker_tag": "boss_door"
+            },
+            {
+              "type": "spawn_boss",
+              "marker_tag": "boss_spawn",
+              "entity_type": "rpg-perfection:voras_boss",
+              "base_health": 350.0
+            },
+            {
+              "type": "send_title",
+              "title": "§4§l¡REINA VORAS!",
+              "subtitle": "§c¡La dueña del abismo despierta!"
+            }
+          ],
+          "waves": [],
+          "on_cleared": [
+            {
+              "type": "unlock_door",
+              "marker_tag": "boss_door"
+            },
+            {
+              "type": "open_exit_portal",
+              "marker_tag": "exit_portal"
+            },
+            {
+              "type": "send_title",
+              "title": "§6§l¡MAZMORRA CONQUISTADA!",
+              "subtitle": "§eEl portal de escape ha aparecido"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "canyon",
+      "display_subtitle": "Cañón Profundo",
+      "weight": 30,
+      "structure": "rpg-perfection:dungeon/spider_canyon",
+      "entry_point": [5.0, 2.0, 5.0],
+      "boss_door_marker_tag": "boss_door",
+      "rooms": [
+        {
+          "id": "spider_cave_left",
+          "trigger_marker": "trigger_cave_left",
+          "trigger_radius": 15.0,
+          "is_locked_arena": false,
+          "on_enter": [
+            {
+              "type": "send_title",
+              "title": "§c§lDesfiladero Occidental",
+              "subtitle": "§7Emboscada en las alturas"
+            }
+          ],
+          "waves": [
+            {
+              "delay_ticks": 20,
+              "spawns": [
+                {
+                  "marker_tag": "sp_cave_left",
+                  "entity_type": "rpg-perfection:dungeon_spider",
+                  "count": 4
+                },
+                {
+                  "marker_tag": "sp_matriarch_left",
+                  "entity_type": "rpg-perfection:soul_corrupted_skeleton",
+                  "count": 1,
+                  "target_key": "matriarch_left"
+                }
+              ]
+            }
+          ],
+          "on_cleared": []
+        },
+        {
+          "id": "spider_cave_right",
+          "trigger_marker": "trigger_cave_right",
+          "trigger_radius": 15.0,
+          "is_locked_arena": false,
+          "on_enter": [
+            {
+              "type": "send_title",
+              "title": "§c§lFisura Oriental",
+              "subtitle": "§7Nido de crías guardianas"
+            }
+          ],
+          "waves": [
+            {
+              "delay_ticks": 20,
+              "spawns": [
+                {
+                  "marker_tag": "sp_cave_right",
+                  "entity_type": "rpg-perfection:dungeon_spider",
+                  "count": 4
+                },
+                {
+                  "marker_tag": "sp_matriarch_right",
+                  "entity_type": "rpg-perfection:soul_corrupted_zombie",
+                  "count": 1,
+                  "target_key": "matriarch_right"
+                }
+              ]
+            }
+          ],
+          "on_cleared": []
+        },
+        {
+          "id": "boss_arena",
+          "trigger_marker": "trigger_boss_arena",
+          "trigger_radius": 20.0,
+          "is_locked_arena": true,
+          "on_enter": [
+            {
+              "type": "lock_door",
+              "marker_tag": "boss_door"
+            },
+            {
+              "type": "spawn_boss",
+              "marker_tag": "boss_spawn",
+              "entity_type": "rpg-perfection:voras_boss",
+              "base_health": 350.0
+            }
+          ],
+          "waves": [],
+          "on_cleared": [
+            {
+              "type": "unlock_door",
+              "marker_tag": "boss_door"
+            },
+            {
+              "type": "open_exit_portal",
+              "marker_tag": "exit_portal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "flooded",
+      "display_subtitle": "Abismo Inundado",
+      "weight": 20,
+      "structure": "rpg-perfection:dungeon/spider_flooded",
+      "entry_point": [12.0, 2.0, 8.0],
+      "boss_door_marker_tag": "boss_door",
+      "rooms": [
+        {
+          "id": "spider_cave_left",
+          "trigger_marker": "trigger_cave_left",
+          "trigger_radius": 15.0,
+          "is_locked_arena": false,
+          "on_enter": [
+            {
+              "type": "send_title",
+              "title": "§c§lLaguna Venenosa Norte",
+              "subtitle": "§7Cuidado con el suelo cenagoso"
+            }
+          ],
+          "waves": [
+            {
+              "delay_ticks": 20,
+              "spawns": [
+                {
+                  "marker_tag": "sp_cave_left",
+                  "entity_type": "rpg-perfection:dungeon_spider",
+                  "count": 4
+                },
+                {
+                  "marker_tag": "sp_matriarch_left",
+                  "entity_type": "rpg-perfection:soul_corrupted_skeleton",
+                  "count": 1,
+                  "target_key": "matriarch_left"
+                }
+              ]
+            }
+          ],
+          "on_cleared": []
+        },
+        {
+          "id": "spider_cave_right",
+          "trigger_marker": "trigger_cave_right",
+          "trigger_radius": 15.0,
+          "is_locked_arena": false,
+          "on_enter": [
+            {
+              "type": "send_title",
+              "title": "§c§lCenote Hundido Sur",
+              "subtitle": "§7Rastros de seda en el agua estancada"
+            }
+          ],
+          "waves": [
+            {
+              "delay_ticks": 20,
+              "spawns": [
+                {
+                  "marker_tag": "sp_cave_right",
+                  "entity_type": "rpg-perfection:dungeon_spider",
+                  "count": 4
+                },
+                {
+                  "marker_tag": "sp_matriarch_right",
+                  "entity_type": "rpg-perfection:soul_corrupted_zombie",
+                  "count": 1,
+                  "target_key": "matriarch_right"
+                }
+              ]
+            }
+          ],
+          "on_cleared": []
+        },
+        {
+          "id": "boss_arena",
+          "trigger_marker": "trigger_boss_arena",
+          "trigger_radius": 20.0,
+          "is_locked_arena": true,
+          "on_enter": [
+            {
+              "type": "lock_door",
+              "marker_tag": "boss_door"
+            },
+            {
+              "type": "spawn_boss",
+              "marker_tag": "boss_spawn",
+              "entity_type": "rpg-perfection:voras_boss",
+              "base_health": 350.0
+            }
+          ],
+          "waves": [],
+          "on_cleared": [
+            {
+              "type": "unlock_door",
+              "marker_tag": "boss_door"
+            },
+            {
+              "type": "open_exit_portal",
+              "marker_tag": "exit_portal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

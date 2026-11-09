@@ -33,7 +33,7 @@ public class WanderingTraderBackpackRenderLayer extends RenderLayer<VillagerRend
 
         BlockStateModel baseModel = BackpackModelRegistry.getBaseModel(BackpackCosmetics.WANDERING_BAG);
         if (baseModel != null) {
-            BackpackRenderLayer.drawModel(baseModel, poseStack, collector, packedLight);
+            BackpackRenderLayer.drawModel(baseModel, poseStack, collector, packedLight, state.outlineColor);
         }
 
         poseStack.popPose();

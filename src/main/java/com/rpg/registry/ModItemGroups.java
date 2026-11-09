@@ -93,6 +93,7 @@ public class ModItemGroups {
             output.accept(ModItems.GRILL);
             output.accept(ModItems.VORAS_COCOON);
             output.accept(ModItems.VORAS_WEB1_BLOCK);
+            output.accept(ModItems.DUNGEON_GATEWAY);
             output.accept(ModItems.BAOBAB_PAPER_LANTERN);
             output.accept(ModItems.BAOBAB_FENCE_GATE);
             output.accept(ModItems.BAOBAB_DOOR);
@@ -154,6 +155,8 @@ public class ModItemGroups {
             output.accept(ModItems.SOUL_CORRUPTED_SKELETON_SPAWN_EGG);
             output.accept(ModItems.SOUL_CORRUPTED_CREEPER_SPAWN_EGG);
             output.accept(ModItems.DUNGEON_SPIDER_SPAWN_EGG);
+            output.accept(ModItems.ENCHANTER_SPAWN_EGG);
+            output.accept(ModItems.ICEOLOGER_SPAWN_EGG);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(INGREDIENTS).register(output -> {
@@ -173,6 +176,27 @@ public class ModItemGroups {
             output.accept(ModItems.VORAS_TOMBSTONE_SHIELD);
             output.accept(ModItems.PITCHFORK);
             output.accept(ModItems.WOODEN_WHEEL);
+
+            // Claymores
+            output.accept(ModItems.IRON_CLAYMORE);
+            output.accept(ModItems.GOLDEN_CLAYMORE);
+            output.accept(ModItems.DIAMOND_CLAYMORE);
+            output.accept(ModItems.NETHERITE_CLAYMORE);
+            output.accept(ModItems.RUBY_CLAYMORE);
+
+            // Great Hammers
+            output.accept(ModItems.IRON_GREAT_HAMMER);
+            output.accept(ModItems.GOLDEN_GREAT_HAMMER);
+            output.accept(ModItems.DIAMOND_GREAT_HAMMER);
+            output.accept(ModItems.NETHERITE_GREAT_HAMMER);
+            output.accept(ModItems.RUBY_GREAT_HAMMER);
+
+            // Maces
+            output.accept(ModItems.IRON_MACE);
+            output.accept(ModItems.GOLDEN_MACE);
+            output.accept(ModItems.DIAMOND_MACE);
+            output.accept(ModItems.NETHERITE_MACE);
+            output.accept(ModItems.RUBY_MACE);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(TOOLS_AND_UTILITIES).register(output -> {

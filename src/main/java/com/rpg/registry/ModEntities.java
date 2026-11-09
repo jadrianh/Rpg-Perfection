@@ -277,7 +277,57 @@ public class ModEntities {
             .build(SPIDER_WEB_PROJECTILE_KEY)
     );
 
+    // --- Illagers ---
+    public static final ResourceKey<EntityType<?>> ENCHANTER_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "enchanter")
+    );
+
+    public static final EntityType<com.rpg.entity.illager.EnchanterEntity> ENCHANTER = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        ENCHANTER_KEY,
+        EntityType.Builder.<com.rpg.entity.illager.EnchanterEntity>of(com.rpg.entity.illager.EnchanterEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.95F)
+            .eyeHeight(1.62F)
+            .passengerAttachments(2.0F)
+            .clientTrackingRange(8)
+            .build(ENCHANTER_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> ICEOLOGER_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "iceologer")
+    );
+
+    public static final EntityType<com.rpg.entity.illager.IceologerEntity> ICEOLOGER = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        ICEOLOGER_KEY,
+        EntityType.Builder.<com.rpg.entity.illager.IceologerEntity>of(com.rpg.entity.illager.IceologerEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.95F)
+            .eyeHeight(1.62F)
+            .passengerAttachments(2.0F)
+            .clientTrackingRange(8)
+            .build(ICEOLOGER_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> ICE_CHUNK_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "ice_chunk")
+    );
+
+    public static final EntityType<com.rpg.entity.illager.IceChunkEntity> ICE_CHUNK = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        ICE_CHUNK_KEY,
+        EntityType.Builder.<com.rpg.entity.illager.IceChunkEntity>of(com.rpg.entity.illager.IceChunkEntity::new, MobCategory.MISC)
+            .sized(1.8F, 1.8F)
+            .clientTrackingRange(10)
+            .updateInterval(1)
+            .build(ICE_CHUNK_KEY)
+    );
+
     public static void init() {
+        FabricDefaultAttributeRegistry.register(ENCHANTER, com.rpg.entity.illager.EnchanterEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ICEOLOGER, com.rpg.entity.illager.IceologerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(TIGER, TigerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(GRIZZLY_BEAR, GrizzlyBearEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(CROCODILE, CrocodileEntity.createAttributes());
@@ -370,6 +420,21 @@ public class ModEntities {
             MobCategory.CREATURE,
             CROCODILE,
             6,
+            1,
+            2
+        );
+
+        BiomeModifications.addSpawn(
+            BiomeSelectors.includeByKey(
+                net.minecraft.world.level.biome.Biomes.ICE_SPIKES,
+                net.minecraft.world.level.biome.Biomes.JAGGED_PEAKS,
+                net.minecraft.world.level.biome.Biomes.FROZEN_PEAKS,
+                net.minecraft.world.level.biome.Biomes.SNOWY_SLOPES,
+                net.minecraft.world.level.biome.Biomes.GROVE
+            ),
+            MobCategory.MONSTER,
+            ICEOLOGER,
+            20,
             1,
             2
         );

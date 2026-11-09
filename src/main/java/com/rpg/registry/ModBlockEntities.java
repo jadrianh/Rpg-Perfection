@@ -23,6 +23,17 @@ public class ModBlockEntities {
         new BlockEntityType<>(GrillBlockEntity::new, Set.of(ModBlocks.GRILL))
     );
 
+    public static final ResourceKey<BlockEntityType<?>> DUNGEON_GATEWAY_BE_KEY = ResourceKey.create(
+        Registries.BLOCK_ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "dungeon_gateway")
+    );
+
+    public static final BlockEntityType<com.rpg.dungeon.block.entity.DungeonGatewayBlockEntity> DUNGEON_GATEWAY_BLOCK_ENTITY = Registry.register(
+        BuiltInRegistries.BLOCK_ENTITY_TYPE,
+        DUNGEON_GATEWAY_BE_KEY,
+        new BlockEntityType<>(com.rpg.dungeon.block.entity.DungeonGatewayBlockEntity::new, Set.of(ModBlocks.DUNGEON_GATEWAY))
+    );
+
     public static void init() {
         RpgPerfection.LOGGER.info("ModBlockEntities inicializado.");
     }

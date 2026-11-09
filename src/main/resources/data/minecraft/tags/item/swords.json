@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "rpg-perfection:iron_claymore",
+    "rpg-perfection:golden_claymore",
+    "rpg-perfection:diamond_claymore",
+    "rpg-perfection:netherite_claymore",
+    "rpg-perfection:ruby_claymore",
+    "rpg-perfection:iron_great_hammer",
+    "rpg-perfection:golden_great_hammer",
+    "rpg-perfection:diamond_great_hammer",
+    "rpg-perfection:netherite_great_hammer",
+    "rpg-perfection:ruby_great_hammer",
+    "rpg-perfection:iron_mace",
+    "rpg-perfection:golden_mace",
+    "rpg-perfection:diamond_mace",
+    "rpg-perfection:netherite_mace",
+    "rpg-perfection:ruby_mace"
+  ]
+}

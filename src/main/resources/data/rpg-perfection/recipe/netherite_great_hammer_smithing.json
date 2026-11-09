@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "rpg-perfection:diamond_great_hammer",
+  "result": {
+    "id": "rpg-perfection:netherite_great_hammer"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

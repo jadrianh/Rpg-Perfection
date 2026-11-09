@@ -79,8 +79,10 @@ public class BackpackRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
             poseStack.rotateDegrees(Axis.ZP, (float) (sway * speed));
         }
 
+        int outlineColor = state.outlineColor;
+
         BlockStateModel baseModel = BackpackModelRegistry.getBaseModel(cosmetic);
-        drawModel(baseModel, poseStack, collector, packedLight);
+        drawModel(baseModel, poseStack, collector, packedLight, outlineColor);
 
         // Renderizado especial: rueda dentada (Cogwheel)
         if (BackpackCosmetics.COGWHEEL.equals(cosmetic)) {
@@ -91,7 +93,7 @@ public class BackpackRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
                 float wheelAngle = (data.ageInTicks() * 4.0F) + (state.walkAnimationPos * 16.0F);
                 poseStack.rotateDegrees(Axis.ZP, wheelAngle);
                 poseStack.translate(0.0D, 0.21875D, 0.0D);
-                drawModel(wheelModel, poseStack, collector, packedLight);
+                drawModel(wheelModel, poseStack, collector, packedLight, outlineColor);
                 poseStack.popPose();
             }
         }
@@ -99,7 +101,7 @@ public class BackpackRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
         else if (BackpackCosmetics.END_CRYSTAL.equals(cosmetic)) {
             BlockStateModel innerModel = BackpackModelRegistry.getEndCrystalInnerModel();
             if (innerModel != null) {
-                drawModel(innerModel, poseStack, collector, packedLight);
+                drawModel(innerModel, poseStack, collector, packedLight, outlineColor);
             }
             BlockStateModel frameModel = BackpackModelRegistry.getEndCrystalFrameModel();
             if (frameModel != null) {
@@ -110,7 +112,7 @@ public class BackpackRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
                 poseStack.rotateDegrees(Axis.XP, 45.0F);
                 poseStack.rotateDegrees(Axis.ZP, 30.0F);
                 poseStack.translate(0.0D, 0.1875D, -0.328125D);
-                drawModel(frameModel, poseStack, collector, packedLight);
+                drawModel(frameModel, poseStack, collector, packedLight, outlineColor);
                 poseStack.popPose();
             }
         }
@@ -118,16 +120,24 @@ public class BackpackRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
 
         // 2. Renderizado de las correas (fijas al pecho / hombros, sin bobbing)
         BlockStateModel strapsModel = BackpackModelRegistry.getStrapsModel(cosmetic);
-        drawModel(strapsModel, poseStack, collector, packedLight);
+        drawModel(strapsModel, poseStack, collector, packedLight, outlineColor);
 
         poseStack.popPose();
     }
 
     public static void drawModel(BlockStateModel model, PoseStack poseStack, SubmitNodeCollector collector, int packedLight) {
-        drawModel(model, poseStack, collector, packedLight, new ArrayList<>(4));
+        drawModel(model, poseStack, collector, packedLight, 0, new ArrayList<>(4));
+    }
+
+    public static void drawModel(BlockStateModel model, PoseStack poseStack, SubmitNodeCollector collector, int packedLight, int outlineColor) {
+        drawModel(model, poseStack, collector, packedLight, outlineColor, new ArrayList<>(4));
     }
 
     public static void drawModel(BlockStateModel model, PoseStack poseStack, SubmitNodeCollector collector, int packedLight, List<BlockStateModelPart> buffer) {
+        drawModel(model, poseStack, collector, packedLight, 0, buffer);
+    }
+
+    public static void drawModel(BlockStateModel model, PoseStack poseStack, SubmitNodeCollector collector, int packedLight, int outlineColor, List<BlockStateModelPart> buffer) {
         if (model == null) {
             return;
         }
@@ -148,7 +158,7 @@ public class BackpackRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
                 EMPTY_TINTS,
                 packedLight,
                 OverlayTexture.NO_OVERLAY,
-                -1
+                outlineColor
             );
         }
 

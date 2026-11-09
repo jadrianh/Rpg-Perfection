@@ -58,6 +58,17 @@ public class ModEffects {
         new WebbedEffect()
     );
 
+    public static final ResourceKey<MobEffect> FREEZING_KEY = ResourceKey.create(
+        Registries.MOB_EFFECT,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "freezing")
+    );
+
+    public static final Holder<MobEffect> FREEZING = Registry.registerForHolder(
+        BuiltInRegistries.MOB_EFFECT,
+        FREEZING_KEY.identifier(),
+        new com.rpg.effect.FreezingEffect()
+    );
+
     public static void init() {
         RpgPerfection.LOGGER.info("ModEffects inicializado: Efectos nativos registrados.");
     }

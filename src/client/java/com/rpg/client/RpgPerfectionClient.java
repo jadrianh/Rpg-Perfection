@@ -16,6 +16,12 @@ import com.rpg.client.render.boss.voras.VorasTombstoneRenderer;
 import com.rpg.client.render.boss.voras.VorasUndeadBossRenderer;
 import com.rpg.client.render.crocodile.CrocodileModel;
 import com.rpg.client.render.crocodile.CrocodileRenderer;
+import com.rpg.client.render.illager.EnchanterModel;
+import com.rpg.client.render.illager.EnchanterRenderer;
+import com.rpg.client.render.illager.IceChunkModel;
+import com.rpg.client.render.illager.IceChunkRenderer;
+import com.rpg.client.render.illager.IceologerModel;
+import com.rpg.client.render.illager.IceologerRenderer;
 import com.rpg.client.render.npc.DynamicAzNpcRenderer;
 import com.rpg.client.render.soul_corrupted.SoulCorruptedCreeperRenderer;
 import com.rpg.client.render.soul_corrupted.SoulCorruptedSkeletonRenderer;
@@ -75,12 +81,18 @@ public class RpgPerfectionClient implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(ModModelLayers.TIGER, TigerModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.GRIZZLY_BEAR, GrizzlyBearModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.CROCODILE, CrocodileModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.ENCHANTER, EnchanterModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.ICEOLOGER, IceologerModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.ICE_CHUNK, IceChunkModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.ARTIFACT_LANTERN, com.rpg.client.render.artifact.SoulLanternModel::createLayer);
         ModelLayerRegistry.registerModelLayer(SpiderModelLayers.SPIDER_WEB, SpiderWebModel::getTexturedModelData);
         ModelLayerRegistry.registerModelLayer(SpiderModelLayers.SPIDER_WEB_PROJECTILE, SpiderWebProjectileModel::getTexturedModelData);
         EntityRenderers.register(ModEntities.TIGER, TigerRenderer::new);
         EntityRenderers.register(ModEntities.GRIZZLY_BEAR, GrizzlyBearRenderer::new);
         EntityRenderers.register(ModEntities.CROCODILE, CrocodileRenderer::new);
+        EntityRenderers.register(ModEntities.ENCHANTER, EnchanterRenderer::new);
+        EntityRenderers.register(ModEntities.ICEOLOGER, IceologerRenderer::new);
+        EntityRenderers.register(ModEntities.ICE_CHUNK, IceChunkRenderer::new);
         EntityRenderers.register(ModEntities.DUNGEON_SPIDER, DungeonSpiderRenderer::new);
         EntityRenderers.register(ModEntities.SPIDER_WEB, SpiderWebRenderer::new);
         EntityRenderers.register(ModEntities.SPIDER_WEB_PROJECTILE, SpiderWebProjectileRenderer::new);
@@ -123,6 +135,7 @@ public class RpgPerfectionClient implements ClientModInitializer {
         // 3. Receptores de red del cliente para dialogos, banco y artefactos
         ClientDialogueNetcode.registerReceivers();
         com.rpg.client.netcode.ClientArtifactNetcode.registerReceivers();
+        com.rpg.client.netcode.ClientDungeonNetcode.registerReceivers();
         com.rpg.client.key.ArtifactKeyBindings.init();
         com.rpg.client.key.BackpackKeyBinding.init();
 

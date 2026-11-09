@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:iron_ingot",
+    "H": "minecraft:stick"
+  },
+  "pattern": [
+    "  B",
+    "BB ",
+    "HB "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpg-perfection:iron_claymore"
+  }
+}

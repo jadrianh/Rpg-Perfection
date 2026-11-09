@@ -199,6 +199,20 @@ public class ModBlocks {
         )
     );
 
+    // --- Mazmorras (SPEC-14) ---
+    public static final ResourceKey<Block> DUNGEON_GATEWAY_KEY = key("dungeon_gateway");
+    public static final com.rpg.dungeon.block.DungeonGatewayBlock DUNGEON_GATEWAY = registerBlock(
+        DUNGEON_GATEWAY_KEY,
+        new com.rpg.dungeon.block.DungeonGatewayBlock(
+            BlockBehaviour.Properties.of()
+                .setId(DUNGEON_GATEWAY_KEY)
+                .strength(5.0F, 1200.0F)
+                .sound(SoundType.NETHERITE_BLOCK)
+                .requiresCorrectToolForDrops()
+                .lightLevel(state -> 6)
+        )
+    );
+
     // --- Set de Madera de Baobab ---
     public static final BlockSetType BAOBAB_BLOCK_SET_TYPE = BlockSetTypeBuilder.copyOf(BlockSetType.OAK)
         .register(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "baobab"));

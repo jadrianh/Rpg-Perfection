@@ -129,6 +129,8 @@ public class RpgPerfection implements ModInitializer {
         GravestoneManager.init();
         com.rpg.shop.ShopManager.init();
         ServerDialogueNetcode.registerReceivers();
+        com.rpg.dungeon.network.DungeonServerNetcode.registerReceivers();
+        com.rpg.dungeon.session.DungeonSessionManager.init();
 
         // Manejo de muerte con Totem of Keeping y Gravestones
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, damageSource, damageAmount) -> {
@@ -292,5 +294,12 @@ public class RpgPerfection implements ModInitializer {
         // Inicializacion del sistema de pickpocketing para comerciantes ambulantes
         com.rpg.system.backpack.TraderPickpocketManager.init();
         com.rpg.cosmetics.backpack.BackpackUnlockListeners.init();
+
+        // Registro del DataPack loader de Mazmorras (SPEC-14)
+        net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(net.minecraft.server.packs.PackType.SERVER_DATA)
+            .registerReloadListener(
+                Identifier.fromNamespaceAndPath(MOD_ID, "dungeons_reloader"),
+                new com.rpg.dungeon.loader.DungeonReloadListener()
+            );
     }
 }

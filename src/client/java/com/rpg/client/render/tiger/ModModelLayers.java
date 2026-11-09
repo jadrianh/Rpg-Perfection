@@ -27,4 +27,19 @@ public class ModModelLayers {
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "artifact_lantern"),
         "main"
     );
+
+    public static final ModelLayerLocation ENCHANTER = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "enchanter"),
+        "main"
+    );
+
+    public static final ModelLayerLocation ICEOLOGER = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "iceologer"),
+        "main"
+    );
+
+    public static final ModelLayerLocation ICE_CHUNK = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "ice_chunk"),
+        "main"
+    );
 }

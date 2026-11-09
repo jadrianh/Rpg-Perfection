@@ -14,7 +14,10 @@
 		"ItemEntityMixin",
 		"AbstractArrowMixin",
 		"WanderingTraderMixin",
-		"ResultSlotMixin"
+		"ResultSlotMixin",
+		"RaidMixin",
+		"PatrolSpawnerMixin",
+		"ChunkGeneratorMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

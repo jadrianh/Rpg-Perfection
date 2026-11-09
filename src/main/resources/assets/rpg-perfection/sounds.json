@@ -278,5 +278,89 @@
       { "name": "rpg-perfection:web_land_2" }
     ],
     "subtitle": "subtitles.rpg-perfection.web_land"
+  },
+  "enchanter_idle": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:entity/enchanter/idle_1" },
+      { "name": "rpg-perfection:entity/enchanter/idle_2" },
+      { "name": "rpg-perfection:entity/enchanter/idle_3" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.enchanter.idle"
+  },
+  "enchanter_hurt": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:entity/enchanter/hurt_1" },
+      { "name": "rpg-perfection:entity/enchanter/hurt_2" },
+      { "name": "rpg-perfection:entity/enchanter/hurt_3" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.enchanter.hurt"
+  },
+  "enchanter_death": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:entity/enchanter/death_1" },
+      { "name": "rpg-perfection:entity/enchanter/death_2" },
+      { "name": "rpg-perfection:entity/enchanter/death_3" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.enchanter.death"
+  },
+  "enchanter_attack": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:entity/enchanter/attack_1" },
+      { "name": "rpg-perfection:entity/enchanter/attack_2" },
+      { "name": "rpg-perfection:entity/enchanter/attack_3" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.enchanter.attack"
+  },
+  "enchanter_pre_attack": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:entity/enchanter/pre_attack_1" },
+      { "name": "rpg-perfection:entity/enchanter/pre_attack_2" },
+      { "name": "rpg-perfection:entity/enchanter/pre_attack_3" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.enchanter.pre_attack"
+  },
+  "enchanter_spell": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:entity/enchanter/spell_1" },
+      { "name": "rpg-perfection:entity/enchanter/spell_2" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.enchanter.spell"
+  },
+  "enchanter_beam_start": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:entity/enchanter/beam" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.enchanter.beam"
+  },
+  "enchanter_beam_loop": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:entity/enchanter/beam_loop" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.enchanter.beam_loop"
+  },
+  "icechunk_hit": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:entity/iceologer/icechunk_hit1" },
+      { "name": "rpg-perfection:entity/iceologer/icechunk_hit2" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.icechunk_hit"
+  },
+  "icechunk_summon": {
+    "category": "hostile",
+    "sounds": [
+      { "name": "rpg-perfection:entity/iceologer/icechunk_summon1" },
+      { "name": "rpg-perfection:entity/iceologer/icechunk_summon2" },
+      { "name": "rpg-perfection:entity/iceologer/icechunk_summon3" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.icechunk_summon"
   }
 }

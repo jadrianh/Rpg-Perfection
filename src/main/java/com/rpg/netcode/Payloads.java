@@ -966,6 +966,7 @@ public final class Payloads {
         PayloadTypeRegistry.clientboundPlay().register(ShopSyncUnlocksPayload.TYPE, ShopSyncUnlocksPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenShopEditorPayload.TYPE, OpenShopEditorPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenBackpackCustomisePayload.TYPE, OpenBackpackCustomisePayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(com.rpg.dungeon.network.OpenDungeonTerminalS2CPayload.TYPE, com.rpg.dungeon.network.OpenDungeonTerminalS2CPayload.CODEC);
 
         // C2S
         PayloadTypeRegistry.serverboundPlay().register(SwitchPresetC2SPayload.TYPE, SwitchPresetC2SPayload.CODEC);
@@ -991,5 +992,6 @@ public final class Payloads {
         PayloadTypeRegistry.serverboundPlay().register(SaveShopConfigPayload.TYPE, SaveShopConfigPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(OpenEquippedBackpackPayload.TYPE, OpenEquippedBackpackPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SelectBackpackCosmeticPayload.TYPE, SelectBackpackCosmeticPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(com.rpg.dungeon.network.StartDungeonC2SPayload.TYPE, com.rpg.dungeon.network.StartDungeonC2SPayload.CODEC);
     }
 }

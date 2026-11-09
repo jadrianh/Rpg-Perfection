@@ -1,0 +1,7 @@
+{
+  "parent": "rpg-perfection:item/base/mace",
+  "textures": {
+    "1": "rpg-perfection:item/golden_mace",
+    "particle": "rpg-perfection:item/golden_mace"
+  }
+}

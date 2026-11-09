@@ -80,7 +80,8 @@ public class NpcModelRegistry {
     }
 
     private static final Map<Identifier, NpcModelDefinition> MODELS = new ConcurrentHashMap<>();
-    private static boolean configLoaded = false;
+    private static final Map<String, NpcModelDefinition> BY_KEY = new ConcurrentHashMap<>();
+    private static volatile boolean configLoaded = false;
     
     public static final Identifier FALLBACK_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "player");
 
@@ -182,11 +183,15 @@ public class NpcModelRegistry {
     public static void register(NpcModelDefinition definition) {
         if (definition != null && definition.id() != null) {
             MODELS.put(definition.id(), definition);
+            BY_KEY.put(definition.id().toString().toLowerCase(Locale.ROOT), definition);
+            BY_KEY.put(definition.id().getPath().toLowerCase(Locale.ROOT), definition);
         }
     }
 
     public static void clear() {
         MODELS.clear();
+        BY_KEY.clear();
+        configLoaded = false;
         registerDefaults();
     }
 
@@ -320,10 +325,16 @@ public class NpcModelRegistry {
     }
 
     public static void ensureLoaded() {
-        if (MODELS.isEmpty()) {
-            registerDefaults();
+        if (!configLoaded) {
+            synchronized (NpcModelRegistry.class) {
+                if (!configLoaded) {
+                    if (MODELS.isEmpty()) {
+                        registerDefaults();
+                    }
+                    loadFromConfigDirectory();
+                }
+            }
         }
-        loadFromConfigDirectory();
     }
 
     public static void reloadModels() {
@@ -332,14 +343,21 @@ public class NpcModelRegistry {
     }
 
     public static NpcModelDefinition getModel(Identifier id) {
-        ensureLoaded();
         if (id == null) return MODELS.getOrDefault(FALLBACK_ID, FALLBACK);
         NpcModelDefinition def = MODELS.get(id);
         if (def != null) return def;
 
+        ensureLoaded();
+        def = MODELS.get(id);
+        if (def != null) return def;
+
         // Fallback por path si el namespace difiere
+        String path = id.getPath().toLowerCase(Locale.ROOT);
+        def = BY_KEY.get(path);
+        if (def != null) return def;
+
         for (NpcModelDefinition d : MODELS.values()) {
-            if (d.id().getPath().equalsIgnoreCase(id.getPath())) {
+            if (d.id().getPath().equalsIgnoreCase(path)) {
                 return d;
             }
         }
@@ -347,8 +365,15 @@ public class NpcModelRegistry {
     }
 
     public static NpcModelDefinition getModel(String idString) {
-        ensureLoaded();
         if (idString == null || idString.isBlank()) return getModel(FALLBACK_ID);
+        String key = idString.toLowerCase(Locale.ROOT);
+        NpcModelDefinition cached = BY_KEY.get(key);
+        if (cached != null) return cached;
+
+        ensureLoaded();
+        cached = BY_KEY.get(key);
+        if (cached != null) return cached;
+
         try {
             Identifier id = idString.contains(":") ? Identifier.parse(idString) : Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, idString);
             return getModel(id);

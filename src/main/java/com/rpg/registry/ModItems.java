@@ -10,6 +10,10 @@ import com.rpg.item.CrocodileChestplateItem;
 import com.rpg.item.RpgItems;
 import com.rpg.item.TigerFurItem;
 import com.rpg.item.WoodenBucketHelmetItem;
+import com.rpg.item.material.ModToolMaterials;
+import com.rpg.item.weapon.ClaymoreItem;
+import com.rpg.item.weapon.GreatHammerItem;
+import com.rpg.item.weapon.MaceItem;
 import com.rpg.item.weapon.PitchforkItem;
 import com.rpg.item.weapon.VorasBowItem;
 import com.rpg.item.weapon.VorasTombstoneShieldItem;
@@ -309,6 +313,26 @@ public class ModItems {
         )
     );
 
+    public static final ResourceKey<Item> ENCHANTER_SPAWN_EGG_KEY = itemKey("enchanter_spawn_egg");
+    public static final Item ENCHANTER_SPAWN_EGG = registerItem(
+        ENCHANTER_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(ENCHANTER_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.ENCHANTER, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> ICEOLOGER_SPAWN_EGG_KEY = itemKey("iceologer_spawn_egg");
+    public static final Item ICEOLOGER_SPAWN_EGG = registerItem(
+        ICEOLOGER_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(ICEOLOGER_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.ICEOLOGER, new CompoundTag()))
+        )
+    );
+
     // --- Platos Preparados y Consumibles ---
 
     // 1. Fried Egg
@@ -590,6 +614,146 @@ public class ModItems {
         )
     );
 
+    // --- Armas Pesadas RPG: Claymore, Great Hammer, Mace ---
+
+    // --- Claymores ---
+    public static final ResourceKey<Item> IRON_CLAYMORE_KEY = itemKey("iron_claymore");
+    public static final Item IRON_CLAYMORE = registerItem(
+        IRON_CLAYMORE_KEY,
+        new ClaymoreItem(
+            ToolMaterial.IRON, 5.0f, -2.8f,
+            new Item.Properties().setId(IRON_CLAYMORE_KEY).durability(350)
+        )
+    );
+
+    public static final ResourceKey<Item> GOLDEN_CLAYMORE_KEY = itemKey("golden_claymore");
+    public static final Item GOLDEN_CLAYMORE = registerItem(
+        GOLDEN_CLAYMORE_KEY,
+        new ClaymoreItem(
+            ToolMaterial.GOLD, 5.0f, -2.8f,
+            new Item.Properties().setId(GOLDEN_CLAYMORE_KEY).durability(64)
+        )
+    );
+
+    public static final ResourceKey<Item> DIAMOND_CLAYMORE_KEY = itemKey("diamond_claymore");
+    public static final Item DIAMOND_CLAYMORE = registerItem(
+        DIAMOND_CLAYMORE_KEY,
+        new ClaymoreItem(
+            ToolMaterial.DIAMOND, 5.0f, -2.8f,
+            new Item.Properties().setId(DIAMOND_CLAYMORE_KEY).durability(1661)
+        )
+    );
+
+    public static final ResourceKey<Item> NETHERITE_CLAYMORE_KEY = itemKey("netherite_claymore");
+    public static final Item NETHERITE_CLAYMORE = registerItem(
+        NETHERITE_CLAYMORE_KEY,
+        new ClaymoreItem(
+            ToolMaterial.NETHERITE, 5.0f, -2.8f,
+            new Item.Properties().setId(NETHERITE_CLAYMORE_KEY).durability(2131).fireResistant()
+        )
+    );
+
+    public static final ResourceKey<Item> RUBY_CLAYMORE_KEY = itemKey("ruby_claymore");
+    public static final Item RUBY_CLAYMORE = registerItem(
+        RUBY_CLAYMORE_KEY,
+        new ClaymoreItem(
+            ModToolMaterials.RUBY, 5.0f, -2.8f,
+            new Item.Properties().setId(RUBY_CLAYMORE_KEY).durability(1950).fireResistant().rarity(Rarity.RARE)
+        )
+    );
+
+    // --- Great Hammers ---
+    public static final ResourceKey<Item> IRON_GREAT_HAMMER_KEY = itemKey("iron_great_hammer");
+    public static final Item IRON_GREAT_HAMMER = registerItem(
+        IRON_GREAT_HAMMER_KEY,
+        new GreatHammerItem(
+            ToolMaterial.IRON, 7.0f, -3.2f,
+            new Item.Properties().setId(IRON_GREAT_HAMMER_KEY).durability(450)
+        )
+    );
+
+    public static final ResourceKey<Item> GOLDEN_GREAT_HAMMER_KEY = itemKey("golden_great_hammer");
+    public static final Item GOLDEN_GREAT_HAMMER = registerItem(
+        GOLDEN_GREAT_HAMMER_KEY,
+        new GreatHammerItem(
+            ToolMaterial.GOLD, 7.0f, -3.2f,
+            new Item.Properties().setId(GOLDEN_GREAT_HAMMER_KEY).durability(80)
+        )
+    );
+
+    public static final ResourceKey<Item> DIAMOND_GREAT_HAMMER_KEY = itemKey("diamond_great_hammer");
+    public static final Item DIAMOND_GREAT_HAMMER = registerItem(
+        DIAMOND_GREAT_HAMMER_KEY,
+        new GreatHammerItem(
+            ToolMaterial.DIAMOND, 7.0f, -3.2f,
+            new Item.Properties().setId(DIAMOND_GREAT_HAMMER_KEY).durability(1761)
+        )
+    );
+
+    public static final ResourceKey<Item> NETHERITE_GREAT_HAMMER_KEY = itemKey("netherite_great_hammer");
+    public static final Item NETHERITE_GREAT_HAMMER = registerItem(
+        NETHERITE_GREAT_HAMMER_KEY,
+        new GreatHammerItem(
+            ToolMaterial.NETHERITE, 7.0f, -3.2f,
+            new Item.Properties().setId(NETHERITE_GREAT_HAMMER_KEY).durability(2231).fireResistant()
+        )
+    );
+
+    public static final ResourceKey<Item> RUBY_GREAT_HAMMER_KEY = itemKey("ruby_great_hammer");
+    public static final Item RUBY_GREAT_HAMMER = registerItem(
+        RUBY_GREAT_HAMMER_KEY,
+        new GreatHammerItem(
+            ModToolMaterials.RUBY, 7.0f, -3.2f,
+            new Item.Properties().setId(RUBY_GREAT_HAMMER_KEY).durability(2050).fireResistant().rarity(Rarity.RARE)
+        )
+    );
+
+    // --- Maces ---
+    public static final ResourceKey<Item> IRON_MACE_KEY = itemKey("iron_mace");
+    public static final Item IRON_MACE = registerItem(
+        IRON_MACE_KEY,
+        new MaceItem(
+            ToolMaterial.IRON, 4.0f, -2.6f,
+            new Item.Properties().setId(IRON_MACE_KEY).durability(250)
+        )
+    );
+
+    public static final ResourceKey<Item> GOLDEN_MACE_KEY = itemKey("golden_mace");
+    public static final Item GOLDEN_MACE = registerItem(
+        GOLDEN_MACE_KEY,
+        new MaceItem(
+            ToolMaterial.GOLD, 4.0f, -2.6f,
+            new Item.Properties().setId(GOLDEN_MACE_KEY).durability(32)
+        )
+    );
+
+    public static final ResourceKey<Item> DIAMOND_MACE_KEY = itemKey("diamond_mace");
+    public static final Item DIAMOND_MACE = registerItem(
+        DIAMOND_MACE_KEY,
+        new MaceItem(
+            ToolMaterial.DIAMOND, 4.0f, -2.6f,
+            new Item.Properties().setId(DIAMOND_MACE_KEY).durability(1561)
+        )
+    );
+
+    public static final ResourceKey<Item> NETHERITE_MACE_KEY = itemKey("netherite_mace");
+    public static final Item NETHERITE_MACE = registerItem(
+        NETHERITE_MACE_KEY,
+        new MaceItem(
+            ToolMaterial.NETHERITE, 4.0f, -2.6f,
+            new Item.Properties().setId(NETHERITE_MACE_KEY).durability(2031).fireResistant()
+        )
+    );
+
+    public static final ResourceKey<Item> RUBY_MACE_KEY = itemKey("ruby_mace");
+    public static final Item RUBY_MACE = registerItem(
+        RUBY_MACE_KEY,
+        new MaceItem(
+            ModToolMaterials.RUBY, 4.0f, -2.6f,
+            new Item.Properties().setId(RUBY_MACE_KEY).durability(1850).fireResistant().rarity(Rarity.RARE)
+        )
+    );
+
     public static final ResourceKey<Item> VORAS_COCOON_KEY = itemKey("voras_cocoon");
     public static final Item VORAS_COCOON = registerItem(
         VORAS_COCOON_KEY,
@@ -601,6 +765,10 @@ public class ModItems {
         VORAS_WEB1_BLOCK_KEY,
         new BlockItem(ModBlocks.VORAS_WEB1_BLOCK, new Item.Properties().setId(VORAS_WEB1_BLOCK_KEY).stacksTo(64))
     );
+
+    // --- Mazmorras (SPEC-14) ---
+    public static final ResourceKey<Item> DUNGEON_GATEWAY_KEY = itemKey("dungeon_gateway");
+    public static final Item DUNGEON_GATEWAY = registerBlockItem(DUNGEON_GATEWAY_KEY, ModBlocks.DUNGEON_GATEWAY);
 
     // --- Baobab Wood Set Items ---
     public static final ResourceKey<Item> BAOBAB_LOG_KEY = itemKey("baobab_log");
