@@ -13,7 +13,6 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.phys.Vec3;
 
 public class FreezingEffect extends MobEffect {
 
@@ -25,13 +24,13 @@ public class FreezingEffect extends MobEffect {
         this.addAttributeModifier(
             Attributes.MOVEMENT_SPEED,
             SPEED_MODIFIER_ID,
-            -0.85,
+            -0.70,
             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
         );
         this.addAttributeModifier(
             Attributes.ATTACK_SPEED,
             ATTACK_SPEED_MODIFIER_ID,
-            -0.60,
+            -0.50,
             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
         );
     }
@@ -45,16 +44,10 @@ public class FreezingEffect extends MobEffect {
             return true;
         }
 
-        // Incrementa la congelación interna (efecto visual de hielo en bordes de pantalla y temblor)
-        int targetFrozen = entity.getTicksRequiredToFreeze() + 80;
+        // Aplica y mantiene la congelación nativa de Minecraft Vanilla (efecto de escarcha en pantalla, corazones azules y temblor)
+        int targetFrozen = entity.getTicksRequiredToFreeze() + 60;
         if (entity.getTicksFrozen() < targetFrozen) {
-            entity.setTicksFrozen(Math.min(targetFrozen, entity.getTicksFrozen() + 15));
-        }
-
-        // Bloquea el salto mientras esté congelado / aturdido
-        Vec3 delta = entity.getDeltaMovement();
-        if (delta.y > 0.0) {
-            entity.setDeltaMovement(delta.x, 0.0, delta.z);
+            entity.setTicksFrozen(targetFrozen);
         }
 
         if (level.getRandom().nextFloat() < 0.35F) {

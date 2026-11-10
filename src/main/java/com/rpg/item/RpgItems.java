@@ -49,20 +49,11 @@ public class RpgItems {
             .component(ModDataComponents.ARTIFACT_XP, 0))
     );
 
-    public static final ResourceKey<Item> SOUL_LANTERN_KEY = itemKey("soul_lantern");
-    public static final Item SOUL_LANTERN = registerItem(
-        SOUL_LANTERN_KEY,
-        new com.rpg.item.artifact.SoulLanternItem(new Item.Properties().setId(SOUL_LANTERN_KEY).stacksTo(1)
-            .component(ModDataComponents.RARITY, ArtifactRarity.COMMON)
-            .component(ModDataComponents.ARTIFACT_LEVEL, 1)
-            .component(ModDataComponents.ARTIFACT_XP, 0))
-    );
-
-    public static final ResourceKey<Item> COPPER_SPYGLASS_KEY = itemKey("copper_spyglass");
-    public static final Item COPPER_SPYGLASS = registerItem(
-        COPPER_SPYGLASS_KEY,
-        new com.rpg.item.artifact.CopperSpyglassItem(new Item.Properties().setId(COPPER_SPYGLASS_KEY).stacksTo(1)
-            .component(ModDataComponents.RARITY, ArtifactRarity.COMMON)
+    public static final ResourceKey<Item> RAGE_GLOVE_KEY = itemKey("rage_glove");
+    public static final Item RAGE_GLOVE = registerItem(
+        RAGE_GLOVE_KEY,
+        new com.rpg.item.artifact.RageGloveItem(new Item.Properties().setId(RAGE_GLOVE_KEY).stacksTo(1).durability(350)
+            .component(ModDataComponents.RARITY, ArtifactRarity.UNIQUE)
             .component(ModDataComponents.ARTIFACT_LEVEL, 1)
             .component(ModDataComponents.ARTIFACT_XP, 0))
     );

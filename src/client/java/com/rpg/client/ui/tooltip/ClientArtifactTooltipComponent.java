@@ -14,6 +14,9 @@ import java.util.List;
 
 public class ClientArtifactTooltipComponent implements ClientTooltipComponent {
 
+    public static final Identifier TEXTURE_TAG_ARTIFACT = Identifier.fromNamespaceAndPath(
+        RpgPerfection.MOD_ID, "textures/gui/tooltip/artifact_tag.png"
+    );
     public static final Identifier TEXTURE_ARTIFACT = Identifier.fromNamespaceAndPath(
         RpgPerfection.MOD_ID, "textures/gui/tooltip/artifact.png"
     );
@@ -96,7 +99,8 @@ public class ClientArtifactTooltipComponent implements ClientTooltipComponent {
 
     @Override
     public int getWidth(Font font) {
-        int maxW = getTagWidth();
+        int tagsW = 51 + 3 + getTagWidth();
+        int maxW = tagsW;
         if (this.hasLevel) {
             int levelW = 20 + 4 + font.width(this.levelComponent);
             if (levelW > maxW) {
@@ -118,8 +122,12 @@ public class ClientArtifactTooltipComponent implements ClientTooltipComponent {
 
     @Override
     public void extractImage(Font font, int x, int y, int width, int height, GuiGraphicsExtractor extractor) {
+        int artifactTagW = 51;
+        extractor.blit(TEXTURE_TAG_ARTIFACT, x, y, x + artifactTagW, y + 9, 0.0f, 1.0f, 0.0f, 1.0f);
+
         int tagW = getTagWidth();
-        extractor.blit(getTagTexture(), x, y, x + tagW, y + 9, 0.0f, 1.0f, 0.0f, 1.0f);
+        int rarityX = x + artifactTagW + 3;
+        extractor.blit(getTagTexture(), rarityX, y, rarityX + tagW, y + 9, 0.0f, 1.0f, 0.0f, 1.0f);
 
         int currentY = y + 12;
 

@@ -18,7 +18,8 @@ public class EnchanterModel extends EntityModel<EnchanterRenderState> {
 
     public final ModelPart body;
     public final ModelPart book;
-    public final ModelPart book2;
+    public final ModelPart right;
+    public final ModelPart left;
     public final ModelPart cape;
     public final ModelPart head;
     public final ModelPart nose;
@@ -35,8 +36,9 @@ public class EnchanterModel extends EntityModel<EnchanterRenderState> {
     public EnchanterModel(ModelPart root) {
         super(root);
         this.body = root.getChild("body");
-        this.book = this.body.getChild("book");
-        this.book2 = this.body.getChild("book2");
+        this.book = root.getChild("book");
+        this.right = this.book.getChild("right");
+        this.left = this.book.getChild("left");
         this.cape = this.body.getChild("cape");
         this.head = this.body.getChild("head");
         this.nose = this.head.getChild("nose");
@@ -62,18 +64,23 @@ public class EnchanterModel extends EntityModel<EnchanterRenderState> {
             PartPose.offset(0.0F, 0.0F, 0.0F)
         );
 
-        PartDefinition book = body.addOrReplaceChild("book",
-            CubeListBuilder.create()
-                .texOffs(16, 112).addBox(-5.0F, 0.0F, -5.0F, 7.0F, 9.0F, 1.0F, new CubeDeformation(0.0F))
-                .texOffs(45, 113).addBox(-4.0F, 0.0F, -4.0F, 5.0F, 8.0F, 1.0F, new CubeDeformation(0.0F)),
+        PartDefinition book = partdefinition.addOrReplaceChild("book",
+            CubeListBuilder.create(),
             PartPose.offset(2.0F, 3.0F, -2.0F)
         );
 
-        PartDefinition book2 = body.addOrReplaceChild("book2",
+        book.addOrReplaceChild("right",
+            CubeListBuilder.create()
+                .texOffs(16, 112).addBox(-5.0F, 0.0F, -5.0F, 7.0F, 9.0F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(45, 113).addBox(-4.0F, 0.0F, -4.0F, 5.0F, 8.0F, 1.0F, new CubeDeformation(0.0F)),
+            PartPose.offset(0.0F, 0.0F, 0.0F)
+        );
+
+        book.addOrReplaceChild("left",
             CubeListBuilder.create()
                 .texOffs(0, 112).addBox(-3.0F, -23.0F, -7.0F, 7.0F, 9.0F, 1.0F, new CubeDeformation(0.0F))
                 .texOffs(33, 113).addBox(-2.0F, -23.0F, -6.0F, 5.0F, 8.0F, 1.0F, new CubeDeformation(0.0F)),
-            PartPose.offset(0.0F, 26.0F, 2.0F)
+            PartPose.offset(-2.0F, 23.0F, 4.0F)
         );
 
         PartDefinition cape = body.addOrReplaceChild("cape",

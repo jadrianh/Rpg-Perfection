@@ -8,7 +8,6 @@ import com.rpg.equipment.artifact.ArtifactRarity;
 import com.rpg.equipment.progression.ArtifactProgressionManager;
 import com.rpg.inventory.artifact.ArtifactInventory;
 import com.rpg.inventory.artifact.IArtifactHolder;
-import com.rpg.item.artifact.SoulLanternItem;
 import com.rpg.registry.ModAttributes;
 import com.rpg.registry.ModDataComponents;
 import com.rpg.registry.ModItems;
@@ -136,11 +135,8 @@ public abstract class PlayerEntityArtifactMixin implements IArtifactHolder, IDyn
             int localLight = 0;
             for (int i = 0; i < this.rpg$artifactInventory.getContainerSize(); i++) {
                 ItemStack stack = this.rpg$artifactInventory.getItem(i);
-                if (!stack.isEmpty() && stack.getItem() instanceof SoulLanternItem) {
-                    int itemLight = 15;
-                    if (itemLight > localLight) {
-                        localLight = itemLight;
-                    }
+                if (!stack.isEmpty() && stack.getOrDefault(ModDataComponents.IS_ARTIFACT, false) && stack.is(net.minecraft.world.item.Items.LANTERN)) {
+                    localLight = Math.max(localLight, 15);
                 }
             }
             if (localLight > 0 || level == 0) {
@@ -260,7 +256,8 @@ public abstract class PlayerEntityArtifactMixin implements IArtifactHolder, IDyn
             this.rpg$artifactInventory.tickCooldowns();
             for (int i = 0; i < this.rpg$artifactInventory.getContainerSize(); i++) {
                 ItemStack stack = this.rpg$artifactInventory.getItem(i);
-                if (!stack.isEmpty() && stack.getItem() instanceof ArtifactItem artifact) {
+                ArtifactItem artifact = ArtifactItem.of(stack);
+                if (!stack.isEmpty() && artifact != null) {
                     artifact.artifactTick(stack, player, i);
                 }
             }

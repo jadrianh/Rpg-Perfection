@@ -74,6 +74,22 @@ public class ModEntities {
             .build(CROCODILE_KEY)
     );
 
+    // --- Treasure Balloon ---
+    public static final ResourceKey<EntityType<?>> TREASURE_BALLOON_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "treasure_balloon")
+    );
+
+    public static final EntityType<com.rpg.entity.balloon.TreasureBalloonEntity> TREASURE_BALLOON = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        TREASURE_BALLOON_KEY,
+        EntityType.Builder.<com.rpg.entity.balloon.TreasureBalloonEntity>of(com.rpg.entity.balloon.TreasureBalloonEntity::new, MobCategory.MISC)
+            .sized(1.2F, 2.2F)
+            .clientTrackingRange(10)
+            .updateInterval(1)
+            .build(TREASURE_BALLOON_KEY)
+    );
+
     // --- Soul Corrupted Mobs ---
     public static final ResourceKey<EntityType<?>> SOUL_CORRUPTED_ZOMBIE_KEY = ResourceKey.create(
         Registries.ENTITY_TYPE,
@@ -342,6 +358,7 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(SOUL_CORRUPTED_SKELETON, SoulCorruptedSkeletonEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(SOUL_CORRUPTED_CREEPER, SoulCorruptedCreeperEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(DUNGEON_SPIDER, DungeonSpiderEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(TREASURE_BALLOON, com.rpg.entity.balloon.TreasureBalloonEntity.createAttributes());
 
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
@@ -397,31 +414,57 @@ public class ModEntities {
             1
         );
 
+        // 1. Tigre: Junglas y todas sus variantes (bastante común)
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_JUNGLE),
             MobCategory.CREATURE,
             TIGER,
-            6,
-            1,
-            2
+            25,
+            2,
+            4
         );
 
+        // 2. Oso: Bosques (incluyendo abedul), abeto, taigas
         BiomeModifications.addSpawn(
-            BiomeSelectors.tag(BiomeTags.IS_TAIGA),
+            BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.IS_TAIGA)),
             MobCategory.CREATURE,
             GRIZZLY_BEAR,
-            6,
+            12,
             1,
             2
         );
 
+        // Oso: Principal mob en Dappled Forest
+        BiomeModifications.addSpawn(
+            context -> context.getBiomeKey().identifier().getPath().contains("dappled"),
+            MobCategory.CREATURE,
+            GRIZZLY_BEAR,
+            65,
+            2,
+            4
+        );
+
+        // 3. Cocodrilo: Ríos (de forma muy escasa y poco común)
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_RIVER),
             MobCategory.CREATURE,
             CROCODILE,
-            6,
+            2,
             1,
-            2
+            1
+        );
+
+        // Cocodrilo: Pantanos y pantanos de manglares (donde más común es)
+        BiomeModifications.addSpawn(
+            BiomeSelectors.includeByKey(
+                net.minecraft.world.level.biome.Biomes.SWAMP,
+                net.minecraft.world.level.biome.Biomes.MANGROVE_SWAMP
+            ),
+            MobCategory.CREATURE,
+            CROCODILE,
+            30,
+            2,
+            4
         );
 
         BiomeModifications.addSpawn(
@@ -434,9 +477,9 @@ public class ModEntities {
             ),
             MobCategory.MONSTER,
             ICEOLOGER,
-            20,
+            50,
             1,
-            2
+            3
         );
 
         RpgPerfection.LOGGER.info("ModEntities inicializado: TigerEntity, GrizzlyBearEntity y CrocodileEntity registrados.");

@@ -1,13 +1,13 @@
 package com.rpg.client.render.illager;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import com.rpg.RpgPerfection;
 import com.rpg.client.render.tiger.ModModelLayers;
 import com.rpg.entity.illager.IceChunkEntity;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -15,7 +15,6 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import org.joml.Matrix4f;
 
 @Environment(EnvType.CLIENT)
 public class IceChunkRenderer extends EntityRenderer<IceChunkEntity, IceChunkRenderState> {
@@ -29,6 +28,12 @@ public class IceChunkRenderer extends EntityRenderer<IceChunkEntity, IceChunkRen
     public IceChunkRenderer(EntityRendererProvider.Context context) {
         super(context);
         this.model = new IceChunkModel(context.bakeLayer(ModModelLayers.ICE_CHUNK));
+    }
+
+    @Override
+    public boolean shouldRender(IceChunkEntity entity, Frustum frustum, double camX, double camY, double camZ, float partialTicks) {
+        // Garantiza que la entidad nunca sea ocultada prematuramente por el frustum culling
+        return true;
     }
 
     @Override
@@ -47,23 +52,23 @@ public class IceChunkRenderer extends EntityRenderer<IceChunkEntity, IceChunkRen
     @Override
     public void submit(IceChunkRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState cameraState) {
         poseStack.pushPose();
-        Matrix4f matrix = new Matrix4f();
-        matrix.rotation(Axis.XP.rotationDegrees(180.0F));
-        poseStack.mulPose(matrix);
-        poseStack.translate(0.0, -1.5, 0.0);
+        // Transformación estándar de modelo de entidad (escala invertida para conservar orientación de normales):
+        poseStack.scale(-1.0F, -1.0F, 1.0F);
+        poseStack.translate(0.0F, -1.501F, 0.0F);
 
         if (state.isShaking) {
-            float shakeX = Mth.sin(state.ageInTicks * 2.0F) * 0.05F;
-            float shakeZ = Mth.cos(state.ageInTicks * 2.0F) * 0.05F;
-            poseStack.translate(shakeX, 0.0, shakeZ);
+            float shakeX = Mth.sin(state.ageInTicks * 3.0F) * 0.08F;
+            float shakeZ = Mth.cos(state.ageInTicks * 3.0F) * 0.08F;
+            poseStack.translate(shakeX, 0.0F, shakeZ);
         }
 
         this.model.setupAnim(state);
+        // RenderType translúcido para el hielo con texturas ARGB
         collector.submitModel(
             this.model,
             state,
             poseStack,
-            RenderTypes.entityCutout(TEXTURE),
+            RenderTypes.entityTranslucent(TEXTURE),
             state.lightCoords,
             OverlayTexture.NO_OVERLAY,
             state.outlineColor

@@ -105,10 +105,14 @@ public class EnchanterRenderer extends MobRenderer<EnchanterEntity, EnchanterRen
         poseStack.rotateDegrees(Axis.XP, pitch * 57.295776F);
 
         float animRot = attackTime * 0.05F * -1.5F;
-        // Vibrant magenta pulse for the enchanter's spell beam
-        int red = 230 + (int) (Mth.sin(attackTime * 0.25F) * 25.0F);
-        int green = 35 + (int) (Mth.sin(attackTime * 0.25F + 1.0F) * 15.0F);
-        int blue = 240 + (int) (Mth.cos(attackTime * 0.25F) * 15.0F);
+        // Pure electric radiant magenta (Red 255, Green 0..10, Blue 255)
+        int red = 255;
+        int green = (int) (Mth.sin(attackTime * 0.25F) * 4.0F + 4.0F);
+        int blue = 245 + (int) (Mth.cos(attackTime * 0.25F) * 10.0F);
+
+        int coreRed = 255;
+        int coreGreen = 55;
+        int coreBlue = 255;
 
         float fCos0 = Mth.cos(animRot + 2.3561945F) * 0.282F;
         float fSin0 = Mth.sin(animRot + 2.3561945F) * 0.282F;
@@ -132,24 +136,24 @@ public class EnchanterRenderer extends MobRenderer<EnchanterEntity, EnchanterRen
         float v1 = v0 + length * 2.5F;
 
         collector.submitCustomGeometry(poseStack, BEAM_RENDER_TYPE, (pose, consumer) -> {
-            // Side 1
+            // Side 1 (Electric magenta outer beam)
             vertex(consumer, pose, cCos0, length, cSin0, red, green, blue, 0.4999F, v0);
             vertex(consumer, pose, cCos0, 0.0F, cSin0, red, green, blue, 0.4999F, v1);
             vertex(consumer, pose, cCos1, 0.0F, cSin1, red, green, blue, 0.0F, v1);
             vertex(consumer, pose, cCos1, length, cSin1, red, green, blue, 0.0F, v0);
 
-            // Side 2
+            // Side 2 (Electric magenta outer beam)
             vertex(consumer, pose, cCos2, length, cSin2, red, green, blue, 0.4999F, v0);
             vertex(consumer, pose, cCos2, 0.0F, cSin2, red, green, blue, 0.4999F, v1);
             vertex(consumer, pose, cCos3, 0.0F, cSin3, red, green, blue, 0.0F, v1);
             vertex(consumer, pose, cCos3, length, cSin3, red, green, blue, 0.0F, v0);
 
-            // Cross quad
+            // Cross quad (Luminous inner core)
             float uvOffset = (Mth.floor(attackTime) % 2 == 0) ? 0.5F : 0.0F;
-            vertex(consumer, pose, fCos0, length, fSin0, red, green, blue, 0.5F, uvOffset + 0.5F);
-            vertex(consumer, pose, fCos1, length, fSin1, red, green, blue, 1.0F, uvOffset + 0.5F);
-            vertex(consumer, pose, fCos2, length, fSin2, red, green, blue, 1.0F, uvOffset);
-            vertex(consumer, pose, fCos3, length, fSin3, red, green, blue, 0.5F, uvOffset);
+            vertex(consumer, pose, fCos0, length, fSin0, coreRed, coreGreen, coreBlue, 0.5F, uvOffset + 0.5F);
+            vertex(consumer, pose, fCos1, length, fSin1, coreRed, coreGreen, coreBlue, 1.0F, uvOffset + 0.5F);
+            vertex(consumer, pose, fCos2, length, fSin2, coreRed, coreGreen, coreBlue, 1.0F, uvOffset);
+            vertex(consumer, pose, fCos3, length, fSin3, coreRed, coreGreen, coreBlue, 0.5F, uvOffset);
         });
     }
 

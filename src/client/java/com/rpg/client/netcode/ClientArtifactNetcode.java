@@ -1,5 +1,6 @@
 package com.rpg.client.netcode;
 
+import com.rpg.client.combat.ClientRageState;
 import com.rpg.client.key.ArtifactKeyBindings;
 import com.rpg.client.render.zoom.SpyglassZoomHandler;
 import com.rpg.client.state.ArtifactClientState;
@@ -7,6 +8,7 @@ import com.rpg.inventory.artifact.ArtifactInventory;
 import com.rpg.inventory.artifact.IArtifactHolder;
 import com.rpg.netcode.Payloads;
 import com.rpg.network.payload.ArtifactCooldownSyncS2CPayload;
+import com.rpg.network.payload.RageSyncS2CPayload;
 import com.rpg.network.payload.SyncPresetDataS2CPayload;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -55,10 +57,15 @@ public final class ClientArtifactNetcode {
             });
         });
 
+        ClientPlayNetworking.registerGlobalReceiver(RageSyncS2CPayload.TYPE, (payload, context) -> {
+            context.client().execute(() -> {
+                ClientRageState.update(payload);
+            });
+        });
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             ArtifactClientState.clientTick();
-            ArtifactKeyBindings.clientTick(client);
-            SpyglassZoomHandler.clientTick();
+            ClientRageState.clientTick();
         });
     }
 }

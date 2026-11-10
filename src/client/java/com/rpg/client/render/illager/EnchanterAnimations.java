@@ -17,32 +17,38 @@ public class EnchanterAnimations {
             new Keyframe(0.0F, KeyframeAnimations.scaleVec(0.0F, 0.0F, 0.0F), Interpolations.LINEAR)
         ))
         .addAnimation("leftArm", new AnimationChannel(Targets.ROTATION,
-            new Keyframe(0.0F, KeyframeAnimations.degreeVec(10.5604F, 0.0F, -135.0F), Interpolations.LINEAR)
+            new Keyframe(0.0F, KeyframeAnimations.degreeVec(6.3668F, 0.0F, -135.0F), Interpolations.LINEAR)
         ))
         .addAnimation("leftArm", new AnimationChannel(Targets.SCALE,
             new Keyframe(0.0F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), Interpolations.LINEAR)
         ))
         .addAnimation("rightArm", new AnimationChannel(Targets.ROTATION,
-            new Keyframe(0.0F, KeyframeAnimations.degreeVec(10.5604F, 0.0F, 135.0F), Interpolations.LINEAR)
+            new Keyframe(0.0F, KeyframeAnimations.degreeVec(6.3668F, 0.0F, 135.0F), Interpolations.LINEAR)
         ))
         .addAnimation("rightArm", new AnimationChannel(Targets.SCALE,
             new Keyframe(0.0F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), Interpolations.LINEAR)
         ))
-        .addAnimation("book2", new AnimationChannel(Targets.ROTATION,
+        .addAnimation("left", new AnimationChannel(Targets.ROTATION,
             new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -20.0F, 0.0F), Interpolations.LINEAR)
         ))
-        .addAnimation("book2", new AnimationChannel(Targets.POSITION,
+        .addAnimation("left", new AnimationChannel(Targets.POSITION,
             new Keyframe(0.0F, KeyframeAnimations.posVec(1.0F, 0.0F, -6.0F), Interpolations.LINEAR),
             new Keyframe(4.0F, KeyframeAnimations.posVec(1.0F, 2.0F, -6.0F), Interpolations.LINEAR),
             new Keyframe(6.0F, KeyframeAnimations.posVec(1.0F, 0.0F, -6.0F), Interpolations.LINEAR)
         ))
-        .addAnimation("book", new AnimationChannel(Targets.ROTATION,
+        .addAnimation("right", new AnimationChannel(Targets.ROTATION,
             new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 20.0F, 0.0F), Interpolations.LINEAR)
         ))
-        .addAnimation("book", new AnimationChannel(Targets.POSITION,
+        .addAnimation("right", new AnimationChannel(Targets.POSITION,
             new Keyframe(0.0F, KeyframeAnimations.posVec(-2.0F, 0.0F, -4.0F), Interpolations.LINEAR),
             new Keyframe(4.0F, KeyframeAnimations.posVec(-2.0F, 2.0F, -4.0F), Interpolations.LINEAR),
             new Keyframe(6.0F, KeyframeAnimations.posVec(-2.0F, 0.0F, -4.0F), Interpolations.LINEAR)
+        ))
+        .addAnimation("book", new AnimationChannel(Targets.ROTATION,
+            new Keyframe(0.0F, KeyframeAnimations.degreeVec(40.0F, 0.0F, 0.0F), Interpolations.LINEAR)
+        ))
+        .addAnimation("book", new AnimationChannel(Targets.POSITION,
+            new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 8.0F, -5.0F), Interpolations.LINEAR)
         ))
         .build();
 
@@ -62,16 +68,16 @@ public class EnchanterAnimations {
         .addAnimation("rightArm", new AnimationChannel(Targets.SCALE,
             new Keyframe(0.0F, KeyframeAnimations.scaleVec(0.0F, 0.0F, 0.0F), Interpolations.LINEAR)
         ))
-        .addAnimation("book", new AnimationChannel(Targets.ROTATION,
+        .addAnimation("right", new AnimationChannel(Targets.ROTATION,
             new Keyframe(0.0F, KeyframeAnimations.degreeVec(30.0F, 0.0F, 0.0F), Interpolations.LINEAR)
         ))
-        .addAnimation("book", new AnimationChannel(Targets.POSITION,
+        .addAnimation("right", new AnimationChannel(Targets.POSITION,
             new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 6.0F, -4.0F), Interpolations.LINEAR)
         ))
-        .addAnimation("book2", new AnimationChannel(Targets.ROTATION,
+        .addAnimation("left", new AnimationChannel(Targets.ROTATION,
             new Keyframe(0.0F, KeyframeAnimations.degreeVec(-30.0F, 180.0F, 0.0F), Interpolations.LINEAR)
         ))
-        .addAnimation("book2", new AnimationChannel(Targets.POSITION,
+        .addAnimation("left", new AnimationChannel(Targets.POSITION,
             new Keyframe(0.0F, KeyframeAnimations.posVec(1.0F, 5.0F, -4.0F), Interpolations.LINEAR)
         ))
         .build();

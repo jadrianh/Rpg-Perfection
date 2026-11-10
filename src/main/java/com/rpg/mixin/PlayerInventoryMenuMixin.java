@@ -61,7 +61,7 @@ public abstract class PlayerInventoryMenuMixin extends AbstractContainerMenu {
             }
         } else if (slotIndex >= 9 && slotIndex <= 45) {
             Slot slot = this.slots.get(slotIndex);
-            if (slot.hasItem() && slot.getItem().getItem() instanceof ArtifactItem) {
+            if (slot.hasItem() && ArtifactItem.of(slot.getItem()) != null) {
                 ItemStack stack = slot.getItem();
                 ItemStack copy = stack.copy();
                 int artifactStart = 46;

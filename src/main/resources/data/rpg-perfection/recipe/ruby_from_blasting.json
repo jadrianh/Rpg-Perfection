@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "ingredient": [
+    "rpg-perfection:ruby_ore",
+    "rpg-perfection:deepslate_ruby_ore",
+    "rpg-perfection:sandstone_ruby_ore"
+  ],
+  "result": {
+    "id": "rpg-perfection:ruby"
+  }
+}

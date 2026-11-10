@@ -9,6 +9,7 @@
 		"InventoryScreenArtifactMixin",
 		"AbstractRecipeBookScreenArtifactMixin",
 		"AbstractClientPlayerMixin",
+		"PlayerClientMixin",
 		"LightEngineMixin",
 		"AvatarRendererMixin",
 		"CapeLayerMixin",

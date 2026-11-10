@@ -34,11 +34,12 @@ public class DungeonTerminalScreen extends Screen {
     private String selectedDifficulty;
     private int selectedLootTab = 0;
     private int lootPage = 0;
+    private int pressedButton = -1; // 1 = cerrar, 2 = cancelar, 3 = entrar, 10+ = dificultad, 20+ = pestaña, 30 = ant, 31 = sig
 
     public DungeonTerminalScreen(OpenDungeonTerminalS2CPayload payload) {
         super(Component.translatable("dungeon.rpg-perfection.terminal_title"));
         this.payload = payload;
-        if (!payload.availableDifficulties().isEmpty()) {
+        if (payload.availableDifficulties() != null && !payload.availableDifficulties().isEmpty()) {
             this.selectedDifficulty = payload.availableDifficulties().get(0);
         } else {
             this.selectedDifficulty = "NORMAL";
@@ -101,9 +102,12 @@ public class DungeonTerminalScreen extends Screen {
         int closeX = px + PANEL_W - 22;
         int closeY = py + 8;
         boolean closeHover = mouseX >= closeX && mouseX < closeX + 14 && mouseY >= closeY && mouseY < closeY + 14;
-        extractor.fill(closeX, closeY, closeX + 14, closeY + 14, closeHover ? 0x60FF4444 : 0x20FFFFFF);
-        extractor.outline(closeX, closeY, 14, 14, closeHover ? 0xFFFF4444 : 0x40FFFFFF);
-        extractor.centeredText(this.font, Component.literal(closeHover ? "§c✕" : "§7✕"), closeX + 7, closeY + 3, 0xFFFFFFFF);
+        boolean closePressed = (this.pressedButton == 1);
+        int closeBg = closePressed ? 0x90FF2222 : (closeHover ? 0x60FF4444 : 0x20FFFFFF);
+        int closeBorder = (closePressed || closeHover) ? 0xFFFF4444 : 0x40FFFFFF;
+        extractor.fill(closeX, closeY, closeX + 14, closeY + 14, closeBg);
+        extractor.outline(closeX, closeY, 14, 14, closeBorder);
+        extractor.centeredText(this.font, Component.literal((closeHover || closePressed) ? "§c✕" : "§7✕"), closeX + 7, closeY + 3, 0xFFFFFFFF);
 
         // Descripción de la mazmorra (máximo 2 líneas envueltas)
         String desc = (payload.dungeonDescription() != null && !payload.dungeonDescription().isBlank())
@@ -131,12 +135,14 @@ public class DungeonTerminalScreen extends Screen {
 
         int diffY = y + 20;
         int btnH = 18;
-        for (String diff : payload.availableDifficulties()) {
+        for (int i = 0; i < payload.availableDifficulties().size(); i++) {
+            String diff = payload.availableDifficulties().get(i);
             boolean selected = diff.equalsIgnoreCase(this.selectedDifficulty);
             boolean hovered = mouseX >= x + 6 && mouseX < x + w - 6 && mouseY >= diffY && mouseY < diffY + btnH;
+            boolean pressed = (this.pressedButton == 10 + i);
 
-            int bg = selected ? 0x50FFA834 : (hovered ? 0x30FFFFFF : 0x15FFFFFF);
-            int border = selected ? 0xFFFFA834 : (hovered ? 0x60FFFFFF : 0x25FFFFFF);
+            int bg = pressed ? 0x70FFA834 : (selected ? 0x50FFA834 : (hovered ? 0x30FFFFFF : 0x15FFFFFF));
+            int border = (selected || pressed) ? 0xFFFFA834 : (hovered ? 0x60FFFFFF : 0x25FFFFFF);
 
             extractor.fill(x + 6, diffY, x + w - 6, diffY + btnH, bg);
             extractor.outline(x + 6, diffY, w - 12, btnH, border);
@@ -173,13 +179,14 @@ public class DungeonTerminalScreen extends Screen {
             int tx = x + i * (tabW + 3);
             boolean active = (i == this.selectedLootTab);
             boolean hover = mouseX >= tx && mouseX < tx + tabW && mouseY >= tabY && mouseY < tabY + tabH;
+            boolean pressed = (this.pressedButton == 20 + i);
 
-            int bg = active ? 0xD0181820 : (hover ? 0x60121216 : 0x9008080B);
-            int border = active ? 0xFFFFA834 : (hover ? 0x50FFFFFF : 0x20FFFFFF);
+            int bg = pressed ? 0xF0202028 : (active ? 0xD0181820 : (hover ? 0x60121216 : 0x9008080B));
+            int border = (active || pressed) ? 0xFFFFA834 : (hover ? 0x50FFFFFF : 0x20FFFFFF);
 
             extractor.fill(tx, tabY, tx + tabW, tabY + tabH, bg);
             extractor.outline(tx, tabY, tabW, tabH, border);
-            String label = (active ? "§f§l" : "§7") + TAB_LABELS[i];
+            String label = (active ? "§f§l" : (hover ? "§e" : "§7")) + TAB_LABELS[i];
             extractor.centeredText(this.font, Component.literal(label), tx + (tabW / 2), tabY + 4, 0xFFFFFFFF);
         }
 
@@ -247,11 +254,13 @@ public class DungeonTerminalScreen extends Screen {
 
             int prevX = x + (w / 2) - 30;
             int nextX = x + (w / 2) + 22;
-            boolean prevHover = mouseX >= prevX && mouseX < prevX + 12 && mouseY >= pageY && mouseY < pageY + 10;
-            boolean nextHover = mouseX >= nextX && mouseX < nextX + 12 && mouseY >= pageY && mouseY < pageY + 10;
+            boolean prevHover = mouseX >= prevX - 3 && mouseX < prevX + 15 && mouseY >= pageY - 2 && mouseY < pageY + 12;
+            boolean nextHover = mouseX >= nextX - 3 && mouseX < nextX + 15 && mouseY >= pageY - 2 && mouseY < pageY + 12;
+            boolean prevPressed = (this.pressedButton == 30);
+            boolean nextPressed = (this.pressedButton == 31);
 
-            extractor.text(this.font, Component.literal(prevHover ? "§e◀" : "§7◀"), prevX, pageY, 0xFFFFFFFF);
-            extractor.text(this.font, Component.literal(nextHover ? "§e▶" : "§7▶"), nextX, pageY, 0xFFFFFFFF);
+            extractor.text(this.font, Component.literal((prevHover || prevPressed) ? "§e§l◀" : "§7◀"), prevX, pageY, 0xFFFFFFFF);
+            extractor.text(this.font, Component.literal((nextHover || nextPressed) ? "§e§l▶" : "§7▶"), nextX, pageY, 0xFFFFFFFF);
         }
     }
 
@@ -278,29 +287,35 @@ public class DungeonTerminalScreen extends Screen {
         int cancelW = 60;
         int btnH = 22;
         boolean cancelHover = mouseX >= cancelX && mouseX < cancelX + cancelW && mouseY >= btnY && mouseY < btnY + btnH;
-        extractor.fill(cancelX, btnY, cancelX + cancelW, btnY + btnH, cancelHover ? 0x40FFFFFF : 0x1AFFFFFF);
-        extractor.outline(cancelX, btnY, cancelW, btnH, cancelHover ? 0x80FFFFFF : 0x30FFFFFF);
-        extractor.centeredText(this.font, Component.literal(cancelHover ? "§fCerrar" : "§7Cerrar"), cancelX + (cancelW / 2), btnY + 7, 0xFFFFFFFF);
+        boolean cancelPressed = (this.pressedButton == 2);
+        int cancelBg = cancelPressed ? 0x60FFFFFF : (cancelHover ? 0x40FFFFFF : 0x1AFFFFFF);
+        int cancelBorder = (cancelPressed || cancelHover) ? 0x80FFFFFF : 0x30FFFFFF;
+        extractor.fill(cancelX, btnY, cancelX + cancelW, btnY + btnH, cancelBg);
+        extractor.outline(cancelX, btnY, cancelW, btnH, cancelBorder);
+        extractor.centeredText(this.font, Component.literal((cancelHover || cancelPressed) ? "§fCerrar" : "§7Cerrar"), cancelX + (cancelW / 2), btnY + 7, 0xFFFFFFFF);
 
         // Botón Iniciar Expedición (Entrar)
         int startX = px + PANEL_W - 128;
         int startW = 114;
         boolean startHover = mouseX >= startX && mouseX < startX + startW && mouseY >= btnY && mouseY < btnY + btnH;
-        int startBg = startHover ? 0xEE1E7E34 : 0xCC155724;
-        int startBorder = startHover ? 0xFF2ECC71 : 0xFF28A745;
+        boolean startPressed = (this.pressedButton == 3);
+        int startBg = startPressed ? 0xFF145220 : (startHover ? 0xEE1E7E34 : 0xCC155724);
+        int startBorder = (startPressed || startHover) ? 0xFF2ECC71 : 0xFF28A745;
         extractor.fill(startX, btnY, startX + startW, btnY + btnH, startBg);
         extractor.outline(startX, btnY, startW, btnH, startBorder);
-        extractor.centeredText(this.font, Component.literal("§a§l▶ ENTRAR"), startX + (startW / 2), btnY + 7, 0xFFFFFFFF);
+        extractor.centeredText(this.font, Component.literal((startPressed || startHover) ? "§a§l▶ ENTRAR" : "§2§l▶ ENTRAR"), startX + (startW / 2), btnY + 7, 0xFFFFFFFF);
     }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() != 0) {
+        int btn = event.button();
+        boolean isLeft = (btn == 0 || btn == 1 || (event.buttonInfo() != null && event.buttonInfo().button() == 1));
+        if (!isLeft) {
             return super.mouseClicked(event, doubleClick);
         }
 
-        double mx = event.x();
-        double my = event.y();
+        int mx = (int) event.x();
+        int my = (int) event.y();
         int px = (this.width - PANEL_W) / 2;
         int py = (this.height - PANEL_H) / 2;
 
@@ -308,6 +323,7 @@ public class DungeonTerminalScreen extends Screen {
         int closeX = px + PANEL_W - 22;
         int closeY = py + 8;
         if (mx >= closeX && mx < closeX + 14 && my >= closeY && my < closeY + 14) {
+            this.pressedButton = 1;
             playClickSound();
             this.onClose();
             return true;
@@ -317,9 +333,11 @@ public class DungeonTerminalScreen extends Screen {
         int diffX = px + 12;
         int diffY = py + 72;
         int btnH = 18;
-        for (String diff : payload.availableDifficulties()) {
+        for (int i = 0; i < payload.availableDifficulties().size(); i++) {
+            String diff = payload.availableDifficulties().get(i);
             if (mx >= diffX + 6 && mx < diffX + 145 - 6 && my >= diffY && my < diffY + btnH) {
                 this.selectedDifficulty = diff;
+                this.pressedButton = 10 + i;
                 playClickSound();
                 return true;
             }
@@ -335,6 +353,7 @@ public class DungeonTerminalScreen extends Screen {
             if (mx >= tx && mx < tx + tabW && my >= tabY && my < tabY + tabH) {
                 this.selectedLootTab = i;
                 this.lootPage = 0;
+                this.pressedButton = 20 + i;
                 playClickSound();
                 return true;
             }
@@ -347,13 +366,15 @@ public class DungeonTerminalScreen extends Screen {
             int pageY = py + 52 + 152 - 12;
             int prevX = px + 165 + (253 / 2) - 30;
             int nextX = px + 165 + (253 / 2) + 22;
-            if (mx >= prevX && mx < prevX + 12 && my >= pageY && my < pageY + 10 && this.lootPage > 0) {
+            if (mx >= prevX - 3 && mx < prevX + 15 && my >= pageY - 2 && my < pageY + 12 && this.lootPage > 0) {
                 this.lootPage--;
+                this.pressedButton = 30;
                 playClickSound();
                 return true;
             }
-            if (mx >= nextX && mx < nextX + 12 && my >= pageY && my < pageY + 10 && this.lootPage < totalPages - 1) {
+            if (mx >= nextX - 3 && mx < nextX + 15 && my >= pageY - 2 && my < pageY + 12 && this.lootPage < totalPages - 1) {
                 this.lootPage++;
+                this.pressedButton = 31;
                 playClickSound();
                 return true;
             }
@@ -363,6 +384,7 @@ public class DungeonTerminalScreen extends Screen {
         int cancelX = px + PANEL_W - 195;
         int btnY = py + 222;
         if (mx >= cancelX && mx < cancelX + 60 && my >= btnY && my < btnY + 22) {
+            this.pressedButton = 2;
             playClickSound();
             this.onClose();
             return true;
@@ -371,6 +393,7 @@ public class DungeonTerminalScreen extends Screen {
         // 6. Botón Iniciar Expedición (Entrar)
         int startX = px + PANEL_W - 128;
         if (mx >= startX && mx < startX + 114 && my >= btnY && my < btnY + 22) {
+            this.pressedButton = 3;
             playClickSound();
             ClientPlayNetworking.send(new StartDungeonC2SPayload(
                 payload.gatewayPos(),
@@ -382,6 +405,12 @@ public class DungeonTerminalScreen extends Screen {
         }
 
         return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent event) {
+        this.pressedButton = -1;
+        return super.mouseReleased(event);
     }
 
     @Override
@@ -422,7 +451,11 @@ public class DungeonTerminalScreen extends Screen {
         return s + "s";
     }
 
-    private static void playClickSound() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+    private void playClickSound() {
+        if (this.minecraft != null && this.minecraft.player != null) {
+            this.minecraft.player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.5f, 1.0f);
+        } else {
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        }
     }
 }

@@ -116,10 +116,14 @@ public class ModItemGroups {
             output.accept(ModItems.BAOBAB_LOG);
             output.accept(ModItems.BAOBAB_LEAVES);
             output.accept(ModItems.BAOBAB_SAPLING);
+            output.accept(ModItems.RUBY_ORE);
+            output.accept(ModItems.DEEPSLATE_RUBY_ORE);
+            output.accept(ModItems.SANDSTONE_RUBY_ORE);
         });
 
         // Bloques de Construcción
         CreativeModeTabEvents.modifyOutputEvent(BUILDING_BLOCKS).register(output -> {
+            output.accept(ModItems.RUBY_BLOCK);
             output.accept(ModItems.BAOBAB_LOG);
             output.accept(ModItems.STRIPPED_BAOBAB_LOG);
             output.accept(ModItems.BAOBAB_WOOD);
@@ -157,10 +161,12 @@ public class ModItemGroups {
             output.accept(ModItems.DUNGEON_SPIDER_SPAWN_EGG);
             output.accept(ModItems.ENCHANTER_SPAWN_EGG);
             output.accept(ModItems.ICEOLOGER_SPAWN_EGG);
+            output.accept(ModItems.ILLUSIONER_SPAWN_EGG);
+            output.accept(ModItems.TREASURE_BALLOON_SPAWN_EGG);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(INGREDIENTS).register(output -> {
-            output.accept(ModItems.TIGER_FUR);
+            output.accept(ModItems.RUBY);
             output.accept(ModItems.BEAR_FUR);
             output.accept(ModItems.CROCODILE_SCUTE);
             output.accept(ModItems.SOUL_SHARD);
@@ -197,14 +203,21 @@ public class ModItemGroups {
             output.accept(ModItems.DIAMOND_MACE);
             output.accept(ModItems.NETHERITE_MACE);
             output.accept(ModItems.RUBY_MACE);
+            output.accept(ModItems.RAGE_GLOVE);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(TOOLS_AND_UTILITIES).register(output -> {
-            output.accept(ModItems.COPPER_SPYGLASS);
             output.accept(ModItems.BOOTS_OF_SWIFTNESS);
-            output.accept(ModItems.SOUL_LANTERN);
+            output.accept(ModItems.RAGE_GLOVE);
             output.accept(ModItems.TOTEM_OF_KEEPING);
             output.accept(ModItems.BACKPACK);
+            output.accept(ModItems.COMMON_TREASURE_BALLOON);
+            output.accept(ModItems.UNCOMMON_TREASURE_BALLOON);
+            output.accept(ModItems.RARE_TREASURE_BALLOON);
+            output.accept(ModItems.EPIC_TREASURE_BALLOON);
+            output.accept(ModItems.LEGENDARY_TREASURE_BALLOON);
+            output.accept(ModItems.UNKNOWN_TREASURE_BALLOON);
+            output.accept(ModItems.BALLOON_CLOCK);
         });
     }
 }

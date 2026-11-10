@@ -8,7 +8,6 @@ import com.rpg.item.BarrelChestplateItem;
 import com.rpg.item.BearFurItem;
 import com.rpg.item.CrocodileChestplateItem;
 import com.rpg.item.RpgItems;
-import com.rpg.item.TigerFurItem;
 import com.rpg.item.WoodenBucketHelmetItem;
 import com.rpg.item.material.ModToolMaterials;
 import com.rpg.item.weapon.ClaymoreItem;
@@ -30,6 +29,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -82,22 +82,14 @@ public class ModItems {
 
     // --- Artefactos Base (SPEC-08) ---
     public static final Item BOOTS_OF_SWIFTNESS = RpgItems.BOOTS_OF_SWIFTNESS;
-    public static final Item SOUL_LANTERN = RpgItems.SOUL_LANTERN;
-    public static final Item COPPER_SPYGLASS = RpgItems.COPPER_SPYGLASS;
     public static final Item TOTEM_OF_KEEPING = RpgItems.TOTEM_OF_KEEPING;
+    public static final Item RAGE_GLOVE = RpgItems.RAGE_GLOVE;
 
     // --- Bloques Items ---
     public static final ResourceKey<Item> GRILL_KEY = itemKey("grill");
     public static final Item GRILL = registerItem(
         GRILL_KEY,
         new BlockItem(ModBlocks.GRILL, new Item.Properties().setId(GRILL_KEY).stacksTo(64))
-    );
-
-    // --- Ítems Derivados del Tigre ---
-    public static final ResourceKey<Item> TIGER_FUR_KEY = itemKey("tiger_fur");
-    public static final Item TIGER_FUR = registerItem(
-        TIGER_FUR_KEY,
-        new TigerFurItem(new Item.Properties().setId(TIGER_FUR_KEY).stacksTo(64))
     );
 
     public static final ResourceKey<Item> TIGER_SPAWN_EGG_KEY = itemKey("tiger_spawn_egg");
@@ -330,6 +322,26 @@ public class ModItems {
             new Item.Properties()
                 .setId(ICEOLOGER_SPAWN_EGG_KEY)
                 .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.ICEOLOGER, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> ILLUSIONER_SPAWN_EGG_KEY = itemKey("illusioner_spawn_egg");
+    public static final Item ILLUSIONER_SPAWN_EGG = registerItem(
+        ILLUSIONER_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(ILLUSIONER_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityTypes.ILLUSIONER, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> ILUSIONER_SPAWN_EGG_KEY = itemKey("ilusioner_spawn_egg");
+    public static final Item ILUSIONER_SPAWN_EGG = registerItem(
+        ILUSIONER_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(ILUSIONER_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityTypes.ILLUSIONER, new CompoundTag()))
         )
     );
 
@@ -830,6 +842,98 @@ public class ModItems {
 
     public static final ResourceKey<Item> BAOBAB_BUTTON_KEY = itemKey("baobab_button");
     public static final Item BAOBAB_BUTTON = registerBlockItem(BAOBAB_BUTTON_KEY, ModBlocks.BAOBAB_BUTTON);
+
+    // --- Rubí, Minerales y Bloque ---
+    public static final ResourceKey<Item> RUBY_KEY = itemKey("ruby");
+    public static final Item RUBY = registerItem(
+        RUBY_KEY,
+        new Item(new Item.Properties().setId(RUBY_KEY))
+    );
+
+    public static final ResourceKey<Item> RUBY_ORE_KEY = itemKey("ruby_ore");
+    public static final Item RUBY_ORE = registerBlockItem(RUBY_ORE_KEY, ModBlocks.RUBY_ORE);
+
+    public static final ResourceKey<Item> DEEPSLATE_RUBY_ORE_KEY = itemKey("deepslate_ruby_ore");
+    public static final Item DEEPSLATE_RUBY_ORE = registerBlockItem(DEEPSLATE_RUBY_ORE_KEY, ModBlocks.DEEPSLATE_RUBY_ORE);
+
+    public static final ResourceKey<Item> SANDSTONE_RUBY_ORE_KEY = itemKey("sandstone_ruby_ore");
+    public static final Item SANDSTONE_RUBY_ORE = registerBlockItem(SANDSTONE_RUBY_ORE_KEY, ModBlocks.SANDSTONE_RUBY_ORE);
+
+    public static final ResourceKey<Item> RUBY_BLOCK_KEY = itemKey("ruby_block");
+    public static final Item RUBY_BLOCK = registerBlockItem(RUBY_BLOCK_KEY, ModBlocks.RUBY_BLOCK);
+
+    // --- Treasure Balloons & Tools ---
+    public static final ResourceKey<Item> TREASURE_BALLOON_SPAWN_EGG_KEY = itemKey("treasure_balloon_spawn_egg");
+    public static final Item TREASURE_BALLOON_SPAWN_EGG = registerItem(
+        TREASURE_BALLOON_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(TREASURE_BALLOON_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.TREASURE_BALLOON, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> COMMON_TREASURE_BALLOON_KEY = itemKey("common_treasure_balloon");
+    public static final Item COMMON_TREASURE_BALLOON = registerItem(
+        COMMON_TREASURE_BALLOON_KEY,
+        new com.rpg.item.balloon.TreasureBalloonItem(
+            new Item.Properties().setId(COMMON_TREASURE_BALLOON_KEY).stacksTo(16),
+            com.rpg.entity.balloon.TreasureBalloonRarity.COMMON
+        )
+    );
+
+    public static final ResourceKey<Item> UNCOMMON_TREASURE_BALLOON_KEY = itemKey("uncommon_treasure_balloon");
+    public static final Item UNCOMMON_TREASURE_BALLOON = registerItem(
+        UNCOMMON_TREASURE_BALLOON_KEY,
+        new com.rpg.item.balloon.TreasureBalloonItem(
+            new Item.Properties().setId(UNCOMMON_TREASURE_BALLOON_KEY).stacksTo(16).rarity(Rarity.UNCOMMON),
+            com.rpg.entity.balloon.TreasureBalloonRarity.UNCOMMON
+        )
+    );
+
+    public static final ResourceKey<Item> RARE_TREASURE_BALLOON_KEY = itemKey("rare_treasure_balloon");
+    public static final Item RARE_TREASURE_BALLOON = registerItem(
+        RARE_TREASURE_BALLOON_KEY,
+        new com.rpg.item.balloon.TreasureBalloonItem(
+            new Item.Properties().setId(RARE_TREASURE_BALLOON_KEY).stacksTo(16).rarity(Rarity.RARE),
+            com.rpg.entity.balloon.TreasureBalloonRarity.RARE
+        )
+    );
+
+    public static final ResourceKey<Item> EPIC_TREASURE_BALLOON_KEY = itemKey("epic_treasure_balloon");
+    public static final Item EPIC_TREASURE_BALLOON = registerItem(
+        EPIC_TREASURE_BALLOON_KEY,
+        new com.rpg.item.balloon.TreasureBalloonItem(
+            new Item.Properties().setId(EPIC_TREASURE_BALLOON_KEY).stacksTo(16).rarity(Rarity.EPIC),
+            com.rpg.entity.balloon.TreasureBalloonRarity.EPIC
+        )
+    );
+
+    public static final ResourceKey<Item> LEGENDARY_TREASURE_BALLOON_KEY = itemKey("legendary_treasure_balloon");
+    public static final Item LEGENDARY_TREASURE_BALLOON = registerItem(
+        LEGENDARY_TREASURE_BALLOON_KEY,
+        new com.rpg.item.balloon.TreasureBalloonItem(
+            new Item.Properties().setId(LEGENDARY_TREASURE_BALLOON_KEY).stacksTo(16).rarity(Rarity.EPIC),
+            com.rpg.entity.balloon.TreasureBalloonRarity.LEGENDARY
+        )
+    );
+
+    public static final ResourceKey<Item> UNKNOWN_TREASURE_BALLOON_KEY = itemKey("unknown_treasure_balloon");
+    public static final Item UNKNOWN_TREASURE_BALLOON = registerItem(
+        UNKNOWN_TREASURE_BALLOON_KEY,
+        new com.rpg.item.balloon.TreasureBalloonItem(
+            new Item.Properties().setId(UNKNOWN_TREASURE_BALLOON_KEY).stacksTo(16),
+            null
+        )
+    );
+
+    public static final ResourceKey<Item> BALLOON_CLOCK_KEY = itemKey("balloon_clock");
+    public static final Item BALLOON_CLOCK = registerItem(
+        BALLOON_CLOCK_KEY,
+        new com.rpg.item.balloon.BalloonClockItem(
+            new Item.Properties().setId(BALLOON_CLOCK_KEY).stacksTo(1).rarity(Rarity.EPIC)
+        )
+    );
 
     private static Item registerBlockItem(ResourceKey<Item> key, Block block) {
         return registerItem(key, new BlockItem(block, new Item.Properties().setId(key).stacksTo(64)));

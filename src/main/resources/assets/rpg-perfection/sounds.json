@@ -123,20 +123,6 @@
     ],
     "subtitle": "subtitles.rpg-perfection.boots_of_swiftness_equip"
   },
-  "soul_lantern_use": {
-    "category": "players",
-    "sounds": [
-      { "name": "rpg-perfection:soul_lantern_use" }
-    ],
-    "subtitle": "subtitles.rpg-perfection.soul_lantern_use"
-  },
-  "soul_lantern_equip": {
-    "category": "players",
-    "sounds": [
-      { "name": "rpg-perfection:soul_lantern_equip" }
-    ],
-    "subtitle": "subtitles.rpg-perfection.soul_lantern_equip"
-  },
   "artifact_level_up": {
     "category": "players",
     "sounds": [
@@ -362,5 +348,29 @@
       { "name": "rpg-perfection:entity/iceologer/icechunk_summon3" }
     ],
     "subtitle": "subtitles.rpg-perfection.icechunk_summon"
+  },
+  "wind_blow": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "rpg-perfection:balloon/wind_blow",
+        "stream": false
+      },
+      {
+        "name": "rpg-perfection:balloon/wind_blow2",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.rpg-perfection.wind_blow"
+  },
+  "balloon_chest_open": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "rpg-perfection:balloon/balloon_chest_open",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.rpg-perfection.balloon_chest_open"
   }
 }

@@ -120,6 +120,7 @@ public class RpgPerfection implements ModInitializer {
         com.rpg.equipment.armorset.ArmorSetRegistry.init();
         CropGeneration.init();
         BaobabGeneration.init();
+        com.rpg.worldgen.RubyOreGeneration.init();
         FabricDefaultAttributeRegistry.register(NPC_ENTITY, NpcEntity.createAttributes());
 
         Payloads.registerCommon();
@@ -131,6 +132,7 @@ public class RpgPerfection implements ModInitializer {
         ServerDialogueNetcode.registerReceivers();
         com.rpg.dungeon.network.DungeonServerNetcode.registerReceivers();
         com.rpg.dungeon.session.DungeonSessionManager.init();
+        com.rpg.entity.balloon.BalloonSpawnManager.init();
 
         // Manejo de muerte con Totem of Keeping y Gravestones
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, damageSource, damageAmount) -> {
@@ -165,6 +167,11 @@ public class RpgPerfection implements ModInitializer {
                 return true; // Permitir que proceda la muerte de vanilla (con inventario ya vaciado hacia la tumba)
             }
             return true;
+        });
+
+        // Evento de racha de bajas para el Guante de Furia
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity, damageSource) -> {
+            com.rpg.equipment.artifact.rage.RageCombatManager.onLivingDeath(entity, damageSource);
         });
 
         // Ciclo de vida y persistencia de cuentas bancarias y artefactos
@@ -228,7 +235,8 @@ public class RpgPerfection implements ModInitializer {
                     int slot = payload.slotIndex();
                     if (slot >= 0 && slot < inv.getContainerSize()) {
                         ItemStack stack = inv.getItem(slot);
-                        if (!stack.isEmpty() && stack.getItem() instanceof com.rpg.api.artifact.ArtifactItem artifact && artifact.hasActiveAbility(stack)) {
+                        com.rpg.api.artifact.ArtifactItem artifact = com.rpg.api.artifact.ArtifactItem.of(stack);
+                        if (!stack.isEmpty() && artifact != null && artifact.hasActiveAbility(stack)) {
                             if (payload.actionType() == com.rpg.network.payload.TriggerArtifactC2SPayload.ACTION_PRESS) {
                                 if (!inv.isCoolingDown(slot)) {
                                     artifact.onKeyTriggered(stack, player, slot);

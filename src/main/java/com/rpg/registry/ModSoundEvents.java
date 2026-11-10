@@ -43,12 +43,6 @@ public class ModSoundEvents {
     public static final Identifier BOOTS_OF_SWIFTNESS_EQUIP_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "boots_of_swiftness_equip");
     public static final SoundEvent BOOTS_OF_SWIFTNESS_EQUIP = SoundEvent.createVariableRangeEvent(BOOTS_OF_SWIFTNESS_EQUIP_ID);
 
-    public static final Identifier SOUL_LANTERN_USE_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "soul_lantern_use");
-    public static final SoundEvent SOUL_LANTERN_USE = SoundEvent.createVariableRangeEvent(SOUL_LANTERN_USE_ID);
-
-    public static final Identifier SOUL_LANTERN_EQUIP_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "soul_lantern_equip");
-    public static final SoundEvent SOUL_LANTERN_EQUIP = SoundEvent.createVariableRangeEvent(SOUL_LANTERN_EQUIP_ID);
-
     public static final Identifier ARTIFACT_LEVEL_UP_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "artifact_level_up");
     public static final SoundEvent ARTIFACT_LEVEL_UP = SoundEvent.createVariableRangeEvent(ARTIFACT_LEVEL_UP_ID);
 
@@ -140,6 +134,13 @@ public class ModSoundEvents {
     public static final Identifier ICECHUNK_SUMMON_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "icechunk_summon");
     public static final SoundEvent ICECHUNK_SUMMON = SoundEvent.createVariableRangeEvent(ICECHUNK_SUMMON_ID);
 
+    // --- Treasure Balloon Sounds ---
+    public static final Identifier WIND_BLOW_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "wind_blow");
+    public static final SoundEvent WIND_BLOW = SoundEvent.createVariableRangeEvent(WIND_BLOW_ID);
+
+    public static final Identifier BALLOON_CHEST_OPEN_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "balloon_chest_open");
+    public static final SoundEvent BALLOON_CHEST_OPEN = SoundEvent.createVariableRangeEvent(BALLOON_CHEST_OPEN_ID);
+
     public static void init() {
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_IDLE_ID, TIGER_IDLE);
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_HURT_ID, TIGER_HURT);
@@ -156,8 +157,6 @@ public class ModSoundEvents {
 
         Registry.register(BuiltInRegistries.SOUND_EVENT, BOOTS_OF_SWIFTNESS_USE_ID, BOOTS_OF_SWIFTNESS_USE);
         Registry.register(BuiltInRegistries.SOUND_EVENT, BOOTS_OF_SWIFTNESS_EQUIP_ID, BOOTS_OF_SWIFTNESS_EQUIP);
-        Registry.register(BuiltInRegistries.SOUND_EVENT, SOUL_LANTERN_USE_ID, SOUL_LANTERN_USE);
-        Registry.register(BuiltInRegistries.SOUND_EVENT, SOUL_LANTERN_EQUIP_ID, SOUL_LANTERN_EQUIP);
         Registry.register(BuiltInRegistries.SOUND_EVENT, ARTIFACT_LEVEL_UP_ID, ARTIFACT_LEVEL_UP);
 
         Registry.register(BuiltInRegistries.SOUND_EVENT, VORAS_DEATH_ID, VORAS_DEATH);
@@ -191,6 +190,9 @@ public class ModSoundEvents {
 
         Registry.register(BuiltInRegistries.SOUND_EVENT, ICECHUNK_HIT_ID, ICECHUNK_HIT);
         Registry.register(BuiltInRegistries.SOUND_EVENT, ICECHUNK_SUMMON_ID, ICECHUNK_SUMMON);
+
+        Registry.register(BuiltInRegistries.SOUND_EVENT, WIND_BLOW_ID, WIND_BLOW);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, BALLOON_CHEST_OPEN_ID, BALLOON_CHEST_OPEN);
 
         RpgPerfection.LOGGER.info("ModSoundEvents inicializado: Sonidos registrados.");
     }

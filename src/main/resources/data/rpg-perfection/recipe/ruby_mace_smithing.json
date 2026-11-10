@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "rpg-perfection:ruby",
+  "base": "rpg-perfection:netherite_mace",
+  "result": {
+    "id": "rpg-perfection:ruby_mace"
+  }
+}

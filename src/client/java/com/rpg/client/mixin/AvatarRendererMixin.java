@@ -7,7 +7,6 @@ import com.rpg.client.render.backpack.BackpackRenderLayer;
 import com.rpg.inventory.artifact.ArtifactInventory;
 import com.rpg.inventory.artifact.IArtifactHolder;
 import com.rpg.item.BackpackItem;
-import com.rpg.item.artifact.SoulLanternItem;
 import com.rpg.registry.ModDataComponents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
@@ -28,27 +27,21 @@ public class AvatarRendererMixin {
 
     @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("RETURN"))
     private void rpg$extractArtifactRenderState(Avatar avatar, AvatarRenderState state, float partialTicks, CallbackInfo ci) {
-        // 1. Linterna de Almas
-        ItemStackRenderState lanternRenderState = null;
+        // 1. Linterna Vanilla Artefacto
+        boolean hasLantern = false;
         if (avatar instanceof IArtifactHolder holder) {
             ArtifactInventory inv = holder.rpg$getArtifactInventory();
             if (inv != null) {
                 for (int i = 0; i < inv.getContainerSize(); i++) {
                     ItemStack stack = inv.getItem(i);
-                    if (!stack.isEmpty() && stack.getItem() instanceof SoulLanternItem) {
-                        lanternRenderState = new ItemStackRenderState();
-                        Minecraft.getInstance().getItemModelResolver().updateForLiving(
-                            lanternRenderState,
-                            stack,
-                            ItemDisplayContext.NONE,
-                            avatar instanceof LivingEntity living ? living : null
-                        );
+                    if (!stack.isEmpty() && stack.getOrDefault(com.rpg.registry.ModDataComponents.IS_ARTIFACT, false) && stack.is(net.minecraft.world.item.Items.LANTERN)) {
+                        hasLantern = true;
                         break;
                     }
                 }
             }
         }
-        state.setData(ArtifactRenderLayer.ARTIFACT_DATA_KEY, new ArtifactRenderData(lanternRenderState));
+        state.setData(ArtifactRenderLayer.ARTIFACT_DATA_KEY, new ArtifactRenderData(hasLantern));
 
         // 2. Mochila y correas
         ItemStack backpackStack = ItemStack.EMPTY;

@@ -264,6 +264,11 @@ public class BlacksmithMenu extends AbstractContainerMenu {
             }
         }
 
+        // 3. Transformación de Ítems Vanilla a Artefactos con Soul Shard
+        if (result.isEmpty()) {
+            result = com.rpg.equipment.artifact.VanillaArtifactRegistry.getTransformationResult(input1, input2);
+        }
+
         this.forgeResult.setItem(0, result);
         this.broadcastChanges();
     }
@@ -355,8 +360,8 @@ public class BlacksmithMenu extends AbstractContainerMenu {
         }
 
         // Caso 1: Artefactos
-        if (input.getItem() instanceof ArtifactItem) {
-            int level = input.getOrDefault(ModDataComponents.ARTIFACT_LEVEL, 1);
+        if (ArtifactItem.of(input) != null) {
+            int level = Math.max(1, input.getOrDefault(ModDataComponents.ARTIFACT_LEVEL, 1));
             return new SalvageReward(new ItemStack(Items.IRON_INGOT, 2 * level), 12 * level);
         }
 

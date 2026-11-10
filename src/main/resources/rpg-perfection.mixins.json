@@ -17,7 +17,9 @@
 		"ResultSlotMixin",
 		"RaidMixin",
 		"PatrolSpawnerMixin",
-		"ChunkGeneratorMixin"
+		"ChunkGeneratorMixin",
+		"LivingEntityMixin",
+		"ItemStackMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -76,7 +76,8 @@ public class ArtifactInventory extends SimpleContainer {
         if (stack.isEmpty()) {
             return true;
         }
-        if (stack.getItem() instanceof ArtifactItem artifact) {
+        ArtifactItem artifact = ArtifactItem.of(stack);
+        if (artifact != null) {
             return artifact.canEquip(stack, this.player, slot);
         }
         return false;
@@ -90,7 +91,8 @@ public class ArtifactInventory extends SimpleContainer {
             return;
         }
 
-        if (!previous.isEmpty() && previous.getItem() instanceof ArtifactItem oldArtifact && this.player != null && !this.player.level().isClientSide()) {
+        ArtifactItem oldArtifact = ArtifactItem.of(previous);
+        if (!previous.isEmpty() && oldArtifact != null && this.player != null && !this.player.level().isClientSide()) {
             oldArtifact.onUnequip(previous, this.player, slot);
             Multimap<Holder<Attribute>, AttributeModifier> modifiers = ArrayListMultimap.create();
             oldArtifact.addAttributeModifiers(previous, modifiers::put);
@@ -101,7 +103,8 @@ public class ArtifactInventory extends SimpleContainer {
 
         super.setItem(slot, stack);
 
-        if (!stack.isEmpty() && stack.getItem() instanceof ArtifactItem newArtifact && this.player != null && !this.player.level().isClientSide()) {
+        ArtifactItem newArtifact = ArtifactItem.of(stack);
+        if (!stack.isEmpty() && newArtifact != null && this.player != null && !this.player.level().isClientSide()) {
             newArtifact.onEquip(stack, this.player, slot);
             Multimap<Holder<Attribute>, AttributeModifier> modifiers = ArrayListMultimap.create();
             newArtifact.addAttributeModifiers(stack, modifiers::put);
@@ -115,7 +118,8 @@ public class ArtifactInventory extends SimpleContainer {
     public ItemStack removeItem(int slot, int amount) {
         ItemStack previous = this.getItem(slot).copy();
         ItemStack result = super.removeItem(slot, amount);
-        if (!result.isEmpty() && this.getItem(slot).isEmpty() && previous.getItem() instanceof ArtifactItem oldArtifact && this.player != null && !this.player.level().isClientSide()) {
+        ArtifactItem oldArtifact = ArtifactItem.of(previous);
+        if (!result.isEmpty() && this.getItem(slot).isEmpty() && oldArtifact != null && this.player != null && !this.player.level().isClientSide()) {
             oldArtifact.onUnequip(previous, this.player, slot);
             Multimap<Holder<Attribute>, AttributeModifier> modifiers = ArrayListMultimap.create();
             oldArtifact.addAttributeModifiers(previous, modifiers::put);
@@ -130,7 +134,8 @@ public class ArtifactInventory extends SimpleContainer {
     public ItemStack removeItemNoUpdate(int slot) {
         ItemStack previous = this.getItem(slot).copy();
         ItemStack result = super.removeItemNoUpdate(slot);
-        if (!result.isEmpty() && previous.getItem() instanceof ArtifactItem oldArtifact && this.player != null && !this.player.level().isClientSide()) {
+        ArtifactItem oldArtifact = ArtifactItem.of(previous);
+        if (!result.isEmpty() && oldArtifact != null && this.player != null && !this.player.level().isClientSide()) {
             oldArtifact.onUnequip(previous, this.player, slot);
             Multimap<Holder<Attribute>, AttributeModifier> modifiers = ArrayListMultimap.create();
             oldArtifact.addAttributeModifiers(previous, modifiers::put);
@@ -173,7 +178,8 @@ public class ArtifactInventory extends SimpleContainer {
         if (this.player == null || this.player.level().isClientSide()) return;
         for (int i = 0; i < this.getContainerSize(); i++) {
             ItemStack stack = this.getItem(i);
-            if (!stack.isEmpty() && stack.getItem() instanceof ArtifactItem artifact) {
+            ArtifactItem artifact = ArtifactItem.of(stack);
+            if (!stack.isEmpty() && artifact != null) {
                 artifact.onUnequip(stack, this.player, i);
                 Multimap<Holder<Attribute>, AttributeModifier> modifiers = ArrayListMultimap.create();
                 artifact.addAttributeModifiers(stack, modifiers::put);
@@ -188,7 +194,8 @@ public class ArtifactInventory extends SimpleContainer {
         if (this.player == null || this.player.level().isClientSide()) return;
         for (int i = 0; i < this.getContainerSize(); i++) {
             ItemStack stack = this.getItem(i);
-            if (!stack.isEmpty() && stack.getItem() instanceof ArtifactItem artifact) {
+            ArtifactItem artifact = ArtifactItem.of(stack);
+            if (!stack.isEmpty() && artifact != null) {
                 Multimap<Holder<Attribute>, AttributeModifier> modifiers = ArrayListMultimap.create();
                 artifact.addAttributeModifiers(stack, modifiers::put);
                 if (!modifiers.isEmpty()) {

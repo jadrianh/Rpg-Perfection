@@ -12,9 +12,27 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.Optional;
 import java.util.function.BiConsumer;
 
 public interface ArtifactItem {
+
+    static ArtifactItem of(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return null;
+        }
+        if (stack.getItem() instanceof ArtifactItem direct) {
+            return direct;
+        }
+        if (stack.getOrDefault(com.rpg.registry.ModDataComponents.IS_ARTIFACT, false)) {
+            return com.rpg.equipment.artifact.VanillaArtifactRegistry.get(stack.getItem());
+        }
+        return null;
+    }
+
+    default Optional<net.minecraft.world.inventory.tooltip.TooltipComponent> getTooltipImage(ItemStack stack) {
+        return Optional.empty();
+    }
 
     default void onEquip(ItemStack stack, Player player, int slotIndex) {}
 

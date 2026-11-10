@@ -54,7 +54,8 @@ public class ArtifactSlot extends Slot {
         if (stack.isEmpty()) {
             return false;
         }
-        if (stack.getItem() instanceof ArtifactItem artifact) {
+        ArtifactItem artifact = ArtifactItem.of(stack);
+        if (artifact != null) {
             return artifact.canEquip(stack, this.player, this.getContainerSlot());
         }
         return false;

@@ -6,7 +6,6 @@ import com.rpg.api.artifact.ArtifactItem;
 import com.rpg.client.render.zoom.SpyglassZoomHandler;
 import com.rpg.inventory.artifact.ArtifactInventory;
 import com.rpg.inventory.artifact.IArtifactHolder;
-import com.rpg.item.artifact.CopperSpyglassItem;
 import com.rpg.network.payload.TriggerArtifactC2SPayload;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -49,13 +48,14 @@ public final class ArtifactKeyBindings {
     }
 
     public static void clientTick(Minecraft mc) {
-        if (mc.player == null || mc.gui.screen() != null) {
+        if (mc.player == null || mc.gui.screen() != null || mc.player.isDeadOrDying()) {
             for (int i = 0; i < 4; i++) {
                 if (KEY_DOWN_PREVIOUS[i]) {
                     KEY_DOWN_PREVIOUS[i] = false;
                     releaseSlot(mc, i);
                 }
             }
+            SpyglassZoomHandler.setZooming(false);
             return;
         }
 
@@ -68,17 +68,20 @@ public final class ArtifactKeyBindings {
         }
 
         for (int i = 0; i < 4; i++) {
-            boolean clicked = KEY_MAPPINGS[i].consumeClick();
+            while (KEY_MAPPINGS[i].consumeClick()) {
+                // Descartar clicks encolados para evitar repeticiones del sistema operativo
+            }
             boolean isDown = KEY_MAPPINGS[i].isDown();
             boolean wasDown = KEY_DOWN_PREVIOUS[i];
 
-            if (clicked || (isDown && !wasDown)) {
+            if (isDown && !wasDown) {
                 KEY_DOWN_PREVIOUS[i] = true;
                 if (i < inv.getContainerSize()) {
                     ItemStack stack = inv.getItem(i);
-                    if (!stack.isEmpty() && stack.getItem() instanceof ArtifactItem artifact && artifact.hasActiveAbility(stack)) {
+                    ArtifactItem artifact = ArtifactItem.of(stack);
+                    if (!stack.isEmpty() && artifact != null && artifact.hasActiveAbility(stack)) {
                         ClientPlayNetworking.send(new TriggerArtifactC2SPayload(i, TriggerArtifactC2SPayload.ACTION_PRESS));
-                        if (stack.getItem() instanceof CopperSpyglassItem) {
+                        if (stack.is(net.minecraft.world.item.Items.SPYGLASS)) {
                             SpyglassZoomHandler.setZooming(true);
                         }
                     }
@@ -95,9 +98,10 @@ public final class ArtifactKeyBindings {
             ArtifactInventory inv = holder.rpg$getArtifactInventory();
             if (inv != null && slotIndex < inv.getContainerSize()) {
                 ItemStack stack = inv.getItem(slotIndex);
-                if (!stack.isEmpty() && stack.getItem() instanceof ArtifactItem artifact && artifact.hasActiveAbility(stack)) {
+                ArtifactItem artifact = ArtifactItem.of(stack);
+                if (!stack.isEmpty() && artifact != null && artifact.hasActiveAbility(stack)) {
                     ClientPlayNetworking.send(new TriggerArtifactC2SPayload(slotIndex, TriggerArtifactC2SPayload.ACTION_RELEASE));
-                    if (stack.getItem() instanceof CopperSpyglassItem) {
+                    if (stack.is(net.minecraft.world.item.Items.SPYGLASS)) {
                         SpyglassZoomHandler.setZooming(false);
                     }
                 } else {

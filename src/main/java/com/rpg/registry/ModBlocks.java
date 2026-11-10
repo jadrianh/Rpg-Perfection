@@ -33,6 +33,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.LeavesBlock;
@@ -407,6 +409,62 @@ public class ModBlocks {
                 .strength(0.5F)
                 .sound(SoundType.WOOD)
                 .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    // --- Minerales de Rubí y Bloque de Almacenamiento ---
+    public static final ResourceKey<Block> RUBY_ORE_KEY = key("ruby_ore");
+    public static final DropExperienceBlock RUBY_ORE = registerBlock(
+        RUBY_ORE_KEY,
+        new DropExperienceBlock(
+            UniformInt.of(3, 7),
+            BlockBehaviour.Properties.of()
+                .setId(RUBY_ORE_KEY)
+                .mapColor(MapColor.STONE)
+                .requiresCorrectToolForDrops()
+                .strength(3.0F, 3.0F)
+                .sound(SoundType.STONE)
+        )
+    );
+
+    public static final ResourceKey<Block> DEEPSLATE_RUBY_ORE_KEY = key("deepslate_ruby_ore");
+    public static final DropExperienceBlock DEEPSLATE_RUBY_ORE = registerBlock(
+        DEEPSLATE_RUBY_ORE_KEY,
+        new DropExperienceBlock(
+            UniformInt.of(3, 7),
+            BlockBehaviour.Properties.of()
+                .setId(DEEPSLATE_RUBY_ORE_KEY)
+                .mapColor(MapColor.DEEPSLATE)
+                .requiresCorrectToolForDrops()
+                .strength(4.5F, 3.0F)
+                .sound(SoundType.DEEPSLATE)
+        )
+    );
+
+    public static final ResourceKey<Block> SANDSTONE_RUBY_ORE_KEY = key("sandstone_ruby_ore");
+    public static final DropExperienceBlock SANDSTONE_RUBY_ORE = registerBlock(
+        SANDSTONE_RUBY_ORE_KEY,
+        new DropExperienceBlock(
+            UniformInt.of(3, 7),
+            BlockBehaviour.Properties.of()
+                .setId(SANDSTONE_RUBY_ORE_KEY)
+                .mapColor(MapColor.SAND)
+                .requiresCorrectToolForDrops()
+                .strength(3.0F, 3.0F)
+                .sound(SoundType.STONE)
+        )
+    );
+
+    public static final ResourceKey<Block> RUBY_BLOCK_KEY = key("ruby_block");
+    public static final Block RUBY_BLOCK = registerBlock(
+        RUBY_BLOCK_KEY,
+        new Block(
+            BlockBehaviour.Properties.of()
+                .setId(RUBY_BLOCK_KEY)
+                .mapColor(MapColor.COLOR_RED)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 6.0F)
+                .sound(SoundType.METAL)
         )
     );
 

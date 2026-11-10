@@ -10,11 +10,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(AbstractClientPlayer.class)
 public class AbstractClientPlayerMixin {
 
-    @Inject(method = "getFieldOfViewModifier(ZF)F", at = @At("RETURN"), cancellable = true)
-    private void rpg$applySpyglassZoom(boolean isFirstPerson, float tickProgress, CallbackInfoReturnable<Float> cir) {
-        float mult = SpyglassZoomHandler.getFovMultiplier();
-        if (mult < 0.999f) {
-            cir.setReturnValue(cir.getReturnValue() * mult);
+    @Inject(method = "getFieldOfViewModifier", at = @At("HEAD"), cancellable = true)
+    private void rpg$spyglassArtifactZoom(boolean firstPerson, float effectScale, CallbackInfoReturnable<Float> cir) {
+        if (firstPerson && SpyglassZoomHandler.isZooming()) {
+            cir.setReturnValue(0.1F);
         }
     }
 }

@@ -5,6 +5,8 @@ import com.rpg.client.netcode.ClientDialogueNetcode;
 import com.rpg.client.render.armor.BarrelChestplateArmorModelRenderer;
 import com.rpg.client.render.armor.BarrelChestplateItemModelRenderer;
 import com.rpg.client.render.armor.SimpleAzItemRenderer;
+import com.rpg.client.render.balloon.TreasureBalloonModel;
+import com.rpg.client.render.balloon.TreasureBalloonRenderer;
 import com.rpg.client.render.bear.GrizzlyBearModel;
 import com.rpg.client.render.bear.GrizzlyBearRenderer;
 import com.rpg.client.render.boss.voras.VorasBabyRenderer;
@@ -84,9 +86,9 @@ public class RpgPerfectionClient implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(ModModelLayers.ENCHANTER, EnchanterModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.ICEOLOGER, IceologerModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.ICE_CHUNK, IceChunkModel::createBodyLayer);
-        ModelLayerRegistry.registerModelLayer(ModModelLayers.ARTIFACT_LANTERN, com.rpg.client.render.artifact.SoulLanternModel::createLayer);
         ModelLayerRegistry.registerModelLayer(SpiderModelLayers.SPIDER_WEB, SpiderWebModel::getTexturedModelData);
         ModelLayerRegistry.registerModelLayer(SpiderModelLayers.SPIDER_WEB_PROJECTILE, SpiderWebProjectileModel::getTexturedModelData);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.TREASURE_BALLOON, TreasureBalloonModel::createBodyLayer);
         EntityRenderers.register(ModEntities.TIGER, TigerRenderer::new);
         EntityRenderers.register(ModEntities.GRIZZLY_BEAR, GrizzlyBearRenderer::new);
         EntityRenderers.register(ModEntities.CROCODILE, CrocodileRenderer::new);
@@ -96,6 +98,7 @@ public class RpgPerfectionClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.DUNGEON_SPIDER, DungeonSpiderRenderer::new);
         EntityRenderers.register(ModEntities.SPIDER_WEB, SpiderWebRenderer::new);
         EntityRenderers.register(ModEntities.SPIDER_WEB_PROJECTILE, SpiderWebProjectileRenderer::new);
+        EntityRenderers.register(ModEntities.TREASURE_BALLOON, TreasureBalloonRenderer::new);
         EntityRenderers.register(RpgPerfection.NPC_ENTITY, DynamicAzNpcRenderer::new);
 
         // Registro de Mobs Corruptos de Alma
@@ -173,6 +176,13 @@ public class RpgPerfectionClient implements ClientModInitializer {
             VanillaHudElements.HOTBAR,
             Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "emerald_hud"),
             new EmeraldBankHudOverlay()
+        );
+
+        // 4b. Inyeccion del HUD y overlay de Furia (Guante de Furia)
+        HudElementRegistry.attachElementAfter(
+            VanillaHudElements.HOTBAR,
+            Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "rage_hud"),
+            new com.rpg.client.combat.RageHudOverlay()
         );
 
         // 5. Inyeccion del badge de saldo exclusivamente en el inventario del jugador (survival)

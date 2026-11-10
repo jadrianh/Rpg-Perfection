@@ -20,6 +20,15 @@ public class ModDataComponents {
             .build()
     );
 
+    public static final DataComponentType<Boolean> IS_ARTIFACT = Registry.register(
+        BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "is_artifact"),
+        DataComponentType.<Boolean>builder()
+            .persistent(Codec.BOOL)
+            .networkSynchronized(ByteBufCodecs.BOOL)
+            .build()
+    );
+
     public static final DataComponentType<Integer> ARTIFACT_LEVEL = Registry.register(
         BuiltInRegistries.DATA_COMPONENT_TYPE,
         Identifier.fromNamespaceAndPath("rpg", "artifact_level"),

@@ -31,6 +31,8 @@ import net.minecraft.world.entity.monster.illager.AbstractIllager;
 import net.minecraft.world.entity.monster.illager.SpellcasterIllager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.raid.Raider;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -74,10 +76,10 @@ public class EnchanterEntity extends SpellcasterIllager {
 
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new RaiderOpenDoorGoal(this));
-        this.goalSelector.addGoal(2, new HoldGroundAttackGoal(this, 10.0F));
-        this.goalSelector.addGoal(3, new EnchantAllyGoal(this));
-        this.goalSelector.addGoal(4, new AvoidEntityGoal<>(this, Player.class, 8.0F, 0.7D, 1.05D));
-        this.goalSelector.addGoal(4, new AvoidEntityGoal<>(this, IronGolem.class, 12.0F, 0.7D, 1.05D));
+        this.goalSelector.addGoal(2, new EnchantAllyGoal(this));
+        // Huye activamente del jugador y golems a gran velocidad cuando no está encantando a ningún mob
+        this.goalSelector.addGoal(3, new FleeWhenAloneGoal<>(this, Player.class, 16.0F, 1.0D, 1.25D));
+        this.goalSelector.addGoal(3, new FleeWhenAloneGoal<>(this, IronGolem.class, 16.0F, 1.0D, 1.25D));
         this.goalSelector.addGoal(8, new RandomStrollGoal(this, 0.6D));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
@@ -164,6 +166,13 @@ public class EnchanterEntity extends SpellcasterIllager {
                         pos.z + (this.random.nextDouble() - 0.5) * 0.3,
                         0.0, 0.05, 0.0
                     );
+                    this.level().addParticle(
+                        ParticleTypes.WITCH,
+                        pos.x + (this.random.nextDouble() - 0.5) * 0.25,
+                        pos.y + (this.random.nextDouble() - 0.5) * 0.25,
+                        pos.z + (this.random.nextDouble() - 0.5) * 0.25,
+                        0.0, 0.02, 0.0
+                    );
                 }
             }
         } else {
@@ -227,6 +236,13 @@ public class EnchanterEntity extends SpellcasterIllager {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSoundEvents.ENCHANTER_DEATH;
+    }
+
+    @Override
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
+        super.dropCustomDeathLoot(level, damageSource, recentlyHit);
+        int emeralds = 6 + this.random.nextInt(25); // 6 ~ 30 esmeraldas
+        this.spawnAtLocation(level, new ItemStack(Items.EMERALD, emeralds));
     }
 
     @Override
@@ -426,6 +442,31 @@ public class EnchanterEntity extends SpellcasterIllager {
             }
 
             return best != null ? best : list.getFirst();
+        }
+    }
+
+    static class FleeWhenAloneGoal<T extends LivingEntity> extends AvoidEntityGoal<T> {
+        private final EnchanterEntity enchanter;
+
+        public FleeWhenAloneGoal(EnchanterEntity enchanter, Class<T> entityClassToAvoid, float maxDist, double walkSpeedModifier, double sprintSpeedModifier) {
+            super(enchanter, entityClassToAvoid, maxDist, walkSpeedModifier, sprintSpeedModifier);
+            this.enchanter = enchanter;
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.enchanter.hasEnchantedTarget()) {
+                return false;
+            }
+            return super.canUse();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            if (this.enchanter.hasEnchantedTarget()) {
+                return false;
+            }
+            return super.canContinueToUse();
         }
     }
 }
