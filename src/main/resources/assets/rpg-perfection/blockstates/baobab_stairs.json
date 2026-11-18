@@ -1,4 +1,4 @@
-﻿{
+{
   "variants": {
     "facing=east,half=bottom,shape=inner_left": {
       "model": "rpg-perfection:block/baobab_stairs_inner",

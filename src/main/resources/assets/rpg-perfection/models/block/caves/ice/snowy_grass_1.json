@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "cross":  "rpg-perfection:block/caves/ice/snowy_grass_1"
+                 },
+    "parent":  "minecraft:block/cross"
+}

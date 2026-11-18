@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "rpg-perfection:block/sconce_nether_brass"
+    },
+    "lit=false": {
+      "model": "rpg-perfection:block/sconce_nether_brass_off"
+    }
+  }
+}

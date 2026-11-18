@@ -22,6 +22,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.player.Player;
@@ -275,6 +276,70 @@ public abstract class PlayerEntityArtifactMixin implements IArtifactHolder, IDyn
     @ModifyVariable(method = "actuallyHurt", at = @At("HEAD"), argsOnly = true)
     private float rpg$modifyActuallyHurtDamage(float amount, ServerLevel level, DamageSource source) {
         return ArmorSetManager.modifyIncomingDamage((Player) (Object) this, source, amount);
+    }
+
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "attack",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/Entity;hurtOrSimulate(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+        )
+    )
+    private boolean rpg$onMeleeAttack(Entity target, DamageSource source, float amount) {
+        Player player = (Player) (Object) this;
+        if (player.level().isClientSide() || !(target instanceof LivingEntity livingTarget)) {
+            return target.hurtOrSimulate(source, amount);
+        }
+
+        // 1. Fang Charm (Artefacto pasivo): +15% daño (+5% adicional por nivel) contra objetivos con Bleeding
+        if (livingTarget.hasEffect(com.rpg.registry.ModEffects.BLEEDING) && player instanceof IArtifactHolder holder) {
+            ArtifactInventory inv = holder.rpg$getArtifactInventory();
+            if (inv != null) {
+                for (int i = 0; i < ArtifactInventory.ARTIFACT_SLOTS; i++) {
+                    ItemStack artifactStack = inv.getItem(i);
+                    if (!artifactStack.isEmpty() && artifactStack.getItem() instanceof com.rpg.item.artifact.FangCharmItem) {
+                        float bonusPercent = com.rpg.item.artifact.FangCharmItem.getDamageBonusPercent(artifactStack);
+                        amount *= (1.0f + bonusPercent);
+
+                        // Bonus de rareza 'unique': ignora la armadura del rival (daño directo / mágico perforante)
+                        if (com.rpg.item.artifact.FangCharmItem.ignoresArmor(artifactStack)) {
+                            source = player.damageSources().indirectMagic(player, player);
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+
+        boolean hit = target.hurtOrSimulate(source, amount);
+
+        if (hit) {
+            ServerLevel serverLevel = (ServerLevel) player.level();
+
+            // 2. Arma imbuida en hielo con Runa de Hielo (ICE_IMBUED)
+            ItemStack weapon = player.getMainHandItem();
+            if (!weapon.isEmpty() && weapon.getOrDefault(ModDataComponents.ICE_IMBUED, false)) {
+                // +2.5f de daño elemental de frío
+                livingTarget.hurtServer(serverLevel, player.damageSources().freeze(), 2.5f);
+                // 140 ticks de congelamiento
+                livingTarget.setTicksFrozen(Math.max(livingTarget.getTicksFrozen(), 140));
+                // Lentitud II durante 3 segundos (60 ticks, amplifier 1)
+                livingTarget.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
+                // Partículas de escarcha y sonido
+                serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, livingTarget.getX(), livingTarget.getY() + livingTarget.getBbHeight() * 0.5, livingTarget.getZ(), 10, 0.2, 0.2, 0.2, 0.05);
+                serverLevel.playSound(null, livingTarget.getX(), livingTarget.getY(), livingTarget.getZ(), SoundEvents.PLAYER_HURT_FREEZE, SoundSource.PLAYERS, 0.9F, 1.2F);
+            }
+
+            // 3. Máscara del Hambre (Mask of Hunger) buff activo: 60% probabilidad de aplicar Bleeding por 4s (80 ticks)
+            com.rpg.item.artifact.MaskOfHungerItem.ActiveBuff buff = com.rpg.item.artifact.MaskOfHungerItem.getActiveBuff(player.getUUID());
+            if (buff != null && player.getRandom().nextFloat() < 0.60f) {
+                livingTarget.addEffect(new MobEffectInstance(com.rpg.registry.ModEffects.BLEEDING, 80, buff.bleedingAmplifier));
+                serverLevel.sendParticles(com.rpg.registry.ModParticleTypes.CRIMSON_ASCENDING, livingTarget.getX(), livingTarget.getY() + livingTarget.getBbHeight() * 0.5, livingTarget.getZ(), 4, 0.15, 0.15, 0.15, 0.02);
+                serverLevel.playSound(null, livingTarget.getX(), livingTarget.getY(), livingTarget.getZ(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 0.8F, 1.3F);
+            }
+        }
+
+        return hit;
     }
 
     @Inject(method = "blockUsingItem", at = @At("RETURN"))

@@ -11,6 +11,7 @@ import com.rpg.registry.ModAttributes;
 import com.rpg.registry.ModDataComponents;
 import com.rpg.registry.ModSoundEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -150,8 +151,7 @@ public class BootsOfSwiftnessItem extends Item implements ArtifactItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        ArtifactRarity rarity = stack.getOrDefault(ModDataComponents.RARITY, ArtifactRarity.RARE);
-        return Component.translatable(this.getDescriptionId()).withColor(rarity.getColor());
+        return Component.translatable(this.getDescriptionId()).withStyle(ChatFormatting.GOLD);
     }
 
     @Override

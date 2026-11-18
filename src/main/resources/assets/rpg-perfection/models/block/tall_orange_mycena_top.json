@@ -1,0 +1,8 @@
+﻿{
+    "textures":  {
+                     "particle":  "rpg-perfection:block/tall_orange_mycena_top",
+                     "cross":  "rpg-perfection:block/tall_orange_mycena_top"
+                 },
+    "parent":  "minecraft:block/cross",
+    "render_type":  "minecraft:cutout"
+}

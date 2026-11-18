@@ -74,6 +74,33 @@ public class ModDataComponents {
             .build()
     );
 
+    public static final DataComponentType<Boolean> ICE_IMBUED = Registry.register(
+        BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "ice_imbued"),
+        DataComponentType.<Boolean>builder()
+            .persistent(Codec.BOOL)
+            .networkSynchronized(ByteBufCodecs.BOOL)
+            .build()
+    );
+
+    public static final DataComponentType<Integer> STORED_XP = Registry.register(
+        BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "stored_xp"),
+        DataComponentType.<Integer>builder()
+            .persistent(Codec.INT)
+            .networkSynchronized(ByteBufCodecs.INT)
+            .build()
+    );
+
+    public static final DataComponentType<String> KEY_CODE = Registry.register(
+        BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "key_code"),
+        DataComponentType.<String>builder()
+            .persistent(Codec.STRING)
+            .networkSynchronized(ByteBufCodecs.STRING_UTF8)
+            .build()
+    );
+
     public static void init() {
         RpgPerfection.LOGGER.info("ModDataComponents inicializado.");
     }

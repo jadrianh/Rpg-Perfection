@@ -5,6 +5,7 @@ import com.rpg.equipment.artifact.ArtifactRarity;
 import com.rpg.equipment.artifact.ArtifactTooltipData;
 import com.rpg.inventory.artifact.IArtifactHolder;
 import com.rpg.registry.ModDataComponents;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -21,8 +22,7 @@ public class TotemOfKeepingItem extends Item implements ArtifactItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        ArtifactRarity rarity = stack.getOrDefault(ModDataComponents.RARITY, ArtifactRarity.SPECIAL);
-        return Component.translatable(this.getDescriptionId()).withColor(rarity.getColor());
+        return Component.translatable(this.getDescriptionId()).withStyle(ChatFormatting.GOLD);
     }
 
     @Override

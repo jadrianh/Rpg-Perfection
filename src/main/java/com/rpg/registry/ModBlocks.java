@@ -50,6 +50,37 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.core.particles.ParticleTypes;
+import com.rpg.security.block.SafeBlock;
+import com.rpg.lighting.block.SconceBlock;
+import com.rpg.lighting.block.SconceWallBlock;
+import com.rpg.lighting.block.SconceLeverBlock;
+import com.rpg.lighting.block.StoneLampBlock;
+import com.rpg.lighting.block.CandelabraBlock;
+import com.rpg.lighting.block.WallLanternBlock;
+import com.rpg.architecture.block.IronGateBlock;
+import com.rpg.architecture.block.BookPileBlock;
+import com.rpg.architecture.block.BookPileHorizontalBlock;
+import com.rpg.architecture.block.entity.BookPileBlockEntity;
+import com.rpg.architecture.block.RopeBlock;
+import com.rpg.architecture.block.RopeKnotBlock;
+import com.rpg.architecture.block.WildFlaxBlock;
+import com.rpg.architecture.block.BeachGrassBlock;
+import com.rpg.architecture.block.TallBeachGrassBlock;
+import com.rpg.architecture.block.DryGrassBlock;
+import com.rpg.architecture.block.TallDryGrassBlock;
+import com.rpg.architecture.block.DryBushBlock;
+import com.rpg.architecture.block.TallDryBushBlock;
+import com.rpg.architecture.block.OrangeMycenaBlock;
+import com.rpg.architecture.block.TallOrangeMycenaBlock;
+import com.rpg.architecture.block.CattailBlock;
+import com.rpg.architecture.block.LotusPadBlock;
+import com.rpg.cooking.block.TallCropBlock;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SkullBlock;
+import net.minecraft.world.level.material.Fluids;
 
 public class ModBlocks {
 
@@ -468,6 +499,492 @@ public class ModBlocks {
         )
     );
 
+    // --- SEGURIDAD: SAFE ---
+    public static final ResourceKey<Block> SAFE_KEY = key("safe");
+    public static final SafeBlock SAFE = registerBlock(
+        SAFE_KEY,
+        new SafeBlock(
+            BlockBehaviour.Properties.of()
+                .setId(SAFE_KEY)
+                .strength(3.5F, 3600000.0F)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.NETHERITE_BLOCK)
+                .pushReaction(PushReaction.IMMOVEABLE)
+                .noOcclusion()
+        )
+    );
+
+    // --- SCONCES ---
+    public static final ResourceKey<Block> SCONCE_KEY = key("sconce");
+    public static final SconceBlock SCONCE = registerBlock(
+        SCONCE_KEY,
+        new SconceBlock(sconceProps(SCONCE_KEY, 14), ParticleTypes.FLAME)
+    );
+
+    public static final ResourceKey<Block> SCONCE_WALL_KEY = key("sconce_wall");
+    public static final SconceWallBlock SCONCE_WALL = registerBlock(
+        SCONCE_WALL_KEY,
+        new SconceWallBlock(sconceProps(SCONCE_WALL_KEY, 14), ParticleTypes.FLAME)
+    );
+
+    public static final ResourceKey<Block> SOUL_SCONCE_KEY = key("sconce_soul");
+    public static final SconceBlock SOUL_SCONCE = registerBlock(
+        SOUL_SCONCE_KEY,
+        new SconceBlock(sconceProps(SOUL_SCONCE_KEY, 10), ParticleTypes.SOUL_FIRE_FLAME)
+    );
+
+    public static final ResourceKey<Block> SOUL_SCONCE_WALL_KEY = key("sconce_wall_soul");
+    public static final SconceWallBlock SOUL_SCONCE_WALL = registerBlock(
+        SOUL_SCONCE_WALL_KEY,
+        new SconceWallBlock(sconceProps(SOUL_SCONCE_WALL_KEY, 10), ParticleTypes.SOUL_FIRE_FLAME)
+    );
+
+    public static final ResourceKey<Block> COPPER_SCONCE_KEY = key("copper_sconce");
+    public static final SconceBlock COPPER_SCONCE = registerBlock(
+        COPPER_SCONCE_KEY,
+        new SconceBlock(sconceProps(COPPER_SCONCE_KEY, 14), ParticleTypes.FLAME)
+    );
+
+    public static final ResourceKey<Block> COPPER_SCONCE_WALL_KEY = key("copper_wall_sconce");
+    public static final SconceWallBlock COPPER_SCONCE_WALL = registerBlock(
+        COPPER_SCONCE_WALL_KEY,
+        new SconceWallBlock(sconceProps(COPPER_SCONCE_WALL_KEY, 14), ParticleTypes.FLAME)
+    );
+
+    public static final ResourceKey<Block> EXPOSED_COPPER_SCONCE_KEY = key("exposed_copper_sconce");
+    public static final SconceBlock EXPOSED_COPPER_SCONCE = registerBlock(
+        EXPOSED_COPPER_SCONCE_KEY,
+        new SconceBlock(sconceProps(EXPOSED_COPPER_SCONCE_KEY, 14), ParticleTypes.FLAME)
+    );
+
+    public static final ResourceKey<Block> EXPOSED_COPPER_SCONCE_WALL_KEY = key("exposed_copper_wall_sconce");
+    public static final SconceWallBlock EXPOSED_COPPER_SCONCE_WALL = registerBlock(
+        EXPOSED_COPPER_SCONCE_WALL_KEY,
+        new SconceWallBlock(sconceProps(EXPOSED_COPPER_SCONCE_WALL_KEY, 14), ParticleTypes.FLAME)
+    );
+
+    public static final ResourceKey<Block> WEATHERED_COPPER_SCONCE_KEY = key("weathered_copper_sconce");
+    public static final SconceBlock WEATHERED_COPPER_SCONCE = registerBlock(
+        WEATHERED_COPPER_SCONCE_KEY,
+        new SconceBlock(sconceProps(WEATHERED_COPPER_SCONCE_KEY, 14), ParticleTypes.FLAME)
+    );
+
+    public static final ResourceKey<Block> WEATHERED_COPPER_SCONCE_WALL_KEY = key("weathered_copper_wall_sconce");
+    public static final SconceWallBlock WEATHERED_COPPER_SCONCE_WALL = registerBlock(
+        WEATHERED_COPPER_SCONCE_WALL_KEY,
+        new SconceWallBlock(sconceProps(WEATHERED_COPPER_SCONCE_WALL_KEY, 14), ParticleTypes.FLAME)
+    );
+
+    public static final ResourceKey<Block> OXIDIZED_COPPER_SCONCE_KEY = key("oxidized_copper_sconce");
+    public static final SconceBlock OXIDIZED_COPPER_SCONCE = registerBlock(
+        OXIDIZED_COPPER_SCONCE_KEY,
+        new SconceBlock(sconceProps(OXIDIZED_COPPER_SCONCE_KEY, 14), ParticleTypes.FLAME)
+    );
+
+    public static final ResourceKey<Block> OXIDIZED_COPPER_SCONCE_WALL_KEY = key("oxidized_copper_wall_sconce");
+    public static final SconceWallBlock OXIDIZED_COPPER_SCONCE_WALL = registerBlock(
+        OXIDIZED_COPPER_SCONCE_WALL_KEY,
+        new SconceWallBlock(sconceProps(OXIDIZED_COPPER_SCONCE_WALL_KEY, 14), ParticleTypes.FLAME)
+    );
+
+    public static final ResourceKey<Block> SCONCE_LEVER_KEY = key("sconce_lever");
+    public static final SconceLeverBlock SCONCE_LEVER = registerBlock(
+        SCONCE_LEVER_KEY,
+        new SconceLeverBlock(sconceProps(SCONCE_LEVER_KEY, 14), ParticleTypes.FLAME)
+    );
+
+
+    // --- STONE LAMPS ---
+    public static final ResourceKey<Block> STONE_LAMP_KEY = key("stone_lamp");
+    public static final StoneLampBlock STONE_LAMP = registerBlock(
+        STONE_LAMP_KEY,
+        new StoneLampBlock(
+            BlockBehaviour.Properties.of()
+                .setId(STONE_LAMP_KEY)
+                .strength(1.5F, 6.0F)
+                .sound(SoundType.STONE)
+                .lightLevel(s -> 15)
+        )
+    );
+
+    public static final ResourceKey<Block> DEEPSLATE_LAMP_KEY = key("deepslate_lamp");
+    public static final StoneLampBlock DEEPSLATE_LAMP = registerBlock(
+        DEEPSLATE_LAMP_KEY,
+        new StoneLampBlock(
+            BlockBehaviour.Properties.of()
+                .setId(DEEPSLATE_LAMP_KEY)
+                .strength(3.0F, 6.0F)
+                .sound(SoundType.DEEPSLATE)
+                .lightLevel(s -> 15)
+        )
+    );
+
+    public static final ResourceKey<Block> BLACKSTONE_LAMP_KEY = key("blackstone_lamp");
+    public static final StoneLampBlock BLACKSTONE_LAMP = registerBlock(
+        BLACKSTONE_LAMP_KEY,
+        new StoneLampBlock(
+            BlockBehaviour.Properties.of()
+                .setId(BLACKSTONE_LAMP_KEY)
+                .strength(1.5F, 6.0F)
+                .sound(SoundType.STONE)
+                .lightLevel(s -> 15)
+        )
+    );
+
+    public static final ResourceKey<Block> END_STONE_LAMP_KEY = key("end_stone_lamp");
+    public static final StoneLampBlock END_STONE_LAMP = registerBlock(
+        END_STONE_LAMP_KEY,
+        new StoneLampBlock(
+            BlockBehaviour.Properties.of()
+                .setId(END_STONE_LAMP_KEY)
+                .strength(3.0F, 9.0F)
+                .sound(SoundType.STONE)
+                .lightLevel(s -> 15)
+        )
+    );
+
+    // --- CANDELABRAS ---
+    public static final ResourceKey<Block> CANDELABRA_KEY = key("candelabra");
+    public static final CandelabraBlock CANDELABRA = registerBlock(
+        CANDELABRA_KEY,
+        new CandelabraBlock(
+            BlockBehaviour.Properties.of()
+                .setId(CANDELABRA_KEY)
+                .strength(0.3F)
+                .sound(SoundType.LANTERN)
+                .noOcclusion()
+                .lightLevel(s -> s.getValue(CandelabraBlock.LIT) ? 3 + (s.getValue(CandelabraBlock.CANDLES) * 3) : 0)
+        )
+    );
+
+    public static final ResourceKey<Block> GOLD_CANDELABRA_KEY = key("gold_candelabra");
+    public static final CandelabraBlock GOLD_CANDELABRA = registerBlock(
+        GOLD_CANDELABRA_KEY,
+        new CandelabraBlock(
+            BlockBehaviour.Properties.of()
+                .setId(GOLD_CANDELABRA_KEY)
+                .strength(0.3F)
+                .sound(SoundType.LANTERN)
+                .noOcclusion()
+                .lightLevel(s -> s.getValue(CandelabraBlock.LIT) ? 3 + (s.getValue(CandelabraBlock.CANDLES) * 3) : 0)
+        )
+    );
+
+    // --- WALL LANTERNS ---
+    public static final ResourceKey<Block> WALL_LANTERN_KEY = key("wall_lantern");
+    public static final WallLanternBlock WALL_LANTERN = registerBlock(
+        WALL_LANTERN_KEY,
+        new WallLanternBlock(
+            BlockBehaviour.Properties.of()
+                .setId(WALL_LANTERN_KEY)
+                .strength(3.5F)
+                .sound(SoundType.LANTERN)
+                .noOcclusion()
+                .lightLevel(s -> 15),
+            false
+        )
+    );
+
+    public static final ResourceKey<Block> SOUL_WALL_LANTERN_KEY = key("soul_wall_lantern");
+    public static final WallLanternBlock SOUL_WALL_LANTERN = registerBlock(
+        SOUL_WALL_LANTERN_KEY,
+        new WallLanternBlock(
+            BlockBehaviour.Properties.of()
+                .setId(SOUL_WALL_LANTERN_KEY)
+                .strength(3.5F)
+                .sound(SoundType.LANTERN)
+                .noOcclusion()
+                .lightLevel(s -> 10),
+            true
+        )
+    );
+
+    // --- ARCHITECTURE: IRON GATE ---
+    public static final ResourceKey<Block> IRON_GATE_KEY = key("iron_gate");
+    public static final IronGateBlock IRON_GATE = registerBlock(
+        IRON_GATE_KEY,
+        new IronGateBlock(
+            BlockBehaviour.Properties.of()
+                .setId(IRON_GATE_KEY)
+                .strength(5.0F, 6.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+        )
+    );
+
+    // --- ARCHITECTURE: ROPE KNOT ---
+    public static final ResourceKey<Block> ROPE_KNOT_KEY = key("rope_knot");
+    public static final RopeKnotBlock ROPE_KNOT = registerBlock(
+        ROPE_KNOT_KEY,
+        new RopeKnotBlock(ropeKnotProps(ROPE_KNOT_KEY))
+    );
+
+    // --- ARCHITECTURE: BOOK PILE ---
+    public static final ResourceKey<Block> BOOK_PILE_KEY = key("book_pile");
+    public static final BookPileBlock BOOK_PILE = registerBlock(
+        BOOK_PILE_KEY,
+        new BookPileBlock(
+            BlockBehaviour.Properties.of()
+                .setId(BOOK_PILE_KEY)
+                .strength(1.5F)
+                .sound(SoundType.WOOD)
+                .noOcclusion()
+        )
+    );
+
+    public static final ResourceKey<Block> BOOK_PILE_HORIZONTAL_KEY = key("book_pile_horizontal");
+    public static final BookPileHorizontalBlock BOOK_PILE_HORIZONTAL = registerBlock(
+        BOOK_PILE_HORIZONTAL_KEY,
+        new BookPileHorizontalBlock(
+            BlockBehaviour.Properties.of()
+                .setId(BOOK_PILE_HORIZONTAL_KEY)
+                .strength(1.5F)
+                .sound(SoundType.WOOD)
+                .noOcclusion()
+        )
+    );
+
+    // --- CUERDAS: ROPE ---
+    public static final ResourceKey<Block> ROPE_KEY = key("rope");
+    public static final RopeBlock ROPE = registerBlock(
+        ROPE_KEY,
+        new RopeBlock(
+            BlockBehaviour.Properties.of()
+                .setId(ROPE_KEY)
+                .strength(0.5F)
+                .sound(SoundType.WOOL)
+                .noOcclusion()
+                .noCollision()
+        )
+    );
+
+    // --- FLAX CROP ---
+    public static final ResourceKey<Block> FLAX_KEY = key("flax");
+    public static final TallCropBlock FLAX = registerBlock(
+        FLAX_KEY,
+        new TallCropBlock(
+            cropProps(FLAX_KEY),
+            () -> ModItems.FLAX_SEEDS,
+            () -> ModItems.FLAX
+        )
+    );
+
+    // --- WILD FLAX (FLOWER VARIANT) ---
+    public static final ResourceKey<Block> WILD_FLAX_KEY = key("wild_flax");
+    public static final WildFlaxBlock WILD_FLAX = registerBlock(
+        WILD_FLAX_KEY,
+        new WildFlaxBlock(
+            BlockBehaviour.Properties.of()
+                .setId(WILD_FLAX_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .offsetType(BlockBehaviour.OffsetType.XZ)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    // --- NATURE / PLANTS ---
+    public static final ResourceKey<Block> BEACH_GRASS_KEY = key("beach_grass");
+    public static final BeachGrassBlock BEACH_GRASS = registerBlock(
+        BEACH_GRASS_KEY,
+        new BeachGrassBlock(
+            BlockBehaviour.Properties.of()
+                .setId(BEACH_GRASS_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .offsetType(BlockBehaviour.OffsetType.XZ)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> TALL_BEACH_GRASS_KEY = key("tall_beach_grass");
+    public static final TallBeachGrassBlock TALL_BEACH_GRASS = registerBlock(
+        TALL_BEACH_GRASS_KEY,
+        new TallBeachGrassBlock(
+            BlockBehaviour.Properties.of()
+                .setId(TALL_BEACH_GRASS_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .offsetType(BlockBehaviour.OffsetType.XZ)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> DRY_GRASS_KEY = key("dry_grass");
+    public static final DryGrassBlock DRY_GRASS = registerBlock(
+        DRY_GRASS_KEY,
+        new DryGrassBlock(
+            BlockBehaviour.Properties.of()
+                .setId(DRY_GRASS_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .offsetType(BlockBehaviour.OffsetType.XZ)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> TALL_DRY_GRASS_KEY = key("tall_dry_grass");
+    public static final TallDryGrassBlock TALL_DRY_GRASS = registerBlock(
+        TALL_DRY_GRASS_KEY,
+        new TallDryGrassBlock(
+            BlockBehaviour.Properties.of()
+                .setId(TALL_DRY_GRASS_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .offsetType(BlockBehaviour.OffsetType.XZ)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> DRY_BUSH_KEY = key("dry_bush");
+    public static final DryBushBlock DRY_BUSH = registerBlock(
+        DRY_BUSH_KEY,
+        new DryBushBlock(
+            BlockBehaviour.Properties.of()
+                .setId(DRY_BUSH_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .offsetType(BlockBehaviour.OffsetType.XZ)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> TALL_DRY_BUSH_KEY = key("tall_dry_bush");
+    public static final TallDryBushBlock TALL_DRY_BUSH = registerBlock(
+        TALL_DRY_BUSH_KEY,
+        new TallDryBushBlock(
+            BlockBehaviour.Properties.of()
+                .setId(TALL_DRY_BUSH_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .offsetType(BlockBehaviour.OffsetType.XZ)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> ORANGE_MYCENA_KEY = key("orange_mycena");
+    public static final OrangeMycenaBlock ORANGE_MYCENA = registerBlock(
+        ORANGE_MYCENA_KEY,
+        new OrangeMycenaBlock(
+            BlockBehaviour.Properties.of()
+                .setId(ORANGE_MYCENA_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .lightLevel(state -> 3)
+                .offsetType(BlockBehaviour.OffsetType.XZ)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> TALL_ORANGE_MYCENA_KEY = key("tall_orange_mycena");
+    public static final TallOrangeMycenaBlock TALL_ORANGE_MYCENA = registerBlock(
+        TALL_ORANGE_MYCENA_KEY,
+        new TallOrangeMycenaBlock(
+            BlockBehaviour.Properties.of()
+                .setId(TALL_ORANGE_MYCENA_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .lightLevel(state -> 5)
+                .offsetType(BlockBehaviour.OffsetType.XZ)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> CATTAIL_KEY = key("cattail");
+    public static final CattailBlock CATTAIL = registerBlock(
+        CATTAIL_KEY,
+        new CattailBlock(
+            BlockBehaviour.Properties.of()
+                .setId(CATTAIL_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> LOTUS_PAD_KEY = key("lotus_pad");
+    public static final LotusPadBlock LOTUS_PAD = registerBlock(
+        LOTUS_PAD_KEY,
+        new LotusPadBlock(
+            BlockBehaviour.Properties.of()
+                .setId(LOTUS_PAD_KEY)
+                .instabreak()
+                .sound(SoundType.LILY_PAD)
+                .noOcclusion()
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> PINK_LOTUS_KEY = key("pink_lotus");
+    public static final LotusPadBlock PINK_LOTUS = registerBlock(
+        PINK_LOTUS_KEY,
+        new LotusPadBlock(
+            BlockBehaviour.Properties.of()
+                .setId(PINK_LOTUS_KEY)
+                .instabreak()
+                .sound(SoundType.LILY_PAD)
+                .noOcclusion()
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> PURPLE_LOTUS_KEY = key("purple_lotus");
+    public static final LotusPadBlock PURPLE_LOTUS = registerBlock(
+        PURPLE_LOTUS_KEY,
+        new LotusPadBlock(
+            BlockBehaviour.Properties.of()
+                .setId(PURPLE_LOTUS_KEY)
+                .instabreak()
+                .sound(SoundType.LILY_PAD)
+                .noOcclusion()
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> WHITE_LOTUS_KEY = key("white_lotus");
+    public static final LotusPadBlock WHITE_LOTUS = registerBlock(
+        WHITE_LOTUS_KEY,
+        new LotusPadBlock(
+            BlockBehaviour.Properties.of()
+                .setId(WHITE_LOTUS_KEY)
+                .instabreak()
+                .sound(SoundType.LILY_PAD)
+                .noOcclusion()
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> SMALL_LILY_KEY = key("small_lily");
+    public static final LotusPadBlock SMALL_LILY = registerBlock(
+        SMALL_LILY_KEY,
+        new LotusPadBlock(
+            BlockBehaviour.Properties.of()
+                .setId(SMALL_LILY_KEY)
+                .instabreak()
+                .sound(SoundType.LILY_PAD)
+                .noOcclusion()
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    private static BlockBehaviour.Properties ropeKnotProps(ResourceKey<Block> key) {
+        return BlockBehaviour.Properties.of()
+            .setId(key)
+            .strength(2.0F)
+            .sound(SoundType.WOOD)
+            .noOcclusion();
+    }
+
     private static ResourceKey<Block> key(String name) {
         return ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, name));
     }
@@ -499,6 +1016,17 @@ public class ModBlocks {
             .noOcclusion();
     }
 
+    private static BlockBehaviour.Properties sconceProps(ResourceKey<Block> key, int lightLevel) {
+        return BlockBehaviour.Properties.of()
+            .setId(key)
+            .noCollision()
+            .instabreak()
+            .lightLevel(state -> state.getValue(SconceBlock.LIT) ? lightLevel : 0)
+            .sound(SoundType.METAL)
+            .pushReaction(PushReaction.POPPED);
+    }
+
+
     private static <T extends Block> T registerBlock(ResourceKey<Block> key, T block) {
         return Registry.register(BuiltInRegistries.BLOCK, key, block);
     }
@@ -520,6 +1048,13 @@ public class ModBlocks {
         flammableRegistry.add(BAOBAB_FENCE, 5, 20);
         flammableRegistry.add(BAOBAB_FENCE_GATE, 5, 20);
         flammableRegistry.add(BAOBAB_LEAVES, 30, 60);
+        flammableRegistry.add(WILD_FLAX, 60, 100);
+        flammableRegistry.add(BEACH_GRASS, 60, 100);
+        flammableRegistry.add(TALL_BEACH_GRASS, 60, 100);
+        flammableRegistry.add(DRY_GRASS, 60, 100);
+        flammableRegistry.add(TALL_DRY_GRASS, 60, 100);
+        flammableRegistry.add(DRY_BUSH, 60, 100);
+        flammableRegistry.add(TALL_DRY_BUSH, 60, 100);
 
         UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
             ItemStack stack = player.getItemInHand(hand);
@@ -542,6 +1077,75 @@ public class ModBlocks {
                     return InteractionResult.SUCCESS;
                 }
             }
+
+            // Wall Lantern placement when right-clicking horizontal wall faces with vanilla Lanterns
+            if (stack.is(Items.LANTERN) || stack.is(Items.SOUL_LANTERN)) {
+                Direction direction = hitResult.getDirection();
+                if (direction.getAxis().isHorizontal()) {
+                    BlockPos clickPos = hitResult.getBlockPos();
+                    BlockPos placePos = clickPos.relative(direction);
+                    BlockState clickState = world.getBlockState(clickPos);
+                    BlockState placeState = world.getBlockState(placePos);
+
+                    if (placeState.canBeReplaced() && clickState.isFaceSturdy(world, clickPos, direction)) {
+                        boolean isSoul = stack.is(Items.SOUL_LANTERN);
+                        WallLanternBlock lanternBlock = isSoul ? ModBlocks.SOUL_WALL_LANTERN : ModBlocks.WALL_LANTERN;
+                        boolean waterlogged = world.getFluidState(placePos).getType() == Fluids.WATER;
+                        BlockState targetState = lanternBlock.defaultBlockState()
+                            .setValue(WallLanternBlock.FACING, direction)
+                            .setValue(WallLanternBlock.WATERLOGGED, waterlogged);
+
+                        if (targetState.canSurvive(world, placePos)) {
+                            world.playSound(player, placePos, SoundType.LANTERN.getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                            if (!world.isClientSide()) {
+                                world.setBlock(placePos, targetState, Block.UPDATE_ALL_IMMEDIATE);
+                                if (!player.isCreative()) {
+                                    stack.shrink(1);
+                                }
+                            }
+                            return InteractionResult.SUCCESS;
+                        }
+                    }
+                }
+            }
+
+
+            // Placeable Books (Book Pile placement when right-clicking top face with books)
+            if (BookPileBlock.isBook(stack) && !stack.is(ModItems.BOOK_PILE)) {
+                Direction direction = hitResult.getDirection();
+                BlockPos clickPos = hitResult.getBlockPos();
+                BlockState clickState = world.getBlockState(clickPos);
+
+                if (!(clickState.getBlock() instanceof BookPileBlock)) {
+                    BlockPos placePos = clickState.canBeReplaced() ? clickPos : clickPos.relative(direction);
+                    BlockState placeState = world.getBlockState(placePos);
+
+                    if (placeState.canBeReplaced() && direction == Direction.UP) {
+                        boolean waterlogged = world.getFluidState(placePos).getType() == Fluids.WATER;
+                        boolean placeHorizontal = player.isShiftKeyDown() || stack.is(Items.BOOK);
+                        Block targetBlock = placeHorizontal ? ModBlocks.BOOK_PILE_HORIZONTAL : ModBlocks.BOOK_PILE;
+                        BlockState targetState = targetBlock.defaultBlockState()
+                            .setValue(BookPileBlock.BOOKS, 1)
+                            .setValue(BookPileBlock.WATERLOGGED, waterlogged);
+                        if (placeHorizontal) {
+                            targetState = targetState.setValue(BookPileHorizontalBlock.FACING, player.getDirection().getOpposite());
+                        }
+
+                        world.playSound(player, placePos, SoundEvents.CHISELED_BOOKSHELF_INSERT, SoundSource.BLOCKS, 1.0F, 1.0F);
+                        if (!world.isClientSide()) {
+                            world.setBlock(placePos, targetState, Block.UPDATE_ALL_IMMEDIATE);
+                            if (world.getBlockEntity(placePos) instanceof BookPileBlockEntity tile) {
+                                tile.setItem(0, stack.copyWithCount(1));
+                            }
+                            if (!player.isCreative()) {
+                                stack.shrink(1);
+                            }
+                        }
+                        return InteractionResult.SUCCESS;
+                    }
+                }
+            }
+
             return InteractionResult.PASS;
         });
     }

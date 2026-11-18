@@ -1,0 +1,9 @@
+{
+	"credit": "Made with Blockbench",
+	"parent": "rpg-perfection:block/sconce_wall",
+	"textures": {
+		"0": "rpg-perfection:block/sconce_ender",
+		"1": "rpg-perfection:block/sconce_fire_ender",
+		"particle": "rpg-perfection:block/sconce_ender"
+	}
+}

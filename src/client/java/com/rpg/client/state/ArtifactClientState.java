@@ -3,6 +3,7 @@ package com.rpg.client.state;
 public final class ArtifactClientState {
 
     private static boolean expanded = false;
+    private static boolean armorHidden = false;
     private static int activePresetIndex = 0;
     private static int switchCooldownTicks = 0;
     private static int combatLockTicks = 0;
@@ -15,6 +16,18 @@ public final class ArtifactClientState {
 
     public static void setExpanded(boolean value) {
         expanded = value;
+    }
+
+    public static boolean isArmorHidden() {
+        return armorHidden;
+    }
+
+    public static void setArmorHidden(boolean value) {
+        armorHidden = value;
+    }
+
+    public static void toggleArmorHidden() {
+        armorHidden = !armorHidden;
     }
 
     public static int getActivePresetIndex() {

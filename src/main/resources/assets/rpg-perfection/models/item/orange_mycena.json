@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:block/orange_mycena"
+                 },
+    "parent":  "minecraft:item/generated"
+}

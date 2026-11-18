@@ -1,0 +1,24 @@
+{
+    "pools":  [
+                  {
+                      "entries":  [
+                                      {
+                                          "name":  "rpg-perfection:tall_dry_bush",
+                                          "type":  "minecraft:item"
+                                      }
+                                  ],
+                      "bonus_rolls":  0,
+                      "rolls":  1,
+                      "conditions":  [
+                                         {
+                                             "properties":  {
+                                                                "half":  "lower"
+                                                            },
+                                             "condition":  "minecraft:block_state_property",
+                                             "block":  "rpg-perfection:tall_dry_bush"
+                                         }
+                                     ]
+                  }
+              ],
+    "type":  "minecraft:block"
+}

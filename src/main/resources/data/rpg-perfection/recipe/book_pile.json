@@ -1,0 +1,15 @@
+﻿{
+    "key":  {
+                "B":  "minecraft:book"
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "BB",
+                    "BB"
+                ],
+    "result":  {
+                   "count":  1,
+                   "id":  "rpg-perfection:book_pile"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

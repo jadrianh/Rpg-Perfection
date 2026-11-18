@@ -3,6 +3,7 @@ package com.rpg.registry;
 import com.rpg.RpgPerfection;
 import com.rpg.cooking.recipe.GrillRecipe;
 import com.rpg.cooking.recipe.GrillRecipeSerializer;
+import com.rpg.security.recipe.KeyCloningRecipe;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -25,6 +26,12 @@ public class ModRecipeTypes {
         BuiltInRegistries.RECIPE_SERIALIZER,
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "grill"),
         GrillRecipeSerializer.INSTANCE
+    );
+
+    public static final RecipeSerializer<KeyCloningRecipe> KEY_CLONING_SERIALIZER = Registry.register(
+        BuiltInRegistries.RECIPE_SERIALIZER,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "key_cloning"),
+        new RecipeSerializer<>(KeyCloningRecipe.MAP_CODEC, KeyCloningRecipe.STREAM_CODEC)
     );
 
     public static void init() {

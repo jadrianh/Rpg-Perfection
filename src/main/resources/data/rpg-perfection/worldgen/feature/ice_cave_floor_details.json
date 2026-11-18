@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": {
+          "id": "rpg-perfection:ice_cabbage",
+          "properties": {
+            "age": "3"
+          }
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "rpg-perfection:ice_cabbage",
+          "properties": {
+            "age": "2"
+          }
+        },
+        "weight": 15
+      },
+      {
+        "data": {
+          "id": "rpg-perfection:ice_cabbage",
+          "properties": {
+            "age": "1"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": "rpg-perfection:snowy_grass",
+        "weight": 30
+      },
+      {
+        "data": "rpg-perfection:snowy_bush",
+        "weight": 25
+      }
+    ]
+  }
+}

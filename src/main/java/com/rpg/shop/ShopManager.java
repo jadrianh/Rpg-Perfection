@@ -559,7 +559,7 @@ public final class ShopManager {
                 }
             }
         } else {
-            // Shift + Clic derecho: Vender TODO lo que coincida en el inventario
+            // Shift + Clic derecho: Vender todo
             int totalEarned = 0;
             int countSold = 0;
 

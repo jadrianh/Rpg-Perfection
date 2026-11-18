@@ -42,4 +42,14 @@ public class ModModelLayers {
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "treasure_balloon"),
         "main"
     );
+
+    public static final ModelLayerLocation WEREWOLF = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "werewolf"),
+        "main"
+    );
+
+    public static final ModelLayerLocation DRAGULLAGER = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "dragullager"),
+        "main"
+    );
 }

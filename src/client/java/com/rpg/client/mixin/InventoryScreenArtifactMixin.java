@@ -1,5 +1,6 @@
 package com.rpg.client.mixin;
 
+import com.rpg.client.gui.widget.ArmorVisibilityButton;
 import com.rpg.client.gui.widget.ArtifactExpandButton;
 import com.rpg.client.gui.widget.PresetTabButton;
 import com.rpg.client.state.ArtifactClientState;
@@ -24,6 +25,8 @@ public abstract class InventoryScreenArtifactMixin {
     private final List<PresetTabButton> rpg$presetButtons = new ArrayList<>();
     @Unique
     private ArtifactExpandButton rpg$expandButton;
+    @Unique
+    private ArmorVisibilityButton rpg$armorButton;
 
     @Inject(method = "init", at = @At("RETURN"))
     private void rpg$addArtifactExpandButton(CallbackInfo ci) {
@@ -35,6 +38,8 @@ public abstract class InventoryScreenArtifactMixin {
 
         int btnX = leftPos + 64;
         int btnY = topPos + 9;
+        int armorBtnX = leftPos + 28;
+        int armorBtnY = topPos + 9;
 
         this.rpg$presetButtons.clear();
         for (int i = 0; i < 3; i++) {
@@ -47,7 +52,10 @@ public abstract class InventoryScreenArtifactMixin {
             ((ScreenInvoker) screen).invokeAddRenderableWidget(tabBtn);
         }
 
-        this.rpg$expandButton = new ArtifactExpandButton(btnX, btnY, 12, 12, btn -> {
+        this.rpg$armorButton = new ArmorVisibilityButton(armorBtnX, armorBtnY, 10, 10, null);
+        ((ScreenInvoker) screen).invokeAddRenderableWidget(this.rpg$armorButton);
+
+        this.rpg$expandButton = new ArtifactExpandButton(btnX, btnY, 10, 10, btn -> {
             boolean expanded = btn.isExpanded();
             ArtifactClientState.setExpanded(expanded);
             for (PresetTabButton tab : this.rpg$presetButtons) {
@@ -71,6 +79,9 @@ public abstract class InventoryScreenArtifactMixin {
         // Actualizar dinámicamente posiciones si el libro de recetas alteró leftPos
         if (this.rpg$expandButton != null) {
             this.rpg$expandButton.setPosition(leftPos + 64, topPos + 9);
+        }
+        if (this.rpg$armorButton != null) {
+            this.rpg$armorButton.setPosition(leftPos + 28, topPos + 9);
         }
         for (int i = 0; i < this.rpg$presetButtons.size(); i++) {
             this.rpg$presetButtons.get(i).setPosition((leftPos - 32) + (i * 11), topPos - 12);

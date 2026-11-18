@@ -1,0 +1,10 @@
+[17:21:05] [main/INFO]: [STDERR]: java.lang.ExceptionInInitializerError
+[17:21:05] [main/INFO]: [STDERR]: 	at com.rpg.StructureLoadTest.main(StructureLoadTest.java:24)
+[17:21:05] [main/INFO]: [STDERR]: Caused by: java.lang.IllegalStateException: This registry can't create intrusive holders
+[17:21:05] [main/INFO]: [STDERR]: 	at net.minecraft.core.MappedRegistry.createIntrusiveHolder(MappedRegistry.java:328)
+[17:21:05] [main/INFO]: [STDERR]: 	at net.minecraft.world.level.block.Block.<init>(Block.java:85)
+[17:21:05] [main/INFO]: [STDERR]: 	at net.minecraft.world.level.block.VegetationBlock.<init>(VegetationBlock.java:15)
+[17:21:05] [main/INFO]: [STDERR]: 	at net.minecraft.world.level.block.CropBlock.<init>(CropBlock.java:33)
+[17:21:05] [main/INFO]: [STDERR]: 	at com.rpg.cooking.block.BaseCropBlock.<init>(BaseCropBlock.java:31)
+[17:21:05] [main/INFO]: [STDERR]: 	at com.rpg.registry.ModBlocks.<clinit>(ModBlocks.java:60)
+[17:21:05] [main/INFO]: [STDERR]: 	... 1 more

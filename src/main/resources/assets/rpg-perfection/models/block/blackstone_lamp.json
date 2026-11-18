@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "rpg-perfection:block/blackstone_lamp_top",
+    "side": "rpg-perfection:block/blackstone_lamp"
+  }
+}
+

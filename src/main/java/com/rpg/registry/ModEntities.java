@@ -1,6 +1,12 @@
 package com.rpg.registry;
 
 import com.rpg.RpgPerfection;
+import com.rpg.entity.miniboss.black_bear.BlackBearEntity;
+import com.rpg.entity.miniboss.ice_golem.IceGolemEntity;
+import com.rpg.entity.predator.dragullager.BloodProjectileEntity;
+import com.rpg.entity.predator.dragullager.DragullagerEntity;
+import com.rpg.entity.predator.dragullager.VampireBatEntity;
+import com.rpg.entity.predator.werewolf.WerewolfEntity;
 import com.rpg.entity.bear.GrizzlyBearEntity;
 import com.rpg.entity.boss.voras.VorasBabyEntity;
 import com.rpg.entity.boss.voras.VorasBossEntity;
@@ -30,6 +36,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 public class ModEntities {
     public static final ResourceKey<EntityType<?>> TIGER_KEY = ResourceKey.create(
@@ -341,6 +351,91 @@ public class ModEntities {
             .build(ICE_CHUNK_KEY)
     );
 
+    // --- Tanda 2: Mobs de Combate y Minijefes ---
+    public static final ResourceKey<EntityType<?>> BLACK_BEAR_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "black_bear")
+    );
+    public static final EntityType<BlackBearEntity> BLACK_BEAR = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        BLACK_BEAR_KEY,
+        EntityType.Builder.<BlackBearEntity>of(BlackBearEntity::new, MobCategory.MONSTER)
+            .sized(1.6F, 2.0F)
+            .eyeHeight(1.7F)
+            .clientTrackingRange(10)
+            .build(BLACK_BEAR_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> ICE_GOLEM_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "ice_golem")
+    );
+    public static final EntityType<IceGolemEntity> ICE_GOLEM = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        ICE_GOLEM_KEY,
+        EntityType.Builder.<IceGolemEntity>of(IceGolemEntity::new, MobCategory.MONSTER)
+            .sized(1.4F, 2.7F)
+            .eyeHeight(2.2F)
+            .clientTrackingRange(10)
+            .build(ICE_GOLEM_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> WEREWOLF_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "werewolf")
+    );
+    public static final EntityType<WerewolfEntity> WEREWOLF = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        WEREWOLF_KEY,
+        EntityType.Builder.<WerewolfEntity>of(WerewolfEntity::new, MobCategory.MONSTER)
+            .sized(0.9F, 1.9F)
+            .eyeHeight(1.6F)
+            .clientTrackingRange(8)
+            .build(WEREWOLF_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> DRAGULLAGER_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "dragullager")
+    );
+    public static final EntityType<DragullagerEntity> DRAGULLAGER = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        DRAGULLAGER_KEY,
+        EntityType.Builder.<DragullagerEntity>of(DragullagerEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.95F)
+            .eyeHeight(1.62F)
+            .clientTrackingRange(8)
+            .build(DRAGULLAGER_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> BLOOD_PROJECTILE_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "blood_projectile")
+    );
+    public static final EntityType<BloodProjectileEntity> BLOOD_PROJECTILE = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        BLOOD_PROJECTILE_KEY,
+        EntityType.Builder.<BloodProjectileEntity>of(BloodProjectileEntity::new, MobCategory.MISC)
+            .sized(0.25F, 0.25F)
+            .clientTrackingRange(4)
+            .updateInterval(1)
+            .build(BLOOD_PROJECTILE_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> VAMPIRE_BAT_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "vampire_bat")
+    );
+    public static final EntityType<VampireBatEntity> VAMPIRE_BAT = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        VAMPIRE_BAT_KEY,
+        EntityType.Builder.<VampireBatEntity>of(VampireBatEntity::new, MobCategory.MONSTER)
+            .sized(0.5F, 0.9F)
+            .eyeHeight(0.45F)
+            .clientTrackingRange(6)
+            .build(VAMPIRE_BAT_KEY)
+    );
+
     public static void init() {
         FabricDefaultAttributeRegistry.register(ENCHANTER, com.rpg.entity.illager.EnchanterEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(ICEOLOGER, com.rpg.entity.illager.IceologerEntity.createAttributes());
@@ -359,12 +454,43 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(SOUL_CORRUPTED_CREEPER, SoulCorruptedCreeperEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(DUNGEON_SPIDER, DungeonSpiderEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(TREASURE_BALLOON, com.rpg.entity.balloon.TreasureBalloonEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(BLACK_BEAR, BlackBearEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ICE_GOLEM, IceGolemEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(WEREWOLF, WerewolfEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(DRAGULLAGER, DragullagerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(VAMPIRE_BAT, VampireBatEntity.createAttributes());
+
+        // Reglas de Spawn terrestres para Tanda 2
+        SpawnPlacements.register(
+            BLACK_BEAR,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            BlackBearEntity::checkBlackBearSpawnRules
+        );
+        SpawnPlacements.register(
+            ICE_GOLEM,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            IceGolemEntity::checkIceGolemSpawnRules
+        );
+        SpawnPlacements.register(
+            WEREWOLF,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            WerewolfEntity::checkWerewolfSpawnRules
+        );
+        SpawnPlacements.register(
+            DRAGULLAGER,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            DragullagerEntity::checkDragullagerSpawnRules
+        );
 
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_ZOMBIE,
-            12,
+            6,
             1,
             1
         );
@@ -373,7 +499,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_SKELETON,
-            12,
+            6,
             1,
             1
         );
@@ -382,7 +508,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_CREEPER,
-            12,
+            6,
             1,
             1
         );
@@ -439,9 +565,9 @@ public class ModEntities {
             context -> context.getBiomeKey().identifier().getPath().contains("dappled"),
             MobCategory.CREATURE,
             GRIZZLY_BEAR,
-            65,
-            2,
-            4
+            20,
+            1,
+            2
         );
 
         // 3. Cocodrilo: Ríos (de forma muy escasa y poco común)
@@ -480,6 +606,63 @@ public class ModEntities {
             50,
             1,
             3
+        );
+
+        // --- Spawns Naturales de Tanda 2 ---
+        // 1. Black Bear: Forest y Flower Forest (peso 2, grupo 1)
+        BiomeModifications.addSpawn(
+            BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.FLOWER_FOREST),
+            MobCategory.MONSTER,
+            BLACK_BEAR,
+            2,
+            1,
+            1
+        );
+
+        // 2. Ice Golem: Exclusivo de Ice Cave (peso 2, grupo 1)
+        BiomeModifications.addSpawn(
+            context -> context.getBiomeKey().identifier().getPath().contains("ice_cave"),
+            MobCategory.MONSTER,
+            ICE_GOLEM,
+            2,
+            1,
+            1
+        );
+
+        // 3. Werewolf: Taigas, Dark Forest, Pale Garden (peso 10, grupo 1-2) y Savanna (peso 3, grupo 1)
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_TAIGA).or(BiomeSelectors.includeByKey(Biomes.DARK_FOREST, Biomes.PALE_GARDEN)),
+            MobCategory.MONSTER,
+            WEREWOLF,
+            10,
+            1,
+            2
+        );
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_SAVANNA),
+            MobCategory.MONSTER,
+            WEREWOLF,
+            3,
+            1,
+            1
+        );
+
+        // 4. Dragullager: Dark Forest (peso 8, grupo 1) y Plains (peso 2, grupo 1)
+        BiomeModifications.addSpawn(
+            BiomeSelectors.includeByKey(Biomes.DARK_FOREST),
+            MobCategory.MONSTER,
+            DRAGULLAGER,
+            8,
+            1,
+            1
+        );
+        BiomeModifications.addSpawn(
+            BiomeSelectors.includeByKey(Biomes.PLAINS),
+            MobCategory.MONSTER,
+            DRAGULLAGER,
+            2,
+            1,
+            1
         );
 
         RpgPerfection.LOGGER.info("ModEntities inicializado: TigerEntity, GrizzlyBearEntity y CrocodileEntity registrados.");

@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:item/caves/ice/ice_cabbage"
+                 },
+    "parent":  "minecraft:item/generated"
+}

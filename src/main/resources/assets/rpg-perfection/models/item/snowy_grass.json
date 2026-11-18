@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:block/caves/ice/snowy_grass_1"
+                 },
+    "parent":  "minecraft:item/generated"
+}

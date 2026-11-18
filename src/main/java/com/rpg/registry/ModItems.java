@@ -37,12 +37,18 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
+import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.core.Direction;
+import com.rpg.security.item.KeyItem;
+import com.rpg.architecture.item.RopeItem;
+import com.rpg.cooking.item.CropSeedItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.Consumables;
@@ -265,6 +271,18 @@ public class ModItems {
         new Item(new Item.Properties().setId(SOUL_SHARD_KEY).stacksTo(64))
     );
 
+    public static final ResourceKey<Item> SOUL_FRAGMENT_KEY = itemKey("soul_fragment");
+    public static final Item SOUL_FRAGMENT = registerItem(
+        SOUL_FRAGMENT_KEY,
+        new Item(new Item.Properties().setId(SOUL_FRAGMENT_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> SOUL_CRYSTAL_KEY = itemKey("soul_crystal");
+    public static final Item SOUL_CRYSTAL = registerItem(
+        SOUL_CRYSTAL_KEY,
+        new Item(new Item.Properties().setId(SOUL_CRYSTAL_KEY).stacksTo(64))
+    );
+
     public static final ResourceKey<Item> SOUL_CORRUPTED_ZOMBIE_SPAWN_EGG_KEY = itemKey("soul_corrupted_zombie_spawn_egg");
     public static final Item SOUL_CORRUPTED_ZOMBIE_SPAWN_EGG = registerItem(
         SOUL_CORRUPTED_ZOMBIE_SPAWN_EGG_KEY,
@@ -342,6 +360,47 @@ public class ModItems {
             new Item.Properties()
                 .setId(ILUSIONER_SPAWN_EGG_KEY)
                 .component(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityTypes.ILLUSIONER, new CompoundTag()))
+        )
+    );
+
+    // --- Spawn Eggs de Tanda 2 ---
+    public static final ResourceKey<Item> BLACK_BEAR_SPAWN_EGG_KEY = itemKey("black_bear_spawn_egg");
+    public static final Item BLACK_BEAR_SPAWN_EGG = registerItem(
+        BLACK_BEAR_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(BLACK_BEAR_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.BLACK_BEAR, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> ICE_GOLEM_SPAWN_EGG_KEY = itemKey("ice_golem_spawn_egg");
+    public static final Item ICE_GOLEM_SPAWN_EGG = registerItem(
+        ICE_GOLEM_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(ICE_GOLEM_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.ICE_GOLEM, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> WEREWOLF_SPAWN_EGG_KEY = itemKey("werewolf_spawn_egg");
+    public static final Item WEREWOLF_SPAWN_EGG = registerItem(
+        WEREWOLF_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(WEREWOLF_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.WEREWOLF, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> DRAGULLAGER_SPAWN_EGG_KEY = itemKey("dragullager_spawn_egg");
+    public static final Item DRAGULLAGER_SPAWN_EGG = registerItem(
+        DRAGULLAGER_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(DRAGULLAGER_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.DRAGULLAGER, new CompoundTag()))
         )
     );
 
@@ -935,8 +994,219 @@ public class ModItems {
         )
     );
 
+    // --- Tanda 1: Items y Artefactos de Sangre, Hielo y Experiencia ---
+    public static final ResourceKey<Item> ICE_FRAGMENT_KEY = itemKey("ice_fragment");
+    public static final Item ICE_FRAGMENT = registerItem(
+        ICE_FRAGMENT_KEY,
+        new Item(new Item.Properties().setId(ICE_FRAGMENT_KEY).stacksTo(64).rarity(Rarity.RARE))
+    );
+
+    public static final ResourceKey<Item> ICE_RUNE_KEY = itemKey("ice_rune");
+    public static final Item ICE_RUNE = registerItem(
+        ICE_RUNE_KEY,
+        new Item(new Item.Properties().setId(ICE_RUNE_KEY).stacksTo(16).rarity(Rarity.RARE))
+    );
+
+    public static final ResourceKey<Item> BLOODY_TEAR_KEY = itemKey("bloody_tear");
+    public static final Item BLOODY_TEAR = registerItem(
+        BLOODY_TEAR_KEY,
+        new com.rpg.item.BloodyTearItem(new Item.Properties().setId(BLOODY_TEAR_KEY).stacksTo(16).rarity(Rarity.RARE))
+    );
+
+    public static final ResourceKey<Item> FANG_CHARM_KEY = itemKey("fang_charm");
+    public static final Item FANG_CHARM = registerItem(
+        FANG_CHARM_KEY,
+        new com.rpg.item.artifact.FangCharmItem(
+            new Item.Properties().setId(FANG_CHARM_KEY).stacksTo(1).durability(300)
+                .component(ModDataComponents.RARITY, ArtifactRarity.SPECIAL)
+                .component(ModDataComponents.ARTIFACT_LEVEL, 1)
+                .component(ModDataComponents.ARTIFACT_XP, 0)
+        )
+    );
+
+    public static final ResourceKey<Item> MASK_OF_HUNGER_KEY = itemKey("mask_of_hunger");
+    public static final Item MASK_OF_HUNGER = registerItem(
+        MASK_OF_HUNGER_KEY,
+        new com.rpg.item.artifact.MaskOfHungerItem(
+            new Item.Properties().setId(MASK_OF_HUNGER_KEY).stacksTo(1).durability(250)
+                .component(ModDataComponents.RARITY, ArtifactRarity.COMMON)
+                .component(ModDataComponents.ARTIFACT_LEVEL, 1)
+                .component(ModDataComponents.ARTIFACT_XP, 0)
+        )
+    );
+
+    public static final ResourceKey<Item> TATTERED_TOME_KEY = itemKey("tattered_tome");
+    public static final Item TATTERED_TOME = registerItem(
+        TATTERED_TOME_KEY,
+        new Item(new Item.Properties().setId(TATTERED_TOME_KEY).stacksTo(16).rarity(Rarity.RARE))
+    );
+
+    public static final ResourceKey<Item> SOLID_EXPERIENCE_KEY = itemKey("solid_experience");
+    public static final Item SOLID_EXPERIENCE = registerItem(
+        SOLID_EXPERIENCE_KEY,
+        new Item(new Item.Properties().setId(SOLID_EXPERIENCE_KEY).stacksTo(64).rarity(Rarity.UNCOMMON))
+    );
+
+    public static final ResourceKey<Item> EXPERIENCE_TOME_KEY = itemKey("experience_tome");
+    public static final Item EXPERIENCE_TOME = registerItem(
+        EXPERIENCE_TOME_KEY,
+        new com.rpg.item.ExperienceTomeItem(
+            new Item.Properties().setId(EXPERIENCE_TOME_KEY).stacksTo(1)
+                .component(ModDataComponents.STORED_XP, 0)
+        )
+    );
+
+    // --- SEGURIDAD: LLAVES Y CAJAS FUERTES ---
+    public static final ResourceKey<Item> KEY_KEY = itemKey("key");
+    public static final Item KEY = registerItem(
+        KEY_KEY,
+        new KeyItem(new Item.Properties().setId(KEY_KEY).stacksTo(1))
+    );
+
+    public static final ResourceKey<Item> SAFE_KEY = itemKey("safe");
+    public static final Item SAFE = registerBlockItem(SAFE_KEY, ModBlocks.SAFE);
+
+    // --- SCONCES ---
+    public static final ResourceKey<Item> SCONCE_KEY = itemKey("sconce");
+    public static final Item SCONCE = registerItem(
+        SCONCE_KEY,
+        new StandingAndWallBlockItem(ModBlocks.SCONCE, ModBlocks.SCONCE_WALL, Direction.DOWN, new Item.Properties().setId(SCONCE_KEY))
+    );
+
+    public static final ResourceKey<Item> SOUL_SCONCE_KEY = itemKey("sconce_soul");
+    public static final Item SOUL_SCONCE = registerItem(
+        SOUL_SCONCE_KEY,
+        new StandingAndWallBlockItem(ModBlocks.SOUL_SCONCE, ModBlocks.SOUL_SCONCE_WALL, Direction.DOWN, new Item.Properties().setId(SOUL_SCONCE_KEY))
+    );
+
+    public static final ResourceKey<Item> COPPER_SCONCE_KEY = itemKey("copper_sconce");
+    public static final Item COPPER_SCONCE = registerItem(
+        COPPER_SCONCE_KEY,
+        new StandingAndWallBlockItem(ModBlocks.COPPER_SCONCE, ModBlocks.COPPER_SCONCE_WALL, Direction.DOWN, new Item.Properties().setId(COPPER_SCONCE_KEY))
+    );
+
+    public static final ResourceKey<Item> EXPOSED_COPPER_SCONCE_KEY = itemKey("exposed_copper_sconce");
+    public static final Item EXPOSED_COPPER_SCONCE = registerItem(
+        EXPOSED_COPPER_SCONCE_KEY,
+        new StandingAndWallBlockItem(ModBlocks.EXPOSED_COPPER_SCONCE, ModBlocks.EXPOSED_COPPER_SCONCE_WALL, Direction.DOWN, new Item.Properties().setId(EXPOSED_COPPER_SCONCE_KEY))
+    );
+
+    public static final ResourceKey<Item> WEATHERED_COPPER_SCONCE_KEY = itemKey("weathered_copper_sconce");
+    public static final Item WEATHERED_COPPER_SCONCE = registerItem(
+        WEATHERED_COPPER_SCONCE_KEY,
+        new StandingAndWallBlockItem(ModBlocks.WEATHERED_COPPER_SCONCE, ModBlocks.WEATHERED_COPPER_SCONCE_WALL, Direction.DOWN, new Item.Properties().setId(WEATHERED_COPPER_SCONCE_KEY))
+    );
+
+    public static final ResourceKey<Item> OXIDIZED_COPPER_SCONCE_KEY = itemKey("oxidized_copper_sconce");
+    public static final Item OXIDIZED_COPPER_SCONCE = registerItem(
+        OXIDIZED_COPPER_SCONCE_KEY,
+        new StandingAndWallBlockItem(ModBlocks.OXIDIZED_COPPER_SCONCE, ModBlocks.OXIDIZED_COPPER_SCONCE_WALL, Direction.DOWN, new Item.Properties().setId(OXIDIZED_COPPER_SCONCE_KEY))
+    );
+
+    public static final ResourceKey<Item> SCONCE_LEVER_KEY = itemKey("sconce_lever");
+    public static final Item SCONCE_LEVER = registerBlockItem(SCONCE_LEVER_KEY, ModBlocks.SCONCE_LEVER);
+
+
+    // --- STONE LAMPS ---
+    public static final ResourceKey<Item> STONE_LAMP_KEY = itemKey("stone_lamp");
+    public static final Item STONE_LAMP = registerBlockItem(STONE_LAMP_KEY, ModBlocks.STONE_LAMP);
+
+    public static final ResourceKey<Item> DEEPSLATE_LAMP_KEY = itemKey("deepslate_lamp");
+    public static final Item DEEPSLATE_LAMP = registerBlockItem(DEEPSLATE_LAMP_KEY, ModBlocks.DEEPSLATE_LAMP);
+
+    public static final ResourceKey<Item> BLACKSTONE_LAMP_KEY = itemKey("blackstone_lamp");
+    public static final Item BLACKSTONE_LAMP = registerBlockItem(BLACKSTONE_LAMP_KEY, ModBlocks.BLACKSTONE_LAMP);
+
+    public static final ResourceKey<Item> END_STONE_LAMP_KEY = itemKey("end_stone_lamp");
+    public static final Item END_STONE_LAMP = registerBlockItem(END_STONE_LAMP_KEY, ModBlocks.END_STONE_LAMP);
+
+    // --- CANDELABRAS ---
+    public static final ResourceKey<Item> CANDELABRA_KEY = itemKey("candelabra");
+    public static final Item CANDELABRA = registerBlockItem(CANDELABRA_KEY, ModBlocks.CANDELABRA);
+
+    public static final ResourceKey<Item> GOLD_CANDELABRA_KEY = itemKey("gold_candelabra");
+    public static final Item GOLD_CANDELABRA = registerBlockItem(GOLD_CANDELABRA_KEY, ModBlocks.GOLD_CANDELABRA);
+
+    // --- ARCHITECTURE: IRON GATE ---
+    public static final ResourceKey<Item> IRON_GATE_KEY = itemKey("iron_gate");
+    public static final Item IRON_GATE = registerBlockItem(IRON_GATE_KEY, ModBlocks.IRON_GATE);
+
+
+
+    // --- ARCHITECTURE: BOOK PILE ---
+    public static final ResourceKey<Item> BOOK_PILE_KEY = itemKey("book_pile");
+    public static final Item BOOK_PILE = registerBlockItem(BOOK_PILE_KEY, ModBlocks.BOOK_PILE);
+
+    // --- CUERDAS: ROPE ---
+    public static final ResourceKey<Item> ROPE_KEY = itemKey("rope");
+    public static final Item ROPE = registerItem(ROPE_KEY, new RopeItem(ModBlocks.ROPE, new Item.Properties().setId(ROPE_KEY).stacksTo(64)));
+
+    // --- FLAX & SEEDS ---
+    public static final ResourceKey<Item> FLAX_KEY = itemKey("flax");
+    public static final Item FLAX = registerItem(FLAX_KEY, new Item(new Item.Properties().setId(FLAX_KEY)));
+
+    public static final ResourceKey<Item> FLAX_SEEDS_KEY = itemKey("flax_seeds");
+    public static final Item FLAX_SEEDS = registerItem(
+        FLAX_SEEDS_KEY,
+        new CropSeedItem(ModBlocks.FLAX, new Item.Properties().setId(FLAX_SEEDS_KEY), true)
+    );
+
+    public static final ResourceKey<Item> WILD_FLAX_KEY = itemKey("wild_flax");
+    public static final Item WILD_FLAX = registerBlockItem(WILD_FLAX_KEY, ModBlocks.WILD_FLAX);
+
+    // --- NATURE / PLANTS ---
+    public static final ResourceKey<Item> BEACH_GRASS_KEY = itemKey("beach_grass");
+    public static final Item BEACH_GRASS = registerBlockItem(BEACH_GRASS_KEY, ModBlocks.BEACH_GRASS);
+
+    public static final ResourceKey<Item> TALL_BEACH_GRASS_KEY = itemKey("tall_beach_grass");
+    public static final Item TALL_BEACH_GRASS = registerDoubleHighBlockItem(TALL_BEACH_GRASS_KEY, ModBlocks.TALL_BEACH_GRASS);
+
+    public static final ResourceKey<Item> DRY_GRASS_KEY = itemKey("dry_grass");
+    public static final Item DRY_GRASS = registerBlockItem(DRY_GRASS_KEY, ModBlocks.DRY_GRASS);
+
+    public static final ResourceKey<Item> TALL_DRY_GRASS_KEY = itemKey("tall_dry_grass");
+    public static final Item TALL_DRY_GRASS = registerDoubleHighBlockItem(TALL_DRY_GRASS_KEY, ModBlocks.TALL_DRY_GRASS);
+
+    public static final ResourceKey<Item> DRY_BUSH_KEY = itemKey("dry_bush");
+    public static final Item DRY_BUSH = registerBlockItem(DRY_BUSH_KEY, ModBlocks.DRY_BUSH);
+
+    public static final ResourceKey<Item> TALL_DRY_BUSH_KEY = itemKey("tall_dry_bush");
+    public static final Item TALL_DRY_BUSH = registerDoubleHighBlockItem(TALL_DRY_BUSH_KEY, ModBlocks.TALL_DRY_BUSH);
+
+    public static final ResourceKey<Item> ORANGE_MYCENA_KEY = itemKey("orange_mycena");
+    public static final Item ORANGE_MYCENA = registerBlockItem(ORANGE_MYCENA_KEY, ModBlocks.ORANGE_MYCENA);
+
+    public static final ResourceKey<Item> TALL_ORANGE_MYCENA_KEY = itemKey("tall_orange_mycena");
+    public static final Item TALL_ORANGE_MYCENA = registerDoubleHighBlockItem(TALL_ORANGE_MYCENA_KEY, ModBlocks.TALL_ORANGE_MYCENA);
+
+    public static final ResourceKey<Item> CATTAIL_KEY = itemKey("cattail");
+    public static final Item CATTAIL = registerDoubleHighBlockItem(CATTAIL_KEY, ModBlocks.CATTAIL);
+
+    public static final ResourceKey<Item> LOTUS_PAD_KEY = itemKey("lotus_pad");
+    public static final Item LOTUS_PAD = registerPlaceOnWaterBlockItem(LOTUS_PAD_KEY, ModBlocks.LOTUS_PAD);
+
+    public static final ResourceKey<Item> PINK_LOTUS_KEY = itemKey("pink_lotus");
+    public static final Item PINK_LOTUS = registerPlaceOnWaterBlockItem(PINK_LOTUS_KEY, ModBlocks.PINK_LOTUS);
+
+    public static final ResourceKey<Item> PURPLE_LOTUS_KEY = itemKey("purple_lotus");
+    public static final Item PURPLE_LOTUS = registerPlaceOnWaterBlockItem(PURPLE_LOTUS_KEY, ModBlocks.PURPLE_LOTUS);
+
+    public static final ResourceKey<Item> WHITE_LOTUS_KEY = itemKey("white_lotus");
+    public static final Item WHITE_LOTUS = registerPlaceOnWaterBlockItem(WHITE_LOTUS_KEY, ModBlocks.WHITE_LOTUS);
+
+    public static final ResourceKey<Item> SMALL_LILY_KEY = itemKey("small_lily");
+    public static final Item SMALL_LILY = registerPlaceOnWaterBlockItem(SMALL_LILY_KEY, ModBlocks.SMALL_LILY);
+
     private static Item registerBlockItem(ResourceKey<Item> key, Block block) {
         return registerItem(key, new BlockItem(block, new Item.Properties().setId(key).stacksTo(64)));
+    }
+
+    private static Item registerDoubleHighBlockItem(ResourceKey<Item> key, Block block) {
+        return registerItem(key, new DoubleHighBlockItem(block, new Item.Properties().setId(key).stacksTo(64)));
+    }
+
+    private static Item registerPlaceOnWaterBlockItem(ResourceKey<Item> key, Block block) {
+        return registerItem(key, new PlaceOnWaterBlockItem(block, new Item.Properties().setId(key).stacksTo(64)));
     }
 
     private static ResourceKey<Item> itemKey(String name) {

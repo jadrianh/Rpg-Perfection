@@ -1,0 +1,12 @@
+﻿{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "rpg-perfection:block/flax_block_top",
+    "north": "rpg-perfection:block/flax_block",
+    "south": "rpg-perfection:block/flax_block",
+    "east": "rpg-perfection:block/flax_block",
+    "west": "rpg-perfection:block/flax_block",
+    "up": "rpg-perfection:block/flax_block_top",
+    "down": "rpg-perfection:block/flax_block_bottom"
+  }
+}

@@ -14,7 +14,9 @@
 		"AvatarRendererMixin",
 		"CapeLayerMixin",
 		"ClientTooltipComponentMixin",
-		"CreativeModeInventoryScreenMixin"
+		"CreativeModeInventoryScreenMixin",
+		"HumanoidArmorLayerVisibilityMixin",
+		"CustomHeadLayerVisibilityMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

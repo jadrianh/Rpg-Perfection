@@ -37,6 +37,13 @@ import com.rpg.client.render.spider.SpiderWebRenderer;
 import com.rpg.client.render.tiger.ModModelLayers;
 import com.rpg.client.render.tiger.TigerModel;
 import com.rpg.client.render.tiger.TigerRenderer;
+import com.rpg.client.render.black_bear.BlackBearRenderer;
+import com.rpg.client.render.ice_golem.IceGolemRenderer;
+import com.rpg.client.render.werewolf.WerewolfModel;
+import com.rpg.client.render.werewolf.WerewolfRenderer;
+import com.rpg.client.render.dragullager.DragullagerModel;
+import com.rpg.client.render.dragullager.DragullagerRenderer;
+import com.rpg.client.render.predator.dragullager.VampireBatRenderer;
 import com.rpg.client.resource.NpcModelReloadListener;
 import mod.azure.azurelib.render.armor.AzArmorRenderer;
 import mod.azure.azurelib.render.armor.AzArmorRendererConfig;
@@ -47,11 +54,15 @@ import mod.azure.azurelib.render.item.AzItemRendererRegistry;
 import com.rpg.client.ui.blacksmith.BlacksmithScreen;
 import com.rpg.client.ui.cooking.GrillScreen;
 import com.rpg.client.ui.hud.EmeraldBadgeRenderer;
+import com.rpg.client.render.architecture.RopeKnotBlockEntityRenderer;
+import com.rpg.client.render.architecture.BookPileBlockEntityRenderer;
 import com.rpg.registry.ModEntities;
 import com.rpg.registry.ModItems;
 import com.rpg.registry.ModBlocks;
+import com.rpg.registry.ModBlockEntities;
 import com.rpg.registry.ModMenuTypes;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -89,6 +100,8 @@ public class RpgPerfectionClient implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(SpiderModelLayers.SPIDER_WEB, SpiderWebModel::getTexturedModelData);
         ModelLayerRegistry.registerModelLayer(SpiderModelLayers.SPIDER_WEB_PROJECTILE, SpiderWebProjectileModel::getTexturedModelData);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.TREASURE_BALLOON, TreasureBalloonModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.WEREWOLF, WerewolfModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.DRAGULLAGER, DragullagerModel::createBodyLayer);
         EntityRenderers.register(ModEntities.TIGER, TigerRenderer::new);
         EntityRenderers.register(ModEntities.GRIZZLY_BEAR, GrizzlyBearRenderer::new);
         EntityRenderers.register(ModEntities.CROCODILE, CrocodileRenderer::new);
@@ -106,10 +119,37 @@ public class RpgPerfectionClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.SOUL_CORRUPTED_SKELETON, SoulCorruptedSkeletonRenderer::new);
         EntityRenderers.register(ModEntities.SOUL_CORRUPTED_CREEPER, SoulCorruptedCreeperRenderer::new);
 
-        // Registro de partÃ­cula de alma ascendente
+        // Registro de Mobs Tanda 2 (Black Bear, Ice Golem, Werewolf, Dragullager, Sangre y Vampiro)
+        EntityRenderers.register(ModEntities.BLACK_BEAR, BlackBearRenderer::new);
+        EntityRenderers.register(ModEntities.ICE_GOLEM, IceGolemRenderer::new);
+        EntityRenderers.register(ModEntities.WEREWOLF, WerewolfRenderer::new);
+        EntityRenderers.register(ModEntities.DRAGULLAGER, DragullagerRenderer::new);
+        EntityRenderers.register(ModEntities.BLOOD_PROJECTILE, NoopRenderer::new);
+        EntityRenderers.register(ModEntities.VAMPIRE_BAT, VampireBatRenderer::new);
+
+        // Registro de Mobs de Ice Cave
+        com.rpg.client.caves.ice.IceCaveClient.init();
+
+        // Renderizador de Rope Knot (renderiza el fence/wall subyacente)
+        BlockEntityRendererRegistry.register(
+            ModBlockEntities.ROPE_KNOT_BLOCK_ENTITY,
+            RopeKnotBlockEntityRenderer::new
+        );
+
+        // Renderizador de Book Pile (1:1 Supplementaries con rotaciones, variantes y glint)
+        BlockEntityRendererRegistry.register(
+            ModBlockEntities.BOOK_PILE_BLOCK_ENTITY,
+            BookPileBlockEntityRenderer::new
+        );
+
+        // Registro de partículas de alma ascendente (Soul y Crimson)
         net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(
             com.rpg.registry.ModParticleTypes.SOUL_ASCENDING,
             com.rpg.client.particle.SoulAscendingParticle.Provider::new
+        );
+        net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(
+            com.rpg.registry.ModParticleTypes.CRIMSON_ASCENDING,
+            com.rpg.client.particle.CrimsonAscendingParticle.Provider::new
         );
 
         // Registro de proyectiles y entidades de Voras (Fase 2)
@@ -241,6 +281,13 @@ public class RpgPerfectionClient implements ClientModInitializer {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null) return 0;
             return ArmorSetManager.countEquippedPieces(mc.player, set);
+        });
+
+        // Tooltip para armas imbuidas con la Runa de Hielo
+        net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+            if (stack.getOrDefault(com.rpg.registry.ModDataComponents.ICE_IMBUED, false)) {
+                lines.add(net.minecraft.network.chat.Component.translatable("rpg.tooltip.ice_imbued").withStyle(net.minecraft.ChatFormatting.AQUA));
+            }
         });
     }
 }

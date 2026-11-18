@@ -1,0 +1,11 @@
+﻿{
+	"credit": "Made with Blockbench",
+	"parent": "rpg-perfection:block/candle_holders/gold_ceiling_1f",
+	"textures": {
+		"4": "rpg-perfection:block/candle_holder_ceiling_gold",
+		"particle": "rpg-perfection:block/candle_holder_ceiling_gold", "chain": "minecraft:block/iron_chain",
+		"all": "minecraft:block/candle_lit"
+	}
+}
+
+

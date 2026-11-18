@@ -1,13 +1,59 @@
 package com.rpg.registry;
 
+import com.rpg.RpgPerfection;
+import com.rpg.equipment.artifact.ArtifactRarity;
 import com.rpg.item.RpgItems;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 public class ModItemGroups {
+
+    public static final ResourceKey<CreativeModeTab> ARTIFACTS = ResourceKey.create(
+        Registries.CREATIVE_MODE_TAB,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "artifacts")
+    );
+
+    public static final CreativeModeTab ARTIFACTS_TAB = FabricCreativeModeTab.builder()
+        .icon(() -> createArtifactStack(ModItems.FANG_CHARM, ArtifactRarity.SPECIAL))
+        .title(Component.translatable("itemGroup.rpg-perfection.artifacts"))
+        .displayItems((params, output) -> {
+            // Botas de Rapidez
+            for (ArtifactRarity r : ArtifactRarity.values()) {
+                output.accept(createArtifactStack(ModItems.BOOTS_OF_SWIFTNESS, r));
+            }
+            // Guantelete de Furia
+            for (ArtifactRarity r : ArtifactRarity.values()) {
+                output.accept(createArtifactStack(ModItems.RAGE_GLOVE, r));
+            }
+            // Amuleto de Colmillo (Todas sus variantes: Common, Rare, Special, Unique)
+            for (ArtifactRarity r : ArtifactRarity.values()) {
+                output.accept(createArtifactStack(ModItems.FANG_CHARM, r));
+            }
+            // Máscara del Hambre (Common, Rare, Special)
+            output.accept(createArtifactStack(ModItems.MASK_OF_HUNGER, ArtifactRarity.COMMON));
+            output.accept(createArtifactStack(ModItems.MASK_OF_HUNGER, ArtifactRarity.RARE));
+            output.accept(createArtifactStack(ModItems.MASK_OF_HUNGER, ArtifactRarity.SPECIAL));
+            // Tótem de Retención (Special)
+            output.accept(createArtifactStack(ModItems.TOTEM_OF_KEEPING, ArtifactRarity.SPECIAL));
+        })
+        .build();
+
+    public static ItemStack createArtifactStack(Item item, ArtifactRarity rarity) {
+        ItemStack stack = new ItemStack(item);
+        stack.set(ModDataComponents.RARITY, rarity);
+        stack.set(ModDataComponents.ARTIFACT_LEVEL, 1);
+        stack.set(ModDataComponents.ARTIFACT_XP, 0);
+        return stack;
+    }
 
     public static final ResourceKey<CreativeModeTab> FOOD_AND_DRINKS = ResourceKey.create(
         Registries.CREATIVE_MODE_TAB,
@@ -55,6 +101,9 @@ public class ModItemGroups {
     );
 
     public static void init() {
+        // Registrar pestaña dedicada de artefactos
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ARTIFACTS, ARTIFACTS_TAB);
+
         // Alimentos en Comida y Bebida
         CreativeModeTabEvents.modifyOutputEvent(FOOD_AND_DRINKS).register(output -> {
             output.accept(RpgItems.TOMATO);
@@ -68,6 +117,9 @@ public class ModItemGroups {
             output.accept(RpgItems.BANANA);
 
             // Platos preparados y banquetes
+            output.accept(com.rpg.caves.registry.IceCaveItems.ICE_CABBAGE);
+            output.accept(com.rpg.caves.registry.IceCaveItems.YAK_MEAT);
+            output.accept(com.rpg.caves.registry.IceCaveItems.COOKED_YAK_MEAT);
             output.accept(ModItems.FRIED_EGG);
             output.accept(ModItems.APPLE_PIE);
             output.accept(ModItems.CHOCOLATE_PIE);
@@ -98,10 +150,44 @@ public class ModItemGroups {
             output.accept(ModItems.BAOBAB_FENCE_GATE);
             output.accept(ModItems.BAOBAB_DOOR);
             output.accept(ModItems.BAOBAB_TRAPDOOR);
+            output.accept(ModItems.SAFE);
+            output.accept(ModItems.SCONCE);
+            output.accept(ModItems.SOUL_SCONCE);
+            output.accept(ModItems.COPPER_SCONCE);
+            output.accept(ModItems.EXPOSED_COPPER_SCONCE);
+            output.accept(ModItems.WEATHERED_COPPER_SCONCE);
+            output.accept(ModItems.OXIDIZED_COPPER_SCONCE);
+            output.accept(ModItems.SCONCE_LEVER);
+            output.accept(ModItems.STONE_LAMP);
+            output.accept(ModItems.DEEPSLATE_LAMP);
+            output.accept(ModItems.BLACKSTONE_LAMP);
+            output.accept(ModItems.END_STONE_LAMP);
+            output.accept(ModItems.CANDELABRA);
+            output.accept(ModItems.GOLD_CANDELABRA);
+            output.accept(ModItems.IRON_GATE);
+            output.accept(ModItems.BOOK_PILE);
+            output.accept(ModItems.ROPE);
         });
 
         // Semillas y plantones ÚNICAMENTE en Bloques Naturales (comportamiento idéntico a Vanilla: trigo, saplings, etc.)
         CreativeModeTabEvents.modifyOutputEvent(NATURAL_BLOCKS).register(output -> {
+            output.accept(ModItems.WILD_FLAX);
+            output.accept(ModItems.BEACH_GRASS);
+            output.accept(ModItems.TALL_BEACH_GRASS);
+            output.accept(ModItems.DRY_GRASS);
+            output.accept(ModItems.TALL_DRY_GRASS);
+            output.accept(ModItems.DRY_BUSH);
+            output.accept(ModItems.TALL_DRY_BUSH);
+            output.accept(ModItems.ORANGE_MYCENA);
+            output.accept(ModItems.TALL_ORANGE_MYCENA);
+            output.accept(ModItems.CATTAIL);
+            output.accept(ModItems.LOTUS_PAD);
+            output.accept(ModItems.PINK_LOTUS);
+            output.accept(ModItems.PURPLE_LOTUS);
+            output.accept(ModItems.WHITE_LOTUS);
+            output.accept(ModItems.SMALL_LILY);
+            output.accept(ModItems.FLAX_SEEDS);
+            output.accept(ModItems.FLAX);
             output.accept(RpgItems.TOMATO_SEEDS);
             output.accept(RpgItems.CHILI_SEEDS);
             output.accept(RpgItems.LETTUCE_SEEDS);
@@ -119,11 +205,31 @@ public class ModItemGroups {
             output.accept(ModItems.RUBY_ORE);
             output.accept(ModItems.DEEPSLATE_RUBY_ORE);
             output.accept(ModItems.SANDSTONE_RUBY_ORE);
+
+            // Flora y Naturaleza de Cuevas Heladas (Ice Cave)
+            output.accept(com.rpg.caves.registry.IceCaveItems.ICE_CABBAGE_SEEDS);
+            output.accept(com.rpg.caves.registry.IceCaveItems.SNOWY_BUSH);
+            output.accept(com.rpg.caves.registry.IceCaveItems.SNOWY_GRASS);
+            output.accept(com.rpg.caves.registry.IceCaveItems.ICICLE);
+            output.accept(com.rpg.caves.registry.IceCaveItems.FROZEN_TREASURE_CHEST);
         });
 
         // Bloques de Construcción
         CreativeModeTabEvents.modifyOutputEvent(BUILDING_BLOCKS).register(output -> {
             output.accept(ModItems.RUBY_BLOCK);
+            output.accept(com.rpg.caves.registry.IceCaveItems.PACKED_ICE_BRICKS);
+            output.accept(com.rpg.caves.registry.IceCaveItems.PACKED_ICE_BRICKS_SLAB);
+            output.accept(com.rpg.caves.registry.IceCaveItems.PACKED_ICE_BRICKS_STAIRS);
+            output.accept(com.rpg.caves.registry.IceCaveItems.PACKED_ICE_BRICKS_WALL);
+            output.accept(com.rpg.caves.registry.IceCaveItems.PACKED_ICE_PILLAR);
+            output.accept(com.rpg.caves.registry.IceCaveItems.CHISELED_PACKED_ICE);
+            output.accept(com.rpg.caves.registry.IceCaveItems.CHISELED_PACKED_ICE_BRICKS);
+            output.accept(com.rpg.caves.registry.IceCaveItems.CHISELED_PACKED_ICE_PILLAR);
+            output.accept(com.rpg.caves.registry.IceCaveItems.CUT_PACKED_ICE);
+            output.accept(com.rpg.caves.registry.IceCaveItems.POLISHED_PACKED_ICE);
+            output.accept(com.rpg.caves.registry.IceCaveItems.POLISHED_PACKED_ICE_SLAB);
+            output.accept(com.rpg.caves.registry.IceCaveItems.POLISHED_PACKED_ICE_STAIRS);
+            output.accept(com.rpg.caves.registry.IceCaveItems.POLISHED_PACKED_ICE_WALL);
             output.accept(ModItems.BAOBAB_LOG);
             output.accept(ModItems.STRIPPED_BAOBAB_LOG);
             output.accept(ModItems.BAOBAB_WOOD);
@@ -149,6 +255,7 @@ public class ModItemGroups {
             output.accept(ModItems.BAOBAB_DOOR);
             output.accept(ModItems.BAOBAB_TRAPDOOR);
             output.accept(ModItems.BAOBAB_FENCE_GATE);
+            output.accept(ModItems.SCONCE_LEVER);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(SPAWN_EGGS).register(output -> {
@@ -163,6 +270,14 @@ public class ModItemGroups {
             output.accept(ModItems.ICEOLOGER_SPAWN_EGG);
             output.accept(ModItems.ILLUSIONER_SPAWN_EGG);
             output.accept(ModItems.TREASURE_BALLOON_SPAWN_EGG);
+            output.accept(ModItems.BLACK_BEAR_SPAWN_EGG);
+            output.accept(ModItems.ICE_GOLEM_SPAWN_EGG);
+            output.accept(ModItems.WEREWOLF_SPAWN_EGG);
+            output.accept(ModItems.DRAGULLAGER_SPAWN_EGG);
+            output.accept(com.rpg.caves.registry.IceCaveItems.FROZEN_CREEPER_SPAWN_EGG);
+            output.accept(com.rpg.caves.registry.IceCaveItems.BLEAK_ZOMBIE_SPAWN_EGG);
+            output.accept(com.rpg.caves.registry.IceCaveItems.PALE_SPIDER_SPAWN_EGG);
+            output.accept(com.rpg.caves.registry.IceCaveItems.YAK_SPAWN_EGG);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(INGREDIENTS).register(output -> {
@@ -170,8 +285,14 @@ public class ModItemGroups {
             output.accept(ModItems.BEAR_FUR);
             output.accept(ModItems.CROCODILE_SCUTE);
             output.accept(ModItems.SOUL_SHARD);
+            output.accept(ModItems.SOUL_FRAGMENT);
+            output.accept(ModItems.SOUL_CRYSTAL);
             output.accept(ModItems.BARREL_RUNE);
             output.accept(ModItems.SLOT_RUNE);
+            output.accept(ModItems.ICE_FRAGMENT);
+            output.accept(ModItems.ICE_RUNE);
+            output.accept(ModItems.TATTERED_TOME);
+            output.accept(ModItems.SOLID_EXPERIENCE);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(COMBAT).register(output -> {
@@ -203,13 +324,12 @@ public class ModItemGroups {
             output.accept(ModItems.DIAMOND_MACE);
             output.accept(ModItems.NETHERITE_MACE);
             output.accept(ModItems.RUBY_MACE);
-            output.accept(ModItems.RAGE_GLOVE);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(TOOLS_AND_UTILITIES).register(output -> {
-            output.accept(ModItems.BOOTS_OF_SWIFTNESS);
-            output.accept(ModItems.RAGE_GLOVE);
-            output.accept(ModItems.TOTEM_OF_KEEPING);
+            output.accept(ModItems.KEY);
+            output.accept(ModItems.BLOODY_TEAR);
+            output.accept(ModItems.EXPERIENCE_TOME);
             output.accept(ModItems.BACKPACK);
             output.accept(ModItems.COMMON_TREASURE_BALLOON);
             output.accept(ModItems.UNCOMMON_TREASURE_BALLOON);

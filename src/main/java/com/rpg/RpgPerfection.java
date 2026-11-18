@@ -1,6 +1,8 @@
 package com.rpg;
 
+import com.rpg.claim.event.ClaimProtectionEvents;
 import com.rpg.command.BankCommand;
+import com.rpg.command.ClaimCommand;
 import com.rpg.command.RpgNpcCommands;
 import com.rpg.economy.EmeraldBankManager;
 import com.rpg.entity.npc.NpcEntity;
@@ -104,23 +106,29 @@ public class RpgPerfection implements ModInitializer {
         LOGGER.info("Iniciando RPG Perfection...");
         com.rpg.config.RpgConfig.load();
         ModSoundEvents.init();
+        com.rpg.caves.registry.IceCaveSounds.init();
         com.rpg.registry.ModAttributes.init();
         com.rpg.registry.ModDataComponents.init();
         ModEffects.init();
         com.rpg.registry.ModParticleTypes.init();
         ModFeatures.init();
         ModBlocks.init();
+        com.rpg.caves.registry.IceCaveBlocks.init();
         ModBlockEntities.init();
         ModRecipeTypes.init();
         ModMenuTypes.init();
         ModEntities.init();
+        com.rpg.caves.registry.IceCaveEntities.init();
         ModItems.init();
+        com.rpg.caves.registry.IceCaveItems.init();
         RpgItems.init();
         ModItemGroups.init();
         com.rpg.equipment.armorset.ArmorSetRegistry.init();
         CropGeneration.init();
         BaobabGeneration.init();
         com.rpg.worldgen.RubyOreGeneration.init();
+        com.rpg.caves.worldgen.IceCaveGeneration.init();
+        com.rpg.caves.worldgen.structure.ModStructureTypes.init();
         FabricDefaultAttributeRegistry.register(NPC_ENTITY, NpcEntity.createAttributes());
 
         Payloads.registerCommon();
@@ -297,7 +305,11 @@ public class RpgPerfection implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             RpgNpcCommands.register(dispatcher);
             BankCommand.register(dispatcher);
+            ClaimCommand.register(dispatcher);
         });
+
+        // Inicializacion del sistema de protección de claims de territorio
+        ClaimProtectionEvents.init();
 
         // Inicializacion del sistema de pickpocketing para comerciantes ambulantes
         com.rpg.system.backpack.TraderPickpocketManager.init();

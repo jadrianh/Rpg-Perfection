@@ -1,4 +1,4 @@
-﻿{
+{
   "parent": "minecraft:block/door_bottom_right",
   "textures": {
     "bottom": "rpg-perfection:block/baobab_door_bottom",

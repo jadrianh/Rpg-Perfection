@@ -372,5 +372,23 @@
       }
     ],
     "subtitle": "subtitles.rpg-perfection.balloon_chest_open"
+  },
+  "yak_idle": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "rpg-perfection:caves/ice/yak/hall_ambient_0" },
+      { "name": "rpg-perfection:caves/ice/yak/hall_ambient_1" },
+      { "name": "rpg-perfection:caves/ice/yak/hall_ambient_2" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.yak_idle"
+  },
+  "yak_hurt": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "rpg-perfection:caves/ice/yak/hall_hurt_0" },
+      { "name": "rpg-perfection:caves/ice/yak/hall_hurt_1" },
+      { "name": "rpg-perfection:caves/ice/yak/hall_hurt_2" }
+    ],
+    "subtitle": "subtitles.rpg-perfection.yak_hurt"
   }
 }

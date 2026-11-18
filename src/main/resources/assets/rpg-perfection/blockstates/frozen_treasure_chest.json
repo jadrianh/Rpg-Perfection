@@ -1,0 +1,19 @@
+{
+    "variants":  {
+                     "facing=north":  {
+                                          "model":  "rpg-perfection:block/caves/ice/frozen_treasure_chest"
+                                      },
+                     "facing=south":  {
+                                          "model":  "rpg-perfection:block/caves/ice/frozen_treasure_chest",
+                                          "y":  180
+                                      },
+                     "facing=east":  {
+                                         "model":  "rpg-perfection:block/caves/ice/frozen_treasure_chest",
+                                         "y":  90
+                                     },
+                     "facing=west":  {
+                                         "model":  "rpg-perfection:block/caves/ice/frozen_treasure_chest",
+                                         "y":  270
+                                     }
+                 }
+}

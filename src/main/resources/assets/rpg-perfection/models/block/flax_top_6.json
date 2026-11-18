@@ -1,0 +1,6 @@
+﻿{
+  "parent": "rpg-perfection:block/crop_cross",
+  "textures": {
+    "cross": "rpg-perfection:block/flax_top_6"
+  }
+}

@@ -1,0 +1,10 @@
+{
+    "variants":  {
+                     "half=upper":  {
+                                        "model":  "rpg-perfection:block/cattail_top"
+                                    },
+                     "half=lower":  {
+                                        "model":  "rpg-perfection:block/cattail_bottom"
+                                    }
+                 }
+}

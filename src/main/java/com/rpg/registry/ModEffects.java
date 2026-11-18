@@ -69,6 +69,17 @@ public class ModEffects {
         new com.rpg.effect.FreezingEffect()
     );
 
+    public static final ResourceKey<MobEffect> BLEEDING_KEY = ResourceKey.create(
+        Registries.MOB_EFFECT,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "bleeding")
+    );
+
+    public static final Holder<MobEffect> BLEEDING = Registry.registerForHolder(
+        BuiltInRegistries.MOB_EFFECT,
+        BLEEDING_KEY.identifier(),
+        new com.rpg.effect.BleedingEffect()
+    );
+
     public static void init() {
         RpgPerfection.LOGGER.info("ModEffects inicializado: Efectos nativos registrados.");
     }

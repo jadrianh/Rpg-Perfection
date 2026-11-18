@@ -30,7 +30,7 @@ public class RpgItems {
     public static final ResourceKey<Item> TOTEM_OF_KEEPING_KEY = itemKey("totem_of_keeping");
     public static final Item TOTEM_OF_KEEPING = registerItem(
         TOTEM_OF_KEEPING_KEY,
-        new TotemOfKeepingItem(new Item.Properties().setId(TOTEM_OF_KEEPING_KEY).stacksTo(1).rarity(Rarity.UNCOMMON).component(ModDataComponents.RARITY, ArtifactRarity.SPECIAL))
+        new TotemOfKeepingItem(new Item.Properties().setId(TOTEM_OF_KEEPING_KEY).stacksTo(1).component(ModDataComponents.RARITY, ArtifactRarity.SPECIAL))
     );
 
     public static final ResourceKey<Item> GRAVESTONE_ITEM_KEY = itemKey("gravestone");

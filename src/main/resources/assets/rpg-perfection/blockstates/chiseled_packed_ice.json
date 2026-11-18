@@ -1,0 +1,7 @@
+{
+    "variants":  {
+                     "":  {
+                              "model":  "rpg-perfection:block/caves/ice/chiseled_packed_ice"
+                          }
+                 }
+}

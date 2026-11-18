@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:block/white_lotus"
+                 },
+    "parent":  "minecraft:item/generated"
+}

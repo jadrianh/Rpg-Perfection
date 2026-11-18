@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=2":  {
+                                       "model":  "rpg-perfection:block/caves/ice/snowy_grass_2"
+                                   },
+                     "variant=3":  {
+                                       "model":  "rpg-perfection:block/caves/ice/snowy_grass_3"
+                                   },
+                     "variant=1":  {
+                                       "model":  "rpg-perfection:block/caves/ice/snowy_grass_1"
+                                   }
+                 }
+}

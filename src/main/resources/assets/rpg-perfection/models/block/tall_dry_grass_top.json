@@ -1,0 +1,8 @@
+﻿{
+    "textures":  {
+                     "particle":  "rpg-perfection:block/tall_dry_grass_top",
+                     "cross":  "rpg-perfection:block/tall_dry_grass_top"
+                 },
+    "parent":  "minecraft:block/cross",
+    "render_type":  "minecraft:cutout"
+}

@@ -1,0 +1,8 @@
+﻿{
+    "textures":  {
+                     "particle":  "rpg-perfection:block/cattail_top",
+                     "cross":  "rpg-perfection:block/cattail_top"
+                 },
+    "parent":  "minecraft:block/cross",
+    "render_type":  "minecraft:cutout"
+}

@@ -1,6 +1,7 @@
 ﻿{
-  "replace": false,
-  "values": [
-    "rpg-perfection:baobab_fence_gate"
-  ]
+    "replace":  false,
+    "values":  [
+                   "rpg-perfection:baobab_fence_gate",
+                   "rpg-perfection:iron_gate"
+               ]
 }

@@ -269,8 +269,48 @@ public class BlacksmithMenu extends AbstractContainerMenu {
             result = com.rpg.equipment.artifact.VanillaArtifactRegistry.getTransformationResult(input1, input2);
         }
 
+        // 4. Imbuir arma con Runa de Hielo (ice_rune)
+        if (result.isEmpty()) {
+            ItemStack weapon = ItemStack.EMPTY;
+            ItemStack rune = ItemStack.EMPTY;
+            if (isWeapon(input1) && input2.is(ModItems.ICE_RUNE)) {
+                weapon = input1;
+                rune = input2;
+            } else if (isWeapon(input2) && input1.is(ModItems.ICE_RUNE)) {
+                weapon = input2;
+                rune = input1;
+            }
+
+            if (!weapon.isEmpty() && !rune.isEmpty()) {
+                if (!weapon.getOrDefault(ModDataComponents.ICE_IMBUED, false)) {
+                    result = weapon.copy();
+                    result.setCount(1);
+                    result.set(ModDataComponents.ICE_IMBUED, true);
+                }
+            }
+        }
+
         this.forgeResult.setItem(0, result);
         this.broadcastChanges();
+    }
+
+    public static boolean isWeapon(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return false;
+        return stack.is(net.minecraft.tags.ItemTags.SWORDS)
+            || stack.is(net.minecraft.tags.ItemTags.AXES)
+            || stack.is(net.minecraft.tags.ItemTags.SPEARS)
+            || stack.is(net.minecraft.tags.ItemTags.BOW_ENCHANTABLE)
+            || stack.is(net.minecraft.tags.ItemTags.CROSSBOW_ENCHANTABLE)
+            || stack.is(net.minecraft.tags.ItemTags.TRIDENT_ENCHANTABLE)
+            || stack.is(net.minecraft.tags.ItemTags.MACE_ENCHANTABLE)
+            || stack.getItem() instanceof net.minecraft.world.item.BowItem
+            || stack.getItem() instanceof net.minecraft.world.item.CrossbowItem
+            || stack.getItem() instanceof net.minecraft.world.item.TridentItem
+            || stack.getItem() instanceof net.minecraft.world.item.MaceItem
+            || stack.getItem() instanceof com.rpg.item.weapon.PitchforkItem
+            || stack.getItem() instanceof com.rpg.item.weapon.ClaymoreItem
+            || stack.getItem() instanceof com.rpg.item.weapon.GreatHammerItem
+            || stack.getItem() instanceof com.rpg.item.weapon.VorasBowItem;
     }
 
     public boolean isBackpackUpgrade() {

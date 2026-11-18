@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "rpg-perfection:block/deepslate_lamp",
+    "north": "rpg-perfection:block/deepslate_lamp",
+    "south": "rpg-perfection:block/deepslate_lamp",
+    "east": "rpg-perfection:block/deepslate_lamp",
+    "west": "rpg-perfection:block/deepslate_lamp",
+    "up": "rpg-perfection:block/deepslate_lamp_top",
+    "down": "rpg-perfection:block/deepslate_lamp_top"
+  }
+}

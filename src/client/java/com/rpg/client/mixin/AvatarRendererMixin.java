@@ -4,6 +4,7 @@ import com.rpg.client.render.artifact.ArtifactRenderData;
 import com.rpg.client.render.artifact.ArtifactRenderLayer;
 import com.rpg.client.render.backpack.BackpackRenderData;
 import com.rpg.client.render.backpack.BackpackRenderLayer;
+import com.rpg.client.state.ArtifactClientState;
 import com.rpg.inventory.artifact.ArtifactInventory;
 import com.rpg.inventory.artifact.IArtifactHolder;
 import com.rpg.item.BackpackItem;
@@ -73,7 +74,7 @@ public class AvatarRendererMixin {
         }
 
         // 3. Ocultar capa con pechera de barril
-        if (state.chestEquipment != null && state.chestEquipment.is(com.rpg.registry.ModItems.BARREL_CHESTPLATE)) {
+        if (!ArtifactClientState.isArmorHidden() && state.chestEquipment != null && state.chestEquipment.is(com.rpg.registry.ModItems.BARREL_CHESTPLATE)) {
             state.showCape = false;
         }
     }

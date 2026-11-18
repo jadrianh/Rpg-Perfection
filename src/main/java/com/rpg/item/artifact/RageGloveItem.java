@@ -6,6 +6,7 @@ import com.rpg.equipment.artifact.ArtifactTooltipData;
 import com.rpg.equipment.artifact.rage.RageCombatManager;
 import com.rpg.equipment.progression.ArtifactProgressionManager;
 import com.rpg.registry.ModDataComponents;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -45,8 +46,7 @@ public class RageGloveItem extends Item implements ArtifactItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        ArtifactRarity rarity = stack.getOrDefault(ModDataComponents.RARITY, ArtifactRarity.UNIQUE);
-        return Component.translatable(this.getDescriptionId()).withColor(rarity.getColor());
+        return Component.translatable(this.getDescriptionId()).withStyle(ChatFormatting.GOLD);
     }
 
     @Override

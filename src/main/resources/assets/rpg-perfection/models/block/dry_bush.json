@@ -1,0 +1,8 @@
+﻿{
+    "textures":  {
+                     "particle":  "rpg-perfection:block/dry_bush",
+                     "cross":  "rpg-perfection:block/dry_bush"
+                 },
+    "parent":  "minecraft:block/cross",
+    "render_type":  "minecraft:cutout"
+}

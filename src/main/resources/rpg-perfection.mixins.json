@@ -19,7 +19,16 @@
 		"PatrolSpawnerMixin",
 		"ChunkGeneratorMixin",
 		"LivingEntityMixin",
-		"ItemStackMixin"
+		"ItemStackMixin",
+		"OverworldBiomeBuilderMixin",
+		"claim.ServerExplosionClaimMixin",
+		"claim.FlowingFluidClaimMixin",
+		"claim.PistonBaseBlockClaimMixin",
+		"claim.FireBlockClaimMixin",
+		"claim.ProjectileClaimMixin",
+		"claim.EndermanTakeBlockClaimMixin",
+		"claim.LevelBlockDestructionClaimMixin",
+		"claim.FarmlandBlockClaimMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

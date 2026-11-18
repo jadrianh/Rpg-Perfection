@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "rpg-perfection:wild_flax"
+  ],
+  "result": {
+    "id": "rpg-perfection:flax_seeds",
+    "count": 1
+  }
+}

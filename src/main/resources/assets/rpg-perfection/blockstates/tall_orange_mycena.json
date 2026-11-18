@@ -1,0 +1,10 @@
+{
+    "variants":  {
+                     "half=upper":  {
+                                        "model":  "rpg-perfection:block/tall_orange_mycena_top"
+                                    },
+                     "half=lower":  {
+                                        "model":  "rpg-perfection:block/tall_orange_mycena_bottom"
+                                    }
+                 }
+}

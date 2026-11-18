@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "ice_cabbage_seeds",
+  "ingredients": [
+    "rpg-perfection:ice_cabbage"
+  ],
+  "result": {
+    "id": "rpg-perfection:ice_cabbage_seeds",
+    "count": 1
+  }
+}
