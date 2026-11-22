@@ -2,6 +2,8 @@ package com.rpg.registry;
 
 import com.rpg.RpgPerfection;
 import com.rpg.block.CrocodileEggBlock;
+import com.rpg.block.GlazedDecoratedPotBlock;
+import com.rpg.block.MaterialDecoratedPotBlock;
 import com.rpg.block.ModButtonBlock;
 import com.rpg.block.ModDoorBlock;
 import com.rpg.block.ModPressurePlateBlock;
@@ -33,6 +35,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.FenceBlock;
@@ -77,6 +80,7 @@ import com.rpg.architecture.block.CattailBlock;
 import com.rpg.architecture.block.LotusPadBlock;
 import com.rpg.cooking.block.TallCropBlock;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SkullBlock;
@@ -281,18 +285,6 @@ public class ModBlocks {
     public static final Block BAOBAB_PLANKS = registerBlock(
         BAOBAB_PLANKS_KEY,
         new Block(woodProps(BAOBAB_PLANKS_KEY).strength(2.0F, 3.0F))
-    );
-
-    public static final ResourceKey<Block> BAOBAB_PLANKS_CARVED_KEY = key("baobab_planks_carved");
-    public static final RotatedPillarBlock BAOBAB_PLANKS_CARVED = registerBlock(
-        BAOBAB_PLANKS_CARVED_KEY,
-        new RotatedPillarBlock(woodProps(BAOBAB_PLANKS_CARVED_KEY).strength(2.0F, 3.0F))
-    );
-
-    public static final ResourceKey<Block> VERTICAL_BAOBAB_PLANKS_KEY = key("vertical_baobab_planks");
-    public static final Block VERTICAL_BAOBAB_PLANKS = registerBlock(
-        VERTICAL_BAOBAB_PLANKS_KEY,
-        new Block(woodProps(VERTICAL_BAOBAB_PLANKS_KEY).strength(2.0F, 3.0F))
     );
 
     public static final ResourceKey<Block> BAOBAB_BEAM_KEY = key("baobab_beam");
@@ -977,6 +969,203 @@ public class ModBlocks {
         )
     );
 
+    // --- Glazed Terracotta Decorated Pots (16 colors) ---
+    private static BlockBehaviour.Properties glazedPotProps(ResourceKey<Block> key, DyeColor color) {
+        return BlockBehaviour.Properties.of()
+            .setId(key)
+            .mapColor(color.getMapColor())
+            .strength(0.0F, 0.0F)
+            .pushReaction(PushReaction.POPPED)
+            .noOcclusion();
+    }
+
+    public static final ResourceKey<Block> WHITE_GLAZED_DECORATED_POT_KEY = key("white_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock WHITE_GLAZED_DECORATED_POT = registerBlock(WHITE_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.WHITE, glazedPotProps(WHITE_GLAZED_DECORATED_POT_KEY, DyeColor.WHITE)));
+
+    public static final ResourceKey<Block> ORANGE_GLAZED_DECORATED_POT_KEY = key("orange_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock ORANGE_GLAZED_DECORATED_POT = registerBlock(ORANGE_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.ORANGE, glazedPotProps(ORANGE_GLAZED_DECORATED_POT_KEY, DyeColor.ORANGE)));
+
+    public static final ResourceKey<Block> MAGENTA_GLAZED_DECORATED_POT_KEY = key("magenta_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock MAGENTA_GLAZED_DECORATED_POT = registerBlock(MAGENTA_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.MAGENTA, glazedPotProps(MAGENTA_GLAZED_DECORATED_POT_KEY, DyeColor.MAGENTA)));
+
+    public static final ResourceKey<Block> LIGHT_BLUE_GLAZED_DECORATED_POT_KEY = key("light_blue_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock LIGHT_BLUE_GLAZED_DECORATED_POT = registerBlock(LIGHT_BLUE_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.LIGHT_BLUE, glazedPotProps(LIGHT_BLUE_GLAZED_DECORATED_POT_KEY, DyeColor.LIGHT_BLUE)));
+
+    public static final ResourceKey<Block> YELLOW_GLAZED_DECORATED_POT_KEY = key("yellow_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock YELLOW_GLAZED_DECORATED_POT = registerBlock(YELLOW_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.YELLOW, glazedPotProps(YELLOW_GLAZED_DECORATED_POT_KEY, DyeColor.YELLOW)));
+
+    public static final ResourceKey<Block> LIME_GLAZED_DECORATED_POT_KEY = key("lime_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock LIME_GLAZED_DECORATED_POT = registerBlock(LIME_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.LIME, glazedPotProps(LIME_GLAZED_DECORATED_POT_KEY, DyeColor.LIME)));
+
+    public static final ResourceKey<Block> PINK_GLAZED_DECORATED_POT_KEY = key("pink_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock PINK_GLAZED_DECORATED_POT = registerBlock(PINK_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.PINK, glazedPotProps(PINK_GLAZED_DECORATED_POT_KEY, DyeColor.PINK)));
+
+    public static final ResourceKey<Block> GRAY_GLAZED_DECORATED_POT_KEY = key("gray_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock GRAY_GLAZED_DECORATED_POT = registerBlock(GRAY_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.GRAY, glazedPotProps(GRAY_GLAZED_DECORATED_POT_KEY, DyeColor.GRAY)));
+
+    public static final ResourceKey<Block> LIGHT_GRAY_GLAZED_DECORATED_POT_KEY = key("light_gray_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock LIGHT_GRAY_GLAZED_DECORATED_POT = registerBlock(LIGHT_GRAY_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.LIGHT_GRAY, glazedPotProps(LIGHT_GRAY_GLAZED_DECORATED_POT_KEY, DyeColor.LIGHT_GRAY)));
+
+    public static final ResourceKey<Block> CYAN_GLAZED_DECORATED_POT_KEY = key("cyan_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock CYAN_GLAZED_DECORATED_POT = registerBlock(CYAN_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.CYAN, glazedPotProps(CYAN_GLAZED_DECORATED_POT_KEY, DyeColor.CYAN)));
+
+    public static final ResourceKey<Block> PURPLE_GLAZED_DECORATED_POT_KEY = key("purple_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock PURPLE_GLAZED_DECORATED_POT = registerBlock(PURPLE_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.PURPLE, glazedPotProps(PURPLE_GLAZED_DECORATED_POT_KEY, DyeColor.PURPLE)));
+
+    public static final ResourceKey<Block> BLUE_GLAZED_DECORATED_POT_KEY = key("blue_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock BLUE_GLAZED_DECORATED_POT = registerBlock(BLUE_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.BLUE, glazedPotProps(BLUE_GLAZED_DECORATED_POT_KEY, DyeColor.BLUE)));
+
+    public static final ResourceKey<Block> BROWN_GLAZED_DECORATED_POT_KEY = key("brown_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock BROWN_GLAZED_DECORATED_POT = registerBlock(BROWN_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.BROWN, glazedPotProps(BROWN_GLAZED_DECORATED_POT_KEY, DyeColor.BROWN)));
+
+    public static final ResourceKey<Block> GREEN_GLAZED_DECORATED_POT_KEY = key("green_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock GREEN_GLAZED_DECORATED_POT = registerBlock(GREEN_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.GREEN, glazedPotProps(GREEN_GLAZED_DECORATED_POT_KEY, DyeColor.GREEN)));
+
+    public static final ResourceKey<Block> RED_GLAZED_DECORATED_POT_KEY = key("red_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock RED_GLAZED_DECORATED_POT = registerBlock(RED_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.RED, glazedPotProps(RED_GLAZED_DECORATED_POT_KEY, DyeColor.RED)));
+
+    public static final ResourceKey<Block> BLACK_GLAZED_DECORATED_POT_KEY = key("black_glazed_decorated_pot");
+    public static final GlazedDecoratedPotBlock BLACK_GLAZED_DECORATED_POT = registerBlock(BLACK_GLAZED_DECORATED_POT_KEY, new GlazedDecoratedPotBlock(DyeColor.BLACK, glazedPotProps(BLACK_GLAZED_DECORATED_POT_KEY, DyeColor.BLACK)));
+
+    // --- Material Decorated Pots (Nether Brick, Prismarine, Resin Brick) ---
+    private static BlockBehaviour.Properties materialPotProps(ResourceKey<Block> key, MapColor color) {
+        return BlockBehaviour.Properties.of()
+            .setId(key)
+            .mapColor(color)
+            .strength(0.0F, 0.0F)
+            .pushReaction(PushReaction.POPPED)
+            .noOcclusion();
+    }
+
+    public static final ResourceKey<Block> NETHER_BRICK_DECORATED_POT_KEY = key("nether_brick_decorated_pot");
+    public static final MaterialDecoratedPotBlock NETHER_BRICK_DECORATED_POT = registerBlock(
+        NETHER_BRICK_DECORATED_POT_KEY,
+        new MaterialDecoratedPotBlock(MaterialDecoratedPotBlock.Material.NETHER_BRICK, materialPotProps(NETHER_BRICK_DECORATED_POT_KEY, MapColor.NETHER))
+    );
+
+    public static final ResourceKey<Block> PRISMARINE_DECORATED_POT_KEY = key("prismarine_decorated_pot");
+    public static final MaterialDecoratedPotBlock PRISMARINE_DECORATED_POT = registerBlock(
+        PRISMARINE_DECORATED_POT_KEY,
+        new MaterialDecoratedPotBlock(MaterialDecoratedPotBlock.Material.PRISMARINE, materialPotProps(PRISMARINE_DECORATED_POT_KEY, MapColor.COLOR_CYAN))
+    );
+
+    public static final ResourceKey<Block> RESIN_BRICK_DECORATED_POT_KEY = key("resin_brick_decorated_pot");
+    public static final MaterialDecoratedPotBlock RESIN_BRICK_DECORATED_POT = registerBlock(
+        RESIN_BRICK_DECORATED_POT_KEY,
+        new MaterialDecoratedPotBlock(MaterialDecoratedPotBlock.Material.RESIN_BRICK, materialPotProps(RESIN_BRICK_DECORATED_POT_KEY, MapColor.COLOR_ORANGE))
+    );
+
+    public static final GlazedDecoratedPotBlock[] GLAZED_DECORATED_POTS = {
+        WHITE_GLAZED_DECORATED_POT, ORANGE_GLAZED_DECORATED_POT, MAGENTA_GLAZED_DECORATED_POT, LIGHT_BLUE_GLAZED_DECORATED_POT,
+        YELLOW_GLAZED_DECORATED_POT, LIME_GLAZED_DECORATED_POT, PINK_GLAZED_DECORATED_POT, GRAY_GLAZED_DECORATED_POT,
+        LIGHT_GRAY_GLAZED_DECORATED_POT, CYAN_GLAZED_DECORATED_POT, PURPLE_GLAZED_DECORATED_POT, BLUE_GLAZED_DECORATED_POT,
+        BROWN_GLAZED_DECORATED_POT, GREEN_GLAZED_DECORATED_POT, RED_GLAZED_DECORATED_POT, BLACK_GLAZED_DECORATED_POT
+    };
+
+    public static final Block[] CUSTOM_DECORATED_POTS = {
+        WHITE_GLAZED_DECORATED_POT, ORANGE_GLAZED_DECORATED_POT, MAGENTA_GLAZED_DECORATED_POT, LIGHT_BLUE_GLAZED_DECORATED_POT,
+        YELLOW_GLAZED_DECORATED_POT, LIME_GLAZED_DECORATED_POT, PINK_GLAZED_DECORATED_POT, GRAY_GLAZED_DECORATED_POT,
+        LIGHT_GRAY_GLAZED_DECORATED_POT, CYAN_GLAZED_DECORATED_POT, PURPLE_GLAZED_DECORATED_POT, BLUE_GLAZED_DECORATED_POT,
+        BROWN_GLAZED_DECORATED_POT, GREEN_GLAZED_DECORATED_POT, RED_GLAZED_DECORATED_POT, BLACK_GLAZED_DECORATED_POT,
+        NETHER_BRICK_DECORATED_POT, PRISMARINE_DECORATED_POT, RESIN_BRICK_DECORATED_POT
+    };
+
+    // ==========================================
+    // PRISMA CRAFT FUNCTIONAL & DECORATIVE BLOCKS (PHASE 2)
+    // ==========================================
+    public static final ResourceKey<Block> GLOW_TORCH_KEY = key("glow_torch");
+    public static final com.rpg.lighting.block.GlowTorchBlock GLOW_TORCH = registerBlock(
+        GLOW_TORCH_KEY,
+        new com.rpg.lighting.block.GlowTorchBlock(
+            BlockBehaviour.Properties.of()
+                .setId(GLOW_TORCH_KEY)
+                .noCollision()
+                .instabreak()
+                .lightLevel(state -> 14)
+                .sound(SoundType.WOOD)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> GLOW_WALL_TORCH_KEY = key("glow_wall_torch");
+    public static final com.rpg.lighting.block.GlowWallTorchBlock GLOW_WALL_TORCH = registerBlock(
+        GLOW_WALL_TORCH_KEY,
+        new com.rpg.lighting.block.GlowWallTorchBlock(
+            BlockBehaviour.Properties.of()
+                .setId(GLOW_WALL_TORCH_KEY)
+                .noCollision()
+                .instabreak()
+                .lightLevel(state -> 14)
+                .sound(SoundType.WOOD)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> DARK_PRISMARINE_COLUMN_KEY = key("dark_prismarine_column");
+    public static final RotatedPillarBlock DARK_PRISMARINE_COLUMN = registerBlock(
+        DARK_PRISMARINE_COLUMN_KEY,
+        new RotatedPillarBlock(
+            BlockBehaviour.Properties.of()
+                .setId(DARK_PRISMARINE_COLUMN_KEY)
+                .mapColor(MapColor.COLOR_CYAN)
+                .requiresCorrectToolForDrops()
+                .strength(1.5F, 6.0F)
+                .sound(SoundType.STONE)
+        )
+    );
+
+    public static final ResourceKey<Block> CHISELED_PRISMARINE_KEY = key("chiseled_prismarine");
+    public static final Block CHISELED_PRISMARINE = registerBlock(
+        CHISELED_PRISMARINE_KEY,
+        new Block(
+            BlockBehaviour.Properties.of()
+                .setId(CHISELED_PRISMARINE_KEY)
+                .mapColor(MapColor.COLOR_CYAN)
+                .requiresCorrectToolForDrops()
+                .strength(1.5F, 6.0F)
+                .sound(SoundType.STONE)
+        )
+    );
+
+    public static final ResourceKey<Block> FISHTRAP_KEY = key("fishtrap");
+    public static final com.rpg.block.FishtrapBlock FISHTRAP = registerBlock(
+        FISHTRAP_KEY,
+        new com.rpg.block.FishtrapBlock(
+            BlockBehaviour.Properties.of()
+                .setId(FISHTRAP_KEY)
+                .strength(2.0F)
+                .sound(SoundType.WOOD)
+                .noOcclusion()
+        )
+    );
+
+    public static final ResourceKey<Block> JELLY_BLOCK_KEY = key("jelly_block");
+    public static final Block JELLY_BLOCK = registerBlock(
+        JELLY_BLOCK_KEY,
+        new com.rpg.block.marine.JellyBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                .friction(0.8F)
+                .sound(SoundType.SLIME_BLOCK)
+                .noOcclusion()
+                .setId(JELLY_BLOCK_KEY)
+        )
+    );
+
+    public static final ResourceKey<Block> FISH_STANDER_KEY = key("fish_stander");
+    public static final Block FISH_STANDER = registerBlock(
+        FISH_STANDER_KEY,
+        new com.rpg.block.marine.FishStanderBlock(
+            BlockBehaviour.Properties.of()
+                .setId(FISH_STANDER_KEY)
+                .strength(2.0F)
+                .sound(SoundType.WOOD)
+                .noOcclusion()
+        )
+    );
+
+
+
     private static BlockBehaviour.Properties ropeKnotProps(ResourceKey<Block> key) {
         return BlockBehaviour.Properties.of()
             .setId(key)
@@ -1040,8 +1229,6 @@ public class ModBlocks {
         flammableRegistry.add(BAOBAB_WOOD, 5, 5);
         flammableRegistry.add(STRIPPED_BAOBAB_WOOD, 5, 5);
         flammableRegistry.add(BAOBAB_PLANKS, 5, 20);
-        flammableRegistry.add(BAOBAB_PLANKS_CARVED, 5, 20);
-        flammableRegistry.add(VERTICAL_BAOBAB_PLANKS, 5, 20);
         flammableRegistry.add(BAOBAB_BEAM, 5, 20);
         flammableRegistry.add(BAOBAB_STAIRS, 5, 20);
         flammableRegistry.add(BAOBAB_SLAB, 5, 20);
@@ -1055,6 +1242,17 @@ public class ModBlocks {
         flammableRegistry.add(TALL_DRY_GRASS, 60, 100);
         flammableRegistry.add(DRY_BUSH, 60, 100);
         flammableRegistry.add(TALL_DRY_BUSH, 60, 100);
+
+        try {
+            com.rpg.mixin.BlockEntityTypeAccessor potAccessor = (com.rpg.mixin.BlockEntityTypeAccessor) (Object) net.minecraft.world.level.block.entity.BlockEntityTypes.DECORATED_POT;
+            java.util.Set<Block> newValidBlocks = new java.util.HashSet<>(potAccessor.rpg$getValidBlocks());
+            for (Block pot : CUSTOM_DECORATED_POTS) {
+                newValidBlocks.add(pot);
+            }
+            potAccessor.rpg$setValidBlocks(java.util.Set.copyOf(newValidBlocks));
+        } catch (Exception e) {
+            RpgPerfection.LOGGER.error("Error al registrar tiestos vidriados y de materiales en BlockEntityType.DECORATED_POT", e);
+        }
 
         UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
             ItemStack stack = player.getItemInHand(hand);

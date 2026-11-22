@@ -133,12 +133,7 @@ public class GravestoneBlockEntity extends BlockEntity {
         }
 
         this.activePresetIndex = Math.clamp(activeIndex, 0, EquipmentPresetManager.PRESET_COUNT - 1);
-        if (player instanceof com.rpg.inventory.artifact.IArtifactHolder artifactHolder) {
-            ArtifactInventory activeArtifacts = artifactHolder.rpg$getArtifactInventory();
-            if (activeArtifacts != null) {
-                this.storedBackpack = activeArtifacts.getBackpack().copy();
-            }
-        }
+        this.storedBackpack = ItemStack.EMPTY;
         this.presetSnapshots.clear();
         for (int i = 0; i < EquipmentPresetManager.PRESET_COUNT; i++) {
             PresetSnapshot snapshot = new PresetSnapshot();
@@ -222,9 +217,9 @@ public class GravestoneBlockEntity extends BlockEntity {
             PresetData activePresetData = presetManager.getPreset(this.activePresetIndex);
             activeSnapshot.applyTo(activePresetData);
 
-            // Restaura sus artefactos en el ArtifactInventory activo (0..3)
+            // Restaura sus artefactos en el ArtifactInventory activo (0..TOTAL_SLOTS-1)
             if (activeArtifacts != null) {
-                for (int slot = 0; slot < com.rpg.inventory.artifact.ArtifactInventory.ARTIFACT_SLOTS; slot++) {
+                for (int slot = 0; slot < com.rpg.inventory.artifact.ArtifactInventory.TOTAL_SLOTS; slot++) {
                     ItemStack current = activeArtifacts.getItem(slot);
                     ItemStack restored = slot < activeSnapshot.getArtifactItems().size() ? activeSnapshot.getArtifactItems().get(slot) : ItemStack.EMPTY;
                     if (!current.isEmpty() && !restored.isEmpty()) {
@@ -233,20 +228,16 @@ public class GravestoneBlockEntity extends BlockEntity {
                         }
                     }
                 }
-                for (int slot = 0; slot < com.rpg.inventory.artifact.ArtifactInventory.ARTIFACT_SLOTS; slot++) {
+                for (int slot = 0; slot < com.rpg.inventory.artifact.ArtifactInventory.TOTAL_SLOTS; slot++) {
                     ItemStack artifactStack = slot < activeSnapshot.getArtifactItems().size() ? activeSnapshot.getArtifactItems().get(slot).copy() : ItemStack.EMPTY;
                     activeArtifacts.setItem(slot, artifactStack);
                 }
 
-                // Restaura la mochila global en su ranura BACK_SLOT
+                // Restaura la mochila global en su ranura BACK_SLOT solo si es tumba legacy y no había accesorio restaurado
                 if (!this.storedBackpack.isEmpty()) {
-                    ItemStack currentBackpack = activeArtifacts.getBackpack();
-                    if (!currentBackpack.isEmpty()) {
-                        if (!player.getInventory().add(currentBackpack)) {
-                            player.drop(currentBackpack, false, Prediction.SERVER_ONLY);
-                        }
+                    if (activeArtifacts.getItem(com.rpg.inventory.artifact.ArtifactInventory.BACK_SLOT).isEmpty()) {
+                        activeArtifacts.setItem(com.rpg.inventory.artifact.ArtifactInventory.BACK_SLOT, this.storedBackpack.copy());
                     }
-                    activeArtifacts.setItem(com.rpg.inventory.artifact.ArtifactInventory.BACK_SLOT, this.storedBackpack.copy());
                     this.storedBackpack = ItemStack.EMPTY;
                 }
             }

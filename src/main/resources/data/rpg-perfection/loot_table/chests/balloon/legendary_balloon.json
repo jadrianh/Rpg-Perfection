@@ -163,7 +163,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "rpg-perfection:totem_of_keeping",
+          "name": "rpg-perfection:solid_experience",
           "weight": 1
         }
       ]

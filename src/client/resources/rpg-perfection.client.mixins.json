@@ -5,6 +5,7 @@
 	"client": [
 		"ExampleClientMixin",
 		"AbstractContainerScreenAccessor",
+		"AbstractContainerScreenMixin",
 		"ScreenInvoker",
 		"InventoryScreenArtifactMixin",
 		"AbstractRecipeBookScreenArtifactMixin",
@@ -16,7 +17,8 @@
 		"ClientTooltipComponentMixin",
 		"CreativeModeInventoryScreenMixin",
 		"HumanoidArmorLayerVisibilityMixin",
-		"CustomHeadLayerVisibilityMixin"
+		"CustomHeadLayerVisibilityMixin",
+		"SpecialModelRenderersMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

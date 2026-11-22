@@ -130,9 +130,6 @@ public class ArmorSet {
         }
 
         public ArmorSet build() {
-            if (this.rune == null) {
-                throw new IllegalStateException("ArmorSet " + this.id + " must specify a rune item!");
-            }
             if (this.pieces.isEmpty()) {
                 throw new IllegalStateException("ArmorSet " + this.id + " must define at least one armor piece!");
             }

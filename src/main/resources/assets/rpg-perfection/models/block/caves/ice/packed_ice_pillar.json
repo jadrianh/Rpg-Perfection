@@ -1,7 +1,0 @@
-{
-    "textures":  {
-                     "end":  "rpg-perfection:block/caves/ice/packed_ice_pillar_top",
-                     "side":  "rpg-perfection:block/caves/ice/packed_ice_pillar"
-                 },
-    "parent":  "minecraft:block/cube_column"
-}

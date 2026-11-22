@@ -1,10 +1,12 @@
 ﻿{
-    "replace":  false,
-    "values":  [
-                   "rpg-perfection:ruby_ore",
-                   "rpg-perfection:deepslate_ruby_ore",
-                   "rpg-perfection:sandstone_ruby_ore",
-                   "rpg-perfection:ruby_block",
-                   "rpg-perfection:iron_gate"
-               ]
+  "replace": false,
+  "values": [
+    "rpg-perfection:ruby_ore",
+    "rpg-perfection:deepslate_ruby_ore",
+    "rpg-perfection:sandstone_ruby_ore",
+    "rpg-perfection:ruby_block",
+    "rpg-perfection:iron_gate",
+    "rpg-perfection:chiseled_prismarine",
+    "rpg-perfection:dark_prismarine_column"
+  ]
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "rpg-perfection:ice_fragment",
+    "J": "rpg-perfection:jar_with_exp"
+  },
+  "pattern": [
+    "III",
+    "IJI",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpg-perfection:solid_experience"
+  }
+}

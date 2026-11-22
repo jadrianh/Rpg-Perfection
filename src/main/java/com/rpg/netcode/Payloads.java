@@ -1,6 +1,7 @@
 package com.rpg.netcode;
 
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -464,6 +465,19 @@ public final class Payloads {
         }
     }
 
+    public record OpenEquippedSatchelPayload() implements CustomPacketPayload {
+        public static final Type<OpenEquippedSatchelPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "open_equipped_satchel"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, OpenEquippedSatchelPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> {},
+            buf -> new OpenEquippedSatchelPayload()
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public record OpenBackpackCustomisePayload(
         Identifier currentCosmetic,
         List<Identifier> unlockedCosmetics,
@@ -682,19 +696,6 @@ public final class Payloads {
         public static final StreamCodec<RegistryFriendlyByteBuf, RequestGraveTeleportPayload> CODEC = CustomPacketPayload.codec(
             (payload, buf) -> buf.writeInt(payload.graveIndex()),
             buf -> new RequestGraveTeleportPayload(buf.readInt())
-        );
-
-        @Override
-        public Type<? extends CustomPacketPayload> type() {
-            return TYPE;
-        }
-    }
-
-    public record TotemActivatedPayload() implements CustomPacketPayload {
-        public static final Type<TotemActivatedPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "totem_activated"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, TotemActivatedPayload> CODEC = CustomPacketPayload.codec(
-            (payload, buf) -> {},
-            buf -> new TotemActivatedPayload()
         );
 
         @Override
@@ -946,6 +947,19 @@ public final class Payloads {
         }
     }
 
+    public record ExtractFishtrapBaitPayload(BlockPos pos) implements CustomPacketPayload {
+        public static final Type<ExtractFishtrapBaitPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "extract_fishtrap_bait"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, ExtractFishtrapBaitPayload> CODEC = CustomPacketPayload.codec(
+            (payload, buf) -> buf.writeBlockPos(payload.pos()),
+            buf -> new ExtractFishtrapBaitPayload(buf.readBlockPos())
+        );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public static void registerCommon() {
         // S2C
         PayloadTypeRegistry.clientboundPlay().register(SyncPresetDataS2CPayload.TYPE, SyncPresetDataS2CPayload.CODEC);
@@ -960,7 +974,6 @@ public final class Payloads {
         PayloadTypeRegistry.clientboundPlay().register(OpenScreenPayload.TYPE, OpenScreenPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SyncBalancePayload.TYPE, SyncBalancePayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenGravestonesScreenPayload.TYPE, OpenGravestonesScreenPayload.CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(TotemActivatedPayload.TYPE, TotemActivatedPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(ArtifactCooldownSyncS2CPayload.TYPE, ArtifactCooldownSyncS2CPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SyncShopDataPayload.TYPE, SyncShopDataPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(ShopSyncUnlocksPayload.TYPE, ShopSyncUnlocksPayload.CODEC);
@@ -968,8 +981,11 @@ public final class Payloads {
         PayloadTypeRegistry.clientboundPlay().register(OpenBackpackCustomisePayload.TYPE, OpenBackpackCustomisePayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(com.rpg.dungeon.network.OpenDungeonTerminalS2CPayload.TYPE, com.rpg.dungeon.network.OpenDungeonTerminalS2CPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(com.rpg.network.payload.RageSyncS2CPayload.TYPE, com.rpg.network.payload.RageSyncS2CPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(com.rpg.network.payload.SatchelStatusS2CPayload.TYPE, com.rpg.network.payload.SatchelStatusS2CPayload.CODEC);
 
         // C2S
+        PayloadTypeRegistry.serverboundPlay().register(com.rpg.network.payload.ToggleSatchelC2SPayload.TYPE, com.rpg.network.payload.ToggleSatchelC2SPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(com.rpg.network.payload.SatchelOffsetUpdateC2SPayload.TYPE, com.rpg.network.payload.SatchelOffsetUpdateC2SPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SwitchPresetC2SPayload.TYPE, SwitchPresetC2SPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(TriggerArtifactC2SPayload.TYPE, TriggerArtifactC2SPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ExecuteDialogueActionPayload.TYPE, ExecuteDialogueActionPayload.CODEC);
@@ -992,7 +1008,9 @@ public final class Payloads {
         PayloadTypeRegistry.serverboundPlay().register(RequestOpenShopEditorPayload.TYPE, RequestOpenShopEditorPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SaveShopConfigPayload.TYPE, SaveShopConfigPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(OpenEquippedBackpackPayload.TYPE, OpenEquippedBackpackPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(OpenEquippedSatchelPayload.TYPE, OpenEquippedSatchelPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SelectBackpackCosmeticPayload.TYPE, SelectBackpackCosmeticPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ExtractFishtrapBaitPayload.TYPE, ExtractFishtrapBaitPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(com.rpg.dungeon.network.StartDungeonC2SPayload.TYPE, com.rpg.dungeon.network.StartDungeonC2SPayload.CODEC);
     }
 }

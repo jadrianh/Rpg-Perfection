@@ -69,6 +69,30 @@ public abstract class ItemEntityMixin extends Entity {
         }
     }
 
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "playerTouch",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/player/Inventory;add(Lnet/minecraft/world/item/ItemStack;)Z"
+        )
+    )
+    private boolean rpg$playerTouchSatchelPickup(net.minecraft.world.entity.player.Inventory inventory, ItemStack stack) {
+        com.rpg.inventory.satchel.SatchelData data = com.rpg.inventory.satchel.SatchelData.get(inventory.player);
+        if (data != null && data.isActive()) {
+            boolean pickedInSatchel = data.getSatchelInventory().pickup(stack);
+            if (pickedInSatchel) {
+                return true;
+            }
+            return inventory.add(stack);
+        } else {
+            boolean added = inventory.add(stack);
+            if (!added && data != null && data.canAccess()) {
+                return data.getSatchelInventory().pickup(stack);
+            }
+            return added;
+        }
+    }
+
     @Inject(method = "tick", at = @At("TAIL"))
     private void rpg$onBankEmeraldTick(CallbackInfo ci) {
         if (!this.level().isClientSide() && this.isAlive() && this.entityTags().contains("bank_emerald")) {

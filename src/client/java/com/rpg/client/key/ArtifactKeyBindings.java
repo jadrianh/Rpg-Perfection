@@ -19,8 +19,8 @@ public final class ArtifactKeyBindings {
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "artifacts")
     );
-    private static final KeyMapping[] KEY_MAPPINGS = new KeyMapping[4];
-    private static final boolean[] KEY_DOWN_PREVIOUS = new boolean[4];
+    private static final KeyMapping[] KEY_MAPPINGS = new KeyMapping[3];
+    private static final boolean[] KEY_DOWN_PREVIOUS = new boolean[3];
 
     private ArtifactKeyBindings() {}
 
@@ -40,16 +40,11 @@ public final class ArtifactKeyBindings {
             InputConstants.KEY_C,
             CATEGORY
         ));
-        KEY_MAPPINGS[3] = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-            "key.rpg_artifacts.slot_3",
-            InputConstants.KEY_V,
-            CATEGORY
-        ));
     }
 
     public static void clientTick(Minecraft mc) {
         if (mc.player == null || mc.gui.screen() != null || mc.player.isDeadOrDying()) {
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < 3; i++) {
                 if (KEY_DOWN_PREVIOUS[i]) {
                     KEY_DOWN_PREVIOUS[i] = false;
                     releaseSlot(mc, i);
@@ -67,7 +62,7 @@ public final class ArtifactKeyBindings {
             return;
         }
 
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 3; i++) {
             while (KEY_MAPPINGS[i].consumeClick()) {
                 // Descartar clicks encolados para evitar repeticiones del sistema operativo
             }

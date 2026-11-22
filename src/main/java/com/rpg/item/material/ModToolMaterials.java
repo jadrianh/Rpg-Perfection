@@ -28,6 +28,11 @@ public final class ModToolMaterials {
         REPAIRS_RUBY
     );
 
+    public static final TagKey<Item> REPAIRS_PRISMARINE = TagKey.create(
+        Registries.ITEM,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "repairs_prismarine")
+    );
+
     private ModToolMaterials() {
     }
 }

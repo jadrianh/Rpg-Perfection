@@ -87,6 +87,26 @@ public abstract class InventoryScreenArtifactMixin {
             this.rpg$presetButtons.get(i).setPosition((leftPos - 32) + (i * 11), topPos - 12);
         }
 
+        // Renderizado del overlay del morral sobre la hotbar del inventario cuando está activo
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        if (mc.player != null) {
+            com.rpg.inventory.satchel.SatchelData satchelData = com.rpg.inventory.satchel.SatchelData.get(mc.player);
+            if (satchelData != null && satchelData.canAccess() && satchelData.isActive()) {
+                int dyeColor = com.rpg.item.SatchelItem.getColor(satchelData.getSatchelStack());
+                int hotbarX = leftPos + 7 + (satchelData.getHotbarOffset() * 18);
+                int hotbarY = topPos + 141;
+                extractor.blitSprite(
+                    net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
+                    com.rpg.client.render.satchel.SatchelHotbarOverlay.SATCHEL_HOTBAR,
+                    hotbarX,
+                    hotbarY,
+                    109,
+                    20,
+                    dyeColor | 0xFF000000
+                );
+            }
+        }
+
         if (!ArtifactClientState.isExpanded()) {
             return;
         }
@@ -158,6 +178,37 @@ public abstract class InventoryScreenArtifactMixin {
             if (tab.isHovered()) {
                 tab.extractTooltip(extractor, mouseX, mouseY);
                 break;
+            }
+        }
+
+        // Tooltip indicativo sobre la ranura trasera de morral
+        if (mc.player instanceof com.rpg.inventory.artifact.IArtifactHolder holder) {
+            var inv = holder.rpg$getArtifactInventory();
+            if (inv != null && inv.hasSatchel()) {
+                AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) this;
+                int leftPos = accessor.getLeftPos();
+                int topPos = accessor.getTopPos();
+                int backSlotX = leftPos - 26;
+                int backSlotY = topPos + 7 + (com.rpg.inventory.artifact.ArtifactInventory.BACK_SLOT * 18);
+                if (mouseX >= backSlotX && mouseX < backSlotX + 18 && mouseY >= backSlotY && mouseY < backSlotY + 18) {
+                    var key = com.rpg.client.key.SatchelKeyBinding.TOGGLE_SATCHEL != null
+                        ? com.rpg.client.key.SatchelKeyBinding.TOGGLE_SATCHEL.getTranslatedKeyMessage()
+                        : net.minecraft.network.chat.Component.literal("B");
+                    extractor.tooltip(
+                        mc.font,
+                        List.of(
+                            net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent.create(
+                                net.minecraft.network.chat.Component.translatable("gui.rpg-perfection.satchel.open_hint", key)
+                                    .withStyle(net.minecraft.ChatFormatting.YELLOW).getVisualOrderText()
+                            )
+                        ),
+                        mouseX,
+                        mouseY,
+                        net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner.INSTANCE,
+                        null,
+                        false
+                    );
+                }
             }
         }
     }

@@ -24,6 +24,14 @@ import com.rpg.client.render.illager.IceChunkModel;
 import com.rpg.client.render.illager.IceChunkRenderer;
 import com.rpg.client.render.illager.IceologerModel;
 import com.rpg.client.render.illager.IceologerRenderer;
+import com.rpg.client.render.marine.CrabModel;
+import com.rpg.client.render.marine.CrabRenderer;
+import com.rpg.client.render.marine.JellyfishModel;
+import com.rpg.client.render.marine.JellyfishRenderer;
+import com.rpg.client.render.marine.TideguardModel;
+import com.rpg.client.render.marine.TideguardRenderer;
+import com.rpg.client.render.zombee.ZombeeModel;
+import com.rpg.client.render.zombee.ZombeeRenderer;
 import com.rpg.client.render.npc.DynamicAzNpcRenderer;
 import com.rpg.client.render.soul_corrupted.SoulCorruptedCreeperRenderer;
 import com.rpg.client.render.soul_corrupted.SoulCorruptedSkeletonRenderer;
@@ -102,6 +110,10 @@ public class RpgPerfectionClient implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(ModModelLayers.TREASURE_BALLOON, TreasureBalloonModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.WEREWOLF, WerewolfModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.DRAGULLAGER, DragullagerModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.CRAB, CrabModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.JELLYFISH, JellyfishModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.TIDEGUARD, TideguardModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.ZOMBEE, ZombeeModel::createBodyLayer);
         EntityRenderers.register(ModEntities.TIGER, TigerRenderer::new);
         EntityRenderers.register(ModEntities.GRIZZLY_BEAR, GrizzlyBearRenderer::new);
         EntityRenderers.register(ModEntities.CROCODILE, CrocodileRenderer::new);
@@ -112,6 +124,11 @@ public class RpgPerfectionClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.SPIDER_WEB, SpiderWebRenderer::new);
         EntityRenderers.register(ModEntities.SPIDER_WEB_PROJECTILE, SpiderWebProjectileRenderer::new);
         EntityRenderers.register(ModEntities.TREASURE_BALLOON, TreasureBalloonRenderer::new);
+        EntityRenderers.register(ModEntities.CRAB, CrabRenderer::new);
+        EntityRenderers.register(ModEntities.JELLYFISH, JellyfishRenderer::new);
+        EntityRenderers.register(ModEntities.TIDEGUARD, TideguardRenderer::new);
+        EntityRenderers.register(ModEntities.TIDEGUARD_WATER_PROJECTILE, NoopRenderer::new);
+        EntityRenderers.register(ModEntities.ZOMBEE, ZombeeRenderer::new);
         EntityRenderers.register(RpgPerfection.NPC_ENTITY, DynamicAzNpcRenderer::new);
 
         // Registro de Mobs Corruptos de Alma
@@ -142,6 +159,18 @@ public class RpgPerfectionClient implements ClientModInitializer {
             BookPileBlockEntityRenderer::new
         );
 
+        // Renderizador de Trampa para Peces (cebo en el fondo y pez nadando en el centro)
+        BlockEntityRendererRegistry.register(
+            ModBlockEntities.FISHTRAP_BLOCK_ENTITY,
+            com.rpg.client.render.fishtrap.FishtrapBlockEntityRenderer::new
+        );
+
+        // Renderizador de Vasijas Decoradas personalizadas (materiales y terracota vidriada)
+        BlockEntityRendererRegistry.register(
+            net.minecraft.world.level.block.entity.BlockEntityTypes.DECORATED_POT,
+            com.rpg.client.renderer.pot.CustomDecoratedPotRenderer::new
+        );
+
         // Registro de partículas de alma ascendente (Soul y Crimson)
         net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(
             com.rpg.registry.ModParticleTypes.SOUL_ASCENDING,
@@ -168,6 +197,7 @@ public class RpgPerfectionClient implements ClientModInitializer {
         com.rpg.blacksmith.menu.BlacksmithMenu.clientBalanceSupplier = com.rpg.client.economy.ClientBankData::getBalance;
         MenuScreens.register(ModMenuTypes.SHOP_MENU, com.rpg.client.ui.shop.ShopScreen::new);
         MenuScreens.register(ModMenuTypes.BACKPACK_MENU, com.rpg.client.ui.backpack.BackpackScreen::new);
+        MenuScreens.register(ModMenuTypes.SATCHEL_MENU, com.rpg.client.ui.satchel.SatchelScreen::new);
 
         // Tintado por bioma para las hojas de Baobab
         BlockColorRegistry.register(
@@ -181,17 +211,20 @@ public class RpgPerfectionClient implements ClientModInitializer {
         com.rpg.client.netcode.ClientDungeonNetcode.registerReceivers();
         com.rpg.client.key.ArtifactKeyBindings.init();
         com.rpg.client.key.BackpackKeyBinding.init();
+        com.rpg.client.key.SatchelKeyBinding.init();
 
         // 3a. Ticks de cliente para hotkeys, zoom e iluminacion dinamica
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
             com.rpg.client.key.ArtifactKeyBindings.clientTick(client);
             com.rpg.client.key.BackpackKeyBinding.clientTick(client);
+            com.rpg.client.key.SatchelKeyBinding.clientTick(client);
             com.rpg.client.render.zoom.SpyglassZoomHandler.clientTick();
             com.rpg.client.render.light.DynamicLightingEngine.clientTick(client);
         });
 
         // 3b. Capa de renderizado 3D de artefactos y mochilas para el jugador
         com.rpg.client.render.backpack.BackpackModelRegistry.registerModelLoadingPlugin();
+        com.rpg.client.render.satchel.SatchelModelRegistry.registerModelLoadingPlugin();
 
         net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
             if (entityRenderer instanceof net.minecraft.client.renderer.entity.player.AvatarRenderer<?> avatarRenderer) {
@@ -200,6 +233,10 @@ public class RpgPerfectionClient implements ClientModInitializer {
                     context
                 ));
                 registrationHelper.register(new com.rpg.client.render.backpack.BackpackRenderLayer(
+                    (net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>) (Object) avatarRenderer,
+                    context
+                ));
+                registrationHelper.register(new com.rpg.client.render.satchel.SatchelRenderLayer(
                     (net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>) (Object) avatarRenderer,
                     context
                 ));
@@ -223,6 +260,13 @@ public class RpgPerfectionClient implements ClientModInitializer {
             VanillaHudElements.HOTBAR,
             Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "rage_hud"),
             new com.rpg.client.combat.RageHudOverlay()
+        );
+
+        // 4c. Inyeccion del HUD y overlay de la Bolsa (Satchel)
+        HudElementRegistry.attachElementAfter(
+            VanillaHudElements.HOTBAR,
+            Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "satchel_hotbar"),
+            new com.rpg.client.render.satchel.SatchelHotbarOverlay()
         );
 
         // 5. Inyeccion del badge de saldo exclusivamente en el inventario del jugador (survival)
@@ -288,6 +332,25 @@ public class RpgPerfectionClient implements ClientModInitializer {
             if (stack.getOrDefault(com.rpg.registry.ModDataComponents.ICE_IMBUED, false)) {
                 lines.add(net.minecraft.network.chat.Component.translatable("rpg.tooltip.ice_imbued").withStyle(net.minecraft.ChatFormatting.AQUA));
             }
+        });
+
+        // Detección de Ctrl + Clic derecho para extraer cebo de Fishtrap
+        net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
+            if (world.isClientSide() && hand == net.minecraft.world.InteractionHand.MAIN_HAND) {
+                net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+                boolean isCtrlDown = com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_LCONTROL)
+                    || com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_RCONTROL)
+                    || (mc.options != null && mc.options.keySprint.isDown());
+
+                if (isCtrlDown) {
+                    net.minecraft.core.BlockPos pos = hitResult.getBlockPos();
+                    if (world.getBlockState(pos).getBlock() instanceof com.rpg.block.FishtrapBlock) {
+                        net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new com.rpg.netcode.Payloads.ExtractFishtrapBaitPayload(pos));
+                        return net.minecraft.world.InteractionResult.SUCCESS;
+                    }
+                }
+            }
+            return net.minecraft.world.InteractionResult.PASS;
         });
     }
 }

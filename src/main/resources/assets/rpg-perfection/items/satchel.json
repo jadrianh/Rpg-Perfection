@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "rpg-perfection:item/satchel",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -5284562
+      }
+    ]
+  }
+}

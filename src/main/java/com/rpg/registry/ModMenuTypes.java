@@ -36,6 +36,12 @@ public class ModMenuTypes {
         new MenuType<>(BackpackMenu::new, FeatureFlagSet.of())
     );
 
+    public static final MenuType<com.rpg.inventory.satchel.SatchelMenu> SATCHEL_MENU = Registry.register(
+        BuiltInRegistries.MENU,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "satchel"),
+        new MenuType<>(com.rpg.inventory.satchel.SatchelMenu::new, FeatureFlagSet.of())
+    );
+
     public static void init() {
         RpgPerfection.LOGGER.info("ModMenuTypes inicializado.");
     }

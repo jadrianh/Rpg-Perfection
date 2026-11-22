@@ -29,6 +29,12 @@ public final class BackpackKeyBinding {
         }
 
         while (OPEN_BACKPACK.consumeClick()) {
+            if (mc.player instanceof com.rpg.inventory.artifact.IArtifactHolder holder) {
+                var inv = holder.rpg$getArtifactInventory();
+                if (inv != null && inv.hasSatchel()) {
+                    continue; // No enviar solicitud de mochila si el jugador porta una bolsa
+                }
+            }
             ClientPlayNetworking.send(new Payloads.OpenEquippedBackpackPayload());
         }
     }

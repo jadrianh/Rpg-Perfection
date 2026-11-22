@@ -99,9 +99,45 @@ public class CropGeneration {
             .or(BiomeSelectors.includeByKey(Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS));
         BiomeModifications.addFeature(warmAndArid, GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_CHILI);
 
-        // 9. Lino Silvestre (Overworld templado, planicies y bosques)
-        Predicate<BiomeSelectionContext> overworldWildFlax = BiomeSelectors.tag(BiomeTags.IS_OVERWORLD);
-        BiomeModifications.addFeature(overworldWildFlax, GenerationStep.Decoration.VEGETAL_DECORATION, WILD_FLAX);
+        // 9. Lino Silvestre (Overworld templado: excluyendo dappled forests, dark oak forest, pale garden, sabana y desiertos)
+        Predicate<BiomeSelectionContext> wildFlaxBiomes = context -> {
+            if (!BiomeSelectors.tag(BiomeTags.IS_OVERWORLD).test(context)) {
+                return false;
+            }
+            String path = context.getBiomeKey().identifier().getPath();
+
+            // Excluir Dappled Forests
+            if (path.contains("dappled")) {
+                return false;
+            }
+            // Excluir Dark Oak Forest (Dark Forest)
+            if (BiomeSelectors.includeByKey(Biomes.DARK_FOREST).test(context) || path.contains("dark_forest")) {
+                return false;
+            }
+            // Excluir Pale Garden
+            if (BiomeSelectors.includeByKey(Biomes.PALE_GARDEN).test(context) || path.contains("pale_garden")) {
+                return false;
+            }
+            // Excluir Sabanas y variantes
+            if (BiomeSelectors.tag(BiomeTags.IS_SAVANNA).test(context) || path.contains("savanna")) {
+                return false;
+            }
+            // Excluir Desiertos y variantes (desiertos, badlands)
+            if (BiomeSelectors.includeByKey(Biomes.DESERT).test(context) || BiomeSelectors.tag(BiomeTags.IS_BADLANDS).test(context)
+                || path.contains("desert") || path.contains("badlands")) {
+                return false;
+            }
+            // Excluir Océanos y aguas profundas
+            if (BiomeSelectors.tag(BiomeTags.IS_OCEAN).test(context) || BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN).test(context) || path.contains("ocean")) {
+                return false;
+            }
+            // Excluir Cuevas
+            if (BiomeSelectors.includeByKey(Biomes.LUSH_CAVES, Biomes.DRIPSTONE_CAVES, Biomes.DEEP_DARK).test(context) || path.contains("caves") || path.contains("deep_dark")) {
+                return false;
+            }
+            return true;
+        };
+        BiomeModifications.addFeature(wildFlaxBiomes, GenerationStep.Decoration.VEGETAL_DECORATION, WILD_FLAX);
 
         // 10. Playas (Beach Grass y Tall Beach Grass - exclusivo en arena o pasto costero)
         Predicate<BiomeSelectionContext> beachBiomes = BiomeSelectors.tag(BiomeTags.IS_BEACH)

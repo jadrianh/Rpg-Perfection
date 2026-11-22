@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=north,fish=0": { "model": "rpg-perfection:block/fish_stander" },
+    "facing=east,fish=0":  { "model": "rpg-perfection:block/fish_stander", "y": 90 },
+    "facing=south,fish=0": { "model": "rpg-perfection:block/fish_stander", "y": 180 },
+    "facing=west,fish=0":  { "model": "rpg-perfection:block/fish_stander", "y": 270 },
+
+    "facing=north,fish=1": { "model": "rpg-perfection:block/fish_stander/with_cod" },
+    "facing=east,fish=1":  { "model": "rpg-perfection:block/fish_stander/with_cod", "y": 90 },
+    "facing=south,fish=1": { "model": "rpg-perfection:block/fish_stander/with_cod", "y": 180 },
+    "facing=west,fish=1":  { "model": "rpg-perfection:block/fish_stander/with_cod", "y": 270 },
+
+    "facing=north,fish=2": { "model": "rpg-perfection:block/fish_stander/with_salmon" },
+    "facing=east,fish=2":  { "model": "rpg-perfection:block/fish_stander/with_salmon", "y": 90 },
+    "facing=south,fish=2": { "model": "rpg-perfection:block/fish_stander/with_salmon", "y": 180 },
+    "facing=west,fish=2":  { "model": "rpg-perfection:block/fish_stander/with_salmon", "y": 270 },
+
+    "facing=north,fish=3": { "model": "rpg-perfection:block/fish_stander/with_pufferfish" },
+    "facing=east,fish=3":  { "model": "rpg-perfection:block/fish_stander/with_pufferfish", "y": 90 },
+    "facing=south,fish=3": { "model": "rpg-perfection:block/fish_stander/with_pufferfish", "y": 180 },
+    "facing=west,fish=3":  { "model": "rpg-perfection:block/fish_stander/with_pufferfish", "y": 270 },
+
+    "facing=north,fish=4": { "model": "rpg-perfection:block/fish_stander/with_clown_fish" },
+    "facing=east,fish=4":  { "model": "rpg-perfection:block/fish_stander/with_clown_fish", "y": 90 },
+    "facing=south,fish=4": { "model": "rpg-perfection:block/fish_stander/with_clown_fish", "y": 180 },
+    "facing=west,fish=4":  { "model": "rpg-perfection:block/fish_stander/with_clown_fish", "y": 270 }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "rpg-perfection:ocean/stone_of_life",
+  "display": {
+    "icon": {
+      "id": "rpg-perfection:lamp_of_life"
+    },
+    "title": {
+      "translate": "advancements.rpg-perfection.ocean.lamp_of_life.title"
+    },
+    "description": {
+      "translate": "advancements.rpg-perfection.ocean.lamp_of_life.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_lamp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "rpg-perfection:lamp_of_life"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,9 +1,11 @@
 package com.rpg.entity.crocodile;
 
+import com.rpg.entity.marine.CrabEntity;
 import com.rpg.registry.ModBlocks;
 import com.rpg.registry.ModEntities;
 import com.rpg.registry.ModItems;
 import com.rpg.registry.ModSoundEvents;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -15,10 +17,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.stats.Stats;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -33,11 +37,13 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
@@ -155,15 +161,15 @@ public class CrocodileEntity extends TamableAnimal {
 
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
-        this.targetSelector.addGoal(3, new HurtByTargetGoal(this, CrocodileEntity.class));
+        this.targetSelector.addGoal(3, new HurtByTargetGoal(this, CrocodileEntity.class, CrabEntity.class));
         this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, (target, lvl) -> this.isAngryAtTarget(target)));
-        this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Animal.class, 20, true, false, (target, lvl) -> !this.isTame() && !this.isBaby() && !(target instanceof CrocodileEntity) && target.getBbWidth() < this.getBbWidth()));
+        this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Animal.class, 20, true, false, (target, lvl) -> !this.isTame() && !this.isBaby() && !(target instanceof CrocodileEntity) && !(target instanceof CrabEntity) && target.getBbWidth() < this.getBbWidth()));
         this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Monster.class, 20, true, false, (target, lvl) -> !this.isTame() && !this.isBaby() && !(target instanceof Creeper)));
     }
 
     @Override
     public boolean canAttack(LivingEntity target) {
-        if (target instanceof CrocodileEntity) {
+        if (target instanceof CrocodileEntity || target instanceof CrabEntity) {
             return false;
         }
         if (this.isBaby()) {
@@ -176,7 +182,7 @@ public class CrocodileEntity extends TamableAnimal {
         if (this.isTame() || this.isBaby()) {
             return false;
         }
-        if (target instanceof CrocodileEntity) {
+        if (target instanceof CrocodileEntity || target instanceof CrabEntity) {
             return false;
         }
         if (target instanceof Player player && player.isCreative()) {
@@ -333,7 +339,7 @@ public class CrocodileEntity extends TamableAnimal {
     }
 
     public void performLunge(LivingEntity target) {
-        if (this.isBaby() || target instanceof CrocodileEntity || this.lungeCooldown > 0 || this.getStunTicks() > 0) {
+        if (this.isBaby() || target instanceof CrocodileEntity || target instanceof CrabEntity || this.lungeCooldown > 0 || this.getStunTicks() > 0) {
             return;
         }
 
@@ -487,9 +493,6 @@ public class CrocodileEntity extends TamableAnimal {
         if (scutes > 0) {
             this.spawnAtLocation(level, new ItemStack(ModItems.CROCODILE_SCUTE, scutes));
         }
-        if (this.random.nextFloat() < 0.25F) {
-            this.spawnAtLocation(level, new ItemStack(ModBlocks.CROCODILE_EGG, 1));
-        }
     }
 
     @Override
@@ -563,11 +566,7 @@ public class CrocodileEntity extends TamableAnimal {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
-        CrocodileEntity baby = ModEntities.CROCODILE.create(serverLevel, EntitySpawnReason.BREEDING);
-        if (baby != null) {
-            baby.setDesert(this.isDesert());
-        }
-        return baby;
+        return null; // El huevo es puesto de forma natural en el sustrato por la madre
     }
 
     @Override
@@ -673,11 +672,23 @@ public class CrocodileEntity extends TamableAnimal {
 
         @Override
         protected void breed() {
+            ServerPlayer serverPlayer = this.animal.getLoveCause();
+            if (serverPlayer == null && this.partner.getLoveCause() != null) {
+                serverPlayer = this.partner.getLoveCause();
+            }
+            if (serverPlayer != null) {
+                serverPlayer.awardStat(Stats.ANIMALS_BRED);
+                CriteriaTriggers.BRED_ANIMALS.trigger(serverPlayer, this.animal, this.partner, null);
+            }
             this.crocodile.setHasEgg(true);
             this.animal.resetLove();
             this.partner.resetLove();
             this.animal.setAge(6000);
             this.partner.setAge(6000);
+            RandomSource random = this.animal.getRandom();
+            if (Boolean.TRUE.equals(this.level.getGameRules().get(GameRules.MOB_DROPS))) {
+                this.level.addFreshEntity(new ExperienceOrb(this.level, this.animal.getX(), this.animal.getY(), this.animal.getZ(), random.nextInt(7) + 1));
+            }
         }
     }
 

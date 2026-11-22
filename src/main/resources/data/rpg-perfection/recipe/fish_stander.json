@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:stick",
+    "$": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "$#$",
+    "# #",
+    "$#$"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpg-perfection:fish_stander"
+  }
+}

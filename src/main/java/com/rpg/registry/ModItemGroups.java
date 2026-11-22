@@ -42,8 +42,14 @@ public class ModItemGroups {
             output.accept(createArtifactStack(ModItems.MASK_OF_HUNGER, ArtifactRarity.COMMON));
             output.accept(createArtifactStack(ModItems.MASK_OF_HUNGER, ArtifactRarity.RARE));
             output.accept(createArtifactStack(ModItems.MASK_OF_HUNGER, ArtifactRarity.SPECIAL));
-            // Tótem de Retención (Special)
-            output.accept(createArtifactStack(ModItems.TOTEM_OF_KEEPING, ArtifactRarity.SPECIAL));
+            // Lámpara de Vida (Todas sus variantes evolutivas)
+            for (ArtifactRarity r : ArtifactRarity.values()) {
+                output.accept(createArtifactStack(ModItems.LAMP_OF_LIFE, r));
+            }
+            // Garra de Cangrejo (Todas sus variantes evolutivas)
+            for (ArtifactRarity r : ArtifactRarity.values()) {
+                output.accept(createArtifactStack(ModItems.CRAB_CLAW, r));
+            }
         })
         .build();
 
@@ -138,6 +144,13 @@ public class ModItemGroups {
             output.accept(ModItems.GLEAMING_SALAD_SPECIAL);
             output.accept(ModItems.STUFFED_PUMPKIN);
             output.accept(ModItems.STUFFED_PUMPKIN_SPECIAL);
+
+            // Prisma Craft Foods
+            output.accept(ModItems.CRAB_MEAT);
+            output.accept(ModItems.CRAB_STICK);
+            output.accept(ModItems.SEAFOOD_SOUP);
+            output.accept(ModItems.ECHINUS);
+            output.accept(ModItems.MARINE_JELLY);
         });
 
         // Bloques funcionales (Parrilla y Capullo de Voras)
@@ -167,6 +180,34 @@ public class ModItemGroups {
             output.accept(ModItems.IRON_GATE);
             output.accept(ModItems.BOOK_PILE);
             output.accept(ModItems.ROPE);
+
+            // Prisma Craft Functional Blocks
+            output.accept(ModItems.GLOW_TORCH);
+            output.accept(ModItems.FISHTRAP);
+            output.accept(ModItems.FISH_STANDER);
+
+            // Glazed Terracotta Decorated Pots
+            output.accept(ModItems.WHITE_GLAZED_DECORATED_POT);
+            output.accept(ModItems.ORANGE_GLAZED_DECORATED_POT);
+            output.accept(ModItems.MAGENTA_GLAZED_DECORATED_POT);
+            output.accept(ModItems.LIGHT_BLUE_GLAZED_DECORATED_POT);
+            output.accept(ModItems.YELLOW_GLAZED_DECORATED_POT);
+            output.accept(ModItems.LIME_GLAZED_DECORATED_POT);
+            output.accept(ModItems.PINK_GLAZED_DECORATED_POT);
+            output.accept(ModItems.GRAY_GLAZED_DECORATED_POT);
+            output.accept(ModItems.LIGHT_GRAY_GLAZED_DECORATED_POT);
+            output.accept(ModItems.CYAN_GLAZED_DECORATED_POT);
+            output.accept(ModItems.PURPLE_GLAZED_DECORATED_POT);
+            output.accept(ModItems.BLUE_GLAZED_DECORATED_POT);
+            output.accept(ModItems.BROWN_GLAZED_DECORATED_POT);
+            output.accept(ModItems.GREEN_GLAZED_DECORATED_POT);
+            output.accept(ModItems.RED_GLAZED_DECORATED_POT);
+            output.accept(ModItems.BLACK_GLAZED_DECORATED_POT);
+
+            // Material Decorated Pots
+            output.accept(ModItems.NETHER_BRICK_DECORATED_POT);
+            output.accept(ModItems.PRISMARINE_DECORATED_POT);
+            output.accept(ModItems.RESIN_BRICK_DECORATED_POT);
         });
 
         // Semillas y plantones ÚNICAMENTE en Bloques Naturales (comportamiento idéntico a Vanilla: trigo, saplings, etc.)
@@ -221,10 +262,7 @@ public class ModItemGroups {
             output.accept(com.rpg.caves.registry.IceCaveItems.PACKED_ICE_BRICKS_SLAB);
             output.accept(com.rpg.caves.registry.IceCaveItems.PACKED_ICE_BRICKS_STAIRS);
             output.accept(com.rpg.caves.registry.IceCaveItems.PACKED_ICE_BRICKS_WALL);
-            output.accept(com.rpg.caves.registry.IceCaveItems.PACKED_ICE_PILLAR);
             output.accept(com.rpg.caves.registry.IceCaveItems.CHISELED_PACKED_ICE);
-            output.accept(com.rpg.caves.registry.IceCaveItems.CHISELED_PACKED_ICE_BRICKS);
-            output.accept(com.rpg.caves.registry.IceCaveItems.CHISELED_PACKED_ICE_PILLAR);
             output.accept(com.rpg.caves.registry.IceCaveItems.CUT_PACKED_ICE);
             output.accept(com.rpg.caves.registry.IceCaveItems.POLISHED_PACKED_ICE);
             output.accept(com.rpg.caves.registry.IceCaveItems.POLISHED_PACKED_ICE_SLAB);
@@ -235,8 +273,6 @@ public class ModItemGroups {
             output.accept(ModItems.BAOBAB_WOOD);
             output.accept(ModItems.STRIPPED_BAOBAB_WOOD);
             output.accept(ModItems.BAOBAB_PLANKS);
-            output.accept(ModItems.BAOBAB_PLANKS_CARVED);
-            output.accept(ModItems.VERTICAL_BAOBAB_PLANKS);
             output.accept(ModItems.BAOBAB_BEAM);
             output.accept(ModItems.BAOBAB_STAIRS);
             output.accept(ModItems.BAOBAB_SLAB);
@@ -246,6 +282,11 @@ public class ModItemGroups {
             output.accept(ModItems.BAOBAB_TRAPDOOR);
             output.accept(ModItems.BAOBAB_PRESSURE_PLATE);
             output.accept(ModItems.BAOBAB_BUTTON);
+
+            // Prisma Craft Building Blocks
+            output.accept(ModItems.DARK_PRISMARINE_COLUMN);
+            output.accept(ModItems.CHISELED_PRISMARINE);
+            output.accept(ModItems.JELLY_BLOCK);
         });
 
         // Bloques de Redstone
@@ -274,6 +315,10 @@ public class ModItemGroups {
             output.accept(ModItems.ICE_GOLEM_SPAWN_EGG);
             output.accept(ModItems.WEREWOLF_SPAWN_EGG);
             output.accept(ModItems.DRAGULLAGER_SPAWN_EGG);
+            output.accept(ModItems.CRAB_SPAWN_EGG);
+            output.accept(ModItems.JELLYFISH_SPAWN_EGG);
+            output.accept(ModItems.TIDEGUARD_SPAWN_EGG);
+            output.accept(ModItems.ZOMBEE_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.FROZEN_CREEPER_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.BLEAK_ZOMBIE_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.PALE_SPIDER_SPAWN_EGG);
@@ -293,6 +338,55 @@ public class ModItemGroups {
             output.accept(ModItems.ICE_RUNE);
             output.accept(ModItems.TATTERED_TOME);
             output.accept(ModItems.SOLID_EXPERIENCE);
+
+            // Prisma Craft Ingredients
+            output.accept(ModItems.DARK_PRISMARINE_SHARD);
+            output.accept(ModItems.PEARL);
+            output.accept(ModItems.PEARL_POWDER);
+            output.accept(ModItems.STONE_OF_LIFE);
+            output.accept(ModItems.SEA_URCHIN_SPINES);
+
+            // Pottery Sherds - Nether Brick
+            output.accept(ModItems.ARMOR_POTTERY_SHERD);
+            output.accept(ModItems.BEAST_POTTERY_SHERD);
+            output.accept(ModItems.CORE_POTTERY_SHERD);
+            output.accept(ModItems.CROP_POTTERY_SHERD);
+            output.accept(ModItems.DETECTION_POTTERY_SHERD);
+            output.accept(ModItems.ESCAPE_POTTERY_SHERD);
+            output.accept(ModItems.FLAME_POTTERY_SHERD);
+            output.accept(ModItems.HORROR_POTTERY_SHERD);
+            output.accept(ModItems.HUNTER_POTTERY_SHERD);
+            output.accept(ModItems.MOLTEN_POTTERY_SHERD);
+            output.accept(ModItems.MOUNT_POTTERY_SHERD);
+            output.accept(ModItems.PORTAL_POTTERY_SHERD);
+            output.accept(ModItems.RANGER_POTTERY_SHERD);
+            output.accept(ModItems.RICHES_POTTERY_SHERD);
+            output.accept(ModItems.SORROW_POTTERY_SHERD);
+            output.accept(ModItems.SPIRIT_POTTERY_SHERD);
+            output.accept(ModItems.STAR_POTTERY_SHERD);
+            output.accept(ModItems.SWIRL_POTTERY_SHERD);
+
+            // Pottery Sherds - Prismarine
+            output.accept(ModItems.ARTIFACT_POTTERY_SHERD);
+            output.accept(ModItems.CATCH_POTTERY_SHERD);
+            output.accept(ModItems.IDOL_POTTERY_SHERD);
+            output.accept(ModItems.INK_POTTERY_SHERD);
+            output.accept(ModItems.PICKLE_POTTERY_SHERD);
+            output.accept(ModItems.PROTECTOR_POTTERY_SHERD);
+            output.accept(ModItems.REEF_POTTERY_SHERD);
+            output.accept(ModItems.SHELL_POTTERY_SHERD);
+            output.accept(ModItems.TURTLE_POTTERY_SHERD);
+            output.accept(ModItems.VOYAGER_POTTERY_SHERD);
+
+            // Pottery Sherds - Resin Brick
+            output.accept(ModItems.AWAKEN_POTTERY_SHERD);
+            output.accept(ModItems.BLIGHT_POTTERY_SHERD);
+            output.accept(ModItems.LINK_POTTERY_SHERD);
+            output.accept(ModItems.MOON_POTTERY_SHERD);
+            output.accept(ModItems.SHADE_POTTERY_SHERD);
+            output.accept(ModItems.SLUMBER_POTTERY_SHERD);
+            output.accept(ModItems.STARE_POTTERY_SHERD);
+            output.accept(ModItems.WATCHER_POTTERY_SHERD);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(COMBAT).register(output -> {
@@ -303,6 +397,17 @@ public class ModItemGroups {
             output.accept(ModItems.VORAS_TOMBSTONE_SHIELD);
             output.accept(ModItems.PITCHFORK);
             output.accept(ModItems.WOODEN_WHEEL);
+            output.accept(ModItems.HARPOON);
+
+            // Armaduras de Prismarina (Base y Endurecida)
+            output.accept(ModItems.PRISMARINE_HELMET);
+            output.accept(ModItems.PRISMARINE_CHESTPLATE);
+            output.accept(ModItems.PRISMARINE_LEGGINGS);
+            output.accept(ModItems.PRISMARINE_BOOTS);
+            output.accept(ModItems.HARDENED_PRISMARINE_HELMET);
+            output.accept(ModItems.HARDENED_PRISMARINE_CHESTPLATE);
+            output.accept(ModItems.HARDENED_PRISMARINE_LEGGINGS);
+            output.accept(ModItems.HARDENED_PRISMARINE_BOOTS);
 
             // Claymores
             output.accept(ModItems.IRON_CLAYMORE);
@@ -328,9 +433,14 @@ public class ModItemGroups {
 
         CreativeModeTabEvents.modifyOutputEvent(TOOLS_AND_UTILITIES).register(output -> {
             output.accept(ModItems.KEY);
+            output.accept(ModItems.STRONGHOLD_KEY);
+            output.accept(ModItems.DRAGON_KEY);
+            output.accept(ModItems.MANSION_KEY);
+            output.accept(ModItems.RAVAGER_KEY);
             output.accept(ModItems.BLOODY_TEAR);
             output.accept(ModItems.EXPERIENCE_TOME);
             output.accept(ModItems.BACKPACK);
+            output.accept(ModItems.SATCHEL);
             output.accept(ModItems.COMMON_TREASURE_BALLOON);
             output.accept(ModItems.UNCOMMON_TREASURE_BALLOON);
             output.accept(ModItems.RARE_TREASURE_BALLOON);
@@ -338,6 +448,11 @@ public class ModItemGroups {
             output.accept(ModItems.LEGENDARY_TREASURE_BALLOON);
             output.accept(ModItems.UNKNOWN_TREASURE_BALLOON);
             output.accept(ModItems.BALLOON_CLOCK);
+
+            // Prisma Craft Consumables / Utilities
+            output.accept(ModItems.LIFE_CRYSTAL);
+            output.accept(ModItems.JAR_WITH_EXP);
+            output.accept(ModItems.FISHER_HAT);
         });
     }
 }

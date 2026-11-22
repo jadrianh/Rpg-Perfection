@@ -1,0 +1,32 @@
+{
+  "parent": "rpg-perfection:ocean/root",
+  "display": {
+    "icon": {
+      "id": "rpg-perfection:stone_of_life"
+    },
+    "title": {
+      "translate": "advancements.rpg-perfection.ocean.stone_of_life.title"
+    },
+    "description": {
+      "translate": "advancements.rpg-perfection.ocean.stone_of_life.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_stone_or_crystal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "rpg-perfection:stone_of_life",
+              "rpg-perfection:life_crystal"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

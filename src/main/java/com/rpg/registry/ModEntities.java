@@ -22,9 +22,14 @@ import com.rpg.entity.soul_corrupted.SoulCorruptedCreeperEntity;
 import com.rpg.entity.soul_corrupted.SoulCorruptedSkeletonEntity;
 import com.rpg.entity.soul_corrupted.SoulCorruptedZombieEntity;
 import com.rpg.entity.spider.DungeonSpiderEntity;
+import com.rpg.entity.marine.CrabEntity;
+import com.rpg.entity.marine.JellyfishEntity;
+import com.rpg.entity.marine.TideguardEntity;
+import com.rpg.entity.marine.TideguardWaterProjectileEntity;
 import com.rpg.entity.spider.SpiderWebEntity;
 import com.rpg.entity.spider.SpiderWebProjectileEntity;
 import com.rpg.entity.tiger.TigerEntity;
+import com.rpg.entity.zombie.ZombeeEntity;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -38,6 +43,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -436,6 +444,79 @@ public class ModEntities {
             .build(VAMPIRE_BAT_KEY)
     );
 
+    // --- Prisma Craft Marine Mobs ---
+    public static final ResourceKey<EntityType<?>> CRAB_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "crab")
+    );
+    public static final EntityType<CrabEntity> CRAB = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        CRAB_KEY,
+        EntityType.Builder.<CrabEntity>of(CrabEntity::new, MobCategory.CREATURE)
+            .sized(0.6F, 0.4F)
+            .eyeHeight(0.3F)
+            .clientTrackingRange(8)
+            .build(CRAB_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> JELLYFISH_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "jellyfish")
+    );
+    public static final EntityType<JellyfishEntity> JELLYFISH = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        JELLYFISH_KEY,
+        EntityType.Builder.<JellyfishEntity>of(JellyfishEntity::new, MobCategory.WATER_AMBIENT)
+            .sized(0.6F, 0.8F)
+            .eyeHeight(0.5F)
+            .clientTrackingRange(8)
+            .build(JELLYFISH_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> TIDEGUARD_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "tideguard")
+    );
+    public static final EntityType<TideguardEntity> TIDEGUARD = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        TIDEGUARD_KEY,
+        EntityType.Builder.<TideguardEntity>of(TideguardEntity::new, MobCategory.MONSTER)
+            .sized(0.8F, 2.0F)
+            .eyeHeight(1.6F)
+            .clientTrackingRange(10)
+            .build(TIDEGUARD_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> TIDEGUARD_WATER_PROJECTILE_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "tideguard_water_projectile")
+    );
+    public static final EntityType<TideguardWaterProjectileEntity> TIDEGUARD_WATER_PROJECTILE = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        TIDEGUARD_WATER_PROJECTILE_KEY,
+        EntityType.Builder.<TideguardWaterProjectileEntity>of(TideguardWaterProjectileEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(6)
+            .updateInterval(1)
+            .build(TIDEGUARD_WATER_PROJECTILE_KEY)
+    );
+
+    // --- Zombee (No-muerto volador con abeja y casco de panal) ---
+    public static final ResourceKey<EntityType<?>> ZOMBEE_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "zombee")
+    );
+    public static final EntityType<ZombeeEntity> ZOMBEE = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        ZOMBEE_KEY,
+        EntityType.Builder.<ZombeeEntity>of(ZombeeEntity::new, MobCategory.MONSTER)
+            .sized(0.7F, 1.95F)
+            .eyeHeight(1.74F)
+            .passengerAttachments(2.0125F)
+            .clientTrackingRange(8)
+            .build(ZOMBEE_KEY)
+    );
+
     public static void init() {
         FabricDefaultAttributeRegistry.register(ENCHANTER, com.rpg.entity.illager.EnchanterEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(ICEOLOGER, com.rpg.entity.illager.IceologerEntity.createAttributes());
@@ -459,6 +540,10 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(WEREWOLF, WerewolfEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(DRAGULLAGER, DragullagerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(VAMPIRE_BAT, VampireBatEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(CRAB, CrabEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(JELLYFISH, JellyfishEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(TIDEGUARD, TideguardEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ZOMBEE, ZombeeEntity.createAttributes());
 
         // Reglas de Spawn terrestres para Tanda 2
         SpawnPlacements.register(
@@ -484,6 +569,30 @@ public class ModEntities {
             SpawnPlacementTypes.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
             DragullagerEntity::checkDragullagerSpawnRules
+        );
+        SpawnPlacements.register(
+            CRAB,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            Animal::checkAnimalSpawnRules
+        );
+        SpawnPlacements.register(
+            JELLYFISH,
+            SpawnPlacementTypes.IN_WATER,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            WaterAnimal::checkSurfaceWaterAnimalSpawnRules
+        );
+        SpawnPlacements.register(
+            TIDEGUARD,
+            SpawnPlacementTypes.IN_WATER,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            Monster::checkMonsterSpawnRules
+        );
+        SpawnPlacements.register(
+            ZOMBEE,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            Monster::checkMonsterSpawnRules
         );
 
         BiomeModifications.addSpawn(
@@ -663,6 +772,67 @@ public class ModEntities {
             2,
             1,
             1
+        );
+
+        // 5. Prisma Craft Marine Spawns
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_BEACH),
+            MobCategory.CREATURE,
+            CRAB,
+            20,
+            2,
+            4
+        );
+        BiomeModifications.addSpawn(
+            BiomeSelectors.includeByKey(Biomes.WARM_OCEAN),
+            MobCategory.CREATURE,
+            CRAB,
+            12,
+            1,
+            3
+        );
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_OCEAN),
+            MobCategory.WATER_AMBIENT,
+            JELLYFISH,
+            25,
+            2,
+            5
+        );
+        BiomeModifications.addSpawn(
+            BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN),
+            MobCategory.WATER_AMBIENT,
+            JELLYFISH,
+            40,
+            3,
+            6
+        );
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN),
+            MobCategory.MONSTER,
+            TIDEGUARD,
+            15,
+            1,
+            2
+        );
+
+        // Spawneo de Zombee en bosques y planicies (noche/oscuridad)
+        BiomeModifications.addSpawn(
+            context -> context.getBiomeKey().identifier().getPath().contains("dappled") || BiomeSelectors.includeByKey(
+                Biomes.PLAINS,
+                Biomes.SUNFLOWER_PLAINS,
+                Biomes.MEADOW,
+                Biomes.FOREST,
+                Biomes.FLOWER_FOREST,
+                Biomes.BIRCH_FOREST,
+                Biomes.OLD_GROWTH_BIRCH_FOREST,
+                Biomes.DARK_FOREST
+            ).test(context),
+            MobCategory.MONSTER,
+            ZOMBEE,
+            35,
+            1,
+            2
         );
 
         RpgPerfection.LOGGER.info("ModEntities inicializado: TigerEntity, GrizzlyBearEntity y CrocodileEntity registrados.");

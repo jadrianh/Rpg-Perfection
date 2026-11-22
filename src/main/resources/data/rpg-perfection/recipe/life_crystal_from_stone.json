@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "rpg-perfection:stone_of_life"
+  ],
+  "result": {
+    "id": "rpg-perfection:life_crystal",
+    "count": 3
+  }
+}

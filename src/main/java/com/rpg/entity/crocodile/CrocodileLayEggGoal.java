@@ -50,7 +50,7 @@ public class CrocodileLayEggGoal extends MoveToBlockGoal {
             level.setBlock(targetPos, eggState, 3);
             
             this.crocodile.setHasEgg(false);
-            this.crocodile.setInLoveTime(600);
+            this.crocodile.setInLoveTime(0);
         }
     }
 

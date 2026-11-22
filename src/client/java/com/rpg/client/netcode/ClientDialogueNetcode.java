@@ -63,25 +63,6 @@ public final class ClientDialogueNetcode {
             });
         });
 
-        // Receptor para animación y efectos del Totem of Keeping
-        ClientPlayNetworking.registerGlobalReceiver(Payloads.TotemActivatedPayload.TYPE, (payload, context) -> {
-            context.client().execute(() -> {
-                var mc = context.client();
-                if (mc.player != null) {
-                    mc.player.displayItemActivation(new net.minecraft.world.item.ItemStack(com.rpg.item.RpgItems.TOTEM_OF_KEEPING));
-                    mc.particleEngine.createTrackingEmitter(mc.player, net.minecraft.core.particles.ParticleTypes.TOTEM_OF_UNDYING, 30);
-                    if (mc.level != null) {
-                        mc.level.playLocalSound(
-                            mc.player.getX(), mc.player.getY(), mc.player.getZ(),
-                            net.minecraft.sounds.SoundEvents.TOTEM_USE,
-                            mc.player.getSoundSource(),
-                            1.0f, 1.0f, false
-                        );
-                    }
-                }
-            });
-        });
-
         // Receptor para abrir pantallas genéricas por identificador
         ClientPlayNetworking.registerGlobalReceiver(Payloads.OpenScreenPayload.TYPE, (payload, context) -> {
             context.client().execute(() -> {

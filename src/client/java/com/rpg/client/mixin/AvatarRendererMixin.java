@@ -73,6 +73,22 @@ public class AvatarRendererMixin {
             state.setData(BackpackRenderLayer.BACKPACK_DATA_KEY, BackpackRenderData.EMPTY);
         }
 
+        // 2b. Bolsa (Satchel) en ranura trasera compartida
+        ItemStack satchelStack = ItemStack.EMPTY;
+        if (avatar instanceof IArtifactHolder holder) {
+            ArtifactInventory inv = holder.rpg$getArtifactInventory();
+            if (inv != null && inv.hasSatchel()) {
+                satchelStack = inv.getSatchel();
+            }
+        }
+
+        if (!satchelStack.isEmpty() && satchelStack.getItem() instanceof com.rpg.item.SatchelItem) {
+            int color = com.rpg.item.SatchelItem.getColor(satchelStack);
+            state.setData(com.rpg.client.render.satchel.SatchelRenderLayer.SATCHEL_DATA_KEY, new com.rpg.client.render.satchel.SatchelRenderData(true, color));
+        } else {
+            state.setData(com.rpg.client.render.satchel.SatchelRenderLayer.SATCHEL_DATA_KEY, com.rpg.client.render.satchel.SatchelRenderData.EMPTY);
+        }
+
         // 3. Ocultar capa con pechera de barril
         if (!ArtifactClientState.isArmorHidden() && state.chestEquipment != null && state.chestEquipment.is(com.rpg.registry.ModItems.BARREL_CHESTPLATE)) {
             state.showCape = false;

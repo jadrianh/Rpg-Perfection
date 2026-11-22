@@ -63,6 +63,20 @@ public final class ClientArtifactNetcode {
             });
         });
 
+        ClientPlayNetworking.registerGlobalReceiver(com.rpg.network.payload.SatchelStatusS2CPayload.TYPE, (payload, context) -> {
+            context.client().execute(() -> {
+                Minecraft mc = Minecraft.getInstance();
+                if (mc.player != null) {
+                    com.rpg.inventory.satchel.SatchelData data = com.rpg.inventory.satchel.SatchelData.get(mc.player);
+                    if (data != null) {
+                        data.setActive(payload.enabled(), false);
+                        data.setHotbarOffset(payload.offset());
+                        mc.player.inventoryMenu.sendAllDataToRemote();
+                    }
+                }
+            });
+        });
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             ArtifactClientState.clientTick();
             ClientRageState.clientTick();

@@ -18,7 +18,7 @@ public final class RpgConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("rpg_config.json");
 
-    public static final int DEFAULT_ARTIFACT_SLOTS = 4;
+    public static final int DEFAULT_ARTIFACT_SLOTS = 3;
     public static final int MIN_ARTIFACT_SLOTS = 1;
     public static final int MAX_ARTIFACT_SLOTS = 8;
 

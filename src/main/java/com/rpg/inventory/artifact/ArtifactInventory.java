@@ -16,9 +16,9 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 public class ArtifactInventory extends SimpleContainer {
 
-    public static final int ARTIFACT_SLOTS = 4;
-    public static final int BACK_SLOT = 4;
-    public static final int TOTAL_SLOTS = 5;
+    public static final int ARTIFACT_SLOTS = 3;
+    public static final int BACK_SLOT = 3;
+    public static final int TOTAL_SLOTS = 4;
 
     private final Player player;
     private final int[] cooldownTicks;
@@ -38,6 +38,16 @@ public class ArtifactInventory extends SimpleContainer {
     public boolean hasBackpack() {
         ItemStack stack = getBackpack();
         return !stack.isEmpty() && stack.getItem() instanceof com.rpg.item.BackpackItem;
+    }
+
+    public boolean hasSatchel() {
+        ItemStack stack = getItem(BACK_SLOT);
+        return !stack.isEmpty() && stack.getItem() instanceof com.rpg.item.SatchelItem;
+    }
+
+    public ItemStack getSatchel() {
+        ItemStack stack = getItem(BACK_SLOT);
+        return (!stack.isEmpty() && stack.getItem() instanceof com.rpg.item.SatchelItem) ? stack : ItemStack.EMPTY;
     }
 
     public boolean isCoolingDown(int slot) {
@@ -91,6 +101,22 @@ public class ArtifactInventory extends SimpleContainer {
             return;
         }
 
+        // Sincronización del Morral (Satchel) tanto en cliente como en servidor
+        if (slot == BACK_SLOT && this.player instanceof com.rpg.inventory.satchel.IHaveSatchelData satchelHolder) {
+            com.rpg.inventory.satchel.SatchelData data = satchelHolder.rpg$getSatchelData();
+            if (data != null) {
+                if (!previous.isEmpty() && previous.getItem() instanceof com.rpg.item.SatchelItem) {
+                    data.getSatchelInventory().saveToSatchelStack(previous);
+                }
+                if (!stack.isEmpty() && stack.getItem() instanceof com.rpg.item.SatchelItem) {
+                    data.getSatchelInventory().syncFromSatchelStack(stack);
+                } else {
+                    data.getSatchelInventory().clearContent();
+                    data.setActive(false, false);
+                }
+            }
+        }
+
         ArtifactItem oldArtifact = ArtifactItem.of(previous);
         if (!previous.isEmpty() && oldArtifact != null && this.player != null && !this.player.level().isClientSide()) {
             oldArtifact.onUnequip(previous, this.player, slot);
@@ -118,6 +144,18 @@ public class ArtifactInventory extends SimpleContainer {
     public ItemStack removeItem(int slot, int amount) {
         ItemStack previous = this.getItem(slot).copy();
         ItemStack result = super.removeItem(slot, amount);
+        if (slot == BACK_SLOT && this.player instanceof com.rpg.inventory.satchel.IHaveSatchelData satchelHolder) {
+            com.rpg.inventory.satchel.SatchelData data = satchelHolder.rpg$getSatchelData();
+            if (data != null) {
+                if (!result.isEmpty() && result.getItem() instanceof com.rpg.item.SatchelItem) {
+                    data.getSatchelInventory().saveToSatchelStack(result);
+                }
+                if (this.getItem(BACK_SLOT).isEmpty()) {
+                    data.getSatchelInventory().clearContent();
+                    data.setActive(false, false);
+                }
+            }
+        }
         ArtifactItem oldArtifact = ArtifactItem.of(previous);
         if (!result.isEmpty() && this.getItem(slot).isEmpty() && oldArtifact != null && this.player != null && !this.player.level().isClientSide()) {
             oldArtifact.onUnequip(previous, this.player, slot);
@@ -134,6 +172,16 @@ public class ArtifactInventory extends SimpleContainer {
     public ItemStack removeItemNoUpdate(int slot) {
         ItemStack previous = this.getItem(slot).copy();
         ItemStack result = super.removeItemNoUpdate(slot);
+        if (slot == BACK_SLOT && this.player instanceof com.rpg.inventory.satchel.IHaveSatchelData satchelHolder) {
+            com.rpg.inventory.satchel.SatchelData data = satchelHolder.rpg$getSatchelData();
+            if (data != null) {
+                if (!result.isEmpty() && result.getItem() instanceof com.rpg.item.SatchelItem) {
+                    data.getSatchelInventory().saveToSatchelStack(result);
+                }
+                data.getSatchelInventory().clearContent();
+                data.setActive(false, false);
+            }
+        }
         ArtifactItem oldArtifact = ArtifactItem.of(previous);
         if (!result.isEmpty() && oldArtifact != null && this.player != null && !this.player.level().isClientSide()) {
             oldArtifact.onUnequip(previous, this.player, slot);
@@ -144,6 +192,18 @@ public class ArtifactInventory extends SimpleContainer {
             }
         }
         return result;
+    }
+
+    @Override
+    public void clearContent() {
+        if (this.player instanceof com.rpg.inventory.satchel.IHaveSatchelData satchelHolder) {
+            com.rpg.inventory.satchel.SatchelData data = satchelHolder.rpg$getSatchelData();
+            if (data != null) {
+                data.getSatchelInventory().clearContent();
+                data.setActive(false, false);
+            }
+        }
+        super.clearContent();
     }
 
     public void loadFromInput(ValueInput input) {

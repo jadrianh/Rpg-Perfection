@@ -37,61 +37,72 @@ public abstract class OverworldBiomeBuilderMixin {
 
     @Inject(method = "addUndergroundBiomes", at = @At("TAIL"))
     private void rpg$addIceCaveUndergroundBiome(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> consumer, CallbackInfo ci) {
-        // 1. Ice Cave: strictly in frozen climate regions (temperatures[0] = -1.0 to -0.45)
+        // En Minecraft vanilla:
+        // - LUSH_CAVES se define con humedad span(0.7F, 1.0F).
+        // - DRIPSTONE_CAVES se define con continentalidad span(0.8F, 1.0F).
+        // Para que Lush Caves y Dripstone Caves puedan generarse naturalmente tanto en biomas helados como templados,
+        // restringimos las entradas subterráneas de Ice Cave y de apantallamiento para que NO cubran el rango alto de humedad
+        // (humedad no-lush: -1.0 a 0.7) ni de continentalidad (continentalidad no-dripstone: -1.0 a 0.8).
+        Climate.Parameter nonLushHumidity = Climate.Parameter.span(-1.0f, 0.7f);
+        Climate.Parameter nonDripstoneContinentalness = Climate.Parameter.span(-1.0f, 0.8f);
+
+        // 1. Ice Cave: estrictamente en regiones de clima helado (temperatures[0] = -1.0 a -0.45),
+        //    dejando humedad alta para Lush Caves y continentalidad alta para Dripstone Caves.
         this.addUndergroundBiome(
             consumer,
             this.FROZEN_RANGE,
-            this.FULL_RANGE,
-            this.FULL_RANGE,
+            nonLushHumidity,
+            nonDripstoneContinentalness,
             this.FULL_RANGE,
             this.FULL_RANGE,
             0.0f,
             IceCaveGeneration.ICE_CAVE_BIOME
         );
 
-        // 2. Shielding for unfrozen temperature bands so Ice Cave never leaks into temperate, warm, or hot biomes:
-        // Cold band (-0.45 to -0.15: taiga, windswept forest, stony shore)
+        // 2. Apantallamiento para bandas no congeladas para que Ice Cave no se filtre en climas templados o cálidos,
+        //    respetando igualmente nonLushHumidity y nonDripstoneContinentalness para no devorar Lush Caves ni Dripstone Caves.
+        // Franja fría (-0.45 a -0.15: taiga, bosque ventoso, costa pedregosa)
         this.addUndergroundBiome(
             consumer,
             this.temperatures[1],
-            this.FULL_RANGE,
-            this.FULL_RANGE,
+            nonLushHumidity,
+            nonDripstoneContinentalness,
             this.FULL_RANGE,
             this.FULL_RANGE,
             0.0f,
             Biomes.TAIGA
         );
 
-        // Temperate band (-0.15 to 0.20: plains, forest, meadow, swamp)
+        // Franja templada (-0.15 a 0.20: llanuras, bosques, praderas, pantanos)
         this.addUndergroundBiome(
             consumer,
             this.temperatures[2],
-            this.FULL_RANGE,
-            this.FULL_RANGE,
+            nonLushHumidity,
+            nonDripstoneContinentalness,
             this.FULL_RANGE,
             this.FULL_RANGE,
             0.0f,
             Biomes.PLAINS
         );
 
-        // Warm band (0.20 to 0.55: savanna)
+        // Franja cálida (0.20 a 0.55: sabana)
         this.addUndergroundBiome(
             consumer,
             this.temperatures[3],
-            this.FULL_RANGE,
-            this.FULL_RANGE,
+            nonLushHumidity,
+            nonDripstoneContinentalness,
             this.FULL_RANGE,
             this.FULL_RANGE,
             0.0f,
             Biomes.SAVANNA
         );
 
-        // Hot band (0.55 to 1.00: desert, badlands)
+        // Franja caliente (0.55 a 1.00: desierto, badlands)
         this.addUndergroundBiome(
             consumer,
             this.temperatures[4],
-            this.FULL_RANGE,
-            this.FULL_RANGE,
+            nonLushHumidity,
+            nonDripstoneContinentalness,
             this.FULL_RANGE,
             this.FULL_RANGE,
             0.0f,

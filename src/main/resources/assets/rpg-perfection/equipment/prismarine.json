@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "rpg-perfection:prismarine"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "rpg-perfection:prismarine"
+      }
+    ]
+  }
+}

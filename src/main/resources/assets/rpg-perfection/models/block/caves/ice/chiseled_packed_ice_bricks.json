@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "all":  "rpg-perfection:block/caves/ice/chiseled_packed_ice_bricks"
-                 },
-    "parent":  "minecraft:block/cube_all"
-}

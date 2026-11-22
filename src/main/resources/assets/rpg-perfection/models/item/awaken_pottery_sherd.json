@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rpg-perfection:item/awaken_pottery_sherd"
+  }
+}

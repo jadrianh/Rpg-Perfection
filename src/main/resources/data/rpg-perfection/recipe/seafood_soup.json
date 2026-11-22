@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CSF",
+    " B "
+  ],
+  "key": {
+    "C": "rpg-perfection:crab_meat",
+    "S": "minecraft:dried_kelp",
+    "F": [
+      "minecraft:cod",
+      "minecraft:salmon",
+      "minecraft:tropical_fish"
+    ],
+    "B": "minecraft:bowl"
+  },
+  "result": {
+    "id": "rpg-perfection:seafood_soup",
+    "count": 1
+  }
+}

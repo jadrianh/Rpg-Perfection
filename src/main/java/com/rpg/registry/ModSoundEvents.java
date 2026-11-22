@@ -141,6 +141,35 @@ public class ModSoundEvents {
     public static final Identifier BALLOON_CHEST_OPEN_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "balloon_chest_open");
     public static final SoundEvent BALLOON_CHEST_OPEN = SoundEvent.createVariableRangeEvent(BALLOON_CHEST_OPEN_ID);
 
+    // --- Satchel Sounds ---
+    public static final Identifier SATCHEL_OPEN_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "satchel_open");
+    public static final SoundEvent SATCHEL_OPEN = SoundEvent.createVariableRangeEvent(SATCHEL_OPEN_ID);
+
+    public static final Identifier SATCHEL_CLOSE_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "satchel_close");
+    public static final SoundEvent SATCHEL_CLOSE = SoundEvent.createVariableRangeEvent(SATCHEL_CLOSE_ID);
+
+    public static final Identifier SATCHEL_EQUIP_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "satchel_equip");
+    public static final SoundEvent SATCHEL_EQUIP = SoundEvent.createVariableRangeEvent(SATCHEL_EQUIP_ID);
+
+    // --- Marine Mobs Sounds ---
+    public static final Identifier CRAB_IDLE_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "crab_idle");
+    public static final SoundEvent CRAB_IDLE = SoundEvent.createVariableRangeEvent(CRAB_IDLE_ID);
+
+    public static final Identifier CRAB_HURT_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "crab_hurt");
+    public static final SoundEvent CRAB_HURT = SoundEvent.createVariableRangeEvent(CRAB_HURT_ID);
+
+    public static final Identifier CRAB_DEATH_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "crab_death");
+    public static final SoundEvent CRAB_DEATH = SoundEvent.createVariableRangeEvent(CRAB_DEATH_ID);
+
+    public static final Identifier JELLYFISH_IDLE_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "jellyfish_idle");
+    public static final SoundEvent JELLYFISH_IDLE = SoundEvent.createVariableRangeEvent(JELLYFISH_IDLE_ID);
+
+    public static final Identifier JELLYFISH_HURT_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "jellyfish_hurt");
+    public static final SoundEvent JELLYFISH_HURT = SoundEvent.createVariableRangeEvent(JELLYFISH_HURT_ID);
+
+    public static final Identifier JELLYFISH_DEATH_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "jellyfish_death");
+    public static final SoundEvent JELLYFISH_DEATH = SoundEvent.createVariableRangeEvent(JELLYFISH_DEATH_ID);
+
     public static void init() {
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_IDLE_ID, TIGER_IDLE);
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_HURT_ID, TIGER_HURT);
@@ -193,6 +222,18 @@ public class ModSoundEvents {
 
         Registry.register(BuiltInRegistries.SOUND_EVENT, WIND_BLOW_ID, WIND_BLOW);
         Registry.register(BuiltInRegistries.SOUND_EVENT, BALLOON_CHEST_OPEN_ID, BALLOON_CHEST_OPEN);
+
+        Registry.register(BuiltInRegistries.SOUND_EVENT, SATCHEL_OPEN_ID, SATCHEL_OPEN);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, SATCHEL_CLOSE_ID, SATCHEL_CLOSE);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, SATCHEL_EQUIP_ID, SATCHEL_EQUIP);
+
+        Registry.register(BuiltInRegistries.SOUND_EVENT, CRAB_IDLE_ID, CRAB_IDLE);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, CRAB_HURT_ID, CRAB_HURT);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, CRAB_DEATH_ID, CRAB_DEATH);
+
+        Registry.register(BuiltInRegistries.SOUND_EVENT, JELLYFISH_IDLE_ID, JELLYFISH_IDLE);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, JELLYFISH_HURT_ID, JELLYFISH_HURT);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, JELLYFISH_DEATH_ID, JELLYFISH_DEATH);
 
         RpgPerfection.LOGGER.info("ModSoundEvents inicializado: Sonidos registrados.");
     }

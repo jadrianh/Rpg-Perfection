@@ -89,8 +89,7 @@ public class EquipmentPresetManager {
             return false;
         }
 
-        // 1. Guardar armadura y artefactos actuales en el preset activo saliente
-        // NOTA: El slot de mochila (BACK_SLOT = 4) es global y no pertenece al preset.
+        // 1. Guardar armadura y todos los artefactos/accesorios actuales (incluyendo BACK_SLOT) en el preset saliente
         PresetData outgoingPreset = this.presets[this.activePresetIndex];
         outgoingPreset.setArmor(EquipmentSlot.HEAD, player.getItemBySlot(EquipmentSlot.HEAD));
         outgoingPreset.setArmor(EquipmentSlot.CHEST, player.getItemBySlot(EquipmentSlot.CHEST));
@@ -100,7 +99,14 @@ public class EquipmentPresetManager {
         ArtifactInventory activeArtifacts = null;
         if (player instanceof IArtifactHolder holder) {
             activeArtifacts = holder.rpg$getArtifactInventory();
-            for (int i = 0; i < ArtifactInventory.ARTIFACT_SLOTS; i++) {
+            com.rpg.inventory.satchel.SatchelData satchelData = com.rpg.inventory.satchel.SatchelData.get(player);
+            if (satchelData != null) {
+                ItemStack backStack = activeArtifacts.getItem(ArtifactInventory.BACK_SLOT);
+                if (!backStack.isEmpty() && backStack.getItem() instanceof com.rpg.item.SatchelItem) {
+                    satchelData.getSatchelInventory().saveToSatchelStack(backStack);
+                }
+            }
+            for (int i = 0; i < ArtifactInventory.TOTAL_SLOTS; i++) {
                 outgoingPreset.getArtifacts().setItem(i, activeArtifacts.getItem(i).copy());
             }
         }
@@ -121,11 +127,14 @@ public class EquipmentPresetManager {
         player.setItemSlot(EquipmentSlot.LEGS, incomingPreset.getArmor(EquipmentSlot.LEGS));
         player.setItemSlot(EquipmentSlot.FEET, incomingPreset.getArmor(EquipmentSlot.FEET));
 
-        // 5. Cargar sólo artefactos (0..3) del nuevo preset en la columna activa.
-        // La mochila (BACK_SLOT = 4) permanece intacta en el jugador (es global).
+        // 5. Cargar todos los artefactos y accesorio de espalda del nuevo preset
         if (activeArtifacts != null) {
-            for (int i = 0; i < ArtifactInventory.ARTIFACT_SLOTS; i++) {
+            for (int i = 0; i < ArtifactInventory.TOTAL_SLOTS; i++) {
                 activeArtifacts.setItem(i, incomingPreset.getArtifacts().getItem(i).copy());
+            }
+            com.rpg.inventory.satchel.SatchelData satchelData = com.rpg.inventory.satchel.SatchelData.get(player);
+            if (satchelData != null) {
+                ServerPlayNetworking.send(player, new com.rpg.network.payload.SatchelStatusS2CPayload(satchelData.isActive(), satchelData.getHotbarOffset()));
             }
         }
 
@@ -180,7 +189,14 @@ public class EquipmentPresetManager {
         activePreset.setArmor(EquipmentSlot.FEET, player.getItemBySlot(EquipmentSlot.FEET));
         if (player instanceof IArtifactHolder holder) {
             ArtifactInventory activeArtifacts = holder.rpg$getArtifactInventory();
-            for (int i = 0; i < ArtifactInventory.ARTIFACT_SLOTS; i++) {
+            com.rpg.inventory.satchel.SatchelData satchelData = com.rpg.inventory.satchel.SatchelData.get(player);
+            if (satchelData != null) {
+                ItemStack backStack = activeArtifacts.getItem(ArtifactInventory.BACK_SLOT);
+                if (!backStack.isEmpty() && backStack.getItem() instanceof com.rpg.item.SatchelItem) {
+                    satchelData.getSatchelInventory().saveToSatchelStack(backStack);
+                }
+            }
+            for (int i = 0; i < ArtifactInventory.TOTAL_SLOTS; i++) {
                 activePreset.getArtifacts().setItem(i, activeArtifacts.getItem(i).copy());
             }
         }

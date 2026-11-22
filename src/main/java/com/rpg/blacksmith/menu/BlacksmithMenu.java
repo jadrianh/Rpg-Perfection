@@ -269,6 +269,37 @@ public class BlacksmithMenu extends AbstractContainerMenu {
             result = com.rpg.equipment.artifact.VanillaArtifactRegistry.getTransformationResult(input1, input2);
         }
 
+        // 3.5. Evolución de Rareza de Artefactos (Common -> Rare -> Special -> Unique)
+        if (result.isEmpty()) {
+            ItemStack artifact = ItemStack.EMPTY;
+            ItemStack soul = ItemStack.EMPTY;
+            if (input1.getItem() instanceof com.rpg.api.artifact.ArtifactItem && isSoulUpgradeItem(input2)) {
+                artifact = input1;
+                soul = input2;
+            } else if (input2.getItem() instanceof com.rpg.api.artifact.ArtifactItem && isSoulUpgradeItem(input1)) {
+                artifact = input2;
+                soul = input1;
+            }
+
+            if (!artifact.isEmpty() && !soul.isEmpty()) {
+                com.rpg.equipment.artifact.ArtifactRarity currentRarity = artifact.getOrDefault(ModDataComponents.RARITY, com.rpg.equipment.artifact.ArtifactRarity.COMMON);
+                com.rpg.equipment.artifact.ArtifactRarity nextRarity = null;
+                if (currentRarity == com.rpg.equipment.artifact.ArtifactRarity.COMMON && soul.is(ModItems.SOUL_SHARD)) {
+                    nextRarity = com.rpg.equipment.artifact.ArtifactRarity.RARE;
+                } else if (currentRarity == com.rpg.equipment.artifact.ArtifactRarity.RARE && soul.is(ModItems.SOUL_FRAGMENT)) {
+                    nextRarity = com.rpg.equipment.artifact.ArtifactRarity.SPECIAL;
+                } else if (currentRarity == com.rpg.equipment.artifact.ArtifactRarity.SPECIAL && soul.is(ModItems.SOUL_CRYSTAL)) {
+                    nextRarity = com.rpg.equipment.artifact.ArtifactRarity.UNIQUE;
+                }
+
+                if (nextRarity != null) {
+                    result = artifact.copy();
+                    result.setCount(1);
+                    result.set(ModDataComponents.RARITY, nextRarity);
+                }
+            }
+        }
+
         // 4. Imbuir arma con Runa de Hielo (ice_rune)
         if (result.isEmpty()) {
             ItemStack weapon = ItemStack.EMPTY;
@@ -311,6 +342,11 @@ public class BlacksmithMenu extends AbstractContainerMenu {
             || stack.getItem() instanceof com.rpg.item.weapon.ClaymoreItem
             || stack.getItem() instanceof com.rpg.item.weapon.GreatHammerItem
             || stack.getItem() instanceof com.rpg.item.weapon.VorasBowItem;
+    }
+
+    public static boolean isSoulUpgradeItem(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return false;
+        return stack.is(ModItems.SOUL_SHARD) || stack.is(ModItems.SOUL_FRAGMENT) || stack.is(ModItems.SOUL_CRYSTAL);
     }
 
     public boolean isBackpackUpgrade() {

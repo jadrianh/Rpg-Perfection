@@ -102,17 +102,8 @@ public class IceCaveItems {
     public static final ResourceKey<Item> PACKED_ICE_BRICKS_WALL_KEY = itemKey("packed_ice_bricks_wall");
     public static final Item PACKED_ICE_BRICKS_WALL = registerBlockItem(PACKED_ICE_BRICKS_WALL_KEY, IceCaveBlocks.PACKED_ICE_BRICKS_WALL);
 
-    public static final ResourceKey<Item> PACKED_ICE_PILLAR_KEY = itemKey("packed_ice_pillar");
-    public static final Item PACKED_ICE_PILLAR = registerBlockItem(PACKED_ICE_PILLAR_KEY, IceCaveBlocks.PACKED_ICE_PILLAR);
-
     public static final ResourceKey<Item> CHISELED_PACKED_ICE_KEY = itemKey("chiseled_packed_ice");
     public static final Item CHISELED_PACKED_ICE = registerBlockItem(CHISELED_PACKED_ICE_KEY, IceCaveBlocks.CHISELED_PACKED_ICE);
-
-    public static final ResourceKey<Item> CHISELED_PACKED_ICE_BRICKS_KEY = itemKey("chiseled_packed_ice_bricks");
-    public static final Item CHISELED_PACKED_ICE_BRICKS = registerBlockItem(CHISELED_PACKED_ICE_BRICKS_KEY, IceCaveBlocks.CHISELED_PACKED_ICE_BRICKS);
-
-    public static final ResourceKey<Item> CHISELED_PACKED_ICE_PILLAR_KEY = itemKey("chiseled_packed_ice_pillar");
-    public static final Item CHISELED_PACKED_ICE_PILLAR = registerBlockItem(CHISELED_PACKED_ICE_PILLAR_KEY, IceCaveBlocks.CHISELED_PACKED_ICE_PILLAR);
 
     public static final ResourceKey<Item> CUT_PACKED_ICE_KEY = itemKey("cut_packed_ice");
     public static final Item CUT_PACKED_ICE = registerBlockItem(CUT_PACKED_ICE_KEY, IceCaveBlocks.CUT_PACKED_ICE);

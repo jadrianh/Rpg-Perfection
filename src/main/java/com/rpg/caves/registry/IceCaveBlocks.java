@@ -101,28 +101,10 @@ public class IceCaveBlocks {
         new WallBlock(iceProps(PACKED_ICE_BRICKS_WALL_KEY))
     );
 
-    public static final ResourceKey<Block> PACKED_ICE_PILLAR_KEY = key("packed_ice_pillar");
-    public static final RotatedPillarBlock PACKED_ICE_PILLAR = register(
-        PACKED_ICE_PILLAR_KEY,
-        new RotatedPillarBlock(iceProps(PACKED_ICE_PILLAR_KEY))
-    );
-
     public static final ResourceKey<Block> CHISELED_PACKED_ICE_KEY = key("chiseled_packed_ice");
     public static final Block CHISELED_PACKED_ICE = register(
         CHISELED_PACKED_ICE_KEY,
         new Block(iceProps(CHISELED_PACKED_ICE_KEY))
-    );
-
-    public static final ResourceKey<Block> CHISELED_PACKED_ICE_BRICKS_KEY = key("chiseled_packed_ice_bricks");
-    public static final Block CHISELED_PACKED_ICE_BRICKS = register(
-        CHISELED_PACKED_ICE_BRICKS_KEY,
-        new Block(iceProps(CHISELED_PACKED_ICE_BRICKS_KEY))
-    );
-
-    public static final ResourceKey<Block> CHISELED_PACKED_ICE_PILLAR_KEY = key("chiseled_packed_ice_pillar");
-    public static final RotatedPillarBlock CHISELED_PACKED_ICE_PILLAR = register(
-        CHISELED_PACKED_ICE_PILLAR_KEY,
-        new RotatedPillarBlock(iceProps(CHISELED_PACKED_ICE_PILLAR_KEY))
     );
 
     public static final ResourceKey<Block> CUT_PACKED_ICE_KEY = key("cut_packed_ice");

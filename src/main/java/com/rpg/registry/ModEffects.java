@@ -80,6 +80,17 @@ public class ModEffects {
         new com.rpg.effect.BleedingEffect()
     );
 
+    public static final ResourceKey<MobEffect> HONEYED_KEY = ResourceKey.create(
+        Registries.MOB_EFFECT,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "honeyed")
+    );
+
+    public static final Holder<MobEffect> HONEYED = Registry.registerForHolder(
+        BuiltInRegistries.MOB_EFFECT,
+        HONEYED_KEY.identifier(),
+        new com.rpg.effect.HoneyedEffect()
+    );
+
     public static void init() {
         RpgPerfection.LOGGER.info("ModEffects inicializado: Efectos nativos registrados.");
     }

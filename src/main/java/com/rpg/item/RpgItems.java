@@ -27,12 +27,6 @@ public class RpgItems {
         new NpcAxeItem(new Item.Properties().setId(NPC_AXE_KEY).stacksTo(1).rarity(Rarity.EPIC))
     );
 
-    public static final ResourceKey<Item> TOTEM_OF_KEEPING_KEY = itemKey("totem_of_keeping");
-    public static final Item TOTEM_OF_KEEPING = registerItem(
-        TOTEM_OF_KEEPING_KEY,
-        new TotemOfKeepingItem(new Item.Properties().setId(TOTEM_OF_KEEPING_KEY).stacksTo(1).component(ModDataComponents.RARITY, ArtifactRarity.SPECIAL))
-    );
-
     public static final ResourceKey<Item> GRAVESTONE_ITEM_KEY = itemKey("gravestone");
     public static final Item GRAVESTONE_ITEM = registerItem(
         GRAVESTONE_ITEM_KEY,
@@ -44,7 +38,7 @@ public class RpgItems {
     public static final Item BOOTS_OF_SWIFTNESS = registerItem(
         BOOTS_OF_SWIFTNESS_KEY,
         new com.rpg.item.artifact.BootsOfSwiftnessItem(new Item.Properties().setId(BOOTS_OF_SWIFTNESS_KEY).stacksTo(1).durability(240)
-            .component(ModDataComponents.RARITY, ArtifactRarity.RARE)
+            .component(ModDataComponents.RARITY, ArtifactRarity.COMMON)
             .component(ModDataComponents.ARTIFACT_LEVEL, 1)
             .component(ModDataComponents.ARTIFACT_XP, 0))
     );

@@ -136,6 +136,11 @@ public class DragullagerEntity extends Monster {
             if (this.random.nextFloat() < 0.015F) {
                 this.spawnAtLocation(serverLevel, new ItemStack(ModItems.TATTERED_TOME));
             }
+
+            // 1 Mask of Hunger (25% - drop exclusivo de Dragullager)
+            if (this.random.nextFloat() < 0.25F) {
+                this.spawnAtLocation(serverLevel, new ItemStack(ModItems.MASK_OF_HUNGER));
+            }
         }
     }
 

@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "rpg-perfection:item/magenta_glazed_decorated_pot",
+    "model": {
+      "type": "rpg-perfection:custom_decorated_pot",
+      "pot": "rpg-perfection:magenta_glazed_decorated_pot"
+    }
+  }
+}

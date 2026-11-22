@@ -1,0 +1,32 @@
+{
+  "parent": "rpg-perfection:ocean/root",
+  "display": {
+    "icon": {
+      "id": "rpg-perfection:hardened_prismarine_chestplate"
+    },
+    "title": {
+      "translate": "advancements.rpg-perfection.ocean.prismarine_armor.title"
+    },
+    "description": {
+      "translate": "advancements.rpg-perfection.ocean.prismarine_armor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_armor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "rpg-perfection:prismarine_chestplate",
+              "rpg-perfection:hardened_prismarine_chestplate"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

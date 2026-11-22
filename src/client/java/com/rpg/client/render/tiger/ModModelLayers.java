@@ -52,4 +52,25 @@ public class ModModelLayers {
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "dragullager"),
         "main"
     );
+
+    // --- Prisma Craft Marine Mobs ---
+    public static final ModelLayerLocation CRAB = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "crab"),
+        "main"
+    );
+
+    public static final ModelLayerLocation JELLYFISH = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "jellyfish"),
+        "main"
+    );
+
+    public static final ModelLayerLocation TIDEGUARD = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "tideguard"),
+        "main"
+    );
+
+    public static final ModelLayerLocation ZOMBEE = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "zombee"),
+        "main"
+    );
 }

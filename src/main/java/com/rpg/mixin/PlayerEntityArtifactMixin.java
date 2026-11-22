@@ -23,6 +23,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.player.Player;
@@ -39,7 +40,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Player.class)
-public abstract class PlayerEntityArtifactMixin implements IArtifactHolder, IDynamicLightHolder {
+public abstract class PlayerEntityArtifactMixin implements IArtifactHolder, IDynamicLightHolder, com.rpg.inventory.satchel.IHaveSatchelData {
 
     @Unique
     private static final EntityDataAccessor<Integer> RPG_DYNAMIC_LIGHT = SynchedEntityData.defineId(Player.class, EntityDataSerializers.INT);
@@ -49,6 +50,9 @@ public abstract class PlayerEntityArtifactMixin implements IArtifactHolder, IDyn
 
     @Unique
     private ArtifactInventory rpg$artifactInventory;
+
+    @Unique
+    private com.rpg.inventory.satchel.SatchelData rpg$satchelData;
 
     @Unique
     private final java.util.Set<net.minecraft.resources.Identifier> rpg$unlockedCosmetics = new java.util.HashSet<>();
@@ -158,6 +162,17 @@ public abstract class PlayerEntityArtifactMixin implements IArtifactHolder, IDyn
         if (this.rpg$artifactInventory == null) {
             this.rpg$artifactInventory = new ArtifactInventory((Player) (Object) this);
         }
+        if (this.rpg$satchelData == null) {
+            this.rpg$satchelData = new com.rpg.inventory.satchel.SatchelData((Player) (Object) this);
+        }
+    }
+
+    @Override
+    public com.rpg.inventory.satchel.SatchelData rpg$getSatchelData() {
+        if (this.rpg$satchelData == null) {
+            this.rpg$satchelData = new com.rpg.inventory.satchel.SatchelData((Player) (Object) this);
+        }
+        return this.rpg$satchelData;
     }
 
     @Override
@@ -189,6 +204,9 @@ public abstract class PlayerEntityArtifactMixin implements IArtifactHolder, IDyn
         if (this.rpg$artifactInventory != null) {
             this.rpg$artifactInventory.saveToOutput(output);
         }
+        if (this.rpg$satchelData != null) {
+            this.rpg$satchelData.save(output);
+        }
         if (!this.rpg$unlockedCosmetics.isEmpty()) {
             ValueOutput.TypedOutputList<String> list = output.list("UnlockedBackpackCosmetics", com.mojang.serialization.Codec.STRING);
             for (net.minecraft.resources.Identifier id : this.rpg$unlockedCosmetics) {
@@ -208,6 +226,9 @@ public abstract class PlayerEntityArtifactMixin implements IArtifactHolder, IDyn
         if (this.rpg$artifactInventory != null) {
             this.rpg$artifactInventory.loadFromInput(input);
             this.rpg$artifactInventory.reapplyModifiers();
+        }
+        if (this.rpg$satchelData != null) {
+            this.rpg$satchelData.load(input);
         }
         this.rpg$unlockedCosmetics.clear();
         this.rpg$unlockedCosmetics.addAll(com.rpg.cosmetics.backpack.BackpackCosmetics.DEFAULT_UNLOCKED);
@@ -361,6 +382,28 @@ public abstract class PlayerEntityArtifactMixin implements IArtifactHolder, IDyn
                 player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 60, 0));
                 level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SHIELD_BLOCK.value(), SoundSource.PLAYERS, 1.1F, 0.75F);
                 level.sendParticles(ParticleTypes.CRIT, player.getX(), player.getY() + 1.0, player.getZ(), 10, 0.3, 0.3, 0.3, 0.1);
+            }
+        }
+    }
+
+    @Inject(method = "getProjectile", at = @At("HEAD"), cancellable = true)
+    private void rpg$prioritizeSatchelProjectiles(ItemStack weaponStack, CallbackInfoReturnable<ItemStack> cir) {
+        Player player = (Player) (Object) this;
+        com.rpg.inventory.satchel.SatchelData data = com.rpg.inventory.satchel.SatchelData.get(player);
+        if (data != null && data.canAccess() && weaponStack.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem weaponItem) {
+            java.util.function.Predicate<ItemStack> heldPredicate = weaponItem.getSupportedHeldProjectiles();
+            for (ItemStack satchelItem : data.getSatchelInventory().getItems()) {
+                if (!satchelItem.isEmpty() && heldPredicate.test(satchelItem)) {
+                    cir.setReturnValue(satchelItem);
+                    return;
+                }
+            }
+            java.util.function.Predicate<ItemStack> allPredicate = weaponItem.getAllSupportedProjectiles();
+            for (ItemStack satchelItem : data.getSatchelInventory().getItems()) {
+                if (!satchelItem.isEmpty() && allPredicate.test(satchelItem)) {
+                    cir.setReturnValue(satchelItem);
+                    return;
+                }
             }
         }
     }

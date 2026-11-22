@@ -11,6 +11,7 @@
 		"PlayerEntityPresetMixin",
 		"PlayerInventoryMenuMixin",
 		"AnvilMenuMixin",
+		"InventoryMixin",
 		"ItemEntityMixin",
 		"AbstractArrowMixin",
 		"WanderingTraderMixin",
@@ -28,7 +29,9 @@
 		"claim.ProjectileClaimMixin",
 		"claim.EndermanTakeBlockClaimMixin",
 		"claim.LevelBlockDestructionClaimMixin",
-		"claim.FarmlandBlockClaimMixin"
+		"claim.FarmlandBlockClaimMixin",
+		"BlockEntityTypeAccessor",
+		"ServerGamePacketListenerImplMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

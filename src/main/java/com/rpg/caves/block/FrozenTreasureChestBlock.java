@@ -25,6 +25,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
+
 public class FrozenTreasureChestBlock extends HorizontalDirectionalBlock implements EntityBlock {
     protected static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0);
 
@@ -51,6 +56,19 @@ public class FrozenTreasureChestBlock extends HorizontalDirectionalBlock impleme
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new FrozenTreasureChestBlockEntity(pos, state);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (placer instanceof Player) {
+            if (!stack.has(DataComponents.CONTAINER_LOOT) && !stack.has(DataComponents.CONTAINER)) {
+                BlockEntity be = level.getBlockEntity(pos);
+                if (be instanceof FrozenTreasureChestBlockEntity chest) {
+                    chest.setPlacedByPlayer(true);
+                }
+            }
+        }
     }
 
     @Override

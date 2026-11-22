@@ -6,9 +6,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -57,6 +60,33 @@ public class ArmorSetManager {
                 } else if (!active && hasModifier) {
                     attr.removeModifier(bonus.modifierId());
                 }
+            }
+        }
+
+        // Fisher Hat: +2.5 Suerte al llevar el sombrero puesto
+        ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
+        AttributeInstance luck = player.getAttribute(Attributes.LUCK);
+        if (luck != null) {
+            Identifier hatLuckId = Identifier.fromNamespaceAndPath(com.rpg.RpgPerfection.MOD_ID, "fisher_hat_luck");
+            boolean wearingHat = !head.isEmpty() && head.is(com.rpg.registry.ModItems.FISHER_HAT);
+            boolean hasMod = luck.hasModifier(hatLuckId);
+            if (wearingHat && !hasMod) {
+                luck.addTransientModifier(new AttributeModifier(hatLuckId, 2.5, AttributeModifier.Operation.ADD_VALUE));
+            } else if (!wearingHat && hasMod) {
+                luck.removeModifier(hatLuckId);
+            }
+        }
+
+        // Sets de Prismarina en el agua
+        if (isSetFullyEquipped(player, ArmorSetRegistry.HARDENED_PRISMARINE)) {
+            if (player.isInWaterOrRain()) {
+                player.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 40, 0, false, false, true));
+                player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 40, 0, false, false, true));
+            }
+        } else if (isSetFullyEquipped(player, ArmorSetRegistry.PRISMARINE)) {
+            if (player.isInWaterOrRain()) {
+                player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0, false, false, true));
+                player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 40, 0, false, false, true));
             }
         }
     }

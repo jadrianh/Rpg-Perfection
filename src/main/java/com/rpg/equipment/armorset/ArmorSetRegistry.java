@@ -65,9 +65,56 @@ public class ArmorSetRegistry {
             .build()
     );
 
+    // Set 2: Prismarina (Marine Agility)
+    public static final ArmorSet PRISMARINE = register(
+        ArmorSet.builder(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "prismarine"))
+            .titleKey("armorset.rpg-perfection.prismarine.title")
+            .requiredPieces(4)
+            .piece(EquipmentSlot.HEAD, ModItems.PRISMARINE_HELMET)
+            .piece(EquipmentSlot.CHEST, ModItems.PRISMARINE_CHESTPLATE)
+            .piece(EquipmentSlot.LEGS, ModItems.PRISMARINE_LEGGINGS)
+            .piece(EquipmentSlot.FEET, ModItems.PRISMARINE_BOOTS)
+            .damageModifier((player, source, amount) -> {
+                if (player.isInWaterOrRain()) {
+                    return amount * 0.85F; // -15% daño en agua o lluvia
+                }
+                return amount;
+            })
+            .perkTooltipKey("armorset.rpg-perfection.prismarine.perk")
+            .build()
+    );
+
+    // Set 3: Prismarina Endurecida (Abyssal Guardian)
+    public static final ArmorSet HARDENED_PRISMARINE = register(
+        ArmorSet.builder(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "hardened_prismarine"))
+            .titleKey("armorset.rpg-perfection.hardened_prismarine.title")
+            .requiredPieces(4)
+            .piece(EquipmentSlot.HEAD, ModItems.HARDENED_PRISMARINE_HELMET)
+            .piece(EquipmentSlot.CHEST, ModItems.HARDENED_PRISMARINE_CHESTPLATE)
+            .piece(EquipmentSlot.LEGS, ModItems.HARDENED_PRISMARINE_LEGGINGS)
+            .piece(EquipmentSlot.FEET, ModItems.HARDENED_PRISMARINE_BOOTS)
+            .attributeBonus(
+                Attributes.ARMOR_TOUGHNESS,
+                Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "set_hardened_prismarine_toughness"),
+                2.0,
+                AttributeModifier.Operation.ADD_VALUE,
+                "armorset.rpg-perfection.hardened_prismarine.bonus_toughness"
+            )
+            .damageModifier((player, source, amount) -> {
+                if (player.isInWaterOrRain()) {
+                    return amount * 0.75F; // -25% daño en agua o lluvia
+                }
+                return amount;
+            })
+            .perkTooltipKey("armorset.rpg-perfection.hardened_prismarine.perk")
+            .build()
+    );
+
     public static synchronized ArmorSet register(ArmorSet set) {
         SETS_BY_ID.put(set.getId(), set);
-        SETS_BY_RUNE.put(set.getRune(), set);
+        if (set.getRune() != null) {
+            SETS_BY_RUNE.put(set.getRune(), set);
+        }
         for (Item piece : set.getPieces().values()) {
             SETS_BY_ITEM.put(piece, set);
         }

@@ -78,6 +78,17 @@ public class ModBlockEntities {
         new BlockEntityType<>(com.rpg.architecture.block.entity.BookPileBlockEntity::new, Set.of(ModBlocks.BOOK_PILE, ModBlocks.BOOK_PILE_HORIZONTAL))
     );
 
+    public static final ResourceKey<BlockEntityType<?>> FISHTRAP_BE_KEY = ResourceKey.create(
+        Registries.BLOCK_ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "fishtrap")
+    );
+
+    public static final BlockEntityType<com.rpg.block.entity.FishtrapBlockEntity> FISHTRAP_BLOCK_ENTITY = Registry.register(
+        BuiltInRegistries.BLOCK_ENTITY_TYPE,
+        FISHTRAP_BE_KEY,
+        new BlockEntityType<>(com.rpg.block.entity.FishtrapBlockEntity::new, Set.of(ModBlocks.FISHTRAP))
+    );
+
     public static void init() {
         RpgPerfection.LOGGER.info("ModBlockEntities inicializado.");
     }

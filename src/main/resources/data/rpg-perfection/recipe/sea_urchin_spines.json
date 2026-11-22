@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "rpg-perfection:echinus"
+  ],
+  "result": {
+    "id": "rpg-perfection:sea_urchin_spines",
+    "count": 4
+  }
+}

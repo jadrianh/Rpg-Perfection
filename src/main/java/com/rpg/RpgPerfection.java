@@ -23,7 +23,6 @@ import com.rpg.worldgen.CropGeneration;
 import com.rpg.worldgen.BaobabGeneration;
 import com.rpg.registry.ModFeatures;
 import com.rpg.item.RpgItems;
-import com.rpg.item.TotemOfKeepingItem;
 import com.rpg.netcode.Payloads;
 import com.rpg.netcode.ServerDialogueNetcode;
 import com.rpg.system.dialogue.DialogueTreeManager;
@@ -111,6 +110,7 @@ public class RpgPerfection implements ModInitializer {
         com.rpg.registry.ModDataComponents.init();
         ModEffects.init();
         com.rpg.registry.ModParticleTypes.init();
+        com.rpg.registry.ModDecoratedPotPatterns.init();
         ModFeatures.init();
         ModBlocks.init();
         com.rpg.caves.registry.IceCaveBlocks.init();
@@ -142,7 +142,7 @@ public class RpgPerfection implements ModInitializer {
         com.rpg.dungeon.session.DungeonSessionManager.init();
         com.rpg.entity.balloon.BalloonSpawnManager.init();
 
-        // Manejo de muerte con Totem of Keeping y Gravestones
+        // Manejo de muerte con Gravestones
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, damageSource, damageAmount) -> {
             if (entity instanceof ServerPlayer player) {
                 // Si la regla keepInventory estÃ¡ habilitada, comportamiento vanilla prioritario
@@ -150,27 +150,7 @@ public class RpgPerfection implements ModInitializer {
                     return true;
                 }
 
-                // Si el jugador posee el Totem of Keeping en cualquier slot, consumirlo y cancelar muerte
-                if (TotemOfKeepingItem.tryConsume(player)) {
-                    TeleportTransition transition = player.findRespawnPositionAndUseSpawnBlock(false, TeleportTransition.DO_NOTHING);
-                    player.setHealth(player.getMaxHealth());
-                    player.removeAllEffects();
-                    player.teleportTo(
-                        transition.newLevel(),
-                        transition.position().x(),
-                        transition.position().y(),
-                        transition.position().z(),
-                        Set.of(),
-                        transition.yRot(),
-                        transition.xRot(),
-                        false
-                    );
-                    net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new Payloads.TotemActivatedPayload());
-                    player.level().playSound(player, player.getX(), player.getY(), player.getZ(), net.minecraft.sounds.SoundEvents.TOTEM_USE, net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, 1.0f);
-                    return false; // Cancela la muerte
-                }
-
-                // De lo contrario, generar tumba y transferir inventario + 75% EXP
+                // Generar tumba y transferir inventario + 75% EXP
                 GravestoneManager.handlePlayerDeath(player);
                 return true; // Permitir que proceda la muerte de vanilla (con inventario ya vaciado hacia la tumba)
             }
@@ -198,6 +178,12 @@ public class RpgPerfection implements ModInitializer {
             if (player instanceof com.rpg.equipment.preset.IEquipmentPresetHolder presetHolder) {
                 presetHolder.rpg$getPresetManager().syncToClient(player);
             }
+            if (player instanceof com.rpg.inventory.satchel.IHaveSatchelData satchelHolder) {
+                var satchelData = satchelHolder.rpg$getSatchelData();
+                if (satchelData != null) {
+                    net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new com.rpg.network.payload.SatchelStatusS2CPayload(satchelData.isActive(), satchelData.getHotbarOffset()));
+                }
+            }
         });
 
         net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
@@ -208,8 +194,26 @@ public class RpgPerfection implements ModInitializer {
                     newHolder.rpg$getArtifactInventory().reapplyModifiers();
                 }
             }
+            if (oldPlayer instanceof com.rpg.inventory.satchel.IHaveSatchelData oldSatchel && newPlayer instanceof com.rpg.inventory.satchel.IHaveSatchelData newSatchel) {
+                if (alive) {
+                    newSatchel.rpg$getSatchelData().copyFrom(oldSatchel.rpg$getSatchelData());
+                } else {
+                    newSatchel.rpg$getSatchelData().getSatchelInventory().clearContent();
+                    newSatchel.rpg$getSatchelData().setActive(false, false);
+                }
+            }
             if (oldPlayer instanceof com.rpg.equipment.preset.IEquipmentPresetHolder oldPresetHolder && newPlayer instanceof com.rpg.equipment.preset.IEquipmentPresetHolder newPresetHolder) {
                 newPresetHolder.rpg$getPresetManager().copyFrom(oldPresetHolder.rpg$getPresetManager());
+            }
+            if (oldPlayer.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH) != null &&
+                newPlayer.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH) != null) {
+                var oldMax = oldPlayer.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+                var newMax = newPlayer.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+                var lifeMod = oldMax.getModifier(com.rpg.item.LifeCrystalItem.MODIFIER_ID);
+                if (lifeMod != null) {
+                    newMax.removeModifier(com.rpg.item.LifeCrystalItem.MODIFIER_ID);
+                    newMax.addPermanentModifier(lifeMod);
+                }
             }
             if (newPlayer instanceof ServerPlayer serverNewPlayer) {
                 if (newPlayer instanceof com.rpg.equipment.preset.IEquipmentPresetHolder holder) {
@@ -231,6 +235,36 @@ public class RpgPerfection implements ModInitializer {
             context.server().execute(() -> {
                 if (player instanceof com.rpg.equipment.preset.IEquipmentPresetHolder holder) {
                     holder.rpg$getPresetManager().switchPreset(player, payload.targetIndex());
+                }
+            });
+        });
+
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(com.rpg.network.payload.ToggleSatchelC2SPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                com.rpg.inventory.satchel.SatchelData data = com.rpg.inventory.satchel.SatchelData.get(player);
+                if (data != null && data.canAccess()) {
+                    data.setActive(payload.enabled(), true);
+                    net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new com.rpg.network.payload.SatchelStatusS2CPayload(data.isActive(), data.getHotbarOffset()));
+                    player.inventoryMenu.sendAllDataToRemote();
+                    if (player.containerMenu != null && player.containerMenu != player.inventoryMenu) {
+                        player.containerMenu.sendAllDataToRemote();
+                    }
+                }
+            });
+        });
+
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(com.rpg.network.payload.SatchelOffsetUpdateC2SPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                com.rpg.inventory.satchel.SatchelData data = com.rpg.inventory.satchel.SatchelData.get(player);
+                if (data != null) {
+                    data.setHotbarOffset(payload.offset());
+                    net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new com.rpg.network.payload.SatchelStatusS2CPayload(data.isActive(), data.getHotbarOffset()));
+                    player.inventoryMenu.sendAllDataToRemote();
+                    if (player.containerMenu != null && player.containerMenu != player.inventoryMenu) {
+                        player.containerMenu.sendAllDataToRemote();
+                    }
                 }
             });
         });
@@ -272,7 +306,41 @@ public class RpgPerfection implements ModInitializer {
                             ));
                             player.level().playSound(null, player.getX(), player.getY(), player.getZ(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.85F, 1.1F);
                         } else {
+                            if (!backpack.isEmpty() && backpack.getItem() instanceof com.rpg.item.SatchelItem) {
+                                return; // Evitar mensaje de error de mochila si porta una bolsa
+                            }
                             player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("backpack.rpg-perfection.no_backpack_equipped").withStyle(net.minecraft.ChatFormatting.RED), true);
+                        }
+                    }
+                }
+            });
+        });
+
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Payloads.OpenEquippedSatchelPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                if (player.isAlive()) {
+                    var data = com.rpg.inventory.satchel.SatchelData.get(player);
+                    if (data != null && data.canAccess()) {
+                        ItemStack satchel = data.getSatchelStack();
+                        player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                            (containerId, playerInventory, p) -> new com.rpg.inventory.satchel.SatchelMenu(containerId, playerInventory, data.getSatchelInventory(), satchel),
+                            satchel.getHoverName()
+                        ));
+                    }
+                }
+            });
+        });
+
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Payloads.ExtractFishtrapBaitPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                if (player.isAlive()) {
+                    net.minecraft.core.BlockPos pos = payload.pos();
+                    if (player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) < 64.0) {
+                        net.minecraft.world.level.block.entity.BlockEntity be = player.level().getBlockEntity(pos);
+                        if (be instanceof com.rpg.block.entity.FishtrapBlockEntity fishtrap) {
+                            com.rpg.block.FishtrapBlock.extractBait(fishtrap, player.level(), pos, player);
                         }
                     }
                 }

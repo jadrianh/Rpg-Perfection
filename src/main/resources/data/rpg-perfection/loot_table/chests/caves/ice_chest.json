@@ -11,7 +11,7 @@
         {
           "type": "minecraft:item",
           "name": "rpg-perfection:ice_cabbage",
-          "weight": 8,
+          "weight": 10,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
@@ -24,7 +24,7 @@
         {
           "type": "minecraft:item",
           "name": "rpg-perfection:ice_cabbage_seeds",
-          "weight": 8,
+          "weight": 10,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
@@ -37,13 +37,39 @@
         {
           "type": "minecraft:item",
           "name": "rpg-perfection:icicle",
-          "weight": 6,
+          "weight": 8,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1.0,
+              "max": 3.0
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rpg-perfection:snowy_bush",
+          "weight": 5,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
               "min": 1.0,
               "max": 2.0
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rpg-perfection:packed_ice_bricks",
+          "weight": 8,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 3.0,
+              "max": 8.0
             }
           }
         },
@@ -56,7 +82,7 @@
             "count": {
               "type": "minecraft:uniform",
               "min": 4.0,
-              "max": 12.0
+              "max": 16.0
             }
           }
         },
@@ -68,7 +94,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:packed_ice",
-          "weight": 6,
+          "weight": 7,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
@@ -80,8 +106,30 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:blue_ice",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1.0,
+              "max": 3.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1.0,
+        "max": 4.0
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "minecraft:iron_ingot",
-          "weight": 8,
+          "weight": 10,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
@@ -94,7 +142,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:gold_ingot",
-          "weight": 6,
+          "weight": 7,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
@@ -106,8 +154,34 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:diamond",
-          "weight": 2,
+          "name": "minecraft:lapis_lazuli",
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 3.0,
+              "max": 8.0
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1.0,
+              "max": 3.0
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rpg-perfection:ruby",
+          "weight": 5,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
@@ -119,14 +193,36 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1.0,
+              "max": 2.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1.0,
+        "max": 3.0
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "minecraft:golden_carrot",
-          "weight": 5,
+          "weight": 6,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
               "min": 2.0,
-              "max": 5.0
+              "max": 4.0
             }
           }
         },
@@ -139,8 +235,114 @@
             "count": {
               "type": "minecraft:uniform",
               "min": 2.0,
-              "max": 6.0
+              "max": 5.0
             }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rpg-perfection:solid_experience",
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1.0,
+              "max": 2.0
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rpg-perfection:key",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:compass",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rpg-perfection:ice_fragment",
+          "weight": 8,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1.0,
+              "max": 3.0
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rpg-perfection:ice_rune",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rpg-perfection:tattered_tome",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rpg-perfection:soul_shard",
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1.0,
+              "max": 2.0
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rpg-perfection:iron_mace",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": {
+              "type": "minecraft:uniform",
+              "min": 10.0,
+              "max": 25.0
+            },
+            "options": "#minecraft:on_random_loot"
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rpg-perfection:iron_claymore",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": {
+              "type": "minecraft:uniform",
+              "min": 10.0,
+              "max": 25.0
+            },
+            "options": "#minecraft:on_random_loot"
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": {
+              "type": "minecraft:uniform",
+              "min": 15.0,
+              "max": 30.0
+            },
+            "options": "#minecraft:on_random_loot"
           }
         }
       ]

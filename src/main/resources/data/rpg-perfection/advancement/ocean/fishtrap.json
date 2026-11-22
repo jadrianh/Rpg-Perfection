@@ -1,0 +1,29 @@
+{
+  "parent": "rpg-perfection:ocean/root",
+  "display": {
+    "icon": {
+      "id": "rpg-perfection:fishtrap"
+    },
+    "title": {
+      "translate": "advancements.rpg-perfection.ocean.fishtrap.title"
+    },
+    "description": {
+      "translate": "advancements.rpg-perfection.ocean.fishtrap.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_fishtrap": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "rpg-perfection:fishtrap"
+          }
+        ]
+      }
+    }
+  }
+}

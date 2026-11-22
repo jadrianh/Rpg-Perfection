@@ -390,5 +390,78 @@
       { "name": "rpg-perfection:caves/ice/yak/hall_hurt_2" }
     ],
     "subtitle": "subtitles.rpg-perfection.yak_hurt"
+  },
+  "satchel_open": {
+    "category": "player",
+    "sounds": [
+      "rpg-perfection:satchel_open"
+    ],
+    "subtitle": "subtitles.rpg-perfection.satchel_rustle"
+  },
+  "satchel_close": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "rpg-perfection:satchel_open",
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.rpg-perfection.satchel_rustle"
+  },
+  "satchel_equip": {
+    "category": "player",
+    "sounds": [
+      "minecraft:item/armor/equip_leather1",
+      "minecraft:item/armor/equip_leather2"
+    ],
+    "subtitle": "subtitles.rpg-perfection.satchel_rustle"
+  },
+  "crab_idle": {
+    "category": "neutral",
+    "sounds": [
+      "rpg-perfection:entity/crab/idle_1",
+      "rpg-perfection:entity/crab/idle_2",
+      "rpg-perfection:entity/crab/idle_3",
+      "rpg-perfection:entity/crab/idle_4"
+    ],
+    "subtitle": "subtitles.rpg-perfection.crab_idle"
+  },
+  "crab_hurt": {
+    "category": "neutral",
+    "sounds": [
+      "rpg-perfection:entity/crab/hurt_1",
+      "rpg-perfection:entity/crab/hurt_2"
+    ],
+    "subtitle": "subtitles.rpg-perfection.crab_hurt"
+  },
+  "crab_death": {
+    "category": "neutral",
+    "sounds": [
+      "rpg-perfection:entity/crab/death_1",
+      "rpg-perfection:entity/crab/death_2"
+    ],
+    "subtitle": "subtitles.rpg-perfection.crab_death"
+  },
+  "jellyfish_idle": {
+    "category": "neutral",
+    "sounds": [
+      "rpg-perfection:entity/jellyfish/idle_1",
+      "rpg-perfection:entity/jellyfish/idle_2"
+    ],
+    "subtitle": "subtitles.rpg-perfection.jellyfish_idle"
+  },
+  "jellyfish_hurt": {
+    "category": "neutral",
+    "sounds": [
+      "rpg-perfection:entity/jellyfish/hurt"
+    ],
+    "subtitle": "subtitles.rpg-perfection.jellyfish_hurt"
+  },
+  "jellyfish_death": {
+    "category": "neutral",
+    "sounds": [
+      "rpg-perfection:entity/jellyfish/death"
+    ],
+    "subtitle": "subtitles.rpg-perfection.jellyfish_death"
   }
 }

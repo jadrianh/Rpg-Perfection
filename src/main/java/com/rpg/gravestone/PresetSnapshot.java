@@ -21,7 +21,7 @@ public class PresetSnapshot {
 
     public PresetSnapshot() {
         this.armorItems = NonNullList.withSize(4, ItemStack.EMPTY);
-        this.artifactItems = NonNullList.withSize(com.rpg.inventory.artifact.ArtifactInventory.ARTIFACT_SLOTS, ItemStack.EMPTY);
+        this.artifactItems = NonNullList.withSize(com.rpg.inventory.artifact.ArtifactInventory.TOTAL_SLOTS, ItemStack.EMPTY);
     }
 
     public NonNullList<ItemStack> getArmorItems() {

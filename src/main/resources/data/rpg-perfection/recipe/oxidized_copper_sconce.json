@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "minecraft:torch",
+    "C": "minecraft:oxidized_copper"
+  },
+  "pattern": [
+    "T",
+    "C"
+  ],
+  "result": {
+    "count": 4,
+    "id": "rpg-perfection:oxidized_copper_sconce"
+  }
+}

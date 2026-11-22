@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "rpg-perfection:sconce",
+    "minecraft:lever"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpg-perfection:sconce_lever"
+  }
+}

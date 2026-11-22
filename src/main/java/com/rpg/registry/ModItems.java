@@ -31,6 +31,10 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -52,6 +56,7 @@ import com.rpg.cooking.item.CropSeedItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -60,6 +65,13 @@ import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
+import net.minecraft.world.level.block.entity.DecoratedPotPattern;
+import net.minecraft.world.level.block.entity.PotDecorations;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.references.ItemIds;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStackTemplate;
 
 import java.util.List;
 import java.util.Map;
@@ -88,7 +100,6 @@ public class ModItems {
 
     // --- Artefactos Base (SPEC-08) ---
     public static final Item BOOTS_OF_SWIFTNESS = RpgItems.BOOTS_OF_SWIFTNESS;
-    public static final Item TOTEM_OF_KEEPING = RpgItems.TOTEM_OF_KEEPING;
     public static final Item RAGE_GLOVE = RpgItems.RAGE_GLOVE;
 
     // --- Bloques Items ---
@@ -264,6 +275,18 @@ public class ModItems {
         )
     );
 
+    public static final ResourceKey<Item> SATCHEL_KEY = itemKey("satchel");
+    public static final Item SATCHEL = registerItem(
+        SATCHEL_KEY,
+        new com.rpg.item.SatchelItem(
+            new Item.Properties()
+                .setId(SATCHEL_KEY)
+                .stacksTo(1)
+                .component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
+                .component(DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(com.rpg.item.SatchelItem.DEFAULT_COLOR))
+        )
+    );
+
     // --- Soul Corrupted Mobs & Drops ---
     public static final ResourceKey<Item> SOUL_SHARD_KEY = itemKey("soul_shard");
     public static final Item SOUL_SHARD = registerItem(
@@ -401,6 +424,47 @@ public class ModItems {
             new Item.Properties()
                 .setId(DRAGULLAGER_SPAWN_EGG_KEY)
                 .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.DRAGULLAGER, new CompoundTag()))
+        )
+    );
+
+    // --- Prisma Craft Marine Spawn Eggs ---
+    public static final ResourceKey<Item> CRAB_SPAWN_EGG_KEY = itemKey("crab_spawn_egg");
+    public static final Item CRAB_SPAWN_EGG = registerItem(
+        CRAB_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(CRAB_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.CRAB, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> JELLYFISH_SPAWN_EGG_KEY = itemKey("jellyfish_spawn_egg");
+    public static final Item JELLYFISH_SPAWN_EGG = registerItem(
+        JELLYFISH_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(JELLYFISH_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.JELLYFISH, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> TIDEGUARD_SPAWN_EGG_KEY = itemKey("tideguard_spawn_egg");
+    public static final Item TIDEGUARD_SPAWN_EGG = registerItem(
+        TIDEGUARD_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(TIDEGUARD_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.TIDEGUARD, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> ZOMBEE_SPAWN_EGG_KEY = itemKey("zombee_spawn_egg");
+    public static final Item ZOMBEE_SPAWN_EGG = registerItem(
+        ZOMBEE_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(ZOMBEE_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.ZOMBEE, new CompoundTag()))
         )
     );
 
@@ -857,12 +921,6 @@ public class ModItems {
     public static final ResourceKey<Item> BAOBAB_PLANKS_KEY = itemKey("baobab_planks");
     public static final Item BAOBAB_PLANKS = registerBlockItem(BAOBAB_PLANKS_KEY, ModBlocks.BAOBAB_PLANKS);
 
-    public static final ResourceKey<Item> BAOBAB_PLANKS_CARVED_KEY = itemKey("baobab_planks_carved");
-    public static final Item BAOBAB_PLANKS_CARVED = registerBlockItem(BAOBAB_PLANKS_CARVED_KEY, ModBlocks.BAOBAB_PLANKS_CARVED);
-
-    public static final ResourceKey<Item> VERTICAL_BAOBAB_PLANKS_KEY = itemKey("vertical_baobab_planks");
-    public static final Item VERTICAL_BAOBAB_PLANKS = registerBlockItem(VERTICAL_BAOBAB_PLANKS_KEY, ModBlocks.VERTICAL_BAOBAB_PLANKS);
-
     public static final ResourceKey<Item> BAOBAB_BEAM_KEY = itemKey("baobab_beam");
     public static final Item BAOBAB_BEAM = registerBlockItem(BAOBAB_BEAM_KEY, ModBlocks.BAOBAB_BEAM);
 
@@ -1063,6 +1121,31 @@ public class ModItems {
         new KeyItem(new Item.Properties().setId(KEY_KEY).stacksTo(1))
     );
 
+    // --- LLAVES DE ESTRUCTURA NATIVAS (STRONGHOLD & MANSION) ---
+    public static final ResourceKey<Item> STRONGHOLD_KEY_KEY = itemKey("stronghold_key");
+    public static final Item STRONGHOLD_KEY = registerItem(
+        STRONGHOLD_KEY_KEY,
+        new Item(new Item.Properties().setId(STRONGHOLD_KEY_KEY).stacksTo(16).rarity(Rarity.RARE))
+    );
+
+    public static final ResourceKey<Item> DRAGON_KEY_KEY = itemKey("dragon_key");
+    public static final Item DRAGON_KEY = registerItem(
+        DRAGON_KEY_KEY,
+        new Item(new Item.Properties().setId(DRAGON_KEY_KEY).stacksTo(16).rarity(Rarity.EPIC))
+    );
+
+    public static final ResourceKey<Item> MANSION_KEY_KEY = itemKey("mansion_key");
+    public static final Item MANSION_KEY = registerItem(
+        MANSION_KEY_KEY,
+        new Item(new Item.Properties().setId(MANSION_KEY_KEY).stacksTo(16).rarity(Rarity.RARE))
+    );
+
+    public static final ResourceKey<Item> RAVAGER_KEY_KEY = itemKey("ravager_key");
+    public static final Item RAVAGER_KEY = registerItem(
+        RAVAGER_KEY_KEY,
+        new Item(new Item.Properties().setId(RAVAGER_KEY_KEY).stacksTo(16).rarity(Rarity.EPIC))
+    );
+
     public static final ResourceKey<Item> SAFE_KEY = itemKey("safe");
     public static final Item SAFE = registerBlockItem(SAFE_KEY, ModBlocks.SAFE);
 
@@ -1197,6 +1280,458 @@ public class ModItems {
     public static final ResourceKey<Item> SMALL_LILY_KEY = itemKey("small_lily");
     public static final Item SMALL_LILY = registerPlaceOnWaterBlockItem(SMALL_LILY_KEY, ModBlocks.SMALL_LILY);
 
+    // --- Pottery Sherds - Nether Brick (18) ---
+    public static final ResourceKey<Item> ARMOR_POTTERY_SHERD_KEY = itemKey("armor_pottery_sherd");
+    public static final Item ARMOR_POTTERY_SHERD = registerSherdItem(ARMOR_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.ARMOR);
+
+    public static final ResourceKey<Item> BEAST_POTTERY_SHERD_KEY = itemKey("beast_pottery_sherd");
+    public static final Item BEAST_POTTERY_SHERD = registerSherdItem(BEAST_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.BEAST);
+
+    public static final ResourceKey<Item> CORE_POTTERY_SHERD_KEY = itemKey("core_pottery_sherd");
+    public static final Item CORE_POTTERY_SHERD = registerSherdItem(CORE_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.CORE);
+
+    public static final ResourceKey<Item> CROP_POTTERY_SHERD_KEY = itemKey("crop_pottery_sherd");
+    public static final Item CROP_POTTERY_SHERD = registerSherdItem(CROP_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.CROP);
+
+    public static final ResourceKey<Item> DETECTION_POTTERY_SHERD_KEY = itemKey("detection_pottery_sherd");
+    public static final Item DETECTION_POTTERY_SHERD = registerSherdItem(DETECTION_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.DETECTION);
+
+    public static final ResourceKey<Item> ESCAPE_POTTERY_SHERD_KEY = itemKey("escape_pottery_sherd");
+    public static final Item ESCAPE_POTTERY_SHERD = registerSherdItem(ESCAPE_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.ESCAPE);
+
+    public static final ResourceKey<Item> FLAME_POTTERY_SHERD_KEY = itemKey("flame_pottery_sherd");
+    public static final Item FLAME_POTTERY_SHERD = registerSherdItem(FLAME_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.FLAME);
+
+    public static final ResourceKey<Item> HORROR_POTTERY_SHERD_KEY = itemKey("horror_pottery_sherd");
+    public static final Item HORROR_POTTERY_SHERD = registerSherdItem(HORROR_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.HORROR);
+
+    public static final ResourceKey<Item> HUNTER_POTTERY_SHERD_KEY = itemKey("hunter_pottery_sherd");
+    public static final Item HUNTER_POTTERY_SHERD = registerSherdItem(HUNTER_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.HUNTER);
+
+    public static final ResourceKey<Item> MOLTEN_POTTERY_SHERD_KEY = itemKey("molten_pottery_sherd");
+    public static final Item MOLTEN_POTTERY_SHERD = registerSherdItem(MOLTEN_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.MOLTEN);
+
+    public static final ResourceKey<Item> MOUNT_POTTERY_SHERD_KEY = itemKey("mount_pottery_sherd");
+    public static final Item MOUNT_POTTERY_SHERD = registerSherdItem(MOUNT_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.MOUNT);
+
+    public static final ResourceKey<Item> PORTAL_POTTERY_SHERD_KEY = itemKey("portal_pottery_sherd");
+    public static final Item PORTAL_POTTERY_SHERD = registerSherdItem(PORTAL_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.PORTAL);
+
+    public static final ResourceKey<Item> RANGER_POTTERY_SHERD_KEY = itemKey("ranger_pottery_sherd");
+    public static final Item RANGER_POTTERY_SHERD = registerSherdItem(RANGER_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.RANGER);
+
+    public static final ResourceKey<Item> RICHES_POTTERY_SHERD_KEY = itemKey("riches_pottery_sherd");
+    public static final Item RICHES_POTTERY_SHERD = registerSherdItem(RICHES_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.RICHES);
+
+    public static final ResourceKey<Item> SORROW_POTTERY_SHERD_KEY = itemKey("sorrow_pottery_sherd");
+    public static final Item SORROW_POTTERY_SHERD = registerSherdItem(SORROW_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.SORROW);
+
+    public static final ResourceKey<Item> SPIRIT_POTTERY_SHERD_KEY = itemKey("spirit_pottery_sherd");
+    public static final Item SPIRIT_POTTERY_SHERD = registerSherdItem(SPIRIT_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.SPIRIT);
+
+    public static final ResourceKey<Item> STAR_POTTERY_SHERD_KEY = itemKey("star_pottery_sherd");
+    public static final Item STAR_POTTERY_SHERD = registerSherdItem(STAR_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.STAR);
+
+    public static final ResourceKey<Item> SWIRL_POTTERY_SHERD_KEY = itemKey("swirl_pottery_sherd");
+    public static final Item SWIRL_POTTERY_SHERD = registerSherdItem(SWIRL_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.SWIRL);
+
+    // --- Pottery Sherds - Prismarine (10) ---
+    public static final ResourceKey<Item> ARTIFACT_POTTERY_SHERD_KEY = itemKey("artifact_pottery_sherd");
+    public static final Item ARTIFACT_POTTERY_SHERD = registerSherdItem(ARTIFACT_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.ARTIFACT);
+
+    public static final ResourceKey<Item> CATCH_POTTERY_SHERD_KEY = itemKey("catch_pottery_sherd");
+    public static final Item CATCH_POTTERY_SHERD = registerSherdItem(CATCH_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.CATCH);
+
+    public static final ResourceKey<Item> IDOL_POTTERY_SHERD_KEY = itemKey("idol_pottery_sherd");
+    public static final Item IDOL_POTTERY_SHERD = registerSherdItem(IDOL_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.IDOL);
+
+    public static final ResourceKey<Item> INK_POTTERY_SHERD_KEY = itemKey("ink_pottery_sherd");
+    public static final Item INK_POTTERY_SHERD = registerSherdItem(INK_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.INK);
+
+    public static final ResourceKey<Item> PICKLE_POTTERY_SHERD_KEY = itemKey("pickle_pottery_sherd");
+    public static final Item PICKLE_POTTERY_SHERD = registerSherdItem(PICKLE_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.PICKLE);
+
+    public static final ResourceKey<Item> PROTECTOR_POTTERY_SHERD_KEY = itemKey("protector_pottery_sherd");
+    public static final Item PROTECTOR_POTTERY_SHERD = registerSherdItem(PROTECTOR_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.PROTECTOR);
+
+    public static final ResourceKey<Item> REEF_POTTERY_SHERD_KEY = itemKey("reef_pottery_sherd");
+    public static final Item REEF_POTTERY_SHERD = registerSherdItem(REEF_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.REEF);
+
+    public static final ResourceKey<Item> SHELL_POTTERY_SHERD_KEY = itemKey("shell_pottery_sherd");
+    public static final Item SHELL_POTTERY_SHERD = registerSherdItem(SHELL_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.SHELL);
+
+    public static final ResourceKey<Item> TURTLE_POTTERY_SHERD_KEY = itemKey("turtle_pottery_sherd");
+    public static final Item TURTLE_POTTERY_SHERD = registerSherdItem(TURTLE_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.TURTLE);
+
+    public static final ResourceKey<Item> VOYAGER_POTTERY_SHERD_KEY = itemKey("voyager_pottery_sherd");
+    public static final Item VOYAGER_POTTERY_SHERD = registerSherdItem(VOYAGER_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.VOYAGER);
+
+    // --- Pottery Sherds - Resin Brick (8) ---
+    public static final ResourceKey<Item> AWAKEN_POTTERY_SHERD_KEY = itemKey("awaken_pottery_sherd");
+    public static final Item AWAKEN_POTTERY_SHERD = registerSherdItem(AWAKEN_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.AWAKEN);
+
+    public static final ResourceKey<Item> BLIGHT_POTTERY_SHERD_KEY = itemKey("blight_pottery_sherd");
+    public static final Item BLIGHT_POTTERY_SHERD = registerSherdItem(BLIGHT_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.BLIGHT);
+
+    public static final ResourceKey<Item> LINK_POTTERY_SHERD_KEY = itemKey("link_pottery_sherd");
+    public static final Item LINK_POTTERY_SHERD = registerSherdItem(LINK_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.LINK);
+
+    public static final ResourceKey<Item> MOON_POTTERY_SHERD_KEY = itemKey("moon_pottery_sherd");
+    public static final Item MOON_POTTERY_SHERD = registerSherdItem(MOON_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.MOON);
+
+    public static final ResourceKey<Item> SHADE_POTTERY_SHERD_KEY = itemKey("shade_pottery_sherd");
+    public static final Item SHADE_POTTERY_SHERD = registerSherdItem(SHADE_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.SHADE);
+
+    public static final ResourceKey<Item> SLUMBER_POTTERY_SHERD_KEY = itemKey("slumber_pottery_sherd");
+    public static final Item SLUMBER_POTTERY_SHERD = registerSherdItem(SLUMBER_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.SLUMBER);
+
+    public static final ResourceKey<Item> STARE_POTTERY_SHERD_KEY = itemKey("stare_pottery_sherd");
+    public static final Item STARE_POTTERY_SHERD = registerSherdItem(STARE_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.STARE);
+
+    public static final ResourceKey<Item> WATCHER_POTTERY_SHERD_KEY = itemKey("watcher_pottery_sherd");
+    public static final Item WATCHER_POTTERY_SHERD = registerSherdItem(WATCHER_POTTERY_SHERD_KEY, ModDecoratedPotPatterns.WATCHER);
+
+    // --- Glazed Terracotta Decorated Pots (16) ---
+    public static final ResourceKey<Item> WHITE_GLAZED_DECORATED_POT_KEY = itemKey("white_glazed_decorated_pot");
+    public static final Item WHITE_GLAZED_DECORATED_POT = registerDecoratedPotItem(WHITE_GLAZED_DECORATED_POT_KEY, ModBlocks.WHITE_GLAZED_DECORATED_POT, glazedKey(DyeColor.WHITE));
+
+    public static final ResourceKey<Item> ORANGE_GLAZED_DECORATED_POT_KEY = itemKey("orange_glazed_decorated_pot");
+    public static final Item ORANGE_GLAZED_DECORATED_POT = registerDecoratedPotItem(ORANGE_GLAZED_DECORATED_POT_KEY, ModBlocks.ORANGE_GLAZED_DECORATED_POT, glazedKey(DyeColor.ORANGE));
+
+    public static final ResourceKey<Item> MAGENTA_GLAZED_DECORATED_POT_KEY = itemKey("magenta_glazed_decorated_pot");
+    public static final Item MAGENTA_GLAZED_DECORATED_POT = registerDecoratedPotItem(MAGENTA_GLAZED_DECORATED_POT_KEY, ModBlocks.MAGENTA_GLAZED_DECORATED_POT, glazedKey(DyeColor.MAGENTA));
+
+    public static final ResourceKey<Item> LIGHT_BLUE_GLAZED_DECORATED_POT_KEY = itemKey("light_blue_glazed_decorated_pot");
+    public static final Item LIGHT_BLUE_GLAZED_DECORATED_POT = registerDecoratedPotItem(LIGHT_BLUE_GLAZED_DECORATED_POT_KEY, ModBlocks.LIGHT_BLUE_GLAZED_DECORATED_POT, glazedKey(DyeColor.LIGHT_BLUE));
+
+    public static final ResourceKey<Item> YELLOW_GLAZED_DECORATED_POT_KEY = itemKey("yellow_glazed_decorated_pot");
+    public static final Item YELLOW_GLAZED_DECORATED_POT = registerDecoratedPotItem(YELLOW_GLAZED_DECORATED_POT_KEY, ModBlocks.YELLOW_GLAZED_DECORATED_POT, glazedKey(DyeColor.YELLOW));
+
+    public static final ResourceKey<Item> LIME_GLAZED_DECORATED_POT_KEY = itemKey("lime_glazed_decorated_pot");
+    public static final Item LIME_GLAZED_DECORATED_POT = registerDecoratedPotItem(LIME_GLAZED_DECORATED_POT_KEY, ModBlocks.LIME_GLAZED_DECORATED_POT, glazedKey(DyeColor.LIME));
+
+    public static final ResourceKey<Item> PINK_GLAZED_DECORATED_POT_KEY = itemKey("pink_glazed_decorated_pot");
+    public static final Item PINK_GLAZED_DECORATED_POT = registerDecoratedPotItem(PINK_GLAZED_DECORATED_POT_KEY, ModBlocks.PINK_GLAZED_DECORATED_POT, glazedKey(DyeColor.PINK));
+
+    public static final ResourceKey<Item> GRAY_GLAZED_DECORATED_POT_KEY = itemKey("gray_glazed_decorated_pot");
+    public static final Item GRAY_GLAZED_DECORATED_POT = registerDecoratedPotItem(GRAY_GLAZED_DECORATED_POT_KEY, ModBlocks.GRAY_GLAZED_DECORATED_POT, glazedKey(DyeColor.GRAY));
+
+    public static final ResourceKey<Item> LIGHT_GRAY_GLAZED_DECORATED_POT_KEY = itemKey("light_gray_glazed_decorated_pot");
+    public static final Item LIGHT_GRAY_GLAZED_DECORATED_POT = registerDecoratedPotItem(LIGHT_GRAY_GLAZED_DECORATED_POT_KEY, ModBlocks.LIGHT_GRAY_GLAZED_DECORATED_POT, glazedKey(DyeColor.LIGHT_GRAY));
+
+    public static final ResourceKey<Item> CYAN_GLAZED_DECORATED_POT_KEY = itemKey("cyan_glazed_decorated_pot");
+    public static final Item CYAN_GLAZED_DECORATED_POT = registerDecoratedPotItem(CYAN_GLAZED_DECORATED_POT_KEY, ModBlocks.CYAN_GLAZED_DECORATED_POT, glazedKey(DyeColor.CYAN));
+
+    public static final ResourceKey<Item> PURPLE_GLAZED_DECORATED_POT_KEY = itemKey("purple_glazed_decorated_pot");
+    public static final Item PURPLE_GLAZED_DECORATED_POT = registerDecoratedPotItem(PURPLE_GLAZED_DECORATED_POT_KEY, ModBlocks.PURPLE_GLAZED_DECORATED_POT, glazedKey(DyeColor.PURPLE));
+
+    public static final ResourceKey<Item> BLUE_GLAZED_DECORATED_POT_KEY = itemKey("blue_glazed_decorated_pot");
+    public static final Item BLUE_GLAZED_DECORATED_POT = registerDecoratedPotItem(BLUE_GLAZED_DECORATED_POT_KEY, ModBlocks.BLUE_GLAZED_DECORATED_POT, glazedKey(DyeColor.BLUE));
+
+    public static final ResourceKey<Item> BROWN_GLAZED_DECORATED_POT_KEY = itemKey("brown_glazed_decorated_pot");
+    public static final Item BROWN_GLAZED_DECORATED_POT = registerDecoratedPotItem(BROWN_GLAZED_DECORATED_POT_KEY, ModBlocks.BROWN_GLAZED_DECORATED_POT, glazedKey(DyeColor.BROWN));
+
+    public static final ResourceKey<Item> GREEN_GLAZED_DECORATED_POT_KEY = itemKey("green_glazed_decorated_pot");
+    public static final Item GREEN_GLAZED_DECORATED_POT = registerDecoratedPotItem(GREEN_GLAZED_DECORATED_POT_KEY, ModBlocks.GREEN_GLAZED_DECORATED_POT, glazedKey(DyeColor.GREEN));
+
+    public static final ResourceKey<Item> RED_GLAZED_DECORATED_POT_KEY = itemKey("red_glazed_decorated_pot");
+    public static final Item RED_GLAZED_DECORATED_POT = registerDecoratedPotItem(RED_GLAZED_DECORATED_POT_KEY, ModBlocks.RED_GLAZED_DECORATED_POT, glazedKey(DyeColor.RED));
+
+    public static final ResourceKey<Item> BLACK_GLAZED_DECORATED_POT_KEY = itemKey("black_glazed_decorated_pot");
+    public static final Item BLACK_GLAZED_DECORATED_POT = registerDecoratedPotItem(BLACK_GLAZED_DECORATED_POT_KEY, ModBlocks.BLACK_GLAZED_DECORATED_POT, glazedKey(DyeColor.BLACK));
+
+    // --- Material Decorated Pots (3) ---
+    public static final ResourceKey<Item> NETHER_BRICK_DECORATED_POT_KEY = itemKey("nether_brick_decorated_pot");
+    public static final Item NETHER_BRICK_DECORATED_POT = registerDecoratedPotItem(NETHER_BRICK_DECORATED_POT_KEY, ModBlocks.NETHER_BRICK_DECORATED_POT, ItemIds.NETHER_BRICK);
+
+    public static final ResourceKey<Item> PRISMARINE_DECORATED_POT_KEY = itemKey("prismarine_decorated_pot");
+    public static final Item PRISMARINE_DECORATED_POT = registerDecoratedPotItem(PRISMARINE_DECORATED_POT_KEY, ModBlocks.PRISMARINE_DECORATED_POT, ItemIds.PRISMARINE_SHARD);
+
+    public static final ResourceKey<Item> RESIN_BRICK_DECORATED_POT_KEY = itemKey("resin_brick_decorated_pot");
+    public static final Item RESIN_BRICK_DECORATED_POT = registerDecoratedPotItem(RESIN_BRICK_DECORATED_POT_KEY, ModBlocks.RESIN_BRICK_DECORATED_POT, ItemIds.RESIN_BRICK);
+
+    // ==========================================
+    // PRISMA CRAFT RESCUED ITEMS (PHASE 1)
+    // ==========================================
+    public static final ResourceKey<Item> DARK_PRISMARINE_SHARD_KEY = itemKey("dark_prismarine_shard");
+    public static final Item DARK_PRISMARINE_SHARD = registerItem(
+        DARK_PRISMARINE_SHARD_KEY,
+        new Item(new Item.Properties().setId(DARK_PRISMARINE_SHARD_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> PEARL_KEY = itemKey("pearl");
+    public static final Item PEARL = registerItem(
+        PEARL_KEY,
+        new Item(new Item.Properties().setId(PEARL_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> PEARL_POWDER_KEY = itemKey("pearl_powder");
+    public static final Item PEARL_POWDER = registerItem(
+        PEARL_POWDER_KEY,
+        new Item(new Item.Properties().setId(PEARL_POWDER_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> STONE_OF_LIFE_KEY = itemKey("stone_of_life");
+    public static final Item STONE_OF_LIFE = registerItem(
+        STONE_OF_LIFE_KEY,
+        new Item(new Item.Properties().setId(STONE_OF_LIFE_KEY).stacksTo(64).rarity(Rarity.RARE))
+    );
+
+    public static final ResourceKey<Item> LIFE_CRYSTAL_KEY = itemKey("life_crystal");
+    public static final Item LIFE_CRYSTAL = registerItem(
+        LIFE_CRYSTAL_KEY,
+        new com.rpg.item.LifeCrystalItem(new Item.Properties().setId(LIFE_CRYSTAL_KEY).stacksTo(64).rarity(Rarity.UNCOMMON))
+    );
+
+    public static final ResourceKey<Item> CRAB_MEAT_KEY = itemKey("crab_meat");
+    public static final Item CRAB_MEAT = registerItem(
+        CRAB_MEAT_KEY,
+        new Item(foodProps(CRAB_MEAT_KEY, new FoodProperties(3, 0.4f, false)).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> CRAB_STICK_KEY = itemKey("crab_stick");
+    public static final Item CRAB_STICK = registerItem(
+        CRAB_STICK_KEY,
+        new Item(foodProps(CRAB_STICK_KEY, new FoodProperties(4, 0.5f, false)).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> SEAFOOD_SOUP_KEY = itemKey("seafood_soup");
+    public static final Item SEAFOOD_SOUP = registerItem(
+        SEAFOOD_SOUP_KEY,
+        new PreparedFoodItem(
+            foodProps(SEAFOOD_SOUP_KEY, new FoodProperties(8, 0.8f, false)).stacksTo(16),
+            Items.BOWL,
+            List.of(new EffectEntry(MobEffects.LUCK, 3600, 0))
+        )
+    );
+
+    public static final ResourceKey<Item> JAR_WITH_EXP_KEY = itemKey("jar_with_exp");
+    public static final Item JAR_WITH_EXP = registerItem(
+        JAR_WITH_EXP_KEY,
+        new com.rpg.item.JarWithExpItem(new Item.Properties().setId(JAR_WITH_EXP_KEY).stacksTo(16).rarity(Rarity.UNCOMMON))
+    );
+
+    public static final ResourceKey<Item> ECHINUS_KEY = itemKey("echinus");
+    public static final Item ECHINUS = registerItem(
+        ECHINUS_KEY,
+        new PreparedFoodItem(
+            foodProps(ECHINUS_KEY, new FoodProperties(5, 0.3f, false)).stacksTo(64),
+            null,
+            List.of(new EffectEntry(MobEffects.POISON, 120, 1))
+        )
+    );
+
+    public static final ResourceKey<Item> SEA_URCHIN_SPINES_KEY = itemKey("sea_urchin_spines");
+    public static final Item SEA_URCHIN_SPINES = registerItem(
+        SEA_URCHIN_SPINES_KEY,
+        new Item(new Item.Properties().setId(SEA_URCHIN_SPINES_KEY).stacksTo(64))
+    );
+
+    // ==========================================
+    // PRISMA CRAFT EQUIPMENT, TOOLS & BLOCKS (PHASE 2)
+    // ==========================================
+    public static final ResourceKey<EquipmentAsset> PRISMARINE_EQUIPMENT_ASSET = ResourceKey.create(
+        EquipmentAssets.ROOT_ID,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "prismarine")
+    );
+
+    public static final ArmorMaterial PRISMARINE_ARMOR_MATERIAL = new ArmorMaterial(
+        25,
+        Map.of(
+            ArmorType.HELMET, 2,
+            ArmorType.CHESTPLATE, 6,
+            ArmorType.LEGGINGS, 5,
+            ArmorType.BOOTS, 2
+        ),
+        15,
+        SoundEvents.ARMOR_EQUIP_IRON,
+        1.0F,
+        0.0F,
+        ModToolMaterials.REPAIRS_PRISMARINE,
+        PRISMARINE_EQUIPMENT_ASSET
+    );
+
+    public static final ResourceKey<EquipmentAsset> HARDENED_PRISMARINE_EQUIPMENT_ASSET = ResourceKey.create(
+        EquipmentAssets.ROOT_ID,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "hardened_prismarine")
+    );
+
+    public static final ArmorMaterial HARDENED_PRISMARINE_ARMOR_MATERIAL = new ArmorMaterial(
+        37,
+        Map.of(
+            ArmorType.HELMET, 3,
+            ArmorType.CHESTPLATE, 8,
+            ArmorType.LEGGINGS, 6,
+            ArmorType.BOOTS, 3
+        ),
+        18,
+        SoundEvents.ARMOR_EQUIP_NETHERITE,
+        2.5F,
+        0.1F,
+        ModToolMaterials.REPAIRS_PRISMARINE,
+        HARDENED_PRISMARINE_EQUIPMENT_ASSET
+    );
+
+    public static final ArmorMaterial FISHER_HAT_ARMOR_MATERIAL = new ArmorMaterial(
+        15,
+        Map.of(
+            ArmorType.HELMET, 1,
+            ArmorType.CHESTPLATE, 1,
+            ArmorType.LEGGINGS, 1,
+            ArmorType.BOOTS, 1
+        ),
+        15,
+        SoundEvents.ARMOR_EQUIP_LEATHER,
+        0.0F,
+        0.0F,
+        ItemTags.WOOL,
+        BARREL_KNIGHT_EQUIPMENT_ASSET
+    );
+
+    // Set Prismarina
+    public static final ResourceKey<Item> PRISMARINE_HELMET_KEY = itemKey("prismarine_helmet");
+    public static final Item PRISMARINE_HELMET = registerItem(
+        PRISMARINE_HELMET_KEY,
+        new Item(new Item.Properties().setId(PRISMARINE_HELMET_KEY).humanoidArmor(PRISMARINE_ARMOR_MATERIAL, ArmorType.HELMET).repairable(ModToolMaterials.REPAIRS_PRISMARINE))
+    );
+
+    public static final ResourceKey<Item> PRISMARINE_CHESTPLATE_KEY = itemKey("prismarine_chestplate");
+    public static final Item PRISMARINE_CHESTPLATE = registerItem(
+        PRISMARINE_CHESTPLATE_KEY,
+        new Item(new Item.Properties().setId(PRISMARINE_CHESTPLATE_KEY).humanoidArmor(PRISMARINE_ARMOR_MATERIAL, ArmorType.CHESTPLATE).repairable(ModToolMaterials.REPAIRS_PRISMARINE))
+    );
+
+    public static final ResourceKey<Item> PRISMARINE_LEGGINGS_KEY = itemKey("prismarine_leggings");
+    public static final Item PRISMARINE_LEGGINGS = registerItem(
+        PRISMARINE_LEGGINGS_KEY,
+        new Item(new Item.Properties().setId(PRISMARINE_LEGGINGS_KEY).humanoidArmor(PRISMARINE_ARMOR_MATERIAL, ArmorType.LEGGINGS).repairable(ModToolMaterials.REPAIRS_PRISMARINE))
+    );
+
+    public static final ResourceKey<Item> PRISMARINE_BOOTS_KEY = itemKey("prismarine_boots");
+    public static final Item PRISMARINE_BOOTS = registerItem(
+        PRISMARINE_BOOTS_KEY,
+        new Item(new Item.Properties().setId(PRISMARINE_BOOTS_KEY).humanoidArmor(PRISMARINE_ARMOR_MATERIAL, ArmorType.BOOTS).repairable(ModToolMaterials.REPAIRS_PRISMARINE))
+    );
+
+    // Set Prismarina Endurecida
+    public static final ResourceKey<Item> HARDENED_PRISMARINE_HELMET_KEY = itemKey("hardened_prismarine_helmet");
+    public static final Item HARDENED_PRISMARINE_HELMET = registerItem(
+        HARDENED_PRISMARINE_HELMET_KEY,
+        new Item(new Item.Properties().setId(HARDENED_PRISMARINE_HELMET_KEY).humanoidArmor(HARDENED_PRISMARINE_ARMOR_MATERIAL, ArmorType.HELMET).fireResistant().rarity(Rarity.RARE).repairable(ModToolMaterials.REPAIRS_PRISMARINE))
+    );
+
+    public static final ResourceKey<Item> HARDENED_PRISMARINE_CHESTPLATE_KEY = itemKey("hardened_prismarine_chestplate");
+    public static final Item HARDENED_PRISMARINE_CHESTPLATE = registerItem(
+        HARDENED_PRISMARINE_CHESTPLATE_KEY,
+        new Item(new Item.Properties().setId(HARDENED_PRISMARINE_CHESTPLATE_KEY).humanoidArmor(HARDENED_PRISMARINE_ARMOR_MATERIAL, ArmorType.CHESTPLATE).fireResistant().rarity(Rarity.RARE).repairable(ModToolMaterials.REPAIRS_PRISMARINE))
+    );
+
+    public static final ResourceKey<Item> HARDENED_PRISMARINE_LEGGINGS_KEY = itemKey("hardened_prismarine_leggings");
+    public static final Item HARDENED_PRISMARINE_LEGGINGS = registerItem(
+        HARDENED_PRISMARINE_LEGGINGS_KEY,
+        new Item(new Item.Properties().setId(HARDENED_PRISMARINE_LEGGINGS_KEY).humanoidArmor(HARDENED_PRISMARINE_ARMOR_MATERIAL, ArmorType.LEGGINGS).fireResistant().rarity(Rarity.RARE).repairable(ModToolMaterials.REPAIRS_PRISMARINE))
+    );
+
+    public static final ResourceKey<Item> HARDENED_PRISMARINE_BOOTS_KEY = itemKey("hardened_prismarine_boots");
+    public static final Item HARDENED_PRISMARINE_BOOTS = registerItem(
+        HARDENED_PRISMARINE_BOOTS_KEY,
+        new Item(new Item.Properties().setId(HARDENED_PRISMARINE_BOOTS_KEY).humanoidArmor(HARDENED_PRISMARINE_ARMOR_MATERIAL, ArmorType.BOOTS).fireResistant().rarity(Rarity.RARE).repairable(ModToolMaterials.REPAIRS_PRISMARINE))
+    );
+
+    public static final ResourceKey<Item> HARPOON_KEY = itemKey("harpoon");
+    public static final Item HARPOON = registerItem(
+        HARPOON_KEY,
+        new com.rpg.item.HarpoonItem(
+            new Item.Properties().setId(HARPOON_KEY).durability(500).rarity(Rarity.UNCOMMON)
+        )
+    );
+
+    public static final ResourceKey<Item> FISHER_HAT_KEY = itemKey("fisher_hat");
+    public static final Item FISHER_HAT = registerItem(
+        FISHER_HAT_KEY,
+        new com.rpg.item.FisherHatItem(
+            new Item.Properties()
+                .setId(FISHER_HAT_KEY)
+                .durability(250)
+                .equippable(EquipmentSlot.HEAD)
+                .attributes(
+                    ItemAttributeModifiers.builder()
+                        .add(
+                            Attributes.ARMOR,
+                            new AttributeModifier(Identifier.fromNamespaceAndPath(com.rpg.RpgPerfection.MOD_ID, "fisher_hat_armor"), 1.0, AttributeModifier.Operation.ADD_VALUE),
+                            EquipmentSlotGroup.HEAD
+                        )
+                        .add(
+                            Attributes.LUCK,
+                            new AttributeModifier(Identifier.fromNamespaceAndPath(com.rpg.RpgPerfection.MOD_ID, "fisher_hat_luck"), 2.0, AttributeModifier.Operation.ADD_VALUE),
+                            EquipmentSlotGroup.HEAD
+                        )
+                        .build()
+                )
+        )
+    );
+
+    // Artefacto Lamp of Life
+    public static final ResourceKey<Item> LAMP_OF_LIFE_KEY = itemKey("lamp_of_life");
+    public static final Item LAMP_OF_LIFE = registerItem(
+        LAMP_OF_LIFE_KEY,
+        new com.rpg.item.artifact.LampOfLifeItem(
+            new Item.Properties().setId(LAMP_OF_LIFE_KEY).stacksTo(1).durability(350)
+                .component(ModDataComponents.RARITY, ArtifactRarity.COMMON)
+                .component(ModDataComponents.ARTIFACT_LEVEL, 1)
+                .component(ModDataComponents.ARTIFACT_XP, 0)
+        )
+    );
+
+    // Bloques Phase 2
+    public static final ResourceKey<Item> GLOW_TORCH_KEY = itemKey("glow_torch");
+    public static final Item GLOW_TORCH = registerItem(
+        GLOW_TORCH_KEY,
+        new StandingAndWallBlockItem(ModBlocks.GLOW_TORCH, ModBlocks.GLOW_WALL_TORCH, Direction.DOWN, new Item.Properties().setId(GLOW_TORCH_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> DARK_PRISMARINE_COLUMN_KEY = itemKey("dark_prismarine_column");
+    public static final Item DARK_PRISMARINE_COLUMN = registerBlockItem(DARK_PRISMARINE_COLUMN_KEY, ModBlocks.DARK_PRISMARINE_COLUMN);
+
+    public static final ResourceKey<Item> CHISELED_PRISMARINE_KEY = itemKey("chiseled_prismarine");
+    public static final Item CHISELED_PRISMARINE = registerBlockItem(CHISELED_PRISMARINE_KEY, ModBlocks.CHISELED_PRISMARINE);
+
+    public static final ResourceKey<Item> FISHTRAP_KEY = itemKey("fishtrap");
+    public static final Item FISHTRAP = registerBlockItem(FISHTRAP_KEY, ModBlocks.FISHTRAP);
+
+    // Phase 4: Crab Claw Artifact, Marine Jelly & Blocks
+    public static final ResourceKey<Item> CRAB_CLAW_KEY = itemKey("crab_claw");
+    public static final Item CRAB_CLAW = registerItem(
+        CRAB_CLAW_KEY,
+        new com.rpg.item.artifact.CrabClawItem(
+            new Item.Properties().setId(CRAB_CLAW_KEY).stacksTo(1).durability(350)
+                .component(ModDataComponents.RARITY, ArtifactRarity.COMMON)
+                .component(ModDataComponents.ARTIFACT_LEVEL, 1)
+                .component(ModDataComponents.ARTIFACT_XP, 0)
+        )
+    );
+
+    public static final ResourceKey<Item> MARINE_JELLY_KEY = itemKey("marine_jelly");
+    public static final Item MARINE_JELLY = registerItem(
+        MARINE_JELLY_KEY,
+        new Item(
+            new Item.Properties().setId(MARINE_JELLY_KEY)
+                .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).alwaysEdible().build())
+        )
+    );
+
+    public static final ResourceKey<Item> JELLY_BLOCK_KEY = itemKey("jelly_block");
+    public static final Item JELLY_BLOCK = registerBlockItem(JELLY_BLOCK_KEY, ModBlocks.JELLY_BLOCK);
+
+    public static final ResourceKey<Item> FISH_STANDER_KEY = itemKey("fish_stander");
+    public static final Item FISH_STANDER = registerBlockItem(FISH_STANDER_KEY, ModBlocks.FISH_STANDER);
+
+
+
+    private static ResourceKey<Item> glazedKey(DyeColor color) {
+        return ResourceKey.create(Registries.ITEM, Identifier.withDefaultNamespace(color.getSerializedName() + "_glazed_terracotta"));
+    }
+
     private static Item registerBlockItem(ResourceKey<Item> key, Block block) {
         return registerItem(key, new BlockItem(block, new Item.Properties().setId(key).stacksTo(64)));
     }
@@ -1207,6 +1742,27 @@ public class ModItems {
 
     private static Item registerPlaceOnWaterBlockItem(ResourceKey<Item> key, Block block) {
         return registerItem(key, new PlaceOnWaterBlockItem(block, new Item.Properties().setId(key).stacksTo(64)));
+    }
+
+    private static Item registerDecoratedPotItem(ResourceKey<Item> key, Block block, ResourceKey<Item> materialKey) {
+        return registerItem(key, new BlockItem(block, new Item.Properties()
+            .setId(key)
+            .delayedComponent(DataComponents.POT_DECORATIONS, lookup -> {
+                Holder.Reference<Item> ref = lookup.lookupOrThrow(Registries.ITEM).getOrThrow(materialKey);
+                ItemStackTemplate template = new ItemStackTemplate(ref, 1, DataComponentPatch.EMPTY);
+                Optional<ItemStackTemplate> opt = Optional.of(template);
+                return new PotDecorations(opt, opt, opt, opt);
+            })
+            .component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
+            .stacksTo(1)));
+    }
+
+    private static Item registerSherdItem(ResourceKey<Item> key, ResourceKey<DecoratedPotPattern> pattern) {
+        return registerItem(key, new Item(new Item.Properties()
+            .setId(key)
+            .rarity(Rarity.UNCOMMON)
+            .potPattern(pattern)
+            .stacksTo(64)));
     }
 
     private static ResourceKey<Item> itemKey(String name) {

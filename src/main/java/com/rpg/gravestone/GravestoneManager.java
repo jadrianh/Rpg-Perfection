@@ -149,6 +149,17 @@ public final class GravestoneManager {
             activePreset.setArmor(EquipmentSlot.LEGS, player.getItemBySlot(EquipmentSlot.LEGS));
             activePreset.setArmor(EquipmentSlot.FEET, player.getItemBySlot(EquipmentSlot.FEET));
             if (activeArtifacts != null) {
+                // Si hay un morral activo, persistir sus ítems en el componente antes de guardarlo en el preset
+                if (player instanceof com.rpg.inventory.satchel.IHaveSatchelData satchelHolder) {
+                    var satchelData = satchelHolder.rpg$getSatchelData();
+                    if (satchelData != null) {
+                        ItemStack back = activeArtifacts.getItem(ArtifactInventory.BACK_SLOT);
+                        if (!back.isEmpty() && back.getItem() instanceof com.rpg.item.SatchelItem) {
+                            satchelData.getSatchelInventory().saveToSatchelStack(back);
+                        }
+                        satchelData.setActive(false, false);
+                    }
+                }
                 activePreset.getArtifacts().copyFrom(activeArtifacts);
             }
         }
@@ -222,10 +233,6 @@ public final class GravestoneManager {
             }
 
             if (activeArtifacts != null) {
-                ItemStack bp = activeArtifacts.getBackpack();
-                if (!bp.isEmpty()) {
-                    player.drop(bp.copy(), true, Prediction.SERVER_ONLY);
-                }
                 activeArtifacts.removeAllModifiers();
                 activeArtifacts.clearContent();
             }
@@ -234,6 +241,13 @@ public final class GravestoneManager {
             }
             if (presetManager != null) {
                 presetManager.clearAllPresets();
+            }
+            if (player instanceof com.rpg.inventory.satchel.IHaveSatchelData satchelHolder) {
+                var satchelData = satchelHolder.rpg$getSatchelData();
+                if (satchelData != null) {
+                    satchelData.getSatchelInventory().clearContent();
+                    satchelData.setActive(false, false);
+                }
             }
             return;
         }
@@ -256,6 +270,13 @@ public final class GravestoneManager {
 
         if (presetManager != null) {
             presetManager.clearAllPresets();
+        }
+        if (player instanceof com.rpg.inventory.satchel.IHaveSatchelData satchelHolder) {
+            var satchelData = satchelHolder.rpg$getSatchelData();
+            if (satchelData != null) {
+                satchelData.getSatchelInventory().clearContent();
+                satchelData.setActive(false, false);
+            }
         }
 
         // 6. Registrar en la cola de tumbas
