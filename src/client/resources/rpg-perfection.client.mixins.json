@@ -18,7 +18,8 @@
 		"CreativeModeInventoryScreenMixin",
 		"HumanoidArmorLayerVisibilityMixin",
 		"CustomHeadLayerVisibilityMixin",
-		"SpecialModelRenderersMixin"
+		"SpecialModelRenderersMixin",
+		"AnvilScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

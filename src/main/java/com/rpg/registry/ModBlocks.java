@@ -750,6 +750,20 @@ public class ModBlocks {
         )
     );
 
+    // --- ESCALERA RÁPIDA DE ORO ---
+    public static final ResourceKey<Block> GOLDEN_LADDER_KEY = key("golden_ladder");
+    public static final com.rpg.block.GoldenLadderBlock GOLDEN_LADDER = registerBlock(
+        GOLDEN_LADDER_KEY,
+        new com.rpg.block.GoldenLadderBlock(
+            BlockBehaviour.Properties.of()
+                .setId(GOLDEN_LADDER_KEY)
+                .strength(0.4F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
     // --- FLAX CROP ---
     public static final ResourceKey<Block> FLAX_KEY = key("flax");
     public static final TallCropBlock FLAX = registerBlock(

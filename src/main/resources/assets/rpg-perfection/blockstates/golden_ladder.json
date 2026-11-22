@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "rpg-perfection:block/golden_ladder"
+    },
+    "facing=east": {
+      "model": "rpg-perfection:block/golden_ladder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "rpg-perfection:block/golden_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rpg-perfection:block/golden_ladder",
+      "y": 270
+    }
+  }
+}

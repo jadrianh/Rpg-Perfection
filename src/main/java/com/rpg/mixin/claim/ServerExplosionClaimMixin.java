@@ -1,11 +1,13 @@
 package com.rpg.mixin.claim;
 
 import com.rpg.claim.ClaimSavedData;
+import com.rpg.handler.CreeperExplosionHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ServerExplosion;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -20,11 +22,14 @@ import java.util.List;
 public abstract class ServerExplosionClaimMixin {
 
     @Shadow @Final private ServerLevel level;
+    @Shadow @Final private Entity source;
+    @Shadow @Final private Vec3 center;
 
     @Inject(method = "interactWithBlocks", at = @At("HEAD"))
     private void rpg$filterClaimedBlocksFromExplosion(List<BlockPos> list, CallbackInfo ci) {
         if (list != null && !list.isEmpty()) {
             list.removeIf(pos -> ClaimSavedData.isClaimed(this.level, pos));
+            CreeperExplosionHandler.handleExplosionBlocks(this.source, this.center, list);
         }
     }
 

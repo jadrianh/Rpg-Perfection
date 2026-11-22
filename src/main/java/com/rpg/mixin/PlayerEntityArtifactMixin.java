@@ -255,6 +255,11 @@ public abstract class PlayerEntityArtifactMixin implements IArtifactHolder, IDyn
         }
     }
 
+    @ModifyVariable(method = "giveExperiencePoints", at = @At("HEAD"), argsOnly = true)
+    private int rpg$applyGoldXpBonus(int xp) {
+        return com.rpg.handler.GoldAffinityHandler.applyGoldXpBonus((Player) (Object) this, xp);
+    }
+
     @Inject(method = "giveExperiencePoints", at = @At("HEAD"))
     private void rpg$onGiveExperiencePoints(int xp, CallbackInfo ci) {
         if (xp > 0 && (Object) this instanceof ServerPlayer serverPlayer) {

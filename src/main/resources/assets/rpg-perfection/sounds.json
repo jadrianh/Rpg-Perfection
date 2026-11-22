@@ -463,5 +463,99 @@
       "rpg-perfection:entity/jellyfish/death"
     ],
     "subtitle": "subtitles.rpg-perfection.jellyfish_death"
+  },
+  "rat_ambient": {
+    "category": "hostile",
+    "sounds": [
+      "rpg-perfection:mob/rat/ambient1",
+      "rpg-perfection:mob/rat/ambient2",
+      "rpg-perfection:mob/rat/ambient3",
+      "rpg-perfection:mob/rat/ambient4",
+      "rpg-perfection:mob/rat/ambient5",
+      "rpg-perfection:mob/rat/ambient6"
+    ],
+    "subtitle": "subtitles.rpg-perfection.entity.rat.ambient"
+  },
+  "rat_hurt": {
+    "category": "hostile",
+    "sounds": [
+      "rpg-perfection:mob/rat/hurt1",
+      "rpg-perfection:mob/rat/hurt2",
+      "rpg-perfection:mob/rat/hurt3"
+    ],
+    "subtitle": "subtitles.rpg-perfection.entity.rat.hurt"
+  },
+  "rat_death": {
+    "category": "hostile",
+    "sounds": [
+      "rpg-perfection:mob/rat/death1",
+      "rpg-perfection:mob/rat/death2"
+    ],
+    "subtitle": "subtitles.rpg-perfection.entity.rat.death"
+  },
+  "rat_attack": {
+    "category": "hostile",
+    "sounds": [
+      "rpg-perfection:mob/rat/bite1",
+      "rpg-perfection:mob/rat/bite2",
+      "rpg-perfection:mob/rat/bite3"
+    ],
+    "subtitle": "subtitles.rpg-perfection.entity.rat.attack"
+  },
+  "rat_latch": {
+    "category": "hostile",
+    "sounds": [
+      "rpg-perfection:mob/rat/latch1",
+      "rpg-perfection:mob/rat/latch2",
+      "rpg-perfection:mob/rat/latch3"
+    ],
+    "subtitle": "subtitles.rpg-perfection.entity.rat.latch"
+  },
+  "deeper_primed": {
+    "category": "hostile",
+    "sounds": [
+      "rpg-perfection:mob/deeper/fuse"
+    ],
+    "subtitle": "subtitles.rpg-perfection.entity.deeper.primed"
+  },
+  "deeper_hurt": {
+    "category": "hostile",
+    "sounds": [
+      "rpg-perfection:mob/deeper/say1",
+      "rpg-perfection:mob/deeper/say2",
+      "rpg-perfection:mob/deeper/say3",
+      "rpg-perfection:mob/deeper/say4"
+    ],
+    "subtitle": "subtitles.rpg-perfection.entity.deeper.hurt"
+  },
+  "deeper_death": {
+    "category": "hostile",
+    "sounds": [
+      "rpg-perfection:mob/deeper/death"
+    ],
+    "subtitle": "subtitles.rpg-perfection.entity.deeper.death"
+  },
+  "evendeeper_primed": {
+    "category": "hostile",
+    "sounds": [
+      "rpg-perfection:mob/evendeeper/fuse"
+    ],
+    "subtitle": "subtitles.rpg-perfection.entity.evendeeper.primed"
+  },
+  "evendeeper_hurt": {
+    "category": "hostile",
+    "sounds": [
+      "rpg-perfection:mob/evendeeper/say1",
+      "rpg-perfection:mob/evendeeper/say2",
+      "rpg-perfection:mob/evendeeper/say3"
+    ],
+    "subtitle": "subtitles.rpg-perfection.entity.evendeeper.hurt"
+  },
+  "evendeeper_death": {
+    "category": "hostile",
+    "sounds": [
+      "rpg-perfection:mob/evendeeper/death"
+    ],
+    "subtitle": "subtitles.rpg-perfection.entity.evendeeper.death"
   }
 }

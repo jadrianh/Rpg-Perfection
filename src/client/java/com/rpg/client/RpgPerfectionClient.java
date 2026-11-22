@@ -32,6 +32,12 @@ import com.rpg.client.render.marine.TideguardModel;
 import com.rpg.client.render.marine.TideguardRenderer;
 import com.rpg.client.render.zombee.ZombeeModel;
 import com.rpg.client.render.zombee.ZombeeRenderer;
+import com.rpg.client.render.cave.RatModel;
+import com.rpg.client.render.cave.RatRenderer;
+import com.rpg.client.render.cave.DeeperModel;
+import com.rpg.client.render.cave.DeeperRenderer;
+import com.rpg.client.render.cave.EvendeeperModel;
+import com.rpg.client.render.cave.EvendeeperRenderer;
 import com.rpg.client.render.npc.DynamicAzNpcRenderer;
 import com.rpg.client.render.soul_corrupted.SoulCorruptedCreeperRenderer;
 import com.rpg.client.render.soul_corrupted.SoulCorruptedSkeletonRenderer;
@@ -114,6 +120,9 @@ public class RpgPerfectionClient implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(ModModelLayers.JELLYFISH, JellyfishModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.TIDEGUARD, TideguardModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.ZOMBEE, ZombeeModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.RAT, RatModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.DEEPER, DeeperModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.EVENDEEPER, EvendeeperModel::createBodyLayer);
         EntityRenderers.register(ModEntities.TIGER, TigerRenderer::new);
         EntityRenderers.register(ModEntities.GRIZZLY_BEAR, GrizzlyBearRenderer::new);
         EntityRenderers.register(ModEntities.CROCODILE, CrocodileRenderer::new);
@@ -129,6 +138,9 @@ public class RpgPerfectionClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.TIDEGUARD, TideguardRenderer::new);
         EntityRenderers.register(ModEntities.TIDEGUARD_WATER_PROJECTILE, NoopRenderer::new);
         EntityRenderers.register(ModEntities.ZOMBEE, ZombeeRenderer::new);
+        EntityRenderers.register(ModEntities.RAT, RatRenderer::new);
+        EntityRenderers.register(ModEntities.DEEPER, DeeperRenderer::new);
+        EntityRenderers.register(ModEntities.EVENDEEPER, EvendeeperRenderer::new);
         EntityRenderers.register(RpgPerfection.NPC_ENTITY, DynamicAzNpcRenderer::new);
 
         // Registro de Mobs Corruptos de Alma

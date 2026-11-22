@@ -30,6 +30,9 @@ import com.rpg.entity.spider.SpiderWebEntity;
 import com.rpg.entity.spider.SpiderWebProjectileEntity;
 import com.rpg.entity.tiger.TigerEntity;
 import com.rpg.entity.zombie.ZombeeEntity;
+import com.rpg.entity.cave.RatEntity;
+import com.rpg.entity.cave.DeeperEntity;
+import com.rpg.entity.cave.EvendeeperEntity;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -517,6 +520,47 @@ public class ModEntities {
             .build(ZOMBEE_KEY)
     );
 
+    // --- Fauna Hostil Subterránea (Caverns & Chasms) ---
+    public static final ResourceKey<EntityType<?>> RAT_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "rat")
+    );
+    public static final EntityType<RatEntity> RAT = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        RAT_KEY,
+        EntityType.Builder.<RatEntity>of(RatEntity::new, MobCategory.MONSTER)
+            .sized(0.5F, 0.4F)
+            .eyeHeight(0.3F)
+            .clientTrackingRange(8)
+            .build(RAT_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> DEEPER_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "deeper")
+    );
+    public static final EntityType<DeeperEntity> DEEPER = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        DEEPER_KEY,
+        EntityType.Builder.<DeeperEntity>of(DeeperEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.7F)
+            .clientTrackingRange(8)
+            .build(DEEPER_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> EVENDEEPER_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "evendeeper")
+    );
+    public static final EntityType<EvendeeperEntity> EVENDEEPER = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        EVENDEEPER_KEY,
+        EntityType.Builder.<EvendeeperEntity>of(EvendeeperEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.7F)
+            .clientTrackingRange(8)
+            .build(EVENDEEPER_KEY)
+    );
+
     public static void init() {
         FabricDefaultAttributeRegistry.register(ENCHANTER, com.rpg.entity.illager.EnchanterEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(ICEOLOGER, com.rpg.entity.illager.IceologerEntity.createAttributes());
@@ -544,6 +588,9 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(JELLYFISH, JellyfishEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(TIDEGUARD, TideguardEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(ZOMBEE, ZombeeEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(RAT, RatEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(DEEPER, DeeperEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(EVENDEEPER, EvendeeperEntity.createAttributes());
 
         // Reglas de Spawn terrestres para Tanda 2
         SpawnPlacements.register(
@@ -593,6 +640,24 @@ public class ModEntities {
             SpawnPlacementTypes.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
             Monster::checkMonsterSpawnRules
+        );
+        SpawnPlacements.register(
+            RAT,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            RatEntity::checkRatSpawnRules
+        );
+        SpawnPlacements.register(
+            DEEPER,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            DeeperEntity::checkDeeperSpawnRules
+        );
+        SpawnPlacements.register(
+            EVENDEEPER,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            EvendeeperEntity::checkEvendeeperSpawnRules
         );
 
         BiomeModifications.addSpawn(
@@ -835,6 +900,32 @@ public class ModEntities {
             2
         );
 
-        RpgPerfection.LOGGER.info("ModEntities inicializado: TigerEntity, GrizzlyBearEntity y CrocodileEntity registrados.");
+        // --- Fauna Hostil Subterránea (Caverns & Chasms) ---
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
+            MobCategory.MONSTER,
+            RAT,
+            12,
+            3,
+            5
+        );
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
+            MobCategory.MONSTER,
+            DEEPER,
+            10,
+            1,
+            1
+        );
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
+            MobCategory.MONSTER,
+            EVENDEEPER,
+            12,
+            1,
+            1
+        );
+
+        RpgPerfection.LOGGER.info("ModEntities inicializado: Fauna hostil subterránea registrada.");
     }
 }

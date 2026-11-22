@@ -73,4 +73,19 @@ public class ModModelLayers {
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "zombee"),
         "main"
     );
+
+    public static final ModelLayerLocation RAT = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "rat"),
+        "main"
+    );
+
+    public static final ModelLayerLocation DEEPER = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "deeper"),
+        "main"
+    );
+
+    public static final ModelLayerLocation EVENDEEPER = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "evendeeper"),
+        "main"
+    );
 }

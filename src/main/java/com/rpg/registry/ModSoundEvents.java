@@ -170,6 +170,42 @@ public class ModSoundEvents {
     public static final Identifier JELLYFISH_DEATH_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "jellyfish_death");
     public static final SoundEvent JELLYFISH_DEATH = SoundEvent.createVariableRangeEvent(JELLYFISH_DEATH_ID);
 
+    // --- Rat Sounds ---
+    public static final Identifier RAT_AMBIENT_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "rat_ambient");
+    public static final SoundEvent RAT_AMBIENT = SoundEvent.createVariableRangeEvent(RAT_AMBIENT_ID);
+
+    public static final Identifier RAT_HURT_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "rat_hurt");
+    public static final SoundEvent RAT_HURT = SoundEvent.createVariableRangeEvent(RAT_HURT_ID);
+
+    public static final Identifier RAT_DEATH_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "rat_death");
+    public static final SoundEvent RAT_DEATH = SoundEvent.createVariableRangeEvent(RAT_DEATH_ID);
+
+    public static final Identifier RAT_ATTACK_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "rat_attack");
+    public static final SoundEvent RAT_ATTACK = SoundEvent.createVariableRangeEvent(RAT_ATTACK_ID);
+
+    public static final Identifier RAT_LATCH_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "rat_latch");
+    public static final SoundEvent RAT_LATCH = SoundEvent.createVariableRangeEvent(RAT_LATCH_ID);
+
+    // --- Deeper Sounds ---
+    public static final Identifier DEEPER_PRIMED_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "deeper_primed");
+    public static final SoundEvent DEEPER_PRIMED = SoundEvent.createVariableRangeEvent(DEEPER_PRIMED_ID);
+
+    public static final Identifier DEEPER_HURT_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "deeper_hurt");
+    public static final SoundEvent DEEPER_HURT = SoundEvent.createVariableRangeEvent(DEEPER_HURT_ID);
+
+    public static final Identifier DEEPER_DEATH_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "deeper_death");
+    public static final SoundEvent DEEPER_DEATH = SoundEvent.createVariableRangeEvent(DEEPER_DEATH_ID);
+
+    // --- Evendeeper Sounds ---
+    public static final Identifier EVENDEEPER_PRIMED_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "evendeeper_primed");
+    public static final SoundEvent EVENDEEPER_PRIMED = SoundEvent.createVariableRangeEvent(EVENDEEPER_PRIMED_ID);
+
+    public static final Identifier EVENDEEPER_HURT_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "evendeeper_hurt");
+    public static final SoundEvent EVENDEEPER_HURT = SoundEvent.createVariableRangeEvent(EVENDEEPER_HURT_ID);
+
+    public static final Identifier EVENDEEPER_DEATH_ID = Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "evendeeper_death");
+    public static final SoundEvent EVENDEEPER_DEATH = SoundEvent.createVariableRangeEvent(EVENDEEPER_DEATH_ID);
+
     public static void init() {
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_IDLE_ID, TIGER_IDLE);
         Registry.register(BuiltInRegistries.SOUND_EVENT, TIGER_HURT_ID, TIGER_HURT);
@@ -234,6 +270,20 @@ public class ModSoundEvents {
         Registry.register(BuiltInRegistries.SOUND_EVENT, JELLYFISH_IDLE_ID, JELLYFISH_IDLE);
         Registry.register(BuiltInRegistries.SOUND_EVENT, JELLYFISH_HURT_ID, JELLYFISH_HURT);
         Registry.register(BuiltInRegistries.SOUND_EVENT, JELLYFISH_DEATH_ID, JELLYFISH_DEATH);
+
+        Registry.register(BuiltInRegistries.SOUND_EVENT, RAT_AMBIENT_ID, RAT_AMBIENT);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, RAT_HURT_ID, RAT_HURT);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, RAT_DEATH_ID, RAT_DEATH);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, RAT_ATTACK_ID, RAT_ATTACK);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, RAT_LATCH_ID, RAT_LATCH);
+
+        Registry.register(BuiltInRegistries.SOUND_EVENT, DEEPER_PRIMED_ID, DEEPER_PRIMED);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, DEEPER_HURT_ID, DEEPER_HURT);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, DEEPER_DEATH_ID, DEEPER_DEATH);
+
+        Registry.register(BuiltInRegistries.SOUND_EVENT, EVENDEEPER_PRIMED_ID, EVENDEEPER_PRIMED);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, EVENDEEPER_HURT_ID, EVENDEEPER_HURT);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, EVENDEEPER_DEATH_ID, EVENDEEPER_DEATH);
 
         RpgPerfection.LOGGER.info("ModSoundEvents inicializado: Sonidos registrados.");
     }

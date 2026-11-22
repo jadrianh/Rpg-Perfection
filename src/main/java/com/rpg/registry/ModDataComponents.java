@@ -101,6 +101,15 @@ public class ModDataComponents {
             .build()
     );
 
+    public static final DataComponentType<com.rpg.item.bucket.GoldBucketContents> GOLD_BUCKET_CONTENTS = Registry.register(
+        BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "gold_bucket_contents"),
+        DataComponentType.<com.rpg.item.bucket.GoldBucketContents>builder()
+            .persistent(com.rpg.item.bucket.GoldBucketContents.CODEC)
+            .networkSynchronized(com.rpg.item.bucket.GoldBucketContents.STREAM_CODEC)
+            .build()
+    );
+
     public static void init() {
         RpgPerfection.LOGGER.info("ModDataComponents inicializado.");
     }

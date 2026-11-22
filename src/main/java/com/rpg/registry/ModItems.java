@@ -468,6 +468,55 @@ public class ModItems {
         )
     );
 
+    // --- Spawn Eggs Caverns & Chasms ---
+    public static final ResourceKey<Item> RAT_SPAWN_EGG_KEY = itemKey("rat_spawn_egg");
+    public static final Item RAT_SPAWN_EGG = registerItem(
+        RAT_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(RAT_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.RAT, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> DEEPER_SPAWN_EGG_KEY = itemKey("deeper_spawn_egg");
+    public static final Item DEEPER_SPAWN_EGG = registerItem(
+        DEEPER_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(DEEPER_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.DEEPER, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> EVENDEEPER_SPAWN_EGG_KEY = itemKey("evendeeper_spawn_egg");
+    public static final Item EVENDEEPER_SPAWN_EGG = registerItem(
+        EVENDEEPER_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(EVENDEEPER_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.EVENDEEPER, new CompoundTag()))
+        )
+    );
+
+    // --- Ítems y Bloques de Oro (Afinidad Áurea) ---
+    public static final ResourceKey<Item> GOLD_BUCKET_KEY = itemKey("gold_bucket");
+    public static final Item GOLD_BUCKET = registerItem(
+        GOLD_BUCKET_KEY,
+        new com.rpg.item.bucket.GoldBucketItem(
+            new Item.Properties()
+                .setId(GOLD_BUCKET_KEY)
+                .stacksTo(1)
+                .component(ModDataComponents.GOLD_BUCKET_CONTENTS, com.rpg.item.bucket.GoldBucketContents.EMPTY)
+        )
+    );
+
+    public static final ResourceKey<Item> GOLDEN_LADDER_KEY = itemKey("golden_ladder");
+    public static final Item GOLDEN_LADDER = registerItem(
+        GOLDEN_LADDER_KEY,
+        new BlockItem(ModBlocks.GOLDEN_LADDER, new Item.Properties().setId(GOLDEN_LADDER_KEY).stacksTo(64))
+    );
+
     // --- Platos Preparados y Consumibles ---
 
     // 1. Fried Egg

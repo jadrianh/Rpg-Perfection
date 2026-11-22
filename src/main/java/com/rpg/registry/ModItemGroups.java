@@ -180,6 +180,7 @@ public class ModItemGroups {
             output.accept(ModItems.IRON_GATE);
             output.accept(ModItems.BOOK_PILE);
             output.accept(ModItems.ROPE);
+            output.accept(ModItems.GOLDEN_LADDER);
 
             // Prisma Craft Functional Blocks
             output.accept(ModItems.GLOW_TORCH);
@@ -282,6 +283,7 @@ public class ModItemGroups {
             output.accept(ModItems.BAOBAB_TRAPDOOR);
             output.accept(ModItems.BAOBAB_PRESSURE_PLATE);
             output.accept(ModItems.BAOBAB_BUTTON);
+            output.accept(ModItems.GOLDEN_LADDER);
 
             // Prisma Craft Building Blocks
             output.accept(ModItems.DARK_PRISMARINE_COLUMN);
@@ -293,6 +295,7 @@ public class ModItemGroups {
         CreativeModeTabEvents.modifyOutputEvent(REDSTONE_BLOCKS).register(output -> {
             output.accept(ModItems.BAOBAB_PRESSURE_PLATE);
             output.accept(ModItems.BAOBAB_BUTTON);
+            output.accept(ModItems.GOLDEN_LADDER);
             output.accept(ModItems.BAOBAB_DOOR);
             output.accept(ModItems.BAOBAB_TRAPDOOR);
             output.accept(ModItems.BAOBAB_FENCE_GATE);
@@ -319,6 +322,9 @@ public class ModItemGroups {
             output.accept(ModItems.JELLYFISH_SPAWN_EGG);
             output.accept(ModItems.TIDEGUARD_SPAWN_EGG);
             output.accept(ModItems.ZOMBEE_SPAWN_EGG);
+            output.accept(ModItems.RAT_SPAWN_EGG);
+            output.accept(ModItems.DEEPER_SPAWN_EGG);
+            output.accept(ModItems.EVENDEEPER_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.FROZEN_CREEPER_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.BLEAK_ZOMBIE_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.PALE_SPIDER_SPAWN_EGG);
@@ -448,6 +454,7 @@ public class ModItemGroups {
             output.accept(ModItems.LEGENDARY_TREASURE_BALLOON);
             output.accept(ModItems.UNKNOWN_TREASURE_BALLOON);
             output.accept(ModItems.BALLOON_CLOCK);
+            output.accept(ModItems.GOLD_BUCKET);
 
             // Prisma Craft Consumables / Utilities
             output.accept(ModItems.LIFE_CRYSTAL);

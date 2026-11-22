@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/ladder",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "rpg-perfection:block/golden_ladder",
+    "texture": "rpg-perfection:block/golden_ladder"
+  }
+}

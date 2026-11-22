@@ -8,6 +8,8 @@ import net.minecraft.world.entity.monster.illager.Illusioner;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
+import com.rpg.handler.GoldAffinityHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -51,5 +53,10 @@ public abstract class LivingEntityMixin {
         if (sprinting && ((LivingEntity) (Object) this).hasEffect(com.rpg.registry.ModEffects.HONEYED)) {
             ci.cancel();
         }
+    }
+
+    @Inject(method = "travel", at = @At("TAIL"))
+    private void rpg$handleGoldenLadderMovement(Vec3 travelVector, CallbackInfo ci) {
+        GoldAffinityHandler.handleGoldenLadderMovement((LivingEntity) (Object) this);
     }
 }

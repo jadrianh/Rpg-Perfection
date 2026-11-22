@@ -31,6 +31,8 @@
 		"claim.LevelBlockDestructionClaimMixin",
 		"claim.FarmlandBlockClaimMixin",
 		"BlockEntityTypeAccessor",
+		"CreeperAccessor",
+		"EnchantmentHelperMixin",
 		"ServerGamePacketListenerImplMixin"
 	],
 	"injectors": {
