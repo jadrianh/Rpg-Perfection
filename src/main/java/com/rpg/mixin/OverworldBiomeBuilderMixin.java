@@ -97,7 +97,7 @@ public abstract class OverworldBiomeBuilderMixin {
             Biomes.SAVANNA
         );
 
-        // Franja caliente (0.55 a 1.00: desierto, badlands)
+        // Franja caliente (0.55 a 1.00: desierto, badlands) -> Desert Cave
         this.addUndergroundBiome(
             consumer,
             this.temperatures[4],
@@ -106,7 +106,7 @@ public abstract class OverworldBiomeBuilderMixin {
             this.FULL_RANGE,
             this.FULL_RANGE,
             0.0f,
-            Biomes.DESERT
+            com.rpg.caves.worldgen.DesertCaveGeneration.DESERT_CAVE_BIOME
         );
     }
 }
