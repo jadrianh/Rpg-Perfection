@@ -1,0 +1,108 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "rpg-perfection:block/glowroot",
+    "texture": "rpg-perfection:block/glowroot"
+  },
+  "elements": [
+    {
+      "comment": "Bulb 1 (small)",
+      "from": [10, 0, 11],
+      "to": [14, 2, 15],
+      "faces": {
+        "north": {"uv": [14.5, 9.5, 15.5, 10], "texture": "#texture"},
+        "east":  {"uv": [14.5, 9.5, 15.5, 10], "texture": "#texture"},
+        "south": {"uv": [14.5, 9.5, 15.5, 10], "texture": "#texture"},
+        "west":  {"uv": [14.5, 9.5, 15.5, 10], "texture": "#texture"},
+        "up":    {"uv": [11.25, 13.5, 12.25, 14.5], "texture": "#texture"},
+        "down":  {"uv": [13.5, 12.25, 14.5, 13.25], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "Bulb 1 leaves diagonal 1",
+      "from": [8, 2, 13],
+      "to": [16, 11, 13],
+      "rotation": {"origin": [12, 4, 13], "axis": "y", "angle": -45},
+      "faces": {
+        "north": {"uv": [7.5, 11.25, 9.5, 13.5], "texture": "#texture"},
+        "south": {"uv": [9.5, 11.25, 11.5, 13.5], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "Bulb 1 leaves diagonal 2",
+      "from": [8, 2, 13],
+      "to": [16, 11, 13],
+      "rotation": {"origin": [12, 4, 13], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"uv": [0, 11.5, 2, 13.75], "texture": "#texture"},
+        "south": {"uv": [9.5, 11.25, 11.5, 13.5], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "Bulb 2 (medium)",
+      "from": [11, 0, 2],
+      "to": [15, 3, 6],
+      "faces": {
+        "north": {"uv": [1, 13.75, 2, 14.5], "texture": "#texture"},
+        "east":  {"uv": [1, 13.75, 2, 14.5], "texture": "#texture"},
+        "south": {"uv": [1, 13.75, 2, 14.5], "texture": "#texture"},
+        "west":  {"uv": [1, 13.75, 2, 14.5], "texture": "#texture"},
+        "up":    {"uv": [12.25, 13.5, 13.25, 14.5], "texture": "#texture"},
+        "down":  {"uv": [13.5, 13.25, 14.5, 14.25], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "Bulb 2 leaves diagonal 1",
+      "from": [8, 3, 4],
+      "to": [18, 12, 4],
+      "rotation": {"origin": [13, 5, 4], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"uv": [0, 7, 2.5, 9.25], "texture": "#texture"},
+        "south": {"uv": [9, 0, 11.5, 2.25], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "Bulb 2 leaves diagonal 2",
+      "from": [8, 3, 4],
+      "to": [18, 12, 4],
+      "rotation": {"origin": [13, 5, 4], "axis": "y", "angle": -45},
+      "faces": {
+        "north": {"uv": [0, 7, 2.5, 9.25], "texture": "#texture"},
+        "south": {"uv": [9, 2.25, 11.5, 4.5], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "Bulb 3 (large)",
+      "from": [2, 0, 5],
+      "to": [8, 4, 11],
+      "faces": {
+        "north": {"uv": [8.25, 13.5, 9.75, 14.5], "texture": "#texture"},
+        "east":  {"uv": [8.25, 13.5, 9.75, 14.5], "texture": "#texture"},
+        "south": {"uv": [8.25, 13.5, 9.75, 14.5], "texture": "#texture"},
+        "west":  {"uv": [8.25, 13.5, 9.75, 14.5], "texture": "#texture"},
+        "up":    {"uv": [4, 13.5, 5.5, 15], "texture": "#texture"},
+        "down":  {"uv": [13.5, 6, 15, 7.5], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "Bulb 3 leaves diagonal 1",
+      "from": [-1, 4, 8],
+      "to": [11, 14, 8],
+      "rotation": {"origin": [5, 6, 8], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"uv": [0, 0, 3, 2.5], "texture": "#texture"},
+        "south": {"uv": [0, 0, 3, 2.5], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "Bulb 3 leaves diagonal 2",
+      "from": [-1, 4, 8],
+      "to": [11, 13, 8],
+      "rotation": {"origin": [5, 6, 8], "axis": "y", "angle": -45},
+      "faces": {
+        "north": {"uv": [0, 2.5, 3, 4.75], "texture": "#texture"},
+        "south": {"uv": [0, 2.5, 3, 4.75], "texture": "#texture"}
+      }
+    }
+  ]
+}

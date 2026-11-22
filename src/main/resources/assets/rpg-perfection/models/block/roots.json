@@ -1,0 +1,29 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "rpg-perfection:block/roots",
+    "texture": "rpg-perfection:block/roots"
+  },
+  "elements": [
+    {
+      "comment": "Roots wide plane diagonal 1",
+      "from": [-1, 0, 8],
+      "to": [17, 16, 8],
+      "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#texture"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "Roots wide plane diagonal 2",
+      "from": [-1, 0, 8],
+      "to": [17, 16, 8],
+      "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": -45},
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#texture"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#texture"}
+      }
+    }
+  ]
+}

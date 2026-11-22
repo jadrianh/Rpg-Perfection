@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "rpg-perfection:block/sandstone_sledge",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "rpg-perfection:block/sandstone_sledge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "rpg-perfection:block/sandstone_sledge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rpg-perfection:block/sandstone_sledge",
+      "y": 270
+    }
+  }
+}

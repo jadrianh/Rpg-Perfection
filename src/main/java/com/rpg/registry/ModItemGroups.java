@@ -254,6 +254,22 @@ public class ModItemGroups {
             output.accept(com.rpg.caves.registry.IceCaveItems.SNOWY_GRASS);
             output.accept(com.rpg.caves.registry.IceCaveItems.ICICLE);
             output.accept(com.rpg.caves.registry.IceCaveItems.FROZEN_TREASURE_CHEST);
+
+            // Flora, Terreno y Bloques de Desert Caves (Eternal Caves)
+            output.accept(ModItems.LIMESTONE);
+            output.accept(ModItems.WET_SAND);
+            output.accept(ModItems.SAND_LAYER);
+            output.accept(ModItems.QUICKSAND);
+            output.accept(ModItems.FALLING_SAND);
+            output.accept(ModItems.ROOTS);
+            output.accept(ModItems.BULBOUS_CACTUS);
+            output.accept(ModItems.SAGUARO_CACTUS);
+            output.accept(ModItems.GLOWROOT);
+            output.accept(ModItems.PALM_BUSH);
+            output.accept(ModItems.ARID_BUSH);
+            output.accept(ModItems.CAVES_DEAD_BUSH);
+            output.accept(ModItems.SCORCHED_BUSH);
+            output.accept(ModItems.SANDSTONE_SLEDGE);
         });
 
         // Bloques de Construcción

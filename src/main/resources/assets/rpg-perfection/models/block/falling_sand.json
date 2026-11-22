@@ -1,0 +1,29 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "rpg-perfection:block/falling_sand",
+    "texture": "rpg-perfection:block/falling_sand"
+  },
+  "elements": [
+    {
+      "comment": "Hanging sand plane diagonal 1",
+      "from": [0.8, -14, 8],
+      "to": [15.2, 16, 8],
+      "rotation": {"origin": [8, 16, 8], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"uv": [0, 0, 8, 15], "texture": "#texture"},
+        "south": {"uv": [0, 0, 8, 15], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "Hanging sand plane diagonal 2",
+      "from": [0.8, -14, 8],
+      "to": [15.2, 16, 8],
+      "rotation": {"origin": [8, 16, 8], "axis": "y", "angle": -45},
+      "faces": {
+        "north": {"uv": [0, 0, 8, 15], "texture": "#texture"},
+        "south": {"uv": [0, 0, 8, 15], "texture": "#texture"}
+      }
+    }
+  ]
+}

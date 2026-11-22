@@ -1775,6 +1775,49 @@ public class ModItems {
     public static final ResourceKey<Item> FISH_STANDER_KEY = itemKey("fish_stander");
     public static final Item FISH_STANDER = registerBlockItem(FISH_STANDER_KEY, ModBlocks.FISH_STANDER);
 
+    // Desert Caves Blocks (Eternal Caves)
+    public static final ResourceKey<Item> LIMESTONE_KEY = itemKey("limestone");
+    public static final Item LIMESTONE = registerBlockItem(LIMESTONE_KEY, ModBlocks.LIMESTONE);
+
+    public static final ResourceKey<Item> WET_SAND_KEY = itemKey("wet_sand");
+    public static final Item WET_SAND = registerBlockItem(WET_SAND_KEY, ModBlocks.WET_SAND);
+
+    public static final ResourceKey<Item> SAND_LAYER_KEY = itemKey("sand_layer");
+    public static final Item SAND_LAYER = registerBlockItem(SAND_LAYER_KEY, ModBlocks.SAND_LAYER);
+
+    public static final ResourceKey<Item> QUICKSAND_KEY = itemKey("quicksand");
+    public static final Item QUICKSAND = registerBlockItem(QUICKSAND_KEY, ModBlocks.QUICKSAND);
+
+    public static final ResourceKey<Item> FALLING_SAND_KEY = itemKey("falling_sand");
+    public static final Item FALLING_SAND = registerBlockItem(FALLING_SAND_KEY, ModBlocks.FALLING_SAND);
+
+    public static final ResourceKey<Item> ROOTS_KEY = itemKey("roots");
+    public static final Item ROOTS = registerBlockItem(ROOTS_KEY, ModBlocks.ROOTS);
+
+    public static final ResourceKey<Item> BULBOUS_CACTUS_KEY = itemKey("bulbous_cactus");
+    public static final Item BULBOUS_CACTUS = registerBlockItem(BULBOUS_CACTUS_KEY, ModBlocks.BULBOUS_CACTUS);
+
+    public static final ResourceKey<Item> SAGUARO_CACTUS_KEY = itemKey("saguaro_cactus");
+    public static final Item SAGUARO_CACTUS = registerBlockItem(SAGUARO_CACTUS_KEY, ModBlocks.SAGUARO_CACTUS);
+
+    public static final ResourceKey<Item> GLOWROOT_KEY = itemKey("glowroot");
+    public static final Item GLOWROOT = registerBlockItem(GLOWROOT_KEY, ModBlocks.GLOWROOT);
+
+    public static final ResourceKey<Item> PALM_BUSH_KEY = itemKey("palm_bush");
+    public static final Item PALM_BUSH = registerBlockItem(PALM_BUSH_KEY, ModBlocks.PALM_BUSH);
+
+    public static final ResourceKey<Item> ARID_BUSH_KEY = itemKey("arid_bush");
+    public static final Item ARID_BUSH = registerBlockItem(ARID_BUSH_KEY, ModBlocks.ARID_BUSH);
+
+    public static final ResourceKey<Item> CAVES_DEAD_BUSH_KEY = itemKey("caves_dead_bush");
+    public static final Item CAVES_DEAD_BUSH = registerBlockItem(CAVES_DEAD_BUSH_KEY, ModBlocks.CAVES_DEAD_BUSH);
+
+    public static final ResourceKey<Item> SCORCHED_BUSH_KEY = itemKey("scorched_bush");
+    public static final Item SCORCHED_BUSH = registerBlockItem(SCORCHED_BUSH_KEY, ModBlocks.SCORCHED_BUSH);
+
+    public static final ResourceKey<Item> SANDSTONE_SLEDGE_KEY = itemKey("sandstone_sledge");
+    public static final Item SANDSTONE_SLEDGE = registerBlockItem(SANDSTONE_SLEDGE_KEY, ModBlocks.SANDSTONE_SLEDGE);
+
 
 
     private static ResourceKey<Item> glazedKey(DyeColor color) {

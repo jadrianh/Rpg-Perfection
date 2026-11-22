@@ -78,6 +78,15 @@ import com.rpg.architecture.block.OrangeMycenaBlock;
 import com.rpg.architecture.block.TallOrangeMycenaBlock;
 import com.rpg.architecture.block.CattailBlock;
 import com.rpg.architecture.block.LotusPadBlock;
+import com.rpg.block.desert.QuicksandBlock;
+import com.rpg.block.desert.SandLayerBlock;
+import com.rpg.block.desert.FallingSandBlock;
+import com.rpg.block.desert.DesertRootsBlock;
+import com.rpg.block.desert.BulbousCactusBlock;
+import com.rpg.block.desert.SaguaroCactusBlock;
+import com.rpg.block.desert.GlowrootBlock;
+import com.rpg.block.desert.DesertBushBlock;
+import com.rpg.block.desert.SandstoneSledgeBlock;
 import com.rpg.cooking.block.TallCropBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.DyeColor;
@@ -1174,6 +1183,186 @@ public class ModBlocks {
                 .setId(FISH_STANDER_KEY)
                 .strength(2.0F)
                 .sound(SoundType.WOOD)
+                .noOcclusion()
+        )
+    );
+
+    // --- Desert Caves Blocks (Eternal Caves) ---
+    public static final ResourceKey<Block> LIMESTONE_KEY = key("limestone");
+    public static final Block LIMESTONE = registerBlock(
+        LIMESTONE_KEY,
+        new Block(
+            BlockBehaviour.Properties.of()
+                .setId(LIMESTONE_KEY)
+                .mapColor(MapColor.SAND)
+                .strength(1.5F, 6.0F)
+                .sound(SoundType.STONE)
+                .requiresCorrectToolForDrops()
+        )
+    );
+
+    public static final ResourceKey<Block> WET_SAND_KEY = key("wet_sand");
+    public static final Block WET_SAND = registerBlock(
+        WET_SAND_KEY,
+        new Block(
+            BlockBehaviour.Properties.of()
+                .setId(WET_SAND_KEY)
+                .mapColor(MapColor.SAND)
+                .strength(0.5F)
+                .sound(SoundType.SAND)
+        )
+    );
+
+    public static final ResourceKey<Block> SAND_LAYER_KEY = key("sand_layer");
+    public static final SandLayerBlock SAND_LAYER = registerBlock(
+        SAND_LAYER_KEY,
+        new SandLayerBlock(
+            BlockBehaviour.Properties.of()
+                .setId(SAND_LAYER_KEY)
+                .strength(0.1F)
+                .sound(SoundType.SAND)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> QUICKSAND_KEY = key("quicksand");
+    public static final QuicksandBlock QUICKSAND = registerBlock(
+        QUICKSAND_KEY,
+        new QuicksandBlock(
+            BlockBehaviour.Properties.of()
+                .setId(QUICKSAND_KEY)
+                .strength(0.5F)
+                .sound(SoundType.SAND)
+                .noCollision()
+        )
+    );
+
+    public static final ResourceKey<Block> FALLING_SAND_KEY = key("falling_sand");
+    public static final FallingSandBlock FALLING_SAND = registerBlock(
+        FALLING_SAND_KEY,
+        new FallingSandBlock(
+            BlockBehaviour.Properties.of()
+                .setId(FALLING_SAND_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.SAND)
+                .lightLevel(state -> 4)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> ROOTS_KEY = key("roots");
+    public static final DesertRootsBlock ROOTS = registerBlock(
+        ROOTS_KEY,
+        new DesertRootsBlock(
+            BlockBehaviour.Properties.of()
+                .setId(ROOTS_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.HANGING_ROOTS)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> BULBOUS_CACTUS_KEY = key("bulbous_cactus");
+    public static final BulbousCactusBlock BULBOUS_CACTUS = registerBlock(
+        BULBOUS_CACTUS_KEY,
+        new BulbousCactusBlock(
+            BlockBehaviour.Properties.of()
+                .setId(BULBOUS_CACTUS_KEY)
+                .strength(0.4F)
+                .sound(SoundType.WOOL)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> SAGUARO_CACTUS_KEY = key("saguaro_cactus");
+    public static final SaguaroCactusBlock SAGUARO_CACTUS = registerBlock(
+        SAGUARO_CACTUS_KEY,
+        new SaguaroCactusBlock(
+            BlockBehaviour.Properties.of()
+                .setId(SAGUARO_CACTUS_KEY)
+                .strength(0.4F)
+                .sound(SoundType.WOOL)
+                .noOcclusion()
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> GLOWROOT_KEY = key("glowroot");
+    public static final GlowrootBlock GLOWROOT = registerBlock(
+        GLOWROOT_KEY,
+        new GlowrootBlock(
+            BlockBehaviour.Properties.of()
+                .setId(GLOWROOT_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.ROOTS)
+                .lightLevel(state -> 11)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> PALM_BUSH_KEY = key("palm_bush");
+    public static final DesertBushBlock PALM_BUSH = registerBlock(
+        PALM_BUSH_KEY,
+        new DesertBushBlock(
+            BlockBehaviour.Properties.of()
+                .setId(PALM_BUSH_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> ARID_BUSH_KEY = key("arid_bush");
+    public static final DesertBushBlock ARID_BUSH = registerBlock(
+        ARID_BUSH_KEY,
+        new DesertBushBlock(
+            BlockBehaviour.Properties.of()
+                .setId(ARID_BUSH_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> CAVES_DEAD_BUSH_KEY = key("caves_dead_bush");
+    public static final DesertBushBlock CAVES_DEAD_BUSH = registerBlock(
+        CAVES_DEAD_BUSH_KEY,
+        new DesertBushBlock(
+            BlockBehaviour.Properties.of()
+                .setId(CAVES_DEAD_BUSH_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> SCORCHED_BUSH_KEY = key("scorched_bush");
+    public static final DesertBushBlock SCORCHED_BUSH = registerBlock(
+        SCORCHED_BUSH_KEY,
+        new DesertBushBlock(
+            BlockBehaviour.Properties.of()
+                .setId(SCORCHED_BUSH_KEY)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> SANDSTONE_SLEDGE_KEY = key("sandstone_sledge");
+    public static final SandstoneSledgeBlock SANDSTONE_SLEDGE = registerBlock(
+        SANDSTONE_SLEDGE_KEY,
+        new SandstoneSledgeBlock(
+            BlockBehaviour.Properties.of()
+                .setId(SANDSTONE_SLEDGE_KEY)
+                .strength(1.2F)
+                .sound(SoundType.STONE)
                 .noOcclusion()
         )
     );
