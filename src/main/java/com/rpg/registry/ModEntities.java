@@ -3,6 +3,8 @@ package com.rpg.registry;
 import com.rpg.RpgPerfection;
 import com.rpg.entity.miniboss.black_bear.BlackBearEntity;
 import com.rpg.entity.miniboss.ice_golem.IceGolemEntity;
+import com.rpg.entity.miniboss.sand_golem.SandGolemEntity;
+import com.rpg.entity.miniboss.sand_golem.SandstoneBoulderProjectileEntity;
 import com.rpg.entity.predator.dragullager.BloodProjectileEntity;
 import com.rpg.entity.predator.dragullager.DragullagerEntity;
 import com.rpg.entity.predator.dragullager.VampireBatEntity;
@@ -391,6 +393,34 @@ public class ModEntities {
             .build(ICE_GOLEM_KEY)
     );
 
+    public static final ResourceKey<EntityType<?>> SAND_GOLEM_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "sand_golem")
+    );
+    public static final EntityType<SandGolemEntity> SAND_GOLEM = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        SAND_GOLEM_KEY,
+        EntityType.Builder.<SandGolemEntity>of(SandGolemEntity::new, MobCategory.MONSTER)
+            .sized(1.6F, 3.2F)
+            .eyeHeight(2.7F)
+            .clientTrackingRange(10)
+            .build(SAND_GOLEM_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> SANDSTONE_BOULDER_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "sandstone_boulder")
+    );
+    public static final EntityType<SandstoneBoulderProjectileEntity> SANDSTONE_BOULDER = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        SANDSTONE_BOULDER_KEY,
+        EntityType.Builder.<SandstoneBoulderProjectileEntity>of(SandstoneBoulderProjectileEntity::new, MobCategory.MISC)
+            .sized(0.7F, 0.7F)
+            .clientTrackingRange(4)
+            .updateInterval(10)
+            .build(SANDSTONE_BOULDER_KEY)
+    );
+
     public static final ResourceKey<EntityType<?>> WEREWOLF_KEY = ResourceKey.create(
         Registries.ENTITY_TYPE,
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "werewolf")
@@ -581,6 +611,7 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(TREASURE_BALLOON, com.rpg.entity.balloon.TreasureBalloonEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(BLACK_BEAR, BlackBearEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(ICE_GOLEM, IceGolemEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SAND_GOLEM, SandGolemEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(WEREWOLF, WerewolfEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(DRAGULLAGER, DragullagerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(VAMPIRE_BAT, VampireBatEntity.createAttributes());
@@ -604,6 +635,12 @@ public class ModEntities {
             SpawnPlacementTypes.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
             IceGolemEntity::checkIceGolemSpawnRules
+        );
+        SpawnPlacements.register(
+            SAND_GOLEM,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            SandGolemEntity::checkSandGolemSpawnRules
         );
         SpawnPlacements.register(
             WEREWOLF,
@@ -819,6 +856,24 @@ public class ModEntities {
             MobCategory.MONSTER,
             ICE_GOLEM,
             2,
+            1,
+            1
+        );
+
+        // 2.1. Sand Golem: Desert Cave (peso 2, grupo 1) y superficie desértica rara (peso 1, grupo 1)
+        BiomeModifications.addSpawn(
+            context -> context.getBiomeKey().identifier().getPath().contains("desert_cave"),
+            MobCategory.MONSTER,
+            SAND_GOLEM,
+            2,
+            1,
+            1
+        );
+        BiomeModifications.addSpawn(
+            BiomeSelectors.includeByKey(Biomes.DESERT),
+            MobCategory.MONSTER,
+            SAND_GOLEM,
+            1,
             1,
             1
         );

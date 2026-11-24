@@ -728,5 +728,9 @@
     "block.rpg-perfection.palm_fence": "Palm Fence",
     "item.rpg-perfection.palm_fence": "Palm Fence",
     "block.rpg-perfection.palm_fence_gate": "Palm Fence Gate",
-    "item.rpg-perfection.palm_fence_gate": "Palm Fence Gate"
+    "item.rpg-perfection.palm_fence_gate": "Palm Fence Gate",
+    "entity.rpg-perfection.sand_golem": "Sand Golem",
+    "item.rpg-perfection.sand_golem_spawn_egg": "Sand Golem Spawn Egg",
+    "item.rpg-perfection.fire_rune": "Fire Rune",
+    "entity.rpg-perfection.sandstone_boulder": "Sandstone Boulder"
 }

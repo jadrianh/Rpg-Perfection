@@ -53,6 +53,8 @@ import com.rpg.client.render.tiger.TigerModel;
 import com.rpg.client.render.tiger.TigerRenderer;
 import com.rpg.client.render.black_bear.BlackBearRenderer;
 import com.rpg.client.render.ice_golem.IceGolemRenderer;
+import com.rpg.client.render.sand_golem.SandGolemRenderer;
+import com.rpg.client.render.sand_golem.SandstoneBoulderRenderer;
 import com.rpg.client.render.werewolf.WerewolfModel;
 import com.rpg.client.render.werewolf.WerewolfRenderer;
 import com.rpg.client.render.dragullager.DragullagerModel;
@@ -151,6 +153,8 @@ public class RpgPerfectionClient implements ClientModInitializer {
         // Registro de Mobs Tanda 2 (Black Bear, Ice Golem, Werewolf, Dragullager, Sangre y Vampiro)
         EntityRenderers.register(ModEntities.BLACK_BEAR, BlackBearRenderer::new);
         EntityRenderers.register(ModEntities.ICE_GOLEM, IceGolemRenderer::new);
+        EntityRenderers.register(ModEntities.SAND_GOLEM, SandGolemRenderer::new);
+        EntityRenderers.register(ModEntities.SANDSTONE_BOULDER, SandstoneBoulderRenderer::new);
         EntityRenderers.register(ModEntities.WEREWOLF, WerewolfRenderer::new);
         EntityRenderers.register(ModEntities.DRAGULLAGER, DragullagerRenderer::new);
         EntityRenderers.register(ModEntities.BLOOD_PROJECTILE, NoopRenderer::new);

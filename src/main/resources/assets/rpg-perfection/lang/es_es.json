@@ -729,5 +729,9 @@
     "block.rpg-perfection.palm_fence": "Valla de palmera",
     "item.rpg-perfection.palm_fence": "Valla de palmera",
     "block.rpg-perfection.palm_fence_gate": "Puerta de valla de palmera",
-    "item.rpg-perfection.palm_fence_gate": "Puerta de valla de palmera"
+    "item.rpg-perfection.palm_fence_gate": "Puerta de valla de palmera",
+    "entity.rpg-perfection.sand_golem": "Gólem de Arena",
+    "item.rpg-perfection.sand_golem_spawn_egg": "Huevo generador de gólem de arena",
+    "item.rpg-perfection.fire_rune": "Runa de Fuego",
+    "entity.rpg-perfection.sandstone_boulder": "Peñasco de Arenisca"
 }

@@ -348,6 +348,7 @@ public class ModItemGroups {
             output.accept(ModItems.TREASURE_BALLOON_SPAWN_EGG);
             output.accept(ModItems.BLACK_BEAR_SPAWN_EGG);
             output.accept(ModItems.ICE_GOLEM_SPAWN_EGG);
+            output.accept(ModItems.SAND_GOLEM_SPAWN_EGG);
             output.accept(ModItems.WEREWOLF_SPAWN_EGG);
             output.accept(ModItems.DRAGULLAGER_SPAWN_EGG);
             output.accept(ModItems.CRAB_SPAWN_EGG);
@@ -375,6 +376,7 @@ public class ModItemGroups {
             output.accept(ModItems.SLOT_RUNE);
             output.accept(ModItems.ICE_FRAGMENT);
             output.accept(ModItems.ICE_RUNE);
+            output.accept(ModItems.FIRE_RUNE);
             output.accept(ModItems.TATTERED_TOME);
             output.accept(ModItems.SOLID_EXPERIENCE);
 

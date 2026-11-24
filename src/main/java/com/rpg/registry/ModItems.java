@@ -407,6 +407,16 @@ public class ModItems {
         )
     );
 
+    public static final ResourceKey<Item> SAND_GOLEM_SPAWN_EGG_KEY = itemKey("sand_golem_spawn_egg");
+    public static final Item SAND_GOLEM_SPAWN_EGG = registerItem(
+        SAND_GOLEM_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(SAND_GOLEM_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.SAND_GOLEM, new CompoundTag()))
+        )
+    );
+
     public static final ResourceKey<Item> WEREWOLF_SPAWN_EGG_KEY = itemKey("werewolf_spawn_egg");
     public static final Item WEREWOLF_SPAWN_EGG = registerItem(
         WEREWOLF_SPAWN_EGG_KEY,
@@ -1161,6 +1171,12 @@ public class ModItems {
     public static final Item ICE_RUNE = registerItem(
         ICE_RUNE_KEY,
         new Item(new Item.Properties().setId(ICE_RUNE_KEY).stacksTo(16).rarity(Rarity.RARE))
+    );
+
+    public static final ResourceKey<Item> FIRE_RUNE_KEY = itemKey("fire_rune");
+    public static final Item FIRE_RUNE = registerItem(
+        FIRE_RUNE_KEY,
+        new Item(new Item.Properties().setId(FIRE_RUNE_KEY).stacksTo(16).rarity(Rarity.RARE))
     );
 
     public static final ResourceKey<Item> BLOODY_TEAR_KEY = itemKey("bloody_tear");
