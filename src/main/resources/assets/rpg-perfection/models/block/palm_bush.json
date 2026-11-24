@@ -1,269 +1,2026 @@
 {
-  "ambientocclusion": false,
-  "textures": {
-    "particle": "rpg-perfection:block/palm_bush",
-    "texture": "rpg-perfection:block/palm_bush"
-  },
-  "elements": [
-    {
-      "from": [2.469, 10.946, 2.974],
-      "to": [9.469, 10.946, 10.974],
-      "rotation": {
-        "origin": [5.469, -3.0, 9.753],
-        "axis": "x",
-        "angle": 22.5
-      },
-      "faces": {
-        "up": {"uv": [12.25, 11.5, 14.0, 13.5], "texture": "#texture", "shade": false},
-        "down": {"uv": [8.75, 14.5, 10.5, 12.5], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [2.469, -3.0, -4.247],
-      "to": [9.469, -3.0, 6.753],
-      "rotation": {
-        "origin": [5.469, -3.0, 9.753],
-        "axis": "x",
-        "angle": -45.0
-      },
-      "faces": {
-        "up": {"uv": [8.75, 9.75, 10.5, 12.5], "texture": "#texture", "shade": false},
-        "down": {"uv": [8.75, 9.75, 10.5, 12.5], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [4.784, 10.786, -5.453],
-      "to": [11.784, 10.786, 4.547],
-      "rotation": {
-        "origin": [8.284, 10.786, 4.545],
-        "axis": "x",
-        "angle": 22.5
-      },
-      "faces": {
-        "up": {"uv": [1.75, 12.0, 3.5, 14.5], "texture": "#texture", "shade": false},
-        "down": {"uv": [12.25, 2.5, 14.0, 0.0], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [4.784, -3.0, -7.024],
-      "to": [11.784, -3.0, 3.976],
-      "rotation": {
-        "origin": [7.784, -3.0, 6.976],
-        "axis": "x",
-        "angle": -45.0
-      },
-      "faces": {
-        "up": {"uv": [10.5, 2.75, 12.25, 5.5], "texture": "#texture", "shade": false},
-        "down": {"uv": [10.5, 2.75, 12.25, 5.5], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [5.035, 8.786, 13.208],
-      "to": [12.035, 8.786, 20.208],
-      "rotation": {
-        "origin": [8.535, 8.786, 13.21],
-        "axis": "x",
-        "angle": -22.5
-      },
-      "faces": {
-        "up": {"uv": [14.0, 0.0, 15.75, 1.75], "texture": "#texture", "shade": false},
-        "down": {"uv": [14.0, 3.5, 15.75, 1.75], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [5.035, -5.0, 15.779],
-      "to": [12.035, -5.0, 24.779],
-      "rotation": {
-        "origin": [8.035, -5.0, 10.779],
-        "axis": "x",
-        "angle": 45.0
-      },
-      "faces": {
-        "up": {"uv": [12.25, 2.5, 14.0, 4.75], "texture": "#texture", "shade": false},
-        "down": {"uv": [12.25, 2.5, 14.0, 4.75], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [7.531, 10.787, -1.374],
-      "to": [14.531, 10.787, 6.626],
-      "rotation": {
-        "origin": [11.031, 10.787, 6.626],
-        "axis": "x",
-        "angle": 45.0
-      },
-      "faces": {
-        "up": {"uv": [12.25, 13.5, 14.0, 15.5], "texture": "#texture", "shade": false},
-        "down": {"uv": [10.5, 15.75, 12.25, 13.75], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [7.531, -3.0, -4.944],
-      "to": [14.531, -3.0, 6.056],
-      "rotation": {
-        "origin": [10.531, -3.0, 9.056],
-        "axis": "x",
-        "angle": -45.0
-      },
-      "faces": {
-        "up": {"uv": [10.5, 8.25, 12.25, 11.0], "texture": "#texture", "shade": false},
-        "down": {"uv": [10.5, 8.25, 12.25, 11.0], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [4.357, 15.787, -3.196],
-      "to": [11.357, 15.787, 7.804],
-      "rotation": {
-        "origin": [7.857, 15.787, 7.804],
-        "axis": "x",
-        "angle": 45.0
-      },
-      "faces": {
-        "up": {"uv": [3.5, 11.25, 5.25, 14.0], "texture": "#texture", "shade": false},
-        "down": {"uv": [5.25, 14.0, 7.0, 11.25], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [4.357, 2.0, -3.766],
-      "to": [11.357, 2.0, 12.234],
-      "rotation": {
-        "origin": [7.357, 2.0, 10.234],
-        "axis": "x",
-        "angle": -45.0
-      },
-      "faces": {
-        "up": {"uv": [0.0, 0.0, 1.75, 4.0], "texture": "#texture", "shade": false},
-        "down": {"uv": [1.75, 4.0, 3.5, 0.0], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [4.784, 15.786, -4.453],
-      "to": [11.784, 15.786, 4.547],
-      "rotation": {
-        "origin": [8.284, 15.786, 4.545],
-        "axis": "x",
-        "angle": 22.5
-      },
-      "faces": {
-        "up": {"uv": [12.25, 7.0, 14.0, 9.25], "texture": "#texture", "shade": false},
-        "down": {"uv": [12.25, 11.5, 14.0, 9.25], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [4.784, 2.0, -7.024],
-      "to": [11.784, 2.0, 8.976],
-      "rotation": {
-        "origin": [7.784, 2.0, 6.976],
-        "axis": "x",
-        "angle": -45.0
-      },
-      "faces": {
-        "up": {"uv": [3.5, 0.0, 5.25, 4.0], "texture": "#texture", "shade": false},
-        "down": {"uv": [0.0, 8.0, 1.75, 4.0], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [7.646, 15.787, -6.077],
-      "to": [14.646, 15.787, 6.923],
-      "rotation": {
-        "origin": [11.146, 15.787, 6.923],
-        "axis": "x",
-        "angle": 45.0
-      },
-      "faces": {
-        "up": {"uv": [3.5, 8.0, 5.25, 11.25], "texture": "#texture", "shade": false},
-        "down": {"uv": [5.25, 11.25, 7.0, 8.0], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [7.646, 2.0, -4.647],
-      "to": [14.646, 2.0, 11.353],
-      "rotation": {
-        "origin": [10.646, 2.0, 9.353],
-        "axis": "x",
-        "angle": -45.0
-      },
-      "faces": {
-        "up": {"uv": [1.75, 4.0, 3.5, 8.0], "texture": "#texture", "shade": false},
-        "down": {"uv": [3.5, 8.0, 5.25, 4.0], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [4.357, 15.787, -3.196],
-      "to": [11.357, 15.787, 7.804],
-      "rotation": {
-        "origin": [7.857, 15.787, 7.804],
-        "axis": "x",
-        "angle": -45.0
-      },
-      "faces": {
-        "up": {"uv": [7.0, 11.25, 8.75, 14.0], "texture": "#texture", "shade": false},
-        "down": {"uv": [0.0, 14.75, 1.75, 12.0], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [4.357, 2.0, -3.766],
-      "to": [11.357, 2.0, 12.234],
-      "rotation": {
-        "origin": [7.357, 2.0, 10.234],
-        "axis": "x",
-        "angle": -45.0
-      },
-      "faces": {
-        "up": {"uv": [5.25, 0.0, 7.0, 4.0], "texture": "#texture", "shade": false},
-        "down": {"uv": [5.25, 8.0, 7.0, 4.0], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [5.231, 15.787, -6.724],
-      "to": [12.231, 15.787, 6.276],
-      "rotation": {
-        "origin": [8.731, 15.787, 6.276],
-        "axis": "x",
-        "angle": -45.0
-      },
-      "faces": {
-        "up": {"uv": [7.0, 8.0, 8.75, 11.25], "texture": "#texture", "shade": false},
-        "down": {"uv": [8.75, 3.25, 10.5, 0.0], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [5.231, 2.0, -5.294],
-      "to": [12.231, 2.0, 10.706],
-      "rotation": {
-        "origin": [8.231, 2.0, 8.706],
-        "axis": "x",
-        "angle": -45.0
-      },
-      "faces": {
-        "up": {"uv": [7.0, 0.0, 8.75, 4.0], "texture": "#texture", "shade": false},
-        "down": {"uv": [7.0, 8.0, 8.75, 4.0], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [4.494, 17.787, -7.4],
-      "to": [11.494, 17.787, 5.6],
-      "rotation": {
-        "origin": [7.994, 17.787, 5.6],
-        "axis": "x",
-        "angle": -45.0
-      },
-      "faces": {
-        "up": {"uv": [8.75, 3.25, 10.5, 6.5], "texture": "#texture", "shade": false},
-        "down": {"uv": [8.75, 9.75, 10.5, 6.5], "texture": "#texture", "shade": false}
-      }
-    },
-    {
-      "from": [4.494, 4.0, -5.97],
-      "to": [11.494, 4.0, 10.03],
-      "rotation": {
-        "origin": [7.494, 4.0, 8.03],
-        "axis": "x",
-        "angle": -45.0
-      },
-      "faces": {
-        "up": {"uv": [0.0, 8.0, 1.75, 12.0], "texture": "#texture", "shade": false},
-        "down": {"uv": [0.0, 8.0, 1.75, 12.0], "texture": "#texture", "shade": false}
-      }
-    }
-  ]
+    "format_version":  "26.3",
+    "credit":  "Made with Blockbench",
+    "ambientocclusion":  false,
+    "texture_size":  [
+                         64,
+                         64
+                     ],
+    "textures":  {
+                     "0":  "rpg-perfection:block/palm_bush",
+                     "bush":  "rpg-perfection:block/palm_bush",
+                     "particle":  "rpg-perfection:block/palm_bush",
+                     "texture":  "rpg-perfection:block/palm_bush"
+                 },
+    "elements":  [
+                     {
+                         "name":  "bone13",
+                         "from":  [
+                                      2.96898,
+                                      10.94564,
+                                      0.72372
+                                  ],
+                         "to":  [
+                                    9.96898,
+                                    10.94564,
+                                    8.72372
+                                ],
+                         "rotation":  {
+                                          "x":  -35,
+                                          "y":  45,
+                                          "z":  0,
+                                          "origin":  [
+                                                         8.5,
+                                                         0,
+                                                         5.75
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             14,
+                                                             13.5,
+                                                             12.25,
+                                                             11.5
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               14,
+                                                               11.5,
+                                                               12.25,
+                                                               13.5
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone14",
+                         "from":  [
+                                      -1.53102,
+                                      8.5,
+                                      -11.24745
+                                  ],
+                         "to":  [
+                                    5.46898,
+                                    8.5,
+                                    -0.24745
+                                ],
+                         "rotation":  {
+                                          "x":  -97.5,
+                                          "y":  37.5,
+                                          "z":  0,
+                                          "origin":  [
+                                                         4,
+                                                         11.5,
+                                                         1
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.75,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.75,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             10.5,
+                                                             12.5,
+                                                             8.75,
+                                                             9.75
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               8.75,
+                                                               9.75,
+                                                               10.5,
+                                                               12.5
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone16",
+                         "from":  [
+                                      2.53356,
+                                      14.53602,
+                                      -1.70335
+                                  ],
+                         "to":  [
+                                    9.53356,
+                                    14.53602,
+                                    8.29665
+                                ],
+                         "rotation":  {
+                                          "x":  -35,
+                                          "y":  -45,
+                                          "z":  0,
+                                          "origin":  [
+                                                         5.75,
+                                                         3.75,
+                                                         11.75
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.5,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.5,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             3.5,
+                                                             14.5,
+                                                             1.75,
+                                                             12
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               3.5,
+                                                               12,
+                                                               1.75,
+                                                               14.5
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone17",
+                         "from":  [
+                                      16.78356,
+                                      -12,
+                                      -6.0237
+                                  ],
+                         "to":  [
+                                    23.78356,
+                                    -12,
+                                    4.9763
+                                ],
+                         "rotation":  {
+                                          "x":  -100,
+                                          "y":  -45,
+                                          "z":  0,
+                                          "origin":  [
+                                                         12,
+                                                         -2,
+                                                         -6
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.75,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.75,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             12.25,
+                                                             5.5,
+                                                             10.5,
+                                                             2.75
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               10.5,
+                                                               2.75,
+                                                               12.25,
+                                                               5.5
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone22",
+                         "from":  [
+                                      6.78542,
+                                      12.78602,
+                                      12.20839
+                                  ],
+                         "to":  [
+                                    13.78542,
+                                    12.78602,
+                                    19.20839
+                                ],
+                         "rotation":  {
+                                          "x":  30,
+                                          "y":  -60,
+                                          "z":  0,
+                                          "origin":  [
+                                                         9.75,
+                                                         4,
+                                                         7
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               1.75,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               1.75,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             15.75,
+                                                             1.75,
+                                                             14,
+                                                             0
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               15.75,
+                                                               0,
+                                                               14,
+                                                               1.75
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone23",
+                         "from":  [
+                                      7.03542,
+                                      -11,
+                                      14.77874
+                                  ],
+                         "to":  [
+                                    14.03542,
+                                    -11,
+                                    23.77874
+                                ],
+                         "rotation":  {
+                                          "x":  -75,
+                                          "y":  -60,
+                                          "z":  0,
+                                          "origin":  [
+                                                         10,
+                                                         -6,
+                                                         7
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.25,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.25,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             14,
+                                                             4.75,
+                                                             12.25,
+                                                             2.5
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               12.25,
+                                                               2.5,
+                                                               14,
+                                                               4.75
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone19",
+                         "from":  [
+                                      9.53084,
+                                      12.78697,
+                                      -1.37383
+                                  ],
+                         "to":  [
+                                    16.53084,
+                                    12.78697,
+                                    6.62617
+                                ],
+                         "rotation":  {
+                                          "x":  145,
+                                          "y":  -35,
+                                          "z":  180,
+                                          "origin":  [
+                                                         10,
+                                                         2,
+                                                         8
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             14,
+                                                             15.5,
+                                                             12.25,
+                                                             13.5
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               14,
+                                                               13.5,
+                                                               12.25,
+                                                               15.5
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone20",
+                         "from":  [
+                                      7.53084,
+                                      -6,
+                                      2.05626
+                                  ],
+                         "to":  [
+                                    14.53084,
+                                    -6,
+                                    13.05626
+                                ],
+                         "rotation":  {
+                                          "x":  114.64445,
+                                          "y":  34.89321,
+                                          "z":  0,
+                                          "origin":  [
+                                                         8,
+                                                         -3,
+                                                         15
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.75,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.75,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             12.25,
+                                                             11,
+                                                             10.5,
+                                                             8.25
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               10.5,
+                                                               8.25,
+                                                               12.25,
+                                                               11
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone8",
+                         "from":  [
+                                      -0.89279,
+                                      12.78652,
+                                      8.30412
+                                  ],
+                         "to":  [
+                                    6.10721,
+                                    12.78652,
+                                    19.30412
+                                ],
+                         "rotation":  {
+                                          "x":  20,
+                                          "y":  -30,
+                                          "z":  0,
+                                          "origin":  [
+                                                         2.75,
+                                                         -3,
+                                                         19.5
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.75,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.75,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             5.25,
+                                                             11.25,
+                                                             3.5,
+                                                             14
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               5.25,
+                                                               14,
+                                                               3.5,
+                                                               11.25
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone9",
+                         "from":  [
+                                      1.10721,
+                                      13,
+                                      4.73396
+                                  ],
+                         "to":  [
+                                    8.10721,
+                                    13,
+                                    20.73396
+                                ],
+                         "rotation":  {
+                                          "x":  -80,
+                                          "y":  -30,
+                                          "z":  0,
+                                          "origin":  [
+                                                         4.75,
+                                                         11,
+                                                         16.5
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               4,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               4,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             1.75,
+                                                             4,
+                                                             0,
+                                                             0
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               1.75,
+                                                               0,
+                                                               0,
+                                                               4
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone5",
+                         "from":  [
+                                      4.28356,
+                                      16.03602,
+                                      -3.45335
+                                  ],
+                         "to":  [
+                                    11.28356,
+                                    16.03602,
+                                    5.54665
+                                ],
+                         "rotation":  {
+                                          "x":  167.5,
+                                          "y":  -90,
+                                          "z":  180,
+                                          "origin":  [
+                                                         7.5,
+                                                         0.25,
+                                                         9
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.25,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.25,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             14,
+                                                             9.25,
+                                                             12.25,
+                                                             7
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               14,
+                                                               7,
+                                                               12.25,
+                                                               9.25
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone6",
+                         "from":  [
+                                      8.78356,
+                                      2,
+                                      -6.0237
+                                  ],
+                         "to":  [
+                                    15.78356,
+                                    2,
+                                    9.9763
+                                ],
+                         "rotation":  {
+                                          "x":  -41.51073,
+                                          "y":  -90.02294,
+                                          "z":  114.66782,
+                                          "origin":  [
+                                                         12,
+                                                         0,
+                                                         9
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               4,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               4,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             5.25,
+                                                             4,
+                                                             3.5,
+                                                             0
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               5.25,
+                                                               0,
+                                                               3.5,
+                                                               4
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone2",
+                         "from":  [
+                                      9.6461,
+                                      17.53697,
+                                      -2.07745
+                                  ],
+                         "to":  [
+                                    16.6461,
+                                    17.53697,
+                                    10.92255
+                                ],
+                         "rotation":  {
+                                          "x":  -25,
+                                          "y":  90,
+                                          "z":  0,
+                                          "origin":  [
+                                                         10,
+                                                         1.75,
+                                                         12
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               3.25,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               3.25,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             5.25,
+                                                             11.25,
+                                                             3.5,
+                                                             8
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               7,
+                                                               8,
+                                                               5.25,
+                                                               11.25
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone",
+                         "from":  [
+                                      2.6461,
+                                      5,
+                                      -0.64736
+                                  ],
+                         "to":  [
+                                    9.6461,
+                                    5,
+                                    15.35264
+                                ],
+                         "rotation":  {
+                                          "x":  77.5,
+                                          "y":  90,
+                                          "z":  0,
+                                          "origin":  [
+                                                         3,
+                                                         3,
+                                                         12
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               4,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               4,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             3.5,
+                                                             8,
+                                                             1.75,
+                                                             4
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               3.5,
+                                                               4,
+                                                               1.75,
+                                                               8
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone11",
+                         "from":  [
+                                      4.35721,
+                                      16.03652,
+                                      -6.44588
+                                  ],
+                         "to":  [
+                                    11.35721,
+                                    16.03652,
+                                    4.55412
+                                ],
+                         "rotation":  {
+                                          "angle":  32.5,
+                                          "axis":  "x",
+                                          "origin":  [
+                                                         7.85721,
+                                                         16.03652,
+                                                         4.55412
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.75,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               2.75,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             8.75,
+                                                             14,
+                                                             7,
+                                                             11.25
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               8.75,
+                                                               11.25,
+                                                               7,
+                                                               14
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone25",
+                         "from":  [
+                                      4.35721,
+                                      6,
+                                      -7.76604
+                                  ],
+                         "to":  [
+                                    11.35721,
+                                    6,
+                                    8.23396
+                                ],
+                         "rotation":  {
+                                          "x":  82.5,
+                                          "y":  0,
+                                          "z":  0,
+                                          "origin":  [
+                                                         8,
+                                                         4,
+                                                         4
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               4,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               4,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             7,
+                                                             4,
+                                                             5.25,
+                                                             0
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               7,
+                                                               0,
+                                                               5.25,
+                                                               4
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone30",
+                         "from":  [
+                                      -14.26871,
+                                      24.03697,
+                                      8.02551
+                                  ],
+                         "to":  [
+                                    -7.26871,
+                                    24.03697,
+                                    21.02551
+                                ],
+                         "rotation":  {
+                                          "x":  -27.5,
+                                          "y":  -52.5,
+                                          "z":  0,
+                                          "origin":  [
+                                                         -11.5,
+                                                         8.25,
+                                                         22.75
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               3.25,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               3.25,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             8.75,
+                                                             8,
+                                                             7,
+                                                             11.25
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               7,
+                                                               11.25,
+                                                               8.75,
+                                                               8
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone31",
+                         "from":  [
+                                      5.23129,
+                                      5,
+                                      -5.29441
+                                  ],
+                         "to":  [
+                                    12.23129,
+                                    5,
+                                    10.70559
+                                ],
+                         "rotation":  {
+                                          "x":  100,
+                                          "y":  -55,
+                                          "z":  0,
+                                          "origin":  [
+                                                         8,
+                                                         3,
+                                                         8
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               4,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               4,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             8.75,
+                                                             4,
+                                                             7,
+                                                             0
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               8.75,
+                                                               0,
+                                                               7,
+                                                               4
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone27",
+                         "from":  [
+                                      14.49401,
+                                      18.28697,
+                                      -0.40008
+                                  ],
+                         "to":  [
+                                    21.49401,
+                                    18.28697,
+                                    12.59992
+                                ],
+                         "rotation":  {
+                                          "x":  -147.5,
+                                          "y":  -67.5,
+                                          "z":  180,
+                                          "origin":  [
+                                                         18,
+                                                         0.5,
+                                                         15
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               3.25,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               3.25,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             10.5,
+                                                             6.5,
+                                                             8.75,
+                                                             3.25
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               10.5,
+                                                               3.25,
+                                                               8.75,
+                                                               6.5
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     },
+                     {
+                         "name":  "bone28",
+                         "from":  [
+                                      12.49401,
+                                      3.30541,
+                                      7.84077
+                                  ],
+                         "to":  [
+                                    19.49401,
+                                    3.30541,
+                                    23.84077
+                                ],
+                         "rotation":  {
+                                          "x":  97.05097,
+                                          "y":  68,
+                                          "z":  -2.23015,
+                                          "origin":  [
+                                                         -1,
+                                                         0,
+                                                         25.75
+                                                     ]
+                                      },
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               4,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                1.75,
+                                                                0
+                                                            ],
+                                                     "texture":  "#0"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               0,
+                                                               4,
+                                                               0
+                                                           ],
+                                                    "texture":  "#0"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             1.75,
+                                                             12,
+                                                             0,
+                                                             8
+                                                         ],
+                                                  "texture":  "#0"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               0,
+                                                               8,
+                                                               1.75,
+                                                               12
+                                                           ],
+                                                    "texture":  "#0"
+                                                }
+                                   }
+                     }
+                 ],
+    "groups":  [
+                   {
+                       "name":  "leaves",
+                       "origin":  [
+                                      8,
+                                      30,
+                                      8
+                                  ],
+                       "scope":  0,
+                       "color":  0,
+                       "children":  [
+                                        {
+                                            "name":  "small_outer2",
+                                            "origin":  [
+                                                           8,
+                                                           -5,
+                                                           8
+                                                       ],
+                                            "scope":  0,
+                                            "color":  1,
+                                            "children":  [
+                                                             {
+                                                                 "name":  "bone12",
+                                                                 "origin":  [
+                                                                                5.46898,
+                                                                                -3,
+                                                                                9.75255
+                                                                            ],
+                                                                 "scope":  0,
+                                                                 "color":  2,
+                                                                 "children":  [
+                                                                                  {
+                                                                                      "name":  "bone13",
+                                                                                      "origin":  [
+                                                                                                     5.46898,
+                                                                                                     -3,
+                                                                                                     9.75255
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  3,
+                                                                                      "children":  [
+                                                                                                       0
+                                                                                                   ]
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "bone14",
+                                                                                      "origin":  [
+                                                                                                     5.46898,
+                                                                                                     -3,
+                                                                                                     9.75255
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  4,
+                                                                                      "children":  [
+                                                                                                       1
+                                                                                                   ]
+                                                                                  }
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "name":  "bone15",
+                                                                 "origin":  [
+                                                                                7.78356,
+                                                                                -3,
+                                                                                6.9763
+                                                                            ],
+                                                                 "scope":  0,
+                                                                 "color":  5,
+                                                                 "children":  [
+                                                                                  {
+                                                                                      "name":  "bone16",
+                                                                                      "origin":  [
+                                                                                                     8.28356,
+                                                                                                     10.78634,
+                                                                                                     4.54548
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  6,
+                                                                                      "children":  [
+                                                                                                       2
+                                                                                                   ]
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "bone17",
+                                                                                      "origin":  [
+                                                                                                     7.78356,
+                                                                                                     -3,
+                                                                                                     6.9763
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  7,
+                                                                                      "children":  [
+                                                                                                       3
+                                                                                                   ]
+                                                                                  }
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "name":  "bone21",
+                                                                 "origin":  [
+                                                                                8.03542,
+                                                                                -5,
+                                                                                10.77874
+                                                                            ],
+                                                                 "scope":  0,
+                                                                 "color":  8,
+                                                                 "children":  [
+                                                                                  {
+                                                                                      "name":  "bone22",
+                                                                                      "origin":  [
+                                                                                                     8.53542,
+                                                                                                     8.78634,
+                                                                                                     13.20956
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  9,
+                                                                                      "children":  [
+                                                                                                       4
+                                                                                                   ]
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "bone23",
+                                                                                      "origin":  [
+                                                                                                     8.03542,
+                                                                                                     -5,
+                                                                                                     10.77874
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  0,
+                                                                                      "children":  [
+                                                                                                       5
+                                                                                                   ]
+                                                                                  }
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "name":  "bone18",
+                                                                 "origin":  [
+                                                                                10.53084,
+                                                                                -3,
+                                                                                9.05626
+                                                                            ],
+                                                                 "scope":  0,
+                                                                 "color":  1,
+                                                                 "children":  [
+                                                                                  {
+                                                                                      "name":  "bone19",
+                                                                                      "origin":  [
+                                                                                                     11.03084,
+                                                                                                     10.78652,
+                                                                                                     6.62643
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  2,
+                                                                                      "children":  [
+                                                                                                       6
+                                                                                                   ]
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "bone20",
+                                                                                      "origin":  [
+                                                                                                     10.53084,
+                                                                                                     -3,
+                                                                                                     9.05626
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  3,
+                                                                                      "children":  [
+                                                                                                       7
+                                                                                                   ]
+                                                                                  }
+                                                                              ]
+                                                             }
+                                                         ]
+                                        },
+                                        {
+                                            "name":  "tall_outer",
+                                            "origin":  [
+                                                           8,
+                                                           0,
+                                                           8
+                                                       ],
+                                            "scope":  0,
+                                            "color":  4,
+                                            "children":  [
+                                                             {
+                                                                 "name":  "bone7",
+                                                                 "origin":  [
+                                                                                7.35721,
+                                                                                2,
+                                                                                10.23396
+                                                                            ],
+                                                                 "scope":  0,
+                                                                 "color":  5,
+                                                                 "children":  [
+                                                                                  {
+                                                                                      "name":  "bone8",
+                                                                                      "origin":  [
+                                                                                                     7.85721,
+                                                                                                     15.78652,
+                                                                                                     7.80412
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  6,
+                                                                                      "children":  [
+                                                                                                       8
+                                                                                                   ]
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "bone9",
+                                                                                      "origin":  [
+                                                                                                     7.35721,
+                                                                                                     2,
+                                                                                                     10.23396
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  7,
+                                                                                      "children":  [
+                                                                                                       9
+                                                                                                   ]
+                                                                                  }
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "name":  "bone4",
+                                                                 "origin":  [
+                                                                                7.78356,
+                                                                                2,
+                                                                                6.9763
+                                                                            ],
+                                                                 "scope":  0,
+                                                                 "color":  8,
+                                                                 "children":  [
+                                                                                  {
+                                                                                      "name":  "bone5",
+                                                                                      "origin":  [
+                                                                                                     8.28356,
+                                                                                                     15.78634,
+                                                                                                     4.54548
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  9,
+                                                                                      "children":  [
+                                                                                                       10
+                                                                                                   ]
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "bone6",
+                                                                                      "origin":  [
+                                                                                                     7.78356,
+                                                                                                     2,
+                                                                                                     6.9763
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  0,
+                                                                                      "children":  [
+                                                                                                       11
+                                                                                                   ]
+                                                                                  }
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "name":  "bone3",
+                                                                 "origin":  [
+                                                                                10.6461,
+                                                                                2,
+                                                                                9.35264
+                                                                            ],
+                                                                 "scope":  0,
+                                                                 "color":  1,
+                                                                 "children":  [
+                                                                                  {
+                                                                                      "name":  "bone2",
+                                                                                      "origin":  [
+                                                                                                     11.1461,
+                                                                                                     15.78652,
+                                                                                                     6.92281
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  2,
+                                                                                      "children":  [
+                                                                                                       12
+                                                                                                   ]
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "bone",
+                                                                                      "origin":  [
+                                                                                                     10.6461,
+                                                                                                     2,
+                                                                                                     9.35264
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  3,
+                                                                                      "children":  [
+                                                                                                       13
+                                                                                                   ]
+                                                                                  }
+                                                                              ]
+                                                             }
+                                                         ]
+                                        },
+                                        {
+                                            "name":  "tall_inner",
+                                            "origin":  [
+                                                           8,
+                                                           0,
+                                                           8
+                                                       ],
+                                            "scope":  0,
+                                            "color":  4,
+                                            "children":  [
+                                                             {
+                                                                 "name":  "bone10",
+                                                                 "origin":  [
+                                                                                7.35721,
+                                                                                2,
+                                                                                10.23396
+                                                                            ],
+                                                                 "scope":  0,
+                                                                 "color":  5,
+                                                                 "children":  [
+                                                                                  {
+                                                                                      "name":  "bone11",
+                                                                                      "origin":  [
+                                                                                                     7.85721,
+                                                                                                     15.78652,
+                                                                                                     7.80412
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  6,
+                                                                                      "children":  [
+                                                                                                       14
+                                                                                                   ]
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "bone25",
+                                                                                      "origin":  [
+                                                                                                     7.35721,
+                                                                                                     2,
+                                                                                                     10.23396
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  7,
+                                                                                      "children":  [
+                                                                                                       15
+                                                                                                   ]
+                                                                                  }
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "name":  "bone29",
+                                                                 "origin":  [
+                                                                                8.23129,
+                                                                                2,
+                                                                                8.70559
+                                                                            ],
+                                                                 "scope":  0,
+                                                                 "color":  8,
+                                                                 "children":  [
+                                                                                  {
+                                                                                      "name":  "bone30",
+                                                                                      "origin":  [
+                                                                                                     8.73129,
+                                                                                                     15.78652,
+                                                                                                     6.27576
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  9,
+                                                                                      "children":  [
+                                                                                                       16
+                                                                                                   ]
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "bone31",
+                                                                                      "origin":  [
+                                                                                                     8.23129,
+                                                                                                     2,
+                                                                                                     8.70559
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  0,
+                                                                                      "children":  [
+                                                                                                       17
+                                                                                                   ]
+                                                                                  }
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "name":  "bone26",
+                                                                 "origin":  [
+                                                                                7.49401,
+                                                                                4,
+                                                                                8.03
+                                                                            ],
+                                                                 "scope":  0,
+                                                                 "color":  1,
+                                                                 "children":  [
+                                                                                  {
+                                                                                      "name":  "bone27",
+                                                                                      "origin":  [
+                                                                                                     7.99401,
+                                                                                                     17.78652,
+                                                                                                     5.60017
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  2,
+                                                                                      "children":  [
+                                                                                                       18
+                                                                                                   ]
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "bone28",
+                                                                                      "origin":  [
+                                                                                                     7.49401,
+                                                                                                     4,
+                                                                                                     8.03
+                                                                                                 ],
+                                                                                      "scope":  0,
+                                                                                      "color":  3,
+                                                                                      "children":  [
+                                                                                                       19
+                                                                                                   ]
+                                                                                  }
+                                                                              ]
+                                                             }
+                                                         ]
+                                        }
+                                    ]
+                   }
+               ]
 }

@@ -1,6 +1,7 @@
 {
-  "replace": false,
-  "values": [
-    "rpg-perfection:baobab_sapling"
-  ]
+    "replace":  false,
+    "values":  [
+                   "rpg-perfection:baobab_sapling",
+                   "rpg-perfection:palm_sapling"
+               ]
 }

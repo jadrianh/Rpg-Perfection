@@ -2,7 +2,10 @@ package com.rpg.caves.worldgen;
 
 import com.mojang.serialization.MapCodec;
 import com.rpg.RpgPerfection;
+import com.rpg.caves.worldgen.feature.DesertCaveCeilingFeature;
 import com.rpg.caves.worldgen.feature.DesertCaveFloraFeature;
+import com.rpg.caves.worldgen.feature.DesertCavePillarFeature;
+import com.rpg.caves.worldgen.feature.DesertDuneFeature;
 import com.rpg.caves.worldgen.feature.DesertOasisFeature;
 import com.rpg.caves.worldgen.feature.FallingSandCascadeFeature;
 import com.rpg.caves.worldgen.feature.QuicksandTrapFeature;
@@ -46,6 +49,24 @@ public class DesertCaveGeneration {
         DesertCaveFloraFeature.CODEC
     );
 
+    public static final MapCodec<DesertCavePillarFeature> PILLAR_FEATURE_TYPE = Registry.register(
+        BuiltInRegistries.FEATURE_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "desert_cave_pillar"),
+        DesertCavePillarFeature.CODEC
+    );
+
+    public static final MapCodec<DesertCaveCeilingFeature> CEILING_FEATURE_TYPE = Registry.register(
+        BuiltInRegistries.FEATURE_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "desert_cave_ceiling"),
+        DesertCaveCeilingFeature.CODEC
+    );
+
+    public static final MapCodec<DesertDuneFeature> DUNE_FEATURE_TYPE = Registry.register(
+        BuiltInRegistries.FEATURE_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "desert_cave_dunes"),
+        DesertDuneFeature.CODEC
+    );
+
     // Placed Feature Keys for Desert Cave
     public static final ResourceKey<PlacedFeature> OASIS_PLACED_KEY = ResourceKey.create(
         Registries.PLACED_FEATURE,
@@ -67,7 +88,27 @@ public class DesertCaveGeneration {
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "desert_cave_flora")
     );
 
+    public static final ResourceKey<PlacedFeature> PILLAR_PLACED_KEY = ResourceKey.create(
+        Registries.PLACED_FEATURE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "desert_cave_pillar")
+    );
+
+    public static final ResourceKey<PlacedFeature> CEILING_PLACED_KEY = ResourceKey.create(
+        Registries.PLACED_FEATURE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "desert_cave_ceiling")
+    );
+
+    public static final ResourceKey<PlacedFeature> DUNE_PLACED_KEY = ResourceKey.create(
+        Registries.PLACED_FEATURE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "desert_cave_dunes")
+    );
+
+    public static final ResourceKey<PlacedFeature> PALM_TREE_PLACED_KEY = ResourceKey.create(
+        Registries.PLACED_FEATURE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "desert_cave_palm_tree")
+    );
+
     public static void init() {
-        RpgPerfection.LOGGER.info("DesertCaveGeneration inicializado: Bioma y caracteristicas de Desert Cave registradas.");
+        RpgPerfection.LOGGER.info("DesertCaveGeneration inicializado: Bioma y caracteristicas avanzadas de Desert Cave registradas.");
     }
 }

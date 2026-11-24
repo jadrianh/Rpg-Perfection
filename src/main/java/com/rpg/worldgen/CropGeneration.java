@@ -38,6 +38,7 @@ public class CropGeneration {
     public static final ResourceKey<PlacedFeature> PATCH_TALL_ORANGE_MYCENA = placedKey("patch_tall_orange_mycena");
     public static final ResourceKey<PlacedFeature> PATCH_CATTAIL = placedKey("patch_cattail");
     public static final ResourceKey<PlacedFeature> PATCH_WATER_LILIES = placedKey("patch_water_lilies");
+    public static final ResourceKey<PlacedFeature> LAKE_LAVA_VEGETATION = placedKey("lake_lava_vegetation");
 
     private static ResourceKey<PlacedFeature> placedKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, name));
@@ -170,6 +171,12 @@ public class CropGeneration {
             Biomes.LUSH_CAVES
         );
         BiomeModifications.addFeature(waterLilyBiomes, GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_WATER_LILIES);
+
+        // 14. Vegetación en orillas de lagos de lava (Overworld, excluyendo océanos)
+        Predicate<BiomeSelectionContext> lavaLakeBiomes = BiomeSelectors.tag(BiomeTags.IS_OVERWORLD)
+            .and(context -> !BiomeSelectors.tag(BiomeTags.IS_OCEAN).test(context))
+            .and(context -> !BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN).test(context));
+        BiomeModifications.addFeature(lavaLakeBiomes, GenerationStep.Decoration.VEGETAL_DECORATION, LAKE_LAVA_VEGETATION);
 
         RpgPerfection.LOGGER.info("CropGeneration inicializado con distribución temática y biomas exclusivos.");
     }

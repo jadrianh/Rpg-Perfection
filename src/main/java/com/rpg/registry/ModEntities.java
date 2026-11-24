@@ -660,11 +660,31 @@ public class ModEntities {
             EvendeeperEntity::checkEvendeeperSpawnRules
         );
 
+        // Reglas de Spawn para Mobs Corruptos de Alma (con reducción estricta en cuevas)
+        SpawnPlacements.register(
+            SOUL_CORRUPTED_ZOMBIE,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            com.rpg.entity.soul_corrupted.SoulCorruptedSpawnHandler::checkSoulCorruptedSpawnRules
+        );
+        SpawnPlacements.register(
+            SOUL_CORRUPTED_SKELETON,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            com.rpg.entity.soul_corrupted.SoulCorruptedSpawnHandler::checkSoulCorruptedSpawnRules
+        );
+        SpawnPlacements.register(
+            SOUL_CORRUPTED_CREEPER,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            com.rpg.entity.soul_corrupted.SoulCorruptedSpawnHandler::checkSoulCorruptedSpawnRules
+        );
+
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_ZOMBIE,
-            6,
+            2,
             1,
             1
         );
@@ -673,7 +693,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_SKELETON,
-            6,
+            2,
             1,
             1
         );
@@ -682,7 +702,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_CREEPER,
-            6,
+            2,
             1,
             1
         );

@@ -32,6 +32,7 @@
 		"claim.FarmlandBlockClaimMixin",
 		"BlockEntityTypeAccessor",
 		"CreeperAccessor",
+		"MonsterMixin",
 		"EnchantmentHelperMixin",
 		"ServerGamePacketListenerImplMixin"
 	],

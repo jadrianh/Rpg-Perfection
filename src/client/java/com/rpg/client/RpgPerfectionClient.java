@@ -156,8 +156,9 @@ public class RpgPerfectionClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.BLOOD_PROJECTILE, NoopRenderer::new);
         EntityRenderers.register(ModEntities.VAMPIRE_BAT, VampireBatRenderer::new);
 
-        // Registro de Mobs de Ice Cave
+        // Registro de Mobs de Ice Cave y Desert Cave
         com.rpg.client.caves.ice.IceCaveClient.init();
+        com.rpg.client.caves.desert.DesertCaveClient.init();
 
         // Renderizador de Rope Knot (renderiza el fence/wall subyacente)
         BlockEntityRendererRegistry.register(
@@ -211,10 +212,11 @@ public class RpgPerfectionClient implements ClientModInitializer {
         MenuScreens.register(ModMenuTypes.BACKPACK_MENU, com.rpg.client.ui.backpack.BackpackScreen::new);
         MenuScreens.register(ModMenuTypes.SATCHEL_MENU, com.rpg.client.ui.satchel.SatchelScreen::new);
 
-        // Tintado por bioma para las hojas de Baobab
+        // Tintado por bioma para las hojas de Baobab y Palmera
         BlockColorRegistry.register(
             List.of(BlockTintSources.foliage()),
-            ModBlocks.BAOBAB_LEAVES
+            ModBlocks.BAOBAB_LEAVES,
+            ModBlocks.PALM_LEAVES
         );
 
         // 3. Receptores de red del cliente para dialogos, banco y artefactos

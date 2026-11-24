@@ -97,13 +97,65 @@ public abstract class OverworldBiomeBuilderMixin {
             Biomes.SAVANNA
         );
 
-        // Franja caliente (0.55 a 1.00: desierto, badlands) -> Desert Cave
+        // 3. Franja caliente (temperatures[4] = 0.55 a 1.00):
+        // En Minecraft vanilla, la franja caliente alberga Biomes.DESERT y las tres variantes de Badlands
+        // (Biomes.BADLANDS, Biomes.WOODED_BADLANDS y Biomes.ERODED_BADLANDS).
+        // - Badlands se genera exclusivamente en terrenos de baja erosión (erosions[0] y [1]: -1.0 a -0.375)
+        //   y en mesetas/picos interiores (continentalidad >= 0.03 y erosión -0.375 a 0.05).
+        // - Desert (desierto normal) se genera en terrenos con erosión >= 0.05 (erosions[4..6]: 0.05 a 1.0)
+        //   y en terrenos costeros/cercanos a la costa (continentalidad < 0.03 con erosión -0.375 a 0.05).
+        //
+        // Para asegurar que Desert Cave se genere EXCLUSIVAMENTE debajo de Biomes.DESERT (desierto normal)
+        // y NUNCA debajo de Badlands ni sus variantes rojas:
+
+        // A) Apantallamiento subterráneo para Badlands en terrenos de baja erosión (-1.0 a -0.375):
+        Climate.Parameter badlandsLowErosion = Climate.Parameter.span(-1.0f, -0.375f);
         this.addUndergroundBiome(
             consumer,
             this.temperatures[4],
             nonLushHumidity,
             nonDripstoneContinentalness,
+            badlandsLowErosion,
             this.FULL_RANGE,
+            0.0f,
+            Biomes.BADLANDS
+        );
+
+        // B) Apantallamiento subterráneo para mesetas/picos interiores de Badlands (continentalidad 0.03 a 0.8, erosión -0.375 a 0.05):
+        Climate.Parameter badlandsMidErosion = Climate.Parameter.span(-0.375f, 0.05f);
+        Climate.Parameter inlandContinentalness = Climate.Parameter.span(0.03f, 0.8f);
+        this.addUndergroundBiome(
+            consumer,
+            this.temperatures[4],
+            nonLushHumidity,
+            inlandContinentalness,
+            badlandsMidErosion,
+            this.FULL_RANGE,
+            0.0f,
+            Biomes.BADLANDS
+        );
+
+        // C) Desert Cave en terrenos de desierto normal de alta erosión (erosión 0.05 a 1.0 en cualquier continentalidad no-dripstone):
+        Climate.Parameter desertHighErosion = Climate.Parameter.span(0.05f, 1.0f);
+        this.addUndergroundBiome(
+            consumer,
+            this.temperatures[4],
+            nonLushHumidity,
+            nonDripstoneContinentalness,
+            desertHighErosion,
+            this.FULL_RANGE,
+            0.0f,
+            com.rpg.caves.worldgen.DesertCaveGeneration.DESERT_CAVE_BIOME
+        );
+
+        // D) Desert Cave en terrenos de desierto normal costeros/cercanos (continentalidad -1.0 a 0.03 con erosión -0.375 a 0.05):
+        Climate.Parameter coastalContinentalness = Climate.Parameter.span(-1.0f, 0.03f);
+        this.addUndergroundBiome(
+            consumer,
+            this.temperatures[4],
+            nonLushHumidity,
+            coastalContinentalness,
+            badlandsMidErosion,
             this.FULL_RANGE,
             0.0f,
             com.rpg.caves.worldgen.DesertCaveGeneration.DESERT_CAVE_BIOME

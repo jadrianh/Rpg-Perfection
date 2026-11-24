@@ -1,3 +1,7 @@
 {
-  "parent": "rpg-perfection:block/sand_layer_height2"
+  "parent": "rpg-perfection:block/sand_layer_height2",
+  "textures": {
+    "particle": "minecraft:block/sand",
+    "texture": "minecraft:block/sand"
+  }
 }

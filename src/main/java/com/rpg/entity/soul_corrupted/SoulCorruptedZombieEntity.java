@@ -97,20 +97,9 @@ public class SoulCorruptedZombieEntity extends Zombie {
             this.stopRiding();
         }
 
-        // Spawn 3 or 4 vanilla zombies nearby when spawning naturally
-        if (reason == EntitySpawnReason.NATURAL && level instanceof ServerLevel serverLevel) {
-            int companionCount = 3 + level.getRandom().nextInt(2);
-            for (int i = 0; i < companionCount; i++) {
-                Zombie companion = EntityTypes.ZOMBIE.create(serverLevel, EntitySpawnReason.NATURAL);
-                if (companion != null) {
-                    double offsetX = (level.getRandom().nextDouble() - 0.5D) * 6.0D;
-                    double offsetZ = (level.getRandom().nextDouble() - 0.5D) * 6.0D;
-                    companion.setPos(this.getX() + offsetX, this.getY(), this.getZ() + offsetZ);
-                    companion.setYRot(this.getYRot());
-                    companion.finalizeSpawn(level, difficulty, EntitySpawnReason.NATURAL, null);
-                    level.addFreshEntity(companion);
-                }
-            }
+        // Generar patrulla de acompañantes adaptados al bioma colocados sólidamente en el suelo
+        if (level instanceof ServerLevel serverLevel) {
+            SoulCorruptedSpawnHandler.spawnCompanions(this, SoulCorruptedSpawnHandler.LeaderType.ZOMBIE, serverLevel, difficulty, reason);
         }
 
         return data;

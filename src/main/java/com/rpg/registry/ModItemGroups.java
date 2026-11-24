@@ -160,7 +160,9 @@ public class ModItemGroups {
             output.accept(ModItems.VORAS_WEB1_BLOCK);
             output.accept(ModItems.DUNGEON_GATEWAY);
             output.accept(ModItems.BAOBAB_PAPER_LANTERN);
+            output.accept(ModItems.PALM_PAPER_LANTERN);
             output.accept(ModItems.BAOBAB_FENCE_GATE);
+            output.accept(ModItems.PALM_FENCE_GATE);
             output.accept(ModItems.BAOBAB_DOOR);
             output.accept(ModItems.BAOBAB_TRAPDOOR);
             output.accept(ModItems.SAFE);
@@ -244,9 +246,14 @@ public class ModItemGroups {
             output.accept(ModItems.BAOBAB_LOG);
             output.accept(ModItems.BAOBAB_LEAVES);
             output.accept(ModItems.BAOBAB_SAPLING);
+            output.accept(ModItems.PALM_LOG);
+            output.accept(ModItems.PALM_LEAVES);
+            output.accept(ModItems.PALM_SAPLING);
+            output.accept(ModItems.PALM_CROWN);
             output.accept(ModItems.RUBY_ORE);
             output.accept(ModItems.DEEPSLATE_RUBY_ORE);
-            output.accept(ModItems.SANDSTONE_RUBY_ORE);
+            output.accept(ModItems.LIMESTONE_RUBY_ORE);
+            output.accept(ModItems.LIMESTONE_QUARTZ_ORE);
 
             // Flora y Naturaleza de Cuevas Heladas (Ice Cave)
             output.accept(com.rpg.caves.registry.IceCaveItems.ICE_CABBAGE_SEEDS);
@@ -261,15 +268,11 @@ public class ModItemGroups {
             output.accept(ModItems.SAND_LAYER);
             output.accept(ModItems.QUICKSAND);
             output.accept(ModItems.FALLING_SAND);
-            output.accept(ModItems.ROOTS);
             output.accept(ModItems.BULBOUS_CACTUS);
             output.accept(ModItems.SAGUARO_CACTUS);
             output.accept(ModItems.GLOWROOT);
             output.accept(ModItems.PALM_BUSH);
             output.accept(ModItems.ARID_BUSH);
-            output.accept(ModItems.CAVES_DEAD_BUSH);
-            output.accept(ModItems.SCORCHED_BUSH);
-            output.accept(ModItems.SANDSTONE_SLEDGE);
         });
 
         // Bloques de Construcción
@@ -299,6 +302,19 @@ public class ModItemGroups {
             output.accept(ModItems.BAOBAB_TRAPDOOR);
             output.accept(ModItems.BAOBAB_PRESSURE_PLATE);
             output.accept(ModItems.BAOBAB_BUTTON);
+            output.accept(ModItems.PALM_LOG);
+            output.accept(ModItems.STRIPPED_PALM_LOG);
+            output.accept(ModItems.PALM_WOOD);
+            output.accept(ModItems.STRIPPED_PALM_WOOD);
+            output.accept(ModItems.PALM_PLANKS);
+            output.accept(ModItems.VERTICAL_PALM_PLANKS);
+            output.accept(ModItems.PALM_BEAM);
+            output.accept(ModItems.PALM_CROWN);
+            output.accept(ModItems.PALM_STAIRS);
+            output.accept(ModItems.PALM_SLAB);
+            output.accept(ModItems.PALM_FENCE);
+            output.accept(ModItems.PALM_FENCE_GATE);
+            output.accept(ModItems.PALM_PAPER_LANTERN);
             output.accept(ModItems.GOLDEN_LADDER);
 
             // Prisma Craft Building Blocks
@@ -311,10 +327,10 @@ public class ModItemGroups {
         CreativeModeTabEvents.modifyOutputEvent(REDSTONE_BLOCKS).register(output -> {
             output.accept(ModItems.BAOBAB_PRESSURE_PLATE);
             output.accept(ModItems.BAOBAB_BUTTON);
-            output.accept(ModItems.GOLDEN_LADDER);
             output.accept(ModItems.BAOBAB_DOOR);
             output.accept(ModItems.BAOBAB_TRAPDOOR);
             output.accept(ModItems.BAOBAB_FENCE_GATE);
+            output.accept(ModItems.PALM_FENCE_GATE);
             output.accept(ModItems.SCONCE_LEVER);
         });
 
@@ -341,7 +357,8 @@ public class ModItemGroups {
             output.accept(ModItems.RAT_SPAWN_EGG);
             output.accept(ModItems.DEEPER_SPAWN_EGG);
             output.accept(ModItems.EVENDEEPER_SPAWN_EGG);
-            output.accept(com.rpg.caves.registry.IceCaveItems.FROZEN_CREEPER_SPAWN_EGG);
+            output.accept(com.rpg.caves.registry.DesertCaveItems.DESERT_CREEPER_SPAWN_EGG);
+            output.accept(com.rpg.caves.registry.IceCaveItems.SNOWY_CREEPER_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.BLEAK_ZOMBIE_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.PALE_SPIDER_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.YAK_SPAWN_EGG);

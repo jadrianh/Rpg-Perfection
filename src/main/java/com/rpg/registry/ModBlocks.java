@@ -81,12 +81,10 @@ import com.rpg.architecture.block.LotusPadBlock;
 import com.rpg.block.desert.QuicksandBlock;
 import com.rpg.block.desert.SandLayerBlock;
 import com.rpg.block.desert.FallingSandBlock;
-import com.rpg.block.desert.DesertRootsBlock;
 import com.rpg.block.desert.BulbousCactusBlock;
 import com.rpg.block.desert.SaguaroCactusBlock;
 import com.rpg.block.desert.GlowrootBlock;
 import com.rpg.block.desert.DesertBushBlock;
-import com.rpg.block.desert.SandstoneSledgeBlock;
 import com.rpg.cooking.block.TallCropBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.DyeColor;
@@ -444,6 +442,142 @@ public class ModBlocks {
         )
     );
 
+    // --- Set de Madera de Palm (Palmera) ---
+    public static final BlockSetType PALM_BLOCK_SET_TYPE = BlockSetTypeBuilder.copyOf(BlockSetType.OAK)
+        .register(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "palm"));
+
+    public static final WoodType PALM_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK)
+        .register(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "palm"), PALM_BLOCK_SET_TYPE);
+
+    public static final ResourceKey<Block> PALM_LOG_KEY = key("palm_log");
+    public static final RotatedPillarBlock PALM_LOG = registerBlock(
+        PALM_LOG_KEY,
+        new RotatedPillarBlock(woodProps(PALM_LOG_KEY).strength(2.0F))
+    );
+
+    public static final ResourceKey<Block> STRIPPED_PALM_LOG_KEY = key("stripped_palm_log");
+    public static final RotatedPillarBlock STRIPPED_PALM_LOG = registerBlock(
+        STRIPPED_PALM_LOG_KEY,
+        new RotatedPillarBlock(woodProps(STRIPPED_PALM_LOG_KEY).strength(2.0F))
+    );
+
+    public static final ResourceKey<Block> PALM_WOOD_KEY = key("palm_wood");
+    public static final RotatedPillarBlock PALM_WOOD = registerBlock(
+        PALM_WOOD_KEY,
+        new RotatedPillarBlock(woodProps(PALM_WOOD_KEY).strength(2.0F))
+    );
+
+    public static final ResourceKey<Block> STRIPPED_PALM_WOOD_KEY = key("stripped_palm_wood");
+    public static final RotatedPillarBlock STRIPPED_PALM_WOOD = registerBlock(
+        STRIPPED_PALM_WOOD_KEY,
+        new RotatedPillarBlock(woodProps(STRIPPED_PALM_WOOD_KEY).strength(2.0F))
+    );
+
+    public static final ResourceKey<Block> PALM_PLANKS_KEY = key("palm_planks");
+    public static final Block PALM_PLANKS = registerBlock(
+        PALM_PLANKS_KEY,
+        new Block(woodProps(PALM_PLANKS_KEY).strength(2.0F, 3.0F))
+    );
+
+    public static final ResourceKey<Block> VERTICAL_PALM_PLANKS_KEY = key("vertical_palm_planks");
+    public static final Block VERTICAL_PALM_PLANKS = registerBlock(
+        VERTICAL_PALM_PLANKS_KEY,
+        new Block(woodProps(VERTICAL_PALM_PLANKS_KEY).strength(2.0F, 3.0F))
+    );
+
+    public static final ResourceKey<Block> PALM_BEAM_KEY = key("palm_beam");
+    public static final RotatedPillarBlock PALM_BEAM = registerBlock(
+        PALM_BEAM_KEY,
+        new RotatedPillarBlock(woodProps(PALM_BEAM_KEY).strength(2.0F, 3.0F))
+    );
+
+    public static final ResourceKey<Block> PALM_CROWN_KEY = key("palm_crown");
+    public static final Block PALM_CROWN = registerBlock(
+        PALM_CROWN_KEY,
+        new Block(woodProps(PALM_CROWN_KEY).strength(2.0F, 3.0F))
+    );
+
+    public static final ResourceKey<Block> PALM_LEAVES_KEY = key("palm_leaves");
+    public static final LeavesBlock PALM_LEAVES = registerBlock(
+        PALM_LEAVES_KEY,
+        new LeavesBlock(
+            AmbientLeavesBlockSoundPlayer.noAmbientSound(),
+            BlockBehaviour.Properties.of()
+                .setId(PALM_LEAVES_KEY)
+                .strength(0.2F)
+                .randomTicks()
+                .sound(SoundType.GRASS)
+                .noOcclusion()
+                .ignitedByLava()
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final TreeGrower PALM_TREE_GROWER = new TreeGrower(
+        "palm",
+        WeightedList.of(ModFeatures.PALM_TREE_KEY),
+        WeightedList.of(ModFeatures.PALM_TREE_KEY),
+        WeightedList.of(),
+        null
+    );
+
+    public static final ResourceKey<Block> PALM_SAPLING_KEY = key("palm_sapling");
+    public static final com.rpg.block.desert.PalmSaplingBlock PALM_SAPLING = registerBlock(
+        PALM_SAPLING_KEY,
+        new com.rpg.block.desert.PalmSaplingBlock(
+            PALM_TREE_GROWER,
+            BlockBehaviour.Properties.of()
+                .setId(PALM_SAPLING_KEY)
+                .noCollision()
+                .randomTicks()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .pushReaction(PushReaction.POPPED)
+        )
+    );
+
+    public static final ResourceKey<Block> PALM_PAPER_LANTERN_KEY = key("palm_paper_lantern");
+    public static final RotatedPillarBlock PALM_PAPER_LANTERN = registerBlock(
+        PALM_PAPER_LANTERN_KEY,
+        new RotatedPillarBlock(
+            BlockBehaviour.Properties.of()
+                .setId(PALM_PAPER_LANTERN_KEY)
+                .strength(0.5F)
+                .sound(SoundType.WOOD)
+                .lightLevel(state -> 15)
+        )
+    );
+
+    public static final ResourceKey<Block> PALM_STAIRS_KEY = key("palm_stairs");
+    public static final ModStairBlock PALM_STAIRS = registerBlock(
+        PALM_STAIRS_KEY,
+        new ModStairBlock(
+            PALM_PLANKS.defaultBlockState(),
+            woodProps(PALM_STAIRS_KEY).strength(2.0F, 3.0F)
+        )
+    );
+
+    public static final ResourceKey<Block> PALM_SLAB_KEY = key("palm_slab");
+    public static final SlabBlock PALM_SLAB = registerBlock(
+        PALM_SLAB_KEY,
+        new SlabBlock(woodProps(PALM_SLAB_KEY).strength(2.0F, 3.0F))
+    );
+
+    public static final ResourceKey<Block> PALM_FENCE_KEY = key("palm_fence");
+    public static final FenceBlock PALM_FENCE = registerBlock(
+        PALM_FENCE_KEY,
+        new FenceBlock(woodProps(PALM_FENCE_KEY).strength(2.0F, 3.0F))
+    );
+
+    public static final ResourceKey<Block> PALM_FENCE_GATE_KEY = key("palm_fence_gate");
+    public static final FenceGateBlock PALM_FENCE_GATE = registerBlock(
+        PALM_FENCE_GATE_KEY,
+        new FenceGateBlock(
+            PALM_WOOD_TYPE,
+            woodProps(PALM_FENCE_GATE_KEY).strength(2.0F, 3.0F)
+        )
+    );
+
     // --- Minerales de Rubí y Bloque de Almacenamiento ---
     public static final ResourceKey<Block> RUBY_ORE_KEY = key("ruby_ore");
     public static final DropExperienceBlock RUBY_ORE = registerBlock(
@@ -473,13 +607,27 @@ public class ModBlocks {
         )
     );
 
-    public static final ResourceKey<Block> SANDSTONE_RUBY_ORE_KEY = key("sandstone_ruby_ore");
-    public static final DropExperienceBlock SANDSTONE_RUBY_ORE = registerBlock(
-        SANDSTONE_RUBY_ORE_KEY,
+    public static final ResourceKey<Block> LIMESTONE_RUBY_ORE_KEY = key("limestone_ruby_ore");
+    public static final DropExperienceBlock LIMESTONE_RUBY_ORE = registerBlock(
+        LIMESTONE_RUBY_ORE_KEY,
         new DropExperienceBlock(
             UniformInt.of(3, 7),
             BlockBehaviour.Properties.of()
-                .setId(SANDSTONE_RUBY_ORE_KEY)
+                .setId(LIMESTONE_RUBY_ORE_KEY)
+                .mapColor(MapColor.SAND)
+                .requiresCorrectToolForDrops()
+                .strength(3.0F, 3.0F)
+                .sound(SoundType.STONE)
+        )
+    );
+
+    public static final ResourceKey<Block> LIMESTONE_QUARTZ_ORE_KEY = key("limestone_quartz_ore");
+    public static final DropExperienceBlock LIMESTONE_QUARTZ_ORE = registerBlock(
+        LIMESTONE_QUARTZ_ORE_KEY,
+        new DropExperienceBlock(
+            UniformInt.of(2, 5),
+            BlockBehaviour.Properties.of()
+                .setId(LIMESTONE_QUARTZ_ORE_KEY)
                 .mapColor(MapColor.SAND)
                 .requiresCorrectToolForDrops()
                 .strength(3.0F, 3.0F)
@@ -1251,19 +1399,6 @@ public class ModBlocks {
         )
     );
 
-    public static final ResourceKey<Block> ROOTS_KEY = key("roots");
-    public static final DesertRootsBlock ROOTS = registerBlock(
-        ROOTS_KEY,
-        new DesertRootsBlock(
-            BlockBehaviour.Properties.of()
-                .setId(ROOTS_KEY)
-                .noCollision()
-                .instabreak()
-                .sound(SoundType.HANGING_ROOTS)
-                .pushReaction(PushReaction.POPPED)
-        )
-    );
-
     public static final ResourceKey<Block> BULBOUS_CACTUS_KEY = key("bulbous_cactus");
     public static final BulbousCactusBlock BULBOUS_CACTUS = registerBlock(
         BULBOUS_CACTUS_KEY,
@@ -1326,44 +1461,6 @@ public class ModBlocks {
                 .instabreak()
                 .sound(SoundType.GRASS)
                 .pushReaction(PushReaction.POPPED)
-        )
-    );
-
-    public static final ResourceKey<Block> CAVES_DEAD_BUSH_KEY = key("caves_dead_bush");
-    public static final DesertBushBlock CAVES_DEAD_BUSH = registerBlock(
-        CAVES_DEAD_BUSH_KEY,
-        new DesertBushBlock(
-            BlockBehaviour.Properties.of()
-                .setId(CAVES_DEAD_BUSH_KEY)
-                .noCollision()
-                .instabreak()
-                .sound(SoundType.GRASS)
-                .pushReaction(PushReaction.POPPED)
-        )
-    );
-
-    public static final ResourceKey<Block> SCORCHED_BUSH_KEY = key("scorched_bush");
-    public static final DesertBushBlock SCORCHED_BUSH = registerBlock(
-        SCORCHED_BUSH_KEY,
-        new DesertBushBlock(
-            BlockBehaviour.Properties.of()
-                .setId(SCORCHED_BUSH_KEY)
-                .noCollision()
-                .instabreak()
-                .sound(SoundType.GRASS)
-                .pushReaction(PushReaction.POPPED)
-        )
-    );
-
-    public static final ResourceKey<Block> SANDSTONE_SLEDGE_KEY = key("sandstone_sledge");
-    public static final SandstoneSledgeBlock SANDSTONE_SLEDGE = registerBlock(
-        SANDSTONE_SLEDGE_KEY,
-        new SandstoneSledgeBlock(
-            BlockBehaviour.Properties.of()
-                .setId(SANDSTONE_SLEDGE_KEY)
-                .strength(1.2F)
-                .sound(SoundType.STONE)
-                .noOcclusion()
         )
     );
 
@@ -1438,6 +1535,19 @@ public class ModBlocks {
         flammableRegistry.add(BAOBAB_FENCE, 5, 20);
         flammableRegistry.add(BAOBAB_FENCE_GATE, 5, 20);
         flammableRegistry.add(BAOBAB_LEAVES, 30, 60);
+        flammableRegistry.add(PALM_LOG, 5, 5);
+        flammableRegistry.add(STRIPPED_PALM_LOG, 5, 5);
+        flammableRegistry.add(PALM_WOOD, 5, 5);
+        flammableRegistry.add(STRIPPED_PALM_WOOD, 5, 5);
+        flammableRegistry.add(PALM_PLANKS, 5, 20);
+        flammableRegistry.add(VERTICAL_PALM_PLANKS, 5, 20);
+        flammableRegistry.add(PALM_BEAM, 5, 20);
+        flammableRegistry.add(PALM_CROWN, 5, 20);
+        flammableRegistry.add(PALM_STAIRS, 5, 20);
+        flammableRegistry.add(PALM_SLAB, 5, 20);
+        flammableRegistry.add(PALM_FENCE, 5, 20);
+        flammableRegistry.add(PALM_FENCE_GATE, 5, 20);
+        flammableRegistry.add(PALM_LEAVES, 30, 60);
         flammableRegistry.add(WILD_FLAX, 60, 100);
         flammableRegistry.add(BEACH_GRASS, 60, 100);
         flammableRegistry.add(TALL_BEACH_GRASS, 60, 100);
@@ -1468,6 +1578,10 @@ public class ModBlocks {
                     stripped = STRIPPED_BAOBAB_LOG;
                 } else if (block == BAOBAB_WOOD) {
                     stripped = STRIPPED_BAOBAB_WOOD;
+                } else if (block == PALM_LOG) {
+                    stripped = STRIPPED_PALM_LOG;
+                } else if (block == PALM_WOOD) {
+                    stripped = STRIPPED_PALM_WOOD;
                 }
                 if (stripped != null) {
                     world.playSound(player, pos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 1.0F, 1.0F);

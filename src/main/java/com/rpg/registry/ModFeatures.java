@@ -29,7 +29,29 @@ public class ModFeatures {
         BaobabTreeFeature.CODEC
     );
 
+    public static final ResourceKey<Feature> PALM_TREE_KEY = ResourceKey.create(
+        Registries.FEATURE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "palm_tree")
+    );
+
+    public static final MapCodec<com.rpg.worldgen.feature.PalmTreeFeature> PALM_TREE_FEATURE_TYPE = Registry.register(
+        BuiltInRegistries.FEATURE_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "palm_tree"),
+        com.rpg.worldgen.feature.PalmTreeFeature.CODEC
+    );
+
+    public static final ResourceKey<Feature> DESERT_WATER_PALM_TREE_KEY = ResourceKey.create(
+        Registries.FEATURE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "desert_water_palm_tree")
+    );
+
+    public static final MapCodec<com.rpg.worldgen.feature.DesertWaterPalmTreeFeature> DESERT_WATER_PALM_TREE_FEATURE_TYPE = Registry.register(
+        BuiltInRegistries.FEATURE_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "desert_water_palm_tree"),
+        com.rpg.worldgen.feature.DesertWaterPalmTreeFeature.CODEC
+    );
+
     public static void init() {
-        RpgPerfection.LOGGER.info("ModFeatures inicializado: BaobabTreeFeature registrado en FEATURE_TYPE.");
+        RpgPerfection.LOGGER.info("ModFeatures inicializado: BaobabTreeFeature, PalmTreeFeature y DesertWaterPalmTreeFeature registrados.");
     }
 }

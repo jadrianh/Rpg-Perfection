@@ -64,8 +64,8 @@ public class IceCaveItems {
     );
 
     // --- Spawn Eggs de Fauna de Ice Cave ---
-    public static final ResourceKey<Item> FROZEN_CREEPER_SPAWN_EGG_KEY = itemKey("frozen_creeper_spawn_egg");
-    public static final Item FROZEN_CREEPER_SPAWN_EGG = registerSpawnEgg(FROZEN_CREEPER_SPAWN_EGG_KEY, IceCaveEntities.FROZEN_CREEPER);
+    public static final ResourceKey<Item> SNOWY_CREEPER_SPAWN_EGG_KEY = itemKey("snowy_creeper_spawn_egg");
+    public static final Item SNOWY_CREEPER_SPAWN_EGG = registerSpawnEgg(SNOWY_CREEPER_SPAWN_EGG_KEY, IceCaveEntities.SNOWY_CREEPER);
 
     public static final ResourceKey<Item> BLEAK_ZOMBIE_SPAWN_EGG_KEY = itemKey("bleak_zombie_spawn_egg");
     public static final Item BLEAK_ZOMBIE_SPAWN_EGG = registerSpawnEgg(BLEAK_ZOMBIE_SPAWN_EGG_KEY, IceCaveEntities.BLEAK_ZOMBIE);

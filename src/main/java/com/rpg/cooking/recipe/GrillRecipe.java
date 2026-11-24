@@ -90,7 +90,7 @@ public record GrillRecipe(
 
     @Override
     public PlacementInfo placementInfo() {
-        return PlacementInfo.NOT_PLACEABLE;
+        return PlacementInfo.create(this.ingredients);
     }
 
     @Override

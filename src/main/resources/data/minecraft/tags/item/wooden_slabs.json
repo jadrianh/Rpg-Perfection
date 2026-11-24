@@ -1,6 +1,7 @@
 {
-  "replace": false,
-  "values": [
-    "rpg-perfection:baobab_slab"
-  ]
+    "replace":  false,
+    "values":  [
+                   "rpg-perfection:baobab_slab",
+                   "rpg-perfection:palm_slab"
+               ]
 }

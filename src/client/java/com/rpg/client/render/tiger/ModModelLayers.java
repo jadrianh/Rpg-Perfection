@@ -88,4 +88,14 @@ public class ModModelLayers {
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "evendeeper"),
         "main"
     );
+
+    public static final ModelLayerLocation SNOWY_CREEPER = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "snowy_creeper"),
+        "main"
+    );
+
+    public static final ModelLayerLocation DESERT_CREEPER = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "desert_creeper"),
+        "main"
+    );
 }

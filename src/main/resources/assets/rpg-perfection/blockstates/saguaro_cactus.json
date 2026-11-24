@@ -9,8 +9,13 @@
     "connect_down=true,connect_up=false": {
       "model": "rpg-perfection:block/saguaro_cactus_top"
     },
-    "connect_down=true,connect_up=true": {
-      "model": "rpg-perfection:block/saguaro_cactus_middle"
-    }
+    "connect_down=true,connect_up=true": [
+      {
+        "model": "rpg-perfection:block/saguaro_cactus_middle_1"
+      },
+      {
+        "model": "rpg-perfection:block/saguaro_cactus_middle_2"
+      }
+    ]
   }
 }

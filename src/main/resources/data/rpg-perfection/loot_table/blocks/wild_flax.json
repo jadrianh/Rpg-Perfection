@@ -2,28 +2,24 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:alternatives",
           "children": [
             {
               "type": "minecraft:item",
-              "conditions": [
-                {
-                  "condition": "minecraft:match_tool",
-                  "predicate": {
-                    "items": "minecraft:shears"
-                  }
-                }
-              ],
+              "condition": "minecraft:tool/can_shear",
               "name": "rpg-perfection:wild_flax"
             },
             {
               "type": "minecraft:item",
-              "functions": [
+              "condition": {
+                "type": "minecraft:random_chance",
+                "chance": 0.5
+              },
+              "modifier": [
                 {
-                  "function": "minecraft:apply_bonus",
+                  "type": "minecraft:apply_bonus",
                   "enchantment": "minecraft:fortune",
                   "formula": "minecraft:uniform_bonus_count",
                   "parameters": {
@@ -31,14 +27,15 @@
                   }
                 },
                 {
-                  "function": "minecraft:explosion_decay"
+                  "type": "minecraft:explosion_decay"
                 }
               ],
               "name": "rpg-perfection:flax_seeds"
             }
           ]
         }
-      ]
+      ],
+      "rolls": 1
     }
   ]
 }

@@ -1009,6 +1009,52 @@ public class ModItems {
     public static final ResourceKey<Item> BAOBAB_BUTTON_KEY = itemKey("baobab_button");
     public static final Item BAOBAB_BUTTON = registerBlockItem(BAOBAB_BUTTON_KEY, ModBlocks.BAOBAB_BUTTON);
 
+    // --- Palm Wood Set Items ---
+    public static final ResourceKey<Item> PALM_LOG_KEY = itemKey("palm_log");
+    public static final Item PALM_LOG = registerBlockItem(PALM_LOG_KEY, ModBlocks.PALM_LOG);
+
+    public static final ResourceKey<Item> STRIPPED_PALM_LOG_KEY = itemKey("stripped_palm_log");
+    public static final Item STRIPPED_PALM_LOG = registerBlockItem(STRIPPED_PALM_LOG_KEY, ModBlocks.STRIPPED_PALM_LOG);
+
+    public static final ResourceKey<Item> PALM_WOOD_KEY = itemKey("palm_wood");
+    public static final Item PALM_WOOD = registerBlockItem(PALM_WOOD_KEY, ModBlocks.PALM_WOOD);
+
+    public static final ResourceKey<Item> STRIPPED_PALM_WOOD_KEY = itemKey("stripped_palm_wood");
+    public static final Item STRIPPED_PALM_WOOD = registerBlockItem(STRIPPED_PALM_WOOD_KEY, ModBlocks.STRIPPED_PALM_WOOD);
+
+    public static final ResourceKey<Item> PALM_PLANKS_KEY = itemKey("palm_planks");
+    public static final Item PALM_PLANKS = registerBlockItem(PALM_PLANKS_KEY, ModBlocks.PALM_PLANKS);
+
+    public static final ResourceKey<Item> VERTICAL_PALM_PLANKS_KEY = itemKey("vertical_palm_planks");
+    public static final Item VERTICAL_PALM_PLANKS = registerBlockItem(VERTICAL_PALM_PLANKS_KEY, ModBlocks.VERTICAL_PALM_PLANKS);
+
+    public static final ResourceKey<Item> PALM_BEAM_KEY = itemKey("palm_beam");
+    public static final Item PALM_BEAM = registerBlockItem(PALM_BEAM_KEY, ModBlocks.PALM_BEAM);
+
+    public static final ResourceKey<Item> PALM_CROWN_KEY = itemKey("palm_crown");
+    public static final Item PALM_CROWN = registerBlockItem(PALM_CROWN_KEY, ModBlocks.PALM_CROWN);
+
+    public static final ResourceKey<Item> PALM_LEAVES_KEY = itemKey("palm_leaves");
+    public static final Item PALM_LEAVES = registerBlockItem(PALM_LEAVES_KEY, ModBlocks.PALM_LEAVES);
+
+    public static final ResourceKey<Item> PALM_SAPLING_KEY = itemKey("palm_sapling");
+    public static final Item PALM_SAPLING = registerBlockItem(PALM_SAPLING_KEY, ModBlocks.PALM_SAPLING);
+
+    public static final ResourceKey<Item> PALM_PAPER_LANTERN_KEY = itemKey("palm_paper_lantern");
+    public static final Item PALM_PAPER_LANTERN = registerBlockItem(PALM_PAPER_LANTERN_KEY, ModBlocks.PALM_PAPER_LANTERN);
+
+    public static final ResourceKey<Item> PALM_STAIRS_KEY = itemKey("palm_stairs");
+    public static final Item PALM_STAIRS = registerBlockItem(PALM_STAIRS_KEY, ModBlocks.PALM_STAIRS);
+
+    public static final ResourceKey<Item> PALM_SLAB_KEY = itemKey("palm_slab");
+    public static final Item PALM_SLAB = registerBlockItem(PALM_SLAB_KEY, ModBlocks.PALM_SLAB);
+
+    public static final ResourceKey<Item> PALM_FENCE_KEY = itemKey("palm_fence");
+    public static final Item PALM_FENCE = registerBlockItem(PALM_FENCE_KEY, ModBlocks.PALM_FENCE);
+
+    public static final ResourceKey<Item> PALM_FENCE_GATE_KEY = itemKey("palm_fence_gate");
+    public static final Item PALM_FENCE_GATE = registerBlockItem(PALM_FENCE_GATE_KEY, ModBlocks.PALM_FENCE_GATE);
+
     // --- Rubí, Minerales y Bloque ---
     public static final ResourceKey<Item> RUBY_KEY = itemKey("ruby");
     public static final Item RUBY = registerItem(
@@ -1022,8 +1068,11 @@ public class ModItems {
     public static final ResourceKey<Item> DEEPSLATE_RUBY_ORE_KEY = itemKey("deepslate_ruby_ore");
     public static final Item DEEPSLATE_RUBY_ORE = registerBlockItem(DEEPSLATE_RUBY_ORE_KEY, ModBlocks.DEEPSLATE_RUBY_ORE);
 
-    public static final ResourceKey<Item> SANDSTONE_RUBY_ORE_KEY = itemKey("sandstone_ruby_ore");
-    public static final Item SANDSTONE_RUBY_ORE = registerBlockItem(SANDSTONE_RUBY_ORE_KEY, ModBlocks.SANDSTONE_RUBY_ORE);
+    public static final ResourceKey<Item> LIMESTONE_RUBY_ORE_KEY = itemKey("limestone_ruby_ore");
+    public static final Item LIMESTONE_RUBY_ORE = registerBlockItem(LIMESTONE_RUBY_ORE_KEY, ModBlocks.LIMESTONE_RUBY_ORE);
+
+    public static final ResourceKey<Item> LIMESTONE_QUARTZ_ORE_KEY = itemKey("limestone_quartz_ore");
+    public static final Item LIMESTONE_QUARTZ_ORE = registerBlockItem(LIMESTONE_QUARTZ_ORE_KEY, ModBlocks.LIMESTONE_QUARTZ_ORE);
 
     public static final ResourceKey<Item> RUBY_BLOCK_KEY = itemKey("ruby_block");
     public static final Item RUBY_BLOCK = registerBlockItem(RUBY_BLOCK_KEY, ModBlocks.RUBY_BLOCK);
@@ -1791,9 +1840,6 @@ public class ModItems {
     public static final ResourceKey<Item> FALLING_SAND_KEY = itemKey("falling_sand");
     public static final Item FALLING_SAND = registerBlockItem(FALLING_SAND_KEY, ModBlocks.FALLING_SAND);
 
-    public static final ResourceKey<Item> ROOTS_KEY = itemKey("roots");
-    public static final Item ROOTS = registerBlockItem(ROOTS_KEY, ModBlocks.ROOTS);
-
     public static final ResourceKey<Item> BULBOUS_CACTUS_KEY = itemKey("bulbous_cactus");
     public static final Item BULBOUS_CACTUS = registerBlockItem(BULBOUS_CACTUS_KEY, ModBlocks.BULBOUS_CACTUS);
 
@@ -1808,15 +1854,6 @@ public class ModItems {
 
     public static final ResourceKey<Item> ARID_BUSH_KEY = itemKey("arid_bush");
     public static final Item ARID_BUSH = registerBlockItem(ARID_BUSH_KEY, ModBlocks.ARID_BUSH);
-
-    public static final ResourceKey<Item> CAVES_DEAD_BUSH_KEY = itemKey("caves_dead_bush");
-    public static final Item CAVES_DEAD_BUSH = registerBlockItem(CAVES_DEAD_BUSH_KEY, ModBlocks.CAVES_DEAD_BUSH);
-
-    public static final ResourceKey<Item> SCORCHED_BUSH_KEY = itemKey("scorched_bush");
-    public static final Item SCORCHED_BUSH = registerBlockItem(SCORCHED_BUSH_KEY, ModBlocks.SCORCHED_BUSH);
-
-    public static final ResourceKey<Item> SANDSTONE_SLEDGE_KEY = itemKey("sandstone_sledge");
-    public static final Item SANDSTONE_SLEDGE = registerBlockItem(SANDSTONE_SLEDGE_KEY, ModBlocks.SANDSTONE_SLEDGE);
 
 
 

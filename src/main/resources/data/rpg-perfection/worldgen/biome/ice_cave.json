@@ -30,10 +30,19 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max_inclusive": 2,
-                "min_inclusive": 1
+                "max_inclusive": 4,
+                "min_inclusive": 2
               },
               "type": "rpg-perfection:bleak_zombie",
+              "weight": 80
+            },
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 3,
+                "min_inclusive": 1
+              },
+              "type": "minecraft:stray",
               "weight": 60
             },
             {
@@ -42,26 +51,17 @@
                 "max_inclusive": 2,
                 "min_inclusive": 1
               },
-              "type": "rpg-perfection:frozen_creeper",
+              "type": "rpg-perfection:snowy_creeper",
               "weight": 40
             },
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max_inclusive": 2,
+                "max_inclusive": 3,
                 "min_inclusive": 1
               },
               "type": "rpg-perfection:pale_spider",
               "weight": 40
-            },
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max_inclusive": 2,
-                "min_inclusive": 1
-              },
-              "type": "minecraft:stray",
-              "weight": 30
             }
           ]
         }

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "rpg-perfection:block/sandstone_ruby_ore"
-  }
-}

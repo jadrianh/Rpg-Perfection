@@ -1,6 +1,7 @@
 {
-  "replace": false,
-  "values": [
-    "rpg-perfection:baobab_fence"
-  ]
+    "replace":  false,
+    "values":  [
+                   "rpg-perfection:baobab_fence",
+                   "rpg-perfection:palm_fence"
+               ]
 }
