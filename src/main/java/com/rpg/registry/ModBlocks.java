@@ -16,6 +16,7 @@ import com.rpg.cooking.block.BaseCropBlock;
 import com.rpg.cooking.block.FruitLeavesBlock;
 import com.rpg.cooking.block.GrillBlock;
 import com.rpg.cooking.block.TallCropBlock;
+import com.rpg.cooking.block.WildAppleBushBlock;
 import com.rpg.item.RpgItems;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
@@ -183,6 +184,12 @@ public class ModBlocks {
             () -> RpgItems.BANANA_SEEDS,
             () -> RpgItems.BANANA
         )
+    );
+
+    public static final ResourceKey<Block> APPLE_BUSH_KEY = key("apple_bush");
+    public static final WildAppleBushBlock APPLE_BUSH = registerBlock(
+        APPLE_BUSH_KEY,
+        new WildAppleBushBlock(bushProps(APPLE_BUSH_KEY))
     );
 
     // --- Estaciones Culinarias y Banquetes ---

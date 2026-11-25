@@ -24,6 +24,7 @@ public class CropGeneration {
     public static final ResourceKey<PlacedFeature> PATCH_CHILI = placedKey("patch_chili");
     public static final ResourceKey<PlacedFeature> PATCH_BANANA = placedKey("patch_banana");
     public static final ResourceKey<PlacedFeature> PATCH_ORANGE = placedKey("patch_orange");
+    public static final ResourceKey<PlacedFeature> PATCH_APPLE_BUSH = placedKey("patch_apple_bush");
     public static final ResourceKey<PlacedFeature> PATCH_EGGPLANT = placedKey("patch_eggplant");
     public static final ResourceKey<PlacedFeature> WILD_FLAX = placedKey("wild_flax");
 
@@ -81,6 +82,18 @@ public class CropGeneration {
             Biomes.DARK_FOREST
         );
         BiomeModifications.addFeature(plainsAndTemperateForests, GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_TOMATO);
+
+        // 5b. Bosques y planicies templadas (Manzano Silvestre)
+        Predicate<BiomeSelectionContext> appleBushBiomes = BiomeSelectors.includeByKey(
+            Biomes.FOREST,
+            Biomes.FLOWER_FOREST,
+            Biomes.BIRCH_FOREST,
+            Biomes.OLD_GROWTH_BIRCH_FOREST,
+            Biomes.PLAINS,
+            Biomes.SUNFLOWER_PLAINS,
+            Biomes.MEADOW
+        );
+        BiomeModifications.addFeature(appleBushBiomes, GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_APPLE_BUSH);
 
         // 6. Planicies abiertas (Maíz)
         Predicate<BiomeSelectionContext> openPlains = BiomeSelectors.includeByKey(
