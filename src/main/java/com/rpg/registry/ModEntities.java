@@ -5,6 +5,7 @@ import com.rpg.entity.miniboss.black_bear.BlackBearEntity;
 import com.rpg.entity.miniboss.ice_golem.IceGolemEntity;
 import com.rpg.entity.miniboss.sand_golem.SandGolemEntity;
 import com.rpg.entity.miniboss.sand_golem.SandstoneBoulderProjectileEntity;
+import com.rpg.entity.goblin.DynamiteProjectileEntity;
 import com.rpg.entity.predator.dragullager.BloodProjectileEntity;
 import com.rpg.entity.predator.dragullager.DragullagerEntity;
 import com.rpg.entity.predator.dragullager.VampireBatEntity;
@@ -35,6 +36,10 @@ import com.rpg.entity.zombie.ZombeeEntity;
 import com.rpg.entity.cave.RatEntity;
 import com.rpg.entity.cave.DeeperEntity;
 import com.rpg.entity.cave.EvendeeperEntity;
+import com.rpg.entity.goblin.BomberGoblinEntity;
+import com.rpg.entity.goblin.GoblinEntity;
+import com.rpg.entity.goblin.GoblinRangerEntity;
+import com.rpg.entity.goblin.SpearGoblinEntity;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -51,6 +56,7 @@ import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.PatrollingMonster;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -591,6 +597,77 @@ public class ModEntities {
             .build(EVENDEEPER_KEY)
     );
 
+    // --- Patrullas goblin (SPEC-17): solo spawn por GoblinPatrolManager, sin BiomeModifications ---
+    public static final ResourceKey<EntityType<?>> GOBLIN_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "goblin")
+    );
+    public static final EntityType<GoblinEntity> GOBLIN = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        GOBLIN_KEY,
+        EntityType.Builder.<GoblinEntity>of(GoblinEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.0F)
+            .eyeHeight(0.9F)
+            .clientTrackingRange(8)
+            .build(GOBLIN_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> SPEAR_GOBLIN_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "spear_goblin")
+    );
+    public static final EntityType<SpearGoblinEntity> SPEAR_GOBLIN = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        SPEAR_GOBLIN_KEY,
+        EntityType.Builder.<SpearGoblinEntity>of(SpearGoblinEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.15F)
+            .eyeHeight(1.0F)
+            .clientTrackingRange(8)
+            .build(SPEAR_GOBLIN_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> GOBLIN_RANGER_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "goblin_ranger")
+    );
+    public static final EntityType<GoblinRangerEntity> GOBLIN_RANGER = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        GOBLIN_RANGER_KEY,
+        EntityType.Builder.<GoblinRangerEntity>of(GoblinRangerEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.05F)
+            .eyeHeight(0.95F)
+            .clientTrackingRange(8)
+            .build(GOBLIN_RANGER_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> BOMBER_GOBLIN_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "bomber_goblin")
+    );
+    public static final EntityType<BomberGoblinEntity> BOMBER_GOBLIN = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        BOMBER_GOBLIN_KEY,
+        EntityType.Builder.<BomberGoblinEntity>of(BomberGoblinEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.05F)
+            .eyeHeight(0.95F)
+            .clientTrackingRange(8)
+            .build(BOMBER_GOBLIN_KEY)
+    );
+
+    public static final ResourceKey<EntityType<?>> DYNAMITE_PROJECTILE_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "dynamite_projectile")
+    );
+    public static final EntityType<DynamiteProjectileEntity> DYNAMITE_PROJECTILE = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        DYNAMITE_PROJECTILE_KEY,
+        EntityType.Builder.<DynamiteProjectileEntity>of(DynamiteProjectileEntity::new, MobCategory.MISC)
+            .sized(0.55F, 0.55F)
+            .clientTrackingRange(6)
+            .updateInterval(10)
+            .build(DYNAMITE_PROJECTILE_KEY)
+    );
+
     public static void init() {
         FabricDefaultAttributeRegistry.register(ENCHANTER, com.rpg.entity.illager.EnchanterEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(ICEOLOGER, com.rpg.entity.illager.IceologerEntity.createAttributes());
@@ -622,6 +699,36 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(RAT, RatEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(DEEPER, DeeperEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(EVENDEEPER, EvendeeperEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(GOBLIN, GoblinEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SPEAR_GOBLIN, SpearGoblinEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(GOBLIN_RANGER, GoblinRangerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(BOMBER_GOBLIN, BomberGoblinEntity.createAttributes());
+
+        // Reglas de colocación (sin spawns por bioma: las patrullas las crea GoblinPatrolManager)
+        SpawnPlacements.register(
+            GOBLIN,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            PatrollingMonster::checkPatrollingMonsterSpawnRules
+        );
+        SpawnPlacements.register(
+            SPEAR_GOBLIN,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            PatrollingMonster::checkPatrollingMonsterSpawnRules
+        );
+        SpawnPlacements.register(
+            GOBLIN_RANGER,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            PatrollingMonster::checkPatrollingMonsterSpawnRules
+        );
+        SpawnPlacements.register(
+            BOMBER_GOBLIN,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            PatrollingMonster::checkPatrollingMonsterSpawnRules
+        );
 
         // Reglas de Spawn terrestres para Tanda 2
         SpawnPlacements.register(
@@ -811,12 +918,12 @@ public class ModEntities {
             1
         );
 
-        // Cocodrilo: Pantanos y pantanos de manglares (donde más común es)
+        // Cocodrilo: Pantanos, manglares y turberas (donde más común es)
         BiomeModifications.addSpawn(
-            BiomeSelectors.includeByKey(
+            context -> context.getBiomeKey().identifier().getPath().equals("bog") || BiomeSelectors.includeByKey(
                 net.minecraft.world.level.biome.Biomes.SWAMP,
                 net.minecraft.world.level.biome.Biomes.MANGROVE_SWAMP
-            ),
+            ).test(context),
             MobCategory.CREATURE,
             CROCODILE,
             30,

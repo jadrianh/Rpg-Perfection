@@ -1,0 +1,26 @@
+﻿{
+  "type": "minecraft:vegetation_patch",
+  "surface": "floor",
+  "depth": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 2,
+    "max_inclusive": 3
+  },
+  "vertical_range": 32,
+  "extra_bottom_block_chance": 0.5,
+  "extra_edge_column_chance": 0.5,
+  "vegetation_chance": 0.0,
+  "xz_radius": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 1,
+    "max_inclusive": 6
+  },
+  "replaceable": "#minecraft:base_stone_overworld",
+  "ground_state": {
+    "id": "minecraft:andesite"
+  },
+  "vegetation_feature": {
+    "feature": "minecraft:ore_andesite",
+    "placement": []
+  }
+}

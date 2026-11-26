@@ -2,6 +2,8 @@ package com.rpg.mixin;
 
 import com.mojang.datafixers.util.Pair;
 import com.rpg.caves.worldgen.IceCaveGeneration;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
@@ -19,9 +21,37 @@ import java.util.function.Consumer;
 @Mixin(OverworldBiomeBuilder.class)
 public abstract class OverworldBiomeBuilderMixin {
 
+    private static final ResourceKey<Biome> BOG_BIOME = ResourceKey.create(
+        Registries.BIOME,
+        Identifier.fromNamespaceAndPath("rpg-perfection", "bog")
+    );
+    private static final ResourceKey<Biome> OASIS_BIOME = ResourceKey.create(
+        Registries.BIOME,
+        Identifier.fromNamespaceAndPath("rpg-perfection", "oasis")
+    );
+    private static final ResourceKey<Biome> MANTLED_FOREST_BIOME = ResourceKey.create(
+        Registries.BIOME,
+        Identifier.fromNamespaceAndPath("rpg-perfection", "mantled_forest")
+    );
+
     @Shadow @Final private Climate.Parameter FULL_RANGE;
     @Shadow @Final private Climate.Parameter FROZEN_RANGE;
     @Shadow @Final private Climate.Parameter[] temperatures;
+    @Shadow @Final private Climate.Parameter[] humidities;
+    @Shadow @Final private Climate.Parameter inlandContinentalness;
+    @Shadow @Final private Climate.Parameter midInlandContinentalness;
+
+    @Shadow
+    private void addSurfaceBiome(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> consumer,
+                                 Climate.Parameter temperature,
+                                 Climate.Parameter humidity,
+                                 Climate.Parameter continentalness,
+                                 Climate.Parameter erosion,
+                                 Climate.Parameter weirdness,
+                                 float offset,
+                                 ResourceKey<Biome> biome) {
+        throw new AssertionError();
+    }
 
     @Shadow
     private void addUndergroundBiome(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> consumer,
@@ -33,6 +63,45 @@ public abstract class OverworldBiomeBuilderMixin {
                                      float offset,
                                      ResourceKey<Biome> biome) {
         throw new AssertionError();
+    }
+
+    @Inject(method = "addBiomes", at = @At("TAIL"))
+    private void rpg$addSurfaceBiomes(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> consumer, CallbackInfo ci) {
+        // 1. Bog (Turbera): Cuencas/depresiones húmedas en climas fríos/taiga
+        this.addSurfaceBiome(
+            consumer,
+            this.temperatures[1], // Frío (-0.45 a -0.15)
+            this.humidities[4],   // Humedad alta (0.3 a 1.0)
+            this.inlandContinentalness,
+            Climate.Parameter.span(0.55f, 1.0f), // Depresiones de alta erosión
+            this.FULL_RANGE,
+            0.0f,
+            BOG_BIOME
+        );
+
+        // 2. Oasis: Valles/depresiones protegidas con manantiales y palmeras dentro del desierto
+        this.addSurfaceBiome(
+            consumer,
+            this.temperatures[4], // Caliente (0.55 a 1.0)
+            this.humidities[0],   // Aridez de desierto (-1.0 a -0.35)
+            this.inlandContinentalness,
+            Climate.Parameter.span(0.1f, 0.55f), // Hondonadas
+            Climate.Parameter.span(-0.95f, -0.4f), // Valles protegidos
+            0.0f,
+            OASIS_BIOME
+        );
+
+        // 3. Mantled Forest: Bosque otoñal frío de álamos en colinas y mesetas interiores
+        this.addSurfaceBiome(
+            consumer,
+            this.temperatures[1], // Clima frío (-0.45 a -0.15)
+            this.humidities[2],   // Humedad media (-0.1 a 0.1)
+            this.midInlandContinentalness,
+            Climate.Parameter.span(-0.35f, 0.4f), // Colinas onduladas
+            this.FULL_RANGE,
+            0.0f,
+            MANTLED_FOREST_BIOME
+        );
     }
 
     @Inject(method = "addUndergroundBiomes", at = @At("TAIL"))

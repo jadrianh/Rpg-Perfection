@@ -22,6 +22,7 @@ import com.rpg.registry.ModSoundEvents;
 import com.rpg.worldgen.CropGeneration;
 import com.rpg.worldgen.BaobabGeneration;
 import com.rpg.worldgen.PalmTreeGeneration;
+import com.rpg.worldgen.TerrainDetailHandler;
 import com.rpg.registry.ModFeatures;
 import com.rpg.item.RpgItems;
 import com.rpg.netcode.Payloads;
@@ -130,6 +131,7 @@ public class RpgPerfection implements ModInitializer {
         CropGeneration.init();
         BaobabGeneration.init();
         PalmTreeGeneration.init();
+        TerrainDetailHandler.init();
         com.rpg.worldgen.RubyOreGeneration.init();
         com.rpg.caves.worldgen.IceCaveGeneration.init();
         com.rpg.caves.worldgen.DesertCaveGeneration.init();
@@ -146,6 +148,7 @@ public class RpgPerfection implements ModInitializer {
         com.rpg.dungeon.network.DungeonServerNetcode.registerReceivers();
         com.rpg.dungeon.session.DungeonSessionManager.init();
         com.rpg.entity.balloon.BalloonSpawnManager.init();
+        com.rpg.entity.goblin.GoblinPatrolManager.init();
 
         // Manejo de muerte con Gravestones
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, damageSource, damageAmount) -> {

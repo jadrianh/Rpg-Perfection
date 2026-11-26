@@ -1098,6 +1098,47 @@ public class ModItems {
         )
     );
 
+    // --- Goblin patrol spawn eggs (SPEC-17) ---
+    public static final ResourceKey<Item> GOBLIN_SPAWN_EGG_KEY = itemKey("goblin_spawn_egg");
+    public static final Item GOBLIN_SPAWN_EGG = registerItem(
+        GOBLIN_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(GOBLIN_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.GOBLIN, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> SPEAR_GOBLIN_SPAWN_EGG_KEY = itemKey("spear_goblin_spawn_egg");
+    public static final Item SPEAR_GOBLIN_SPAWN_EGG = registerItem(
+        SPEAR_GOBLIN_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(SPEAR_GOBLIN_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.SPEAR_GOBLIN, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> GOBLIN_RANGER_SPAWN_EGG_KEY = itemKey("goblin_ranger_spawn_egg");
+    public static final Item GOBLIN_RANGER_SPAWN_EGG = registerItem(
+        GOBLIN_RANGER_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(GOBLIN_RANGER_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.GOBLIN_RANGER, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> BOMBER_GOBLIN_SPAWN_EGG_KEY = itemKey("bomber_goblin_spawn_egg");
+    public static final Item BOMBER_GOBLIN_SPAWN_EGG = registerItem(
+        BOMBER_GOBLIN_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(BOMBER_GOBLIN_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.BOMBER_GOBLIN, new CompoundTag()))
+        )
+    );
+
     public static final ResourceKey<Item> COMMON_TREASURE_BALLOON_KEY = itemKey("common_treasure_balloon");
     public static final Item COMMON_TREASURE_BALLOON = registerItem(
         COMMON_TREASURE_BALLOON_KEY,

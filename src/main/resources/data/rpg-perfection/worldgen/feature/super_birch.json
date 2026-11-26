@@ -1,0 +1,81 @@
+﻿{
+  "type": "minecraft:tree",
+  "below_trunk_provider": {
+    "type": "minecraft:rule_based",
+    "rules": [
+      {
+        "if_true": {
+          "type": "minecraft:not",
+          "predicate": {
+            "type": "minecraft:matching_block_tag",
+            "tag": "minecraft:cannot_replace_below_tree_trunk"
+          }
+        },
+        "then": {
+          "id": "minecraft:dirt"
+        }
+      }
+    ]
+  },
+  "ignore_vines": true,
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 1,
+    "lower_size": 0,
+    "upper_size": 1
+  },
+  "trunk_provider": {
+    "id": "minecraft:birch_log",
+    "properties": {
+      "axis": "y"
+    }
+  },
+  "foliage_provider": {
+    "id": "minecraft:birch_leaves",
+    "properties": {
+      "distance": "7",
+      "persistent": "false",
+      "waterlogged": "false"
+    }
+  },
+  "trunk_placer": {
+    "type": "minecraft:poplar_trunk_placer",
+    "base_height": 10,
+    "height_rand_a": 1,
+    "height_rand_b": 4,
+    "branch_amount": {
+      "type": "weighted_list",
+      "distribution": [
+        {
+          "data": 1,
+          "weight": 25
+        },
+        {
+          "data": 2,
+          "weight": 1
+        }
+      ]
+    },
+    "trunk_height_above_branches": 4
+  },
+  "foliage_placer": {
+    "type": "minecraft:cherry_foliage_placer",
+    "radius": 4,
+    "offset": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "height": 5,
+    "wide_bottom_layer_hole_chance": 0,
+    "corner_hole_chance": 0.7,
+    "hanging_leaves_chance": 0,
+    "hanging_leaves_extension_chance": 0
+  },
+  "decorators": [
+    {
+      "type": "minecraft:shelf_mushroom",
+      "probability": 0.35
+    }
+  ]
+}

@@ -373,6 +373,9 @@
     "item.rpg-perfection.cooked_yak_meat":  "Carne de yak cocinada",
     "biome.rpg-perfection.ice_cave":  "Cueva helada",
     "biome.rpg-perfection.desert_cave":  "Cueva del desierto",
+    "biome.rpg-perfection.bog":  "Turbera",
+    "biome.rpg-perfection.oasis":  "Oasis",
+    "biome.rpg-perfection.mantled_forest":  "Bosque Mantado",
     "container.rpg-perfection.frozen_treasure_chest":  "Cofre del tesoro congelado",
     "itemGroup.rpg-perfection.artifacts":  "Artefactos",
     "effect.rpg-perfection.bleeding":  "Sangrado",
@@ -735,5 +738,14 @@
     "entity.rpg-perfection.sand_golem": "Gólem de Arena",
     "item.rpg-perfection.sand_golem_spawn_egg": "Huevo generador de gólem de arena",
     "item.rpg-perfection.fire_rune": "Runa de Fuego",
-    "entity.rpg-perfection.sandstone_boulder": "Peñasco de Arenisca"
+    "entity.rpg-perfection.sandstone_boulder": "Peñasco de Arenisca",
+    "entity.rpg-perfection.goblin": "Goblin",
+    "item.rpg-perfection.goblin_spawn_egg": "Huevo generador de goblin",
+    "entity.rpg-perfection.spear_goblin": "Goblin lancero",
+    "item.rpg-perfection.spear_goblin_spawn_egg": "Huevo generador de goblin lancero",
+    "entity.rpg-perfection.goblin_ranger": "Arquero goblin",
+    "item.rpg-perfection.goblin_ranger_spawn_egg": "Huevo generador de arquero goblin",
+    "entity.rpg-perfection.bomber_goblin": "Goblin bombero",
+    "item.rpg-perfection.bomber_goblin_spawn_egg": "Huevo generador de goblin bombero",
+    "entity.rpg-perfection.dynamite_projectile": "Dinamita"
 }

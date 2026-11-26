@@ -26,6 +26,11 @@ public class PalmTreeGeneration {
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "palm_tree_desert")
     );
 
+    public static final ResourceKey<net.minecraft.world.level.biome.Biome> OASIS_KEY = ResourceKey.create(
+        Registries.BIOME,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "oasis")
+    );
+
     public static void init() {
         // 1. Playas cálidas y templadas (excluyendo playas nevadas)
         Predicate<BiomeSelectionContext> beachBiomes = BiomeSelectors.tag(BiomeTags.IS_BEACH)
@@ -38,8 +43,15 @@ public class PalmTreeGeneration {
             PALM_BEACH_PLACED_KEY
         );
 
-        // 2. Desiertos y ríos desérticos (únicamente cerca de masas de agua / ríos / orillas cálidas)
-        Predicate<BiomeSelectionContext> desertWaterBiomes = BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.RIVER);
+        // 2. Desiertos, ríos y oasis (únicamente cerca de masas de agua / ríos / orillas cálidas).
+        // Todos los biomas que comparten este feature deben recibirlo por BiomeModifications:
+        // Fabric ordena las inyecciones por id alfabético, y escribirlo a mano en el JSON de un
+        // bioma crea un orden inverso respecto a los demás (Feature order cycle).
+        Predicate<BiomeSelectionContext> desertWaterBiomes = BiomeSelectors.includeByKey(
+            Biomes.DESERT,
+            Biomes.RIVER,
+            OASIS_KEY
+        );
 
         BiomeModifications.addFeature(
             desertWaterBiomes,

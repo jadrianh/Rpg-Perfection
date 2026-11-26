@@ -358,6 +358,10 @@ public class ModItemGroups {
             output.accept(ModItems.RAT_SPAWN_EGG);
             output.accept(ModItems.DEEPER_SPAWN_EGG);
             output.accept(ModItems.EVENDEEPER_SPAWN_EGG);
+            output.accept(ModItems.GOBLIN_SPAWN_EGG);
+            output.accept(ModItems.SPEAR_GOBLIN_SPAWN_EGG);
+            output.accept(ModItems.GOBLIN_RANGER_SPAWN_EGG);
+            output.accept(ModItems.BOMBER_GOBLIN_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.DesertCaveItems.DESERT_CREEPER_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.SNOWY_CREEPER_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.BLEAK_ZOMBIE_SPAWN_EGG);

@@ -55,6 +55,7 @@ import com.rpg.client.render.black_bear.BlackBearRenderer;
 import com.rpg.client.render.ice_golem.IceGolemRenderer;
 import com.rpg.client.render.sand_golem.SandGolemRenderer;
 import com.rpg.client.render.sand_golem.SandstoneBoulderRenderer;
+import com.rpg.client.render.goblin.DynamiteProjectileRenderer;
 import com.rpg.client.render.werewolf.WerewolfModel;
 import com.rpg.client.render.werewolf.WerewolfRenderer;
 import com.rpg.client.render.dragullager.DragullagerModel;
@@ -155,6 +156,7 @@ public class RpgPerfectionClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.ICE_GOLEM, IceGolemRenderer::new);
         EntityRenderers.register(ModEntities.SAND_GOLEM, SandGolemRenderer::new);
         EntityRenderers.register(ModEntities.SANDSTONE_BOULDER, SandstoneBoulderRenderer::new);
+        EntityRenderers.register(ModEntities.DYNAMITE_PROJECTILE, DynamiteProjectileRenderer::new);
         EntityRenderers.register(ModEntities.WEREWOLF, WerewolfRenderer::new);
         EntityRenderers.register(ModEntities.DRAGULLAGER, DragullagerRenderer::new);
         EntityRenderers.register(ModEntities.BLOOD_PROJECTILE, NoopRenderer::new);
@@ -163,6 +165,9 @@ public class RpgPerfectionClient implements ClientModInitializer {
         // Registro de Mobs de Ice Cave y Desert Cave
         com.rpg.client.caves.ice.IceCaveClient.init();
         com.rpg.client.caves.desert.DesertCaveClient.init();
+
+        // Patrullas goblin (SPEC-17)
+        com.rpg.client.render.goblin.GoblinRenderers.register();
 
         // Renderizador de Rope Knot (renderiza el fence/wall subyacente)
         BlockEntityRendererRegistry.register(

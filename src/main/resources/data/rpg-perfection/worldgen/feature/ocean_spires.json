@@ -1,0 +1,30 @@
+﻿{
+  "type": "minecraft:fossil",
+  "fossil_processors": "rpg-perfection:ocean_rock_stack",
+  "fossil_structures": [
+    "rpg-perfection:ocean_rock/spire1",
+    "rpg-perfection:ocean_rock/spire2",
+    "rpg-perfection:ocean_rock/spire3",
+    "rpg-perfection:ocean_rock/spire4",
+    "rpg-perfection:ocean_rock/spire5",
+    "rpg-perfection:ocean_rock/spire6",
+    "rpg-perfection:ocean_rock/spire7",
+    "rpg-perfection:ocean_rock/spire8",
+    "rpg-perfection:ocean_rock/spire9",
+    "rpg-perfection:ocean_rock/spire10"
+  ],
+  "max_empty_corners_allowed": 4,
+  "overlay_processors": "minecraft:empty",
+  "overlay_structures": [
+    "rpg-perfection:ocean_rock/spire1",
+    "rpg-perfection:ocean_rock/spire2",
+    "rpg-perfection:ocean_rock/spire3",
+    "rpg-perfection:ocean_rock/spire4",
+    "rpg-perfection:ocean_rock/spire5",
+    "rpg-perfection:ocean_rock/spire6",
+    "rpg-perfection:ocean_rock/spire7",
+    "rpg-perfection:ocean_rock/spire8",
+    "rpg-perfection:ocean_rock/spire9",
+    "rpg-perfection:ocean_rock/spire10"
+  ]
+}
