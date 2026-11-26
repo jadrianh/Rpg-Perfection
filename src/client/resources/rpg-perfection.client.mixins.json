@@ -19,7 +19,9 @@
 		"HumanoidArmorLayerVisibilityMixin",
 		"CustomHeadLayerVisibilityMixin",
 		"SpecialModelRenderersMixin",
-		"AnvilScreenMixin"
+		"AnvilScreenMixin",
+		"LocalPlayerMixin",
+		"MinecraftClientMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
