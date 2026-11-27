@@ -335,8 +335,6 @@
   "item.rpg-perfection.snowy_grass": "Hierba nevada",
   "block.rpg-perfection.icicle": "Carámbano",
   "item.rpg-perfection.icicle": "Carámbano",
-  "block.rpg-perfection.frozen_treasure_chest": "Cofre del tesoro congelado",
-  "item.rpg-perfection.frozen_treasure_chest": "Cofre del tesoro congelado",
   "block.rpg-perfection.packed_ice_bricks": "Ladrillos de hielo compacto",
   "item.rpg-perfection.packed_ice_bricks": "Ladrillos de hielo compacto",
   "block.rpg-perfection.packed_ice_bricks_slab": "Losa de ladrillos de hielo compacto",
@@ -375,7 +373,6 @@
   "biome.rpg-perfection.desert_cave": "Cueva del desierto",
   "biome.rpg-perfection.bog": "Turbera",
   "biome.rpg-perfection.oasis": "Oasis",
-  "container.rpg-perfection.frozen_treasure_chest": "Cofre del tesoro congelado",
   "itemGroup.rpg-perfection.artifacts": "Artefactos",
   "effect.rpg-perfection.bleeding": "Sangrado",
   "item.rpg-perfection.ice_fragment": "Fragmento de hielo",
@@ -1246,5 +1243,13 @@
   "item.rpg-perfection.platinum_pillar": "Pilar de platino",
   "item.rpg-perfection.raw_platinum": "Platino en bruto",
   "item.rpg-perfection.raw_platinum_ingot": "Lingote de platino en bruto",
-  "item.rpg-perfection.platinum_ingot": "Lingote de platino"
+  "item.rpg-perfection.platinum_ingot": "Lingote de platino",
+  "block.rpg-perfection.treasure_chest": "Cofre del tesoro",
+  "item.rpg-perfection.treasure_chest": "Cofre del tesoro",
+  "item.rpg-perfection.treasure_chest.wooden": "Cofre del tesoro de madera",
+  "item.rpg-perfection.treasure_chest.fancy": "Cofre del tesoro elegante",
+  "item.rpg-perfection.treasure_chest.obsidian": "Cofre del tesoro de obsidiana",
+  "message.rpg-perfection.treasure_chest.already_opened": "¡Ya has reclamado este cofre del tesoro!",
+  "message.rpg-perfection.treasure_chest.expired": "Este cofre del tesoro se ha desvanecido...",
+  "message.rpg-perfection.treasure_chest.inventory_full": "¡Inventario lleno! El botín sobrante cayó cerca (protegido durante 5 s)."
 }

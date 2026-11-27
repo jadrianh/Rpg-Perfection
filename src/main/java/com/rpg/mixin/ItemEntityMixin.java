@@ -20,12 +20,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Locale;
+import java.util.UUID;
 
 @Mixin(ItemEntity.class)
 public abstract class ItemEntityMixin extends Entity {
 
     @Shadow public abstract ItemStack getItem();
     @Shadow public abstract boolean hasPickUpDelay();
+    @Shadow private UUID target;
 
     protected ItemEntityMixin(EntityType<?> entityType, Level level) {
         super(entityType, level);
@@ -34,6 +36,13 @@ public abstract class ItemEntityMixin extends Entity {
     @Inject(method = "playerTouch", at = @At("HEAD"), cancellable = true)
     private void rpg$onBankEmeraldPlayerTouch(Player player, CallbackInfo ci) {
         if (this.level().isClientSide()) return;
+        if (this.entityTags().contains(com.rpg.treasure.TreasureChestLootHandler.EXCLUSIVE_DROP_TAG)
+            && this.tickCount < com.rpg.treasure.TreasureChestLootHandler.EXCLUSIVE_PICKUP_LOCK_TICKS
+            && (!(player instanceof ServerPlayer serverPlayer)
+                || !serverPlayer.getUUID().equals(this.target))) {
+            ci.cancel();
+            return;
+        }
         if (this.hasPickUpDelay()) return;
 
         if (this.entityTags().contains("bank_emerald")) {
@@ -95,6 +104,12 @@ public abstract class ItemEntityMixin extends Entity {
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void rpg$onBankEmeraldTick(CallbackInfo ci) {
+        if (!this.level().isClientSide() && this.isAlive() && this.entityTags().contains("treasure_chest_drop")) {
+            if (this.tickCount >= com.rpg.treasure.TreasureChestLootHandler.EXCLUSIVE_PICKUP_LOCK_TICKS) {
+                ((ItemEntity) (Object) this).setTarget(null);
+                this.removeTag("treasure_chest_drop");
+            }
+        }
         if (!this.level().isClientSide() && this.isAlive() && this.entityTags().contains("bank_emerald")) {
             // Tras los primeros 12 ticks de elevación, atraer suavemente hacia jugadores cercanos
             if (this.tickCount > 12) {

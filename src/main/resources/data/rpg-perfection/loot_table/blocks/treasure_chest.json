@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "block": "rpg-perfection:treasure_chest",
+              "function": "minecraft:copy_state",
+              "properties": [
+                "variant"
+              ]
+            }
+          ],
+          "name": "rpg-perfection:treasure_chest"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "rpg-perfection:blocks/treasure_chest"
+}

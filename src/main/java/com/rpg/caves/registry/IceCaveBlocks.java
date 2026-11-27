@@ -2,7 +2,6 @@ package com.rpg.caves.registry;
 
 import com.rpg.RpgPerfection;
 import com.rpg.block.ModStairBlock;
-import com.rpg.caves.block.FrozenTreasureChestBlock;
 import com.rpg.caves.block.IceCabbageBlock;
 import com.rpg.caves.block.IcicleBlock;
 import com.rpg.caves.block.SnowyBushBlock;
@@ -60,19 +59,6 @@ public class IceCaveBlocks {
                 .randomTicks()
                 .strength(1.5F)
                 .pushReaction(PushReaction.POPPED)
-        )
-    );
-
-    public static final ResourceKey<Block> FROZEN_TREASURE_CHEST_KEY = key("frozen_treasure_chest");
-    public static final FrozenTreasureChestBlock FROZEN_TREASURE_CHEST = register(
-        FROZEN_TREASURE_CHEST_KEY,
-        new FrozenTreasureChestBlock(
-            BlockBehaviour.Properties.of()
-                .setId(FROZEN_TREASURE_CHEST_KEY)
-                .strength(2.5F, 5.0F)
-                .sound(SoundType.WOOD)
-                .lightLevel(state -> 6)
-                .noOcclusion()
         )
     );
 

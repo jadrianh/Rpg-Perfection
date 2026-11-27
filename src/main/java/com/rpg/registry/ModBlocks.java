@@ -760,6 +760,21 @@ public class ModBlocks {
         )
     );
 
+    // --- COFRE DE TESORO UNIFICADO (WOODEN / FANCY / OBSIDIAN) ---
+    public static final ResourceKey<Block> TREASURE_CHEST_KEY = key("treasure_chest");
+    public static final com.rpg.treasure.block.TreasureChestBlock TREASURE_CHEST = registerBlock(
+        TREASURE_CHEST_KEY,
+        new com.rpg.treasure.block.TreasureChestBlock(
+            BlockBehaviour.Properties.of()
+                .setId(TREASURE_CHEST_KEY)
+                .mapColor(MapColor.WOOD)
+                .strength(3.0F, 6.0F)
+                .sound(SoundType.WOOD)
+                .lightLevel(state -> state.getValue(com.rpg.treasure.block.TreasureChestBlock.VARIANT) == com.rpg.treasure.TreasureChestVariant.WOODEN ? 3 : 7)
+                .noOcclusion()
+        )
+    );
+
     // --- SCONCES ---
     public static final ResourceKey<Block> SCONCE_KEY = key("sconce");
     public static final SconceBlock SCONCE = registerBlock(

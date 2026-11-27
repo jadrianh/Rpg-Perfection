@@ -1115,6 +1115,16 @@ public class ModItems {
     public static final ResourceKey<Item> PLATINUM_PILLAR_KEY = itemKey("platinum_pillar");
     public static final Item PLATINUM_PILLAR = registerBlockItem(PLATINUM_PILLAR_KEY, ModBlocks.PLATINUM_PILLAR);
 
+    // --- Cofre de Tesoro Unificado ---
+    public static final ResourceKey<Item> TREASURE_CHEST_KEY = itemKey("treasure_chest");
+    public static final Item TREASURE_CHEST = registerItem(
+        TREASURE_CHEST_KEY,
+        new com.rpg.treasure.item.TreasureChestBlockItem(
+            ModBlocks.TREASURE_CHEST,
+            new Item.Properties().setId(TREASURE_CHEST_KEY).stacksTo(64)
+        )
+    );
+
     // --- Treasure Balloons & Tools ---
     public static final ResourceKey<Item> TREASURE_BALLOON_SPAWN_EGG_KEY = itemKey("treasure_balloon_spawn_egg");
     public static final Item TREASURE_BALLOON_SPAWN_EGG = registerItem(

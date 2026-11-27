@@ -509,7 +509,9 @@ public class ModItemGroups {
             output.accept(com.rpg.caves.registry.IceCaveItems.SNOWY_BUSH);
             output.accept(com.rpg.caves.registry.IceCaveItems.SNOWY_GRASS);
             output.accept(com.rpg.caves.registry.IceCaveItems.ICICLE);
-            output.accept(com.rpg.caves.registry.IceCaveItems.FROZEN_TREASURE_CHEST);
+            for (com.rpg.treasure.TreasureChestVariant variant : com.rpg.treasure.TreasureChestVariant.values()) {
+                output.accept(com.rpg.treasure.item.TreasureChestBlockItem.createStack(ModBlocks.TREASURE_CHEST, variant));
+            }
 
             // Flora, Terreno y Bloques de Desert Caves (Eternal Caves)
             output.accept(ModItems.LIMESTONE);

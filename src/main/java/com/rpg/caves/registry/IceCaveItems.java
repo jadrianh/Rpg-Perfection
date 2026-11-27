@@ -86,9 +86,6 @@ public class IceCaveItems {
     public static final ResourceKey<Item> ICICLE_KEY = itemKey("icicle");
     public static final Item ICICLE = registerBlockItem(ICICLE_KEY, IceCaveBlocks.ICICLE);
 
-    public static final ResourceKey<Item> FROZEN_TREASURE_CHEST_KEY = itemKey("frozen_treasure_chest");
-    public static final Item FROZEN_TREASURE_CHEST = registerBlockItem(FROZEN_TREASURE_CHEST_KEY, IceCaveBlocks.FROZEN_TREASURE_CHEST);
-
     // --- BlockItems de Construcción de Hielo Embalado ---
     public static final ResourceKey<Item> PACKED_ICE_BRICKS_KEY = itemKey("packed_ice_bricks");
     public static final Item PACKED_ICE_BRICKS = registerBlockItem(PACKED_ICE_BRICKS_KEY, IceCaveBlocks.PACKED_ICE_BRICKS);

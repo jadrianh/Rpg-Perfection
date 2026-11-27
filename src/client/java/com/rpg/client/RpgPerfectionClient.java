@@ -193,6 +193,12 @@ public class RpgPerfectionClient implements ClientModInitializer {
             com.rpg.client.renderer.pot.CustomDecoratedPotRenderer::new
         );
 
+        // Renderizador animado de AzureLib para el Cofre de Tesoro unificado
+        BlockEntityRendererRegistry.register(
+            ModBlockEntities.TREASURE_CHEST_BLOCK_ENTITY,
+            com.rpg.client.render.treasure.TreasureChestRenderer::new
+        );
+
         // Registro de partículas de alma ascendente (Soul y Crimson)
         net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(
             com.rpg.registry.ModParticleTypes.SOUL_ASCENDING,
@@ -233,6 +239,7 @@ public class RpgPerfectionClient implements ClientModInitializer {
         com.rpg.client.netcode.ClientArtifactNetcode.registerReceivers();
         com.rpg.client.netcode.ClientDungeonNetcode.registerReceivers();
         com.rpg.client.netcode.ClientBloodMoonNetcode.registerReceivers();
+        com.rpg.client.netcode.ClientTreasureChestNetcode.register();
         com.rpg.client.key.ArtifactKeyBindings.init();
         com.rpg.client.key.BackpackKeyBinding.init();
         com.rpg.client.key.SatchelKeyBinding.init();
@@ -343,6 +350,20 @@ public class RpgPerfectionClient implements ClientModInitializer {
                 .build()
         );
         AzItemRendererRegistry.register(ModItems.BARREL_CHESTPLATE, () -> chestplateItemRenderer);
+
+        SimpleAzItemRenderer treasureChestItemRenderer = new SimpleAzItemRenderer(
+            AzItemRendererConfig.builder(
+                stack -> com.rpg.client.render.treasure.TreasureChestRenderer.GEO,
+                stack -> com.rpg.treasure.item.TreasureChestBlockItem.getVariant(stack).getTextureLocation()
+            )
+                .setScale(0.73F)
+                .setPrerenderEntry(context -> {
+                    context.poseStack().translate(0.0f, -0.15f, 0.0f);
+                    return context;
+                })
+                .build()
+        );
+        AzItemRendererRegistry.register(ModItems.TREASURE_CHEST, () -> treasureChestItemRenderer);
 
         // Contador reactivo de piezas de set equipadas para tooltips (únicamente equipadas en armadura)
         ArmorSetManager.setClientPieceCounter(set -> {

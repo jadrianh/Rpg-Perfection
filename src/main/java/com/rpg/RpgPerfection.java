@@ -148,6 +148,7 @@ public class RpgPerfection implements ModInitializer {
         com.rpg.dungeon.network.DungeonServerNetcode.registerReceivers();
         com.rpg.dungeon.session.DungeonSessionManager.init();
         com.rpg.entity.balloon.BalloonSpawnManager.init();
+        com.rpg.treasure.world.TreasureChestSpawnManager.init();
         com.rpg.entity.goblin.GoblinPatrolManager.init();
         com.rpg.world.BloodMoonManager.init();
         com.rpg.handler.BloodMoonGameplayHandler.init();

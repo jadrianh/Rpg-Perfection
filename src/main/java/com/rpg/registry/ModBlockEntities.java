@@ -34,15 +34,15 @@ public class ModBlockEntities {
         new BlockEntityType<>(com.rpg.dungeon.block.entity.DungeonGatewayBlockEntity::new, Set.of(ModBlocks.DUNGEON_GATEWAY))
     );
 
-    public static final ResourceKey<BlockEntityType<?>> FROZEN_TREASURE_CHEST_BE_KEY = ResourceKey.create(
+    public static final ResourceKey<BlockEntityType<?>> TREASURE_CHEST_BE_KEY = ResourceKey.create(
         Registries.BLOCK_ENTITY_TYPE,
-        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "frozen_treasure_chest")
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "treasure_chest")
     );
 
-    public static final BlockEntityType<com.rpg.caves.block.entity.FrozenTreasureChestBlockEntity> FROZEN_TREASURE_CHEST_BLOCK_ENTITY = Registry.register(
+    public static final BlockEntityType<com.rpg.treasure.block.entity.TreasureChestBlockEntity> TREASURE_CHEST_BLOCK_ENTITY = Registry.register(
         BuiltInRegistries.BLOCK_ENTITY_TYPE,
-        FROZEN_TREASURE_CHEST_BE_KEY,
-        new BlockEntityType<>(com.rpg.caves.block.entity.FrozenTreasureChestBlockEntity::new, Set.of(com.rpg.caves.registry.IceCaveBlocks.FROZEN_TREASURE_CHEST))
+        TREASURE_CHEST_BE_KEY,
+        new BlockEntityType<>(com.rpg.treasure.block.entity.TreasureChestBlockEntity::new, Set.of(ModBlocks.TREASURE_CHEST))
     );
 
     public static final ResourceKey<BlockEntityType<?>> SAFE_BE_KEY = ResourceKey.create(

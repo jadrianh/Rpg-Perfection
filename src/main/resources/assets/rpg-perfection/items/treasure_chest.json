@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "rpg-perfection:item/treasure_chest",
+    "model": {
+      "type": "azurelib:azurelib"
+    }
+  }
+}
