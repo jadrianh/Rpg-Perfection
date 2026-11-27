@@ -8,6 +8,12 @@
     "rpg-perfection:ruby_block",
     "rpg-perfection:iron_gate",
     "rpg-perfection:chiseled_prismarine",
-    "rpg-perfection:dark_prismarine_column"
+    "rpg-perfection:dark_prismarine_column",
+    "rpg-perfection:platinum_ore",
+    "rpg-perfection:deepslate_platinum_ore",
+    "rpg-perfection:calcite_platinum_ore",
+    "rpg-perfection:platinum_block",
+    "rpg-perfection:platinum_bricks",
+    "rpg-perfection:platinum_pillar"
   ]
 }

@@ -701,7 +701,7 @@ public class ModBlocks {
                 .setId(CALCITE_PLATINUM_ORE_KEY)
                 .mapColor(MapColor.QUARTZ)
                 .requiresCorrectToolForDrops()
-                .strength(1.5F, 3.0F)
+                .strength(1.5F, 1.5F)
                 .sound(SoundType.CALCITE)
         )
     );

@@ -1230,5 +1230,20 @@
   "item.rpg-perfection.red_silt_pot": "Red Silt Pot",
   "block.rpg-perfection.black_silt_pot": "Black Silt Pot",
   "item.rpg-perfection.black_silt_pot": "Black Silt Pot",
-  "item.rpg-perfection.iguano_spear": "Iguano Spear"
+  "item.rpg-perfection.iguano_spear": "Iguano Spear",
+  "block.rpg-perfection.platinum_ore": "Platinum Ore",
+  "item.rpg-perfection.platinum_ore": "Platinum Ore",
+  "block.rpg-perfection.deepslate_platinum_ore": "Deepslate Platinum Ore",
+  "item.rpg-perfection.deepslate_platinum_ore": "Deepslate Platinum Ore",
+  "block.rpg-perfection.calcite_platinum_ore": "Calcite Platinum Ore",
+  "item.rpg-perfection.calcite_platinum_ore": "Calcite Platinum Ore",
+  "block.rpg-perfection.platinum_block": "Block of Platinum",
+  "item.rpg-perfection.platinum_block": "Block of Platinum",
+  "block.rpg-perfection.platinum_bricks": "Platinum Bricks",
+  "item.rpg-perfection.platinum_bricks": "Platinum Bricks",
+  "block.rpg-perfection.platinum_pillar": "Platinum Pillar",
+  "item.rpg-perfection.platinum_pillar": "Platinum Pillar",
+  "item.rpg-perfection.raw_platinum": "Raw Platinum",
+  "item.rpg-perfection.raw_platinum_ingot": "Raw Platinum Ingot",
+  "item.rpg-perfection.platinum_ingot": "Platinum Ingot"
 }

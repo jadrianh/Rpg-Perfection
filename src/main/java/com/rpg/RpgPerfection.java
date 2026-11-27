@@ -133,6 +133,7 @@ public class RpgPerfection implements ModInitializer {
         PalmTreeGeneration.init();
         TerrainDetailHandler.init();
         com.rpg.worldgen.RubyOreGeneration.init();
+        com.rpg.worldgen.PlatinumOreGeneration.init();
         com.rpg.caves.worldgen.IceCaveGeneration.init();
         com.rpg.caves.worldgen.DesertCaveGeneration.init();
         com.rpg.caves.worldgen.structure.ModStructureTypes.init();

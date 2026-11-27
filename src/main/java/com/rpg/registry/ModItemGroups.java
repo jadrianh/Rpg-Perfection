@@ -500,6 +500,9 @@ public class ModItemGroups {
             output.accept(ModItems.DEEPSLATE_RUBY_ORE);
             output.accept(ModItems.LIMESTONE_RUBY_ORE);
             output.accept(ModItems.LIMESTONE_QUARTZ_ORE);
+            output.accept(ModItems.PLATINUM_ORE);
+            output.accept(ModItems.DEEPSLATE_PLATINUM_ORE);
+            output.accept(ModItems.CALCITE_PLATINUM_ORE);
 
             // Flora y Naturaleza de Cuevas Heladas (Ice Cave)
             output.accept(com.rpg.caves.registry.IceCaveItems.ICE_CABBAGE_SEEDS);
@@ -524,6 +527,9 @@ public class ModItemGroups {
         // Bloques de Construcción
         CreativeModeTabEvents.modifyOutputEvent(BUILDING_BLOCKS).register(output -> {
             output.accept(ModItems.RUBY_BLOCK);
+            output.accept(ModItems.PLATINUM_BLOCK);
+            output.accept(ModItems.PLATINUM_BRICKS);
+            output.accept(ModItems.PLATINUM_PILLAR);
             output.accept(com.rpg.caves.registry.IceCaveItems.PACKED_ICE_BRICKS);
             output.accept(com.rpg.caves.registry.IceCaveItems.PACKED_ICE_BRICKS_SLAB);
             output.accept(com.rpg.caves.registry.IceCaveItems.PACKED_ICE_BRICKS_STAIRS);
@@ -617,6 +623,9 @@ public class ModItemGroups {
 
         CreativeModeTabEvents.modifyOutputEvent(INGREDIENTS).register(output -> {
             output.accept(ModItems.RUBY);
+            output.accept(ModItems.RAW_PLATINUM);
+            output.accept(ModItems.RAW_PLATINUM_INGOT);
+            output.accept(ModItems.PLATINUM_INGOT);
             output.accept(ModItems.BEAR_FUR);
             output.accept(ModItems.CROCODILE_SCUTE);
             output.accept(ModItems.SOUL_SHARD);

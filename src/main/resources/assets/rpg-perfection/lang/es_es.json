@@ -1231,5 +1231,20 @@
   "item.rpg-perfection.red_silt_pot": "Red Silt Pot",
   "block.rpg-perfection.black_silt_pot": "Black Silt Pot",
   "item.rpg-perfection.black_silt_pot": "Black Silt Pot",
-  "item.rpg-perfection.iguano_spear": "Lanza Iguano"
+  "item.rpg-perfection.iguano_spear": "Lanza Iguano",
+  "block.rpg-perfection.platinum_ore": "Mineral de platino",
+  "item.rpg-perfection.platinum_ore": "Mineral de platino",
+  "block.rpg-perfection.deepslate_platinum_ore": "Mineral de platino de pizarra profunda",
+  "item.rpg-perfection.deepslate_platinum_ore": "Mineral de platino de pizarra profunda",
+  "block.rpg-perfection.calcite_platinum_ore": "Mineral de platino de calcita",
+  "item.rpg-perfection.calcite_platinum_ore": "Mineral de platino de calcita",
+  "block.rpg-perfection.platinum_block": "Bloque de platino",
+  "item.rpg-perfection.platinum_block": "Bloque de platino",
+  "block.rpg-perfection.platinum_bricks": "Ladrillos de platino",
+  "item.rpg-perfection.platinum_bricks": "Ladrillos de platino",
+  "block.rpg-perfection.platinum_pillar": "Pilar de platino",
+  "item.rpg-perfection.platinum_pillar": "Pilar de platino",
+  "item.rpg-perfection.raw_platinum": "Platino en bruto",
+  "item.rpg-perfection.raw_platinum_ingot": "Lingote de platino en bruto",
+  "item.rpg-perfection.platinum_ingot": "Lingote de platino"
 }

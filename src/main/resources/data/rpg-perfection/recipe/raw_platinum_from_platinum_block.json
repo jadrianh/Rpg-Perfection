@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "rpg-perfection:platinum_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "rpg-perfection:raw_platinum"
+  }
+}
