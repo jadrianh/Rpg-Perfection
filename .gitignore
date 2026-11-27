@@ -30,7 +30,9 @@ bin/
 
 # fabric
 
+logs/
 run/
+build/
 
 # java
 
@@ -41,4 +43,3 @@ replay_*.log
 
 AGENTS.md
 specs/
-.antigravity
