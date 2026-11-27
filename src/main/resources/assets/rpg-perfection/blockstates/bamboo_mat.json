@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rpg-perfection:block/bamboo_mat",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rpg-perfection:block/bamboo_mat"
+    },
+    "facing=south": {
+      "model": "rpg-perfection:block/bamboo_mat"
+    },
+    "facing=west": {
+      "model": "rpg-perfection:block/bamboo_mat",
+      "y": 90
+    }
+  }
+}

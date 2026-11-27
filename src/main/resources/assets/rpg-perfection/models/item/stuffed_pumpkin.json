@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:item/stuffed_pumpkin"
+                 },
+    "parent":  "minecraft:item/generated"
+}

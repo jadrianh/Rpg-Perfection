@@ -30,7 +30,9 @@ bin/
 
 # fabric
 
+logs/
 run/
+build/
 
 # java
 
@@ -38,3 +40,6 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+AGENTS.md
+specs/

@@ -1,0 +1,15 @@
+{
+  "type": "rpg-perfection:grill",
+  "ingredients": [
+    "minecraft:porkchop",
+    "minecraft:honey_bottle",
+    "rpg-perfection:pineapple"
+  ],
+  "result": {
+    "id": "rpg-perfection:honey_glazed_ham"
+  },
+  "special_result": {
+    "id": "rpg-perfection:honey_glazed_ham_special"
+  },
+  "cooking_time": 200
+}

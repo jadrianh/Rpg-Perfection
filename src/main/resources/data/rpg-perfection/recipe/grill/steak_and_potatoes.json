@@ -1,0 +1,12 @@
+{
+  "type": "rpg-perfection:grill",
+  "ingredients": [
+    "minecraft:beef",
+    "minecraft:potato",
+    "rpg-perfection:onion"
+  ],
+  "result": {
+    "id": "rpg-perfection:steak_and_potatoes"
+  },
+  "cooking_time": 200
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "rpg-perfection:block/rhyolite_top",
+    "side": "rpg-perfection:block/rhyolite_side"
+  }
+}

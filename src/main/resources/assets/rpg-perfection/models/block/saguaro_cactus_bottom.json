@@ -1,0 +1,103 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"texture_size": [128, 128],
+	"textures": {
+		"0": "rpg-perfection:block/saguaro_cactus",
+		"1": "rpg-perfection:block/saguaro_cactus",
+		"particle": "rpg-perfection:block/saguaro_cactus",
+		"texture": "rpg-perfection:block/saguaro_cactus"
+	},
+	"elements": [
+		{
+			"name": "bottom",
+			"from": [4, 0, 4],
+			"to": [12, 16, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [4.75, 0, 5.75, 2], "texture": "#1"},
+				"east": {"uv": [4.75, 0, 5.75, 2], "texture": "#1"},
+				"south": {"uv": [4.75, 0, 5.75, 2], "texture": "#1"},
+				"west": {"uv": [4.75, 0, 5.75, 2], "texture": "#1"},
+				"up": {"uv": [8.25, 3.75, 7.25, 2.75], "texture": "#1"},
+				"down": {"uv": [8.25, 3.75, 7.25, 4.75], "texture": "#1"}
+			}
+		},
+		{
+			"name": "bottom",
+			"from": [14, 2, 5.5],
+			"to": [22, 7, 10.5],
+			"rotation": {"angle": 25, "axis": "z", "origin": [10, -1, 8]},
+			"faces": {
+				"north": {"uv": [7.5, 5.75, 8.5, 6.375], "texture": "#1"},
+				"east": {"uv": [6.5, 3.375, 7.125, 4], "texture": "#1"},
+				"south": {"uv": [8.5, 5.75, 7.5, 6.375], "texture": "#1"},
+				"west": {"uv": [3.375, 8.5, 4, 9.125], "texture": "#1"},
+				"up": {"uv": [7.5, 6.375, 8.5, 5.75], "texture": "#1"},
+				"down": {"uv": [7.5, 5.75, 8.5, 6.375], "texture": "#1"}
+			}
+		},
+		{
+			"name": "bottom",
+			"from": [8, 0, 3],
+			"to": [8, 16, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 2], "texture": "#1"},
+				"east": {"uv": [1.75, 2, 3, 4], "texture": "#1"},
+				"south": {"uv": [0, 0, 0, 2], "texture": "#1"},
+				"up": {"uv": [0, 1.25, 0, 0], "texture": "#1"},
+				"down": {"uv": [0, 0, 0, 1.25], "texture": "#1"}
+			}
+		},
+		{
+			"name": "bottom",
+			"from": [3, 0, 8],
+			"to": [13, 16, 8],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [3, 2, 4.25, 4], "texture": "#1"},
+				"east": {"uv": [0, 0, 0, 2], "texture": "#1"},
+				"west": {"uv": [0, 0, 0, 2], "texture": "#1"},
+				"up": {"uv": [1.25, 0, 0, 0], "texture": "#1"},
+				"down": {"uv": [0, 0, 1.25, 0], "texture": "#1"}
+			}
+		},
+		{
+			"name": "bottom",
+			"from": [1, 0, 8],
+			"to": [15, 16, 8],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 1.75, 2], "texture": "#1"},
+				"east": {"uv": [0, 0, 0, 2], "texture": "#1"},
+				"west": {"uv": [0, 0, 0, 2], "texture": "#1"},
+				"up": {"uv": [1.75, 0, 0, 0], "texture": "#1"},
+				"down": {"uv": [0, 0, 1.75, 0], "texture": "#1"}
+			}
+		},
+		{
+			"name": "bottom",
+			"from": [1, 0, 8],
+			"to": [15, 16, 8],
+			"rotation": {"angle": -45, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [1.75, 0, 3.5, 2], "texture": "#1"},
+				"east": {"uv": [0, 0, 0, 2], "texture": "#1"},
+				"west": {"uv": [0, 0, 0, 2], "texture": "#1"},
+				"up": {"uv": [0, 0, 1.75, 0], "texture": "#1"},
+				"down": {"uv": [0, 0, 1.75, 0], "texture": "#1"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "bottom",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4, 5]
+		}
+	]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:ghast_tear",
+    "S": "rpg-perfection:soul_shard",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "SRS",
+    "SGS",
+    "SRS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpg-perfection:bloody_tear"
+  }
+}

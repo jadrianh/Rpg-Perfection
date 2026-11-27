@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "rpg-perfection:block/brown_silt_pot"
+    },
+    "filled=true": {
+      "model": "rpg-perfection:block/brown_silt_pot_filled"
+    }
+  }
+}

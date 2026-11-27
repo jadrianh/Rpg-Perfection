@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "shape=base": {
+      "model": "rpg-perfection:block/deepslate_column"
+    },
+    "shape=tip": {
+      "model": "rpg-perfection:block/deepslate_column_tip"
+    }
+  }
+}

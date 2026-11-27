@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": "rpg-perfection:yak_meat",
+  "result": {
+    "id": "rpg-perfection:cooked_yak_meat"
+  }
+}

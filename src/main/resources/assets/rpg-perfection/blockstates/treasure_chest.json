@@ -1,0 +1,28 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "variant": "wooden"
+      },
+      "apply": {
+        "model": "rpg-perfection:block/treasure_chest_wooden"
+      }
+    },
+    {
+      "when": {
+        "variant": "fancy"
+      },
+      "apply": {
+        "model": "rpg-perfection:block/treasure_chest_fancy"
+      }
+    },
+    {
+      "when": {
+        "variant": "obsidian"
+      },
+      "apply": {
+        "model": "rpg-perfection:block/treasure_chest_obsidian"
+      }
+    }
+  ]
+}

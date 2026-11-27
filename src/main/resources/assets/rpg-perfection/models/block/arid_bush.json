@@ -1,0 +1,74 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "rpg-perfection:block/arid_bush",
+    "texture": "rpg-perfection:block/arid_bush"
+  },
+  "elements": [
+    {
+      "comment": "Diagonal stem 1",
+      "from": [-1, 0, 8],
+      "to": [17, 16, 8],
+      "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"uv": [0, 4, 4.5, 8], "texture": "#texture"},
+        "south": {"uv": [0, 4, 4.5, 8], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "Diagonal stem 2",
+      "from": [-1, 0, 8],
+      "to": [17, 16, 8],
+      "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": -45},
+      "faces": {
+        "north": {"uv": [0, 4, 4.5, 8], "texture": "#texture"},
+        "south": {"uv": [0, 4, 4.5, 8], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "East outer leaves",
+      "from": [0.5, 0, 0.5],
+      "to": [0.5, 16, 15.5],
+      "faces": {
+        "west": {"uv": [4.5, 0, 8.25, 4], "texture": "#texture"},
+        "east": {"uv": [8.25, 0, 12, 4], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "West outer leaves",
+      "from": [15.5, 0, 0.5],
+      "to": [15.5, 16, 15.5],
+      "faces": {
+        "west": {"uv": [8.25, 0, 12, 4], "texture": "#texture"},
+        "east": {"uv": [4.5, 0, 8.25, 4], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "North outer leaves",
+      "from": [0.5, 0, 0.5],
+      "to": [15.5, 16, 0.5],
+      "faces": {
+        "north": {"uv": [4.5, 0, 8.25, 4], "texture": "#texture"},
+        "south": {"uv": [8.25, 0, 12, 4], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "South outer leaves",
+      "from": [0.5, 0, 15.5],
+      "to": [15.5, 16, 15.5],
+      "faces": {
+        "north": {"uv": [8.25, 0, 12, 4], "texture": "#texture"},
+        "south": {"uv": [4.5, 0, 8.25, 4], "texture": "#texture"}
+      }
+    },
+    {
+      "comment": "Top leaf canopy",
+      "from": [0.5, 16, 0.5],
+      "to": [15.5, 16, 15.5],
+      "faces": {
+        "up":   {"uv": [7.5, 8, 11.25, 11.75], "texture": "#texture"},
+        "down": {"uv": [11.25, 8, 15, 11.75], "texture": "#texture"}
+      }
+    }
+  ]
+}

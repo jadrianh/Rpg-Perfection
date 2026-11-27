@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rpg-perfection:twisting_polished_blackstone_bricks"
+  },
+  "result": "rpg-perfection:twisting_polished_blackstone_brick_stairs",
+  "count": 1
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "rpg-perfection:cattail",
+    "properties": {
+      "half": "lower",
+      "waterlogged": "true"
+    }
+  }
+}

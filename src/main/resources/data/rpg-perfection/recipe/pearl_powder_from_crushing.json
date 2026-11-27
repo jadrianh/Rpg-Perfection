@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "rpg-perfection:pearl"
+  ],
+  "result": {
+    "id": "rpg-perfection:pearl_powder",
+    "count": 2
+  }
+}

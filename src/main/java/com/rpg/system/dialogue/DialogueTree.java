@@ -2,6 +2,7 @@ package com.rpg.system.dialogue;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.UUID;
 
 public class DialogueTree {
     private String id;
@@ -10,7 +11,7 @@ public class DialogueTree {
     private Map<String, DialogueNodeData> nodes = new LinkedHashMap<>();
 
     public DialogueTree() {
-        this.id = "dialogue_" + System.currentTimeMillis() % 10000;
+        this.id = "dialogue_" + UUID.randomUUID().toString();
         this.displayName = "Nuevo Diálogo";
         this.rootNodeId = "start";
         this.nodes = new LinkedHashMap<>();

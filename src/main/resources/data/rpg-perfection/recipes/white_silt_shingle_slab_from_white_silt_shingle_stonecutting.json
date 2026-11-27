@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rpg-perfection:white_silt_shingles"
+  },
+  "result": "rpg-perfection:white_silt_shingle_slab",
+  "count": 2
+}

@@ -1,0 +1,14 @@
+{
+  "id": "rpg-perfection:farmer",
+  "display_name": "Granjero / Agricultor (3D)",
+  "geo_path": "rpg-perfection:geo/farmer.geo.json",
+  "animation_path": "rpg-perfection:animations/farmer.animation.json",
+  "default_texture": "rpg-perfection:textures/entity/farmer.png",
+  "available_textures": [
+    "rpg-perfection:textures/entity/farmer.png"
+  ],
+  "scale": 1.0,
+  "shadow_radius": 0.5,
+  "default_idle_animation": "idle",
+  "interaction_animation": "wave"
+}

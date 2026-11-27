@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/pointed_dripstone",
+  "textures": {
+    "cross": "rpg-perfection:block/caves/ice/hanging_icicle_middle"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "rpg-perfection:armor_pottery_sherd",
+    "rpg-perfection:beast_pottery_sherd",
+    "rpg-perfection:core_pottery_sherd",
+    "rpg-perfection:crop_pottery_sherd",
+    "rpg-perfection:detection_pottery_sherd",
+    "rpg-perfection:escape_pottery_sherd",
+    "rpg-perfection:flame_pottery_sherd",
+    "rpg-perfection:horror_pottery_sherd",
+    "rpg-perfection:hunter_pottery_sherd",
+    "rpg-perfection:molten_pottery_sherd",
+    "rpg-perfection:mount_pottery_sherd",
+    "rpg-perfection:portal_pottery_sherd",
+    "rpg-perfection:ranger_pottery_sherd",
+    "rpg-perfection:riches_pottery_sherd",
+    "rpg-perfection:sorrow_pottery_sherd",
+    "rpg-perfection:spirit_pottery_sherd",
+    "rpg-perfection:star_pottery_sherd",
+    "rpg-perfection:swirl_pottery_sherd"
+  ]
+}

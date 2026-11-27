@@ -1,0 +1,11 @@
+﻿{
+    "ingredients":  [
+                        "rpg-perfection:book_pile"
+                    ],
+    "category":  "misc",
+    "result":  {
+                   "count":  4,
+                   "id":  "minecraft:book"
+               },
+    "type":  "minecraft:crafting_shapeless"
+}

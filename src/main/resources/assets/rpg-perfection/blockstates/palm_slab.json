@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rpg-perfection:block/palm_slab"
+    },
+    "type=double": {
+      "model": "rpg-perfection:block/palm_planks"
+    },
+    "type=top": {
+      "model": "rpg-perfection:block/palm_slab_top"
+    }
+  }
+}
+

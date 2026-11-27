@@ -1,0 +1,12 @@
+{
+  "type": "rpg-perfection:grill",
+  "ingredients": [
+    "minecraft:crimson_fungus",
+    "minecraft:warped_fungus",
+    "minecraft:porkchop"
+  ],
+  "result": {
+    "id": "rpg-perfection:nether_salad"
+  },
+  "cooking_time": 200
+}

@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rpg-perfection:block/twig0"
+      },
+      {
+        "model": "rpg-perfection:block/twig0",
+        "y": 90
+      },
+      {
+        "model": "rpg-perfection:block/twig0",
+        "y": 180
+      },
+      {
+        "model": "rpg-perfection:block/twig0",
+        "y": 270
+      },
+      {
+        "model": "rpg-perfection:block/twig1"
+      },
+      {
+        "model": "rpg-perfection:block/twig1",
+        "y": 90
+      },
+      {
+        "model": "rpg-perfection:block/twig1",
+        "y": 180
+      },
+      {
+        "model": "rpg-perfection:block/twig1",
+        "y": 270
+      },
+      {
+        "model": "rpg-perfection:block/twig2"
+      },
+      {
+        "model": "rpg-perfection:block/twig2",
+        "y": 90
+      },
+      {
+        "model": "rpg-perfection:block/twig2",
+        "y": 180
+      },
+      {
+        "model": "rpg-perfection:block/twig2",
+        "y": 270
+      },
+      {
+        "model": "rpg-perfection:block/twig3"
+      },
+      {
+        "model": "rpg-perfection:block/twig3",
+        "y": 90
+      },
+      {
+        "model": "rpg-perfection:block/twig3",
+        "y": 180
+      },
+      {
+        "model": "rpg-perfection:block/twig3",
+        "y": 270
+      },
+      {
+        "model": "rpg-perfection:block/twig4"
+      },
+      {
+        "model": "rpg-perfection:block/twig4",
+        "y": 90
+      },
+      {
+        "model": "rpg-perfection:block/twig4",
+        "y": 180
+      },
+      {
+        "model": "rpg-perfection:block/twig4",
+        "y": 270
+      },
+      {
+        "model": "rpg-perfection:block/twig5"
+      },
+      {
+        "model": "rpg-perfection:block/twig5",
+        "y": 90
+      },
+      {
+        "model": "rpg-perfection:block/twig5",
+        "y": 180
+      },
+      {
+        "model": "rpg-perfection:block/twig5",
+        "y": 270
+      }
+    ]
+  }
+}

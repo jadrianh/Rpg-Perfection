@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "rpg-perfection:stripped_baobab_log"
+  ],
+  "result": {
+    "count": 4,
+    "id": "rpg-perfection:baobab_planks"
+  }
+}

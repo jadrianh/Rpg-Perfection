@@ -1,0 +1,29 @@
+{
+  "parent": "rpg-perfection:ocean/crab",
+  "display": {
+    "icon": {
+      "id": "rpg-perfection:crab_claw"
+    },
+    "title": {
+      "translate": "advancements.rpg-perfection.ocean.crab_claw.title"
+    },
+    "description": {
+      "translate": "advancements.rpg-perfection.ocean.crab_claw.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_claw": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "rpg-perfection:crab_claw"
+          }
+        ]
+      }
+    }
+  }
+}

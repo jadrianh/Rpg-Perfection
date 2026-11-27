@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "minecraft:block/chiseled_deepslate",
+    "down": "minecraft:block/chiseled_deepslate",
+    "up": "minecraft:block/respawn_anchor_top_off",
+    "north": "minecraft:block/reinforced_deepslate_top",
+    "south": "minecraft:block/polished_deepslate",
+    "east": "minecraft:block/polished_deepslate",
+    "west": "minecraft:block/polished_deepslate"
+  }
+}

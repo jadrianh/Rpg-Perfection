@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "rpg-perfection:block/sconce_glow"
+    },
+    "lit=false": {
+      "model": "rpg-perfection:block/sconce_glow_off"
+    }
+  }
+}

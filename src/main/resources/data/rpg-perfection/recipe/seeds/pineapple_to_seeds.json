@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "pineapple_seeds",
+  "ingredients": [
+    "rpg-perfection:pineapple"
+  ],
+  "result": {
+    "id": "rpg-perfection:pineapple_seeds",
+    "count": 1
+  }
+}

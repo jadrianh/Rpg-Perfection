@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:item/gleaming_salad"
+                 },
+    "parent":  "minecraft:item/generated"
+}

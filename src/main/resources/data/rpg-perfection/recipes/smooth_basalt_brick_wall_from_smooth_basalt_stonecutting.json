@@ -1,0 +1,8 @@
+{
+    "type": "minecraft:stonecutting",
+    "ingredient": {
+        "item": "minecraft:smooth_basalt"
+    },
+    "result": "rpg-perfection:smooth_basalt_brick_wall",
+    "count": 1
+}

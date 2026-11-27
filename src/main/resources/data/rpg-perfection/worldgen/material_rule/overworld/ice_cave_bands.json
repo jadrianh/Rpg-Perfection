@@ -1,0 +1,78 @@
+{
+  "type": "minecraft:sequence",
+  "sequence": [
+    {
+      "type": "minecraft:condition",
+      "if_true": "minecraft:on_floor",
+      "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:noise_threshold",
+              "is_3d": false,
+              "max_threshold": 1.7976931348623157E308,
+              "min_threshold": 0.15,
+              "noise": "minecraft:surface"
+            },
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "minecraft:snow_block"
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:noise_threshold",
+              "is_3d": false,
+              "max_threshold": -0.35,
+              "min_threshold": -1.7976931348623157E308,
+              "noise": "minecraft:surface"
+            },
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "minecraft:ice"
+            }
+          },
+          {
+            "type": "minecraft:block",
+            "result_state": "minecraft:packed_ice"
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:noise_threshold",
+        "is_3d": true,
+        "max_threshold": 0.55,
+        "min_threshold": 0.25,
+        "noise": "minecraft:packed_ice"
+      },
+      "then_run": {
+        "type": "minecraft:block",
+        "result_state": "minecraft:blue_ice"
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:noise_threshold",
+        "is_3d": true,
+        "max_threshold": 0.95,
+        "min_threshold": 0.55,
+        "noise": "minecraft:packed_ice"
+      },
+      "then_run": {
+        "type": "minecraft:block",
+        "result_state": "minecraft:calcite"
+      }
+    },
+    {
+      "type": "minecraft:block",
+      "result_state": "minecraft:packed_ice"
+    }
+  ]
+}

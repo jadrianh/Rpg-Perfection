@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "rpg-perfection:solid_experience",
+    "T": "rpg-perfection:tattered_tome"
+  },
+  "pattern": [
+    "SSS",
+    "STS",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpg-perfection:experience_tome"
+  }
+}

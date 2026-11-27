@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:item/onion_soup"
+                 },
+    "parent":  "minecraft:item/generated"
+}

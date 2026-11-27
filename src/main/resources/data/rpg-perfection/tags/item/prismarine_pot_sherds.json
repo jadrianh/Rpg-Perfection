@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "rpg-perfection:artifact_pottery_sherd",
+    "rpg-perfection:catch_pottery_sherd",
+    "rpg-perfection:idol_pottery_sherd",
+    "rpg-perfection:ink_pottery_sherd",
+    "rpg-perfection:pickle_pottery_sherd",
+    "rpg-perfection:protector_pottery_sherd",
+    "rpg-perfection:reef_pottery_sherd",
+    "rpg-perfection:shell_pottery_sherd",
+    "rpg-perfection:turtle_pottery_sherd",
+    "rpg-perfection:voyager_pottery_sherd"
+  ]
+}

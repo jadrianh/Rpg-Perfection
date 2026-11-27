@@ -1,0 +1,14 @@
+{
+    "sources": [
+        {
+            "type": "directory",
+            "source": "backpack",
+            "prefix": "backpack/"
+        },
+        {
+            "type": "directory",
+            "source": "satchel",
+            "prefix": "satchel/"
+        }
+    ]
+}

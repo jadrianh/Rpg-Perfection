@@ -17,6 +17,9 @@ public class NpcConfigEntry {
     private String group = "default";
     private int activationRange = 0;
     private float scale = 1.0f;
+    private String interactionSound = "default";
+    private int nameplateMode = 0;
+    private boolean noGravity = false;
 
     public NpcConfigEntry() {}
 
@@ -79,4 +82,13 @@ public class NpcConfigEntry {
 
     public float getScale() { return scale > 0.05f ? scale : 1.0f; }
     public void setScale(float scale) { this.scale = scale; }
+
+    public String getInteractionSound() { return interactionSound != null ? interactionSound : "default"; }
+    public void setInteractionSound(String interactionSound) { this.interactionSound = interactionSound; }
+
+    public int getNameplateMode() { return nameplateMode; }
+    public void setNameplateMode(int nameplateMode) { this.nameplateMode = nameplateMode; }
+
+    public boolean isNoGravity() { return noGravity; }
+    public void setNoGravity(boolean noGravity) { this.noGravity = noGravity; }
 }

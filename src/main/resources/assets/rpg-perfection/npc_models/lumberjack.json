@@ -1,0 +1,14 @@
+{
+  "id": "rpg-perfection:lumberjack",
+  "display_name": "Leñador (3D)",
+  "geo_path": "rpg-perfection:geo/lumberjack.geo.json",
+  "animation_path": "rpg-perfection:animations/lumberjack.animation.json",
+  "default_texture": "rpg-perfection:textures/entity/lumberjack.png",
+  "available_textures": [
+    "rpg-perfection:textures/entity/lumberjack.png"
+  ],
+  "scale": 1.0,
+  "shadow_radius": 0.5,
+  "default_idle_animation": "idle",
+  "interaction_animation": "wave"
+}

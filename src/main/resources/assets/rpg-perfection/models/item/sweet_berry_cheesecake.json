@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:item/sweet_berry_cheesecake"
+                 },
+    "parent":  "minecraft:item/generated"
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "rpg-perfection:ocean/root",
+  "display": {
+    "icon": {
+      "id": "rpg-perfection:marine_jelly"
+    },
+    "title": {
+      "translate": "advancements.rpg-perfection.ocean.jellyfish.title"
+    },
+    "description": {
+      "translate": "advancements.rpg-perfection.ocean.jellyfish.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_jelly": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "rpg-perfection:marine_jelly"
+          }
+        ]
+      }
+    }
+  }
+}

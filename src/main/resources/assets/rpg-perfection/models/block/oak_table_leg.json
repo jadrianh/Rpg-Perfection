@@ -1,0 +1,9 @@
+{
+	"parent": "rpg-perfection:block/template_table_leg",
+	"textures": {
+		"side": "rpg-perfection:block/oak_table",
+		"bottom": "rpg-perfection:block/oak_table_bottom",
+		"top": "rpg-perfection:block/oak_table_top",
+		"particle": "block/oak_planks"
+	}
+}

@@ -1,0 +1,88 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": {
+          "id": "rpg-perfection:treasure_chest",
+          "properties": {
+            "variant": "wooden",
+            "facing": "north"
+          }
+        },
+        "weight": 17
+      },
+      {
+        "data": {
+          "id": "rpg-perfection:treasure_chest",
+          "properties": {
+            "variant": "wooden",
+            "facing": "south"
+          }
+        },
+        "weight": 17
+      },
+      {
+        "data": {
+          "id": "rpg-perfection:treasure_chest",
+          "properties": {
+            "variant": "wooden",
+            "facing": "east"
+          }
+        },
+        "weight": 17
+      },
+      {
+        "data": {
+          "id": "rpg-perfection:treasure_chest",
+          "properties": {
+            "variant": "wooden",
+            "facing": "west"
+          }
+        },
+        "weight": 17
+      },
+      {
+        "data": {
+          "id": "rpg-perfection:treasure_chest",
+          "properties": {
+            "variant": "fancy",
+            "facing": "north"
+          }
+        },
+        "weight": 8
+      },
+      {
+        "data": {
+          "id": "rpg-perfection:treasure_chest",
+          "properties": {
+            "variant": "fancy",
+            "facing": "south"
+          }
+        },
+        "weight": 8
+      },
+      {
+        "data": {
+          "id": "rpg-perfection:treasure_chest",
+          "properties": {
+            "variant": "fancy",
+            "facing": "east"
+          }
+        },
+        "weight": 8
+      },
+      {
+        "data": {
+          "id": "rpg-perfection:treasure_chest",
+          "properties": {
+            "variant": "fancy",
+            "facing": "west"
+          }
+        },
+        "weight": 8
+      }
+    ]
+  }
+}

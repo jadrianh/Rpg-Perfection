@@ -7,8 +7,12 @@ public class DialogueOption {
     private String actionId;
     private String condition;
 
+    public static String generateId() {
+        return "opt_" + java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+    }
+
     public DialogueOption() {
-        this.id = "opt_" + System.currentTimeMillis() % 10000;
+        this.id = generateId();
         this.playerText = "Respuesta...";
         this.targetNodeId = "[EXIT]";
         this.actionId = "";
@@ -16,7 +20,7 @@ public class DialogueOption {
     }
 
     public DialogueOption(String id, String playerText, String targetNodeId) {
-        this.id = id;
+        this.id = (id != null && !id.isBlank()) ? id : generateId();
         this.playerText = playerText;
         this.targetNodeId = targetNodeId != null ? targetNodeId : "[EXIT]";
         this.actionId = "";
@@ -24,7 +28,7 @@ public class DialogueOption {
     }
 
     public DialogueOption(String id, String playerText, String targetNodeId, String actionId, String condition) {
-        this.id = id;
+        this.id = (id != null && !id.isBlank()) ? id : generateId();
         this.playerText = playerText;
         this.targetNodeId = targetNodeId != null ? targetNodeId : "[EXIT]";
         this.actionId = actionId != null ? actionId : "";

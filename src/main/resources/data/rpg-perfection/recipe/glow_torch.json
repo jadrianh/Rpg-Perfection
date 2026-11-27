@@ -1,0 +1,16 @@
+﻿{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:torch",
+    "$": "minecraft:glow_ink_sac"
+  },
+  "pattern": [
+    " $ ",
+    " # "
+  ],
+  "result": {
+    "count": 4,
+    "id": "rpg-perfection:glow_torch"
+  }
+}

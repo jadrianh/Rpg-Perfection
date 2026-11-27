@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rpg-perfection:schist"
+  },
+  "result": "rpg-perfection:schist_stairs",
+  "count": 1
+}

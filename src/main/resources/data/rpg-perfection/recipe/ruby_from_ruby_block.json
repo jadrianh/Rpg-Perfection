@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "rpg-perfection:ruby_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "rpg-perfection:ruby"
+  }
+}

@@ -1,0 +1,62 @@
+package com.rpg.mixin;
+
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.illager.Illusioner;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
+import com.rpg.handler.GoldAffinityHandler;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(LivingEntity.class)
+public abstract class LivingEntityMixin {
+
+    @Inject(method = "setItemSlot", at = @At("HEAD"), cancellable = true)
+    private void rpg$setSatchelSlotIfNeeded(EquipmentSlot slot, ItemStack stack, CallbackInfo ci) {
+        if (slot == EquipmentSlot.MAINHAND && (Object) this instanceof Player player) {
+            com.rpg.inventory.satchel.SatchelData data = com.rpg.inventory.satchel.SatchelData.get(player);
+            if (data != null && data.isActive() && data.isSlotInSatchel(player.getInventory().getSelectedSlot())) {
+                int satchelIndex = data.convertToSatchelIndex(player.getInventory().getSelectedSlot());
+                ItemStack previous = data.getSatchelInventory().getItem(satchelIndex);
+                data.getSatchelInventory().setItem(satchelIndex, stack);
+                player.onEquipItem(slot, previous, stack);
+                ci.cancel();
+            }
+        }
+    }
+
+    @Inject(method = "dropCustomDeathLoot", at = @At("TAIL"))
+    private void rpg$dropIllusionerEmeralds(ServerLevel level, DamageSource damageSource, boolean recentlyHit, CallbackInfo ci) {
+        if ((Object) this instanceof Illusioner illusioner) {
+            int emeralds = 6 + illusioner.getRandom().nextInt(25); // 6 ~ 30 esmeraldas
+            illusioner.spawnAtLocation(level, new ItemStack(Items.EMERALD, emeralds));
+        }
+    }
+
+    @Inject(method = "getJumpPower()F", at = @At("RETURN"), cancellable = true)
+    private void rpg$reduceHoneyedJumpPower(CallbackInfoReturnable<Float> cir) {
+        if (((LivingEntity) (Object) this).hasEffect(com.rpg.registry.ModEffects.HONEYED)) {
+            cir.setReturnValue(cir.getReturnValue() * 0.5F);
+        }
+    }
+
+    @Inject(method = "setSprinting", at = @At("HEAD"), cancellable = true)
+    private void rpg$preventHoneyedSprint(boolean sprinting, CallbackInfo ci) {
+        if (sprinting && ((LivingEntity) (Object) this).hasEffect(com.rpg.registry.ModEffects.HONEYED)) {
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "travel", at = @At("TAIL"))
+    private void rpg$handleGoldenLadderMovement(Vec3 travelVector, CallbackInfo ci) {
+        GoldAffinityHandler.handleGoldenLadderMovement((LivingEntity) (Object) this);
+    }
+}

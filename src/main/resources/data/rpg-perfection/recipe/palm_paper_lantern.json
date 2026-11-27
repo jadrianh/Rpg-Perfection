@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "minecraft:torch",
+    "P": "minecraft:paper",
+    "S": "rpg-perfection:palm_slab"
+  },
+  "pattern": [
+    " P ",
+    "PTP",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpg-perfection:palm_paper_lantern"
+  }
+}

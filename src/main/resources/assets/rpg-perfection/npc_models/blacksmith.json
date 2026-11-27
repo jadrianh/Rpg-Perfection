@@ -1,0 +1,14 @@
+{
+  "id": "rpg-perfection:blacksmith",
+  "display_name": "Maestro Forjador (Herrero 3D)",
+  "geo_path": "rpg-perfection:geo/blacksmith.geo.json",
+  "animation_path": "rpg-perfection:animations/blacksmith.animation.json",
+  "default_texture": "rpg-perfection:textures/entity/blacksmith.png",
+  "available_textures": [
+    "rpg-perfection:textures/entity/blacksmith.png"
+  ],
+  "scale": 1.0,
+  "shadow_radius": 0.6,
+  "default_idle_animation": "idle",
+  "interaction_animation": "work"
+}

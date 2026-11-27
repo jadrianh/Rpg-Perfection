@@ -1,0 +1,12 @@
+{
+  "type": "rpg-perfection:grill",
+  "ingredients": [
+    "minecraft:ink_sac",
+    "minecraft:wheat",
+    "rpg-perfection:tomato"
+  ],
+  "result": {
+    "id": "rpg-perfection:squid_ink_pasta"
+  },
+  "cooking_time": 200
+}

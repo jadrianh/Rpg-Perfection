@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "onion_seeds",
+  "ingredients": [
+    "rpg-perfection:onion"
+  ],
+  "result": {
+    "id": "rpg-perfection:onion_seeds",
+    "count": 1
+  }
+}

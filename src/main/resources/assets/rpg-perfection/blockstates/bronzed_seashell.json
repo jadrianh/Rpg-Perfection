@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rpg-perfection:block/bronzed_seashell"
+      },
+      {
+        "model": "rpg-perfection:block/bronzed_seashell",
+        "y": 90
+      },
+      {
+        "model": "rpg-perfection:block/bronzed_seashell",
+        "y": 180
+      },
+      {
+        "model": "rpg-perfection:block/bronzed_seashell",
+        "y": 270
+      },
+      {
+        "model": "rpg-perfection:block/bronzed_seashell_rotated"
+      },
+      {
+        "model": "rpg-perfection:block/bronzed_seashell_rotated",
+        "y": 90
+      },
+      {
+        "model": "rpg-perfection:block/bronzed_seashell_rotated",
+        "y": 180
+      },
+      {
+        "model": "rpg-perfection:block/bronzed_seashell_rotated",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "rpg-perfection:ocean/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:trident"
+    },
+    "title": {
+      "translate": "advancements.rpg-perfection.ocean.tideguard.title"
+    },
+    "description": {
+      "translate": "advancements.rpg-perfection.ocean.tideguard.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "killed_tideguard": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "rpg-perfection:tideguard"
+          }
+        }
+      }
+    }
+  }
+}

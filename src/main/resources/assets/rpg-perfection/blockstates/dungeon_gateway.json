@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "active=false,facing=north": { "model": "rpg-perfection:block/dungeon_gateway" },
+    "active=false,facing=east":  { "model": "rpg-perfection:block/dungeon_gateway", "y": 90 },
+    "active=false,facing=south": { "model": "rpg-perfection:block/dungeon_gateway", "y": 180 },
+    "active=false,facing=west":  { "model": "rpg-perfection:block/dungeon_gateway", "y": 270 },
+    "active=true,facing=north":  { "model": "rpg-perfection:block/dungeon_gateway_active" },
+    "active=true,facing=east":   { "model": "rpg-perfection:block/dungeon_gateway_active", "y": 90 },
+    "active=true,facing=south":  { "model": "rpg-perfection:block/dungeon_gateway_active", "y": 180 },
+    "active=true,facing=west":   { "model": "rpg-perfection:block/dungeon_gateway_active", "y": 270 }
+  }
+}

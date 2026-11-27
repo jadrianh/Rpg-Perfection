@@ -1,0 +1,9 @@
+{
+	"credit": "Made with Blockbench",
+	"parent": "rpg-perfection:block/candle_holders/wall_3",
+	"textures": {
+		"2": "rpg-perfection:block/candle_holder",
+		"particle": "rpg-perfection:block/candle_holder",
+		"all": "minecraft:block/gray_candle_lit"
+	}
+}

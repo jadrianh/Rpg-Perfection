@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rpg-perfection:block/cut_amethyst",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "rpg-perfection:block/cut_amethyst",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "rpg-perfection:block/cut_amethyst"
+    },
+    "facing=west": {
+      "model": "rpg-perfection:block/cut_amethyst",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rpg-perfection:block/caves/ice/hanging_icicle_bottom"
+  }
+}

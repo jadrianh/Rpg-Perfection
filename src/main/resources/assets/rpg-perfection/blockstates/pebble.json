@@ -1,0 +1,51 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rpg-perfection:block/pebble0"
+      },
+      {
+        "model": "rpg-perfection:block/pebble0",
+        "y": 90
+      },
+      {
+        "model": "rpg-perfection:block/pebble0",
+        "y": 180
+      },
+      {
+        "model": "rpg-perfection:block/pebble0",
+        "y": 270
+      },
+      {
+        "model": "rpg-perfection:block/pebble1"
+      },
+      {
+        "model": "rpg-perfection:block/pebble1",
+        "y": 90
+      },
+      {
+        "model": "rpg-perfection:block/pebble1",
+        "y": 180
+      },
+      {
+        "model": "rpg-perfection:block/pebble1",
+        "y": 270
+      },
+      {
+        "model": "rpg-perfection:block/pebble2"
+      },
+      {
+        "model": "rpg-perfection:block/pebble2",
+        "y": 90
+      },
+      {
+        "model": "rpg-perfection:block/pebble2",
+        "y": 180
+      },
+      {
+        "model": "rpg-perfection:block/pebble2",
+        "y": 270
+      }
+    ]
+  }
+}

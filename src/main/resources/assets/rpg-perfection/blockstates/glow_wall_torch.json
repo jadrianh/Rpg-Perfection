@@ -1,0 +1,1 @@
+﻿{"variants":{"facing=east":{"model":"rpg-perfection:block/glow_wall_torch"},"facing=south":{"model":"rpg-perfection:block/glow_wall_torch","y":90},"facing=west":{"model":"rpg-perfection:block/glow_wall_torch","y":180},"facing=north":{"model":"rpg-perfection:block/glow_wall_torch","y":270}}}

@@ -1,0 +1,10 @@
+{
+	"credit": "Made with Blockbench",
+	"parent": "rpg-perfection:block/candle_holders/ceiling_4",
+	"textures": {
+		"2": "rpg-perfection:block/candle_holder",
+		"4": "rpg-perfection:block/candle_holder_ceiling",
+		"particle": "rpg-perfection:block/candle_holder",
+		"all": "minecraft:block/magenta_candle"
+	}
+}

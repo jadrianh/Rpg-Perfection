@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "rpg-perfection:block/weeping_polished_blackstone_bricks",
+    "top": "rpg-perfection:block/weeping_polished_blackstone_bricks",
+    "side": "rpg-perfection:block/weeping_polished_blackstone_bricks"
+  }
+}

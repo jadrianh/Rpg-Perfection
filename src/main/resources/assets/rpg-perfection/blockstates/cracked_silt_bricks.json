@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rpg-perfection:block/cracked_silt_bricks0"
+      },
+      {
+        "model": "rpg-perfection:block/cracked_silt_bricks1"
+      },
+      {
+        "model": "rpg-perfection:block/cracked_silt_bricks2"
+      }
+    ]
+  }
+}

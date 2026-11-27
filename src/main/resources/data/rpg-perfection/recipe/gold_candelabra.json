@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "#minecraft:candles",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    " C ",
+    " G ",
+    "GGG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpg-perfection:gold_candelabra"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "rpg-perfection:item/base/claymore_28",
+  "textures": {
+    "layer0": "rpg-perfection:item/iron_claymore"
+  }
+}

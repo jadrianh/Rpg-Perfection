@@ -1,0 +1,120 @@
+{
+  "creature_spawn_probability": 0.07,
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.desert"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "count": 8,
+              "type": "minecraft:bat",
+              "weight": 10
+            }
+          ],
+          "monster": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 4,
+                "min_inclusive": 2
+              },
+              "type": "minecraft:husk",
+              "weight": 80
+            },
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 3,
+                "min_inclusive": 1
+              },
+              "type": "minecraft:parched",
+              "weight": 60
+            },
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 2,
+                "min_inclusive": 1
+              },
+              "type": "rpg-perfection:desert_creeper",
+              "weight": 40
+            },
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 2,
+                "min_inclusive": 1
+              },
+              "type": "minecraft:spider",
+              "weight": 35
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#d4b475",
+    "minecraft:visual/sky_color": "#e2c48d",
+    "minecraft:visual/water_fog_color": "#1e5951",
+    "minecraft:visual/sunrise_sunset_color": "#00000000",
+    "minecraft:visual/fog_start_distance": -10,
+    "minecraft:visual/fog_end_distance": 140,
+    "minecraft:visual/water_fog_start_distance": -5,
+    "minecraft:visual/water_fog_end_distance": 64
+  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "downfall": 0.0,
+  "effects": {
+    "foliage_color": "#b8a05c",
+    "grass_color": "#bf9d5c",
+    "dry_foliage_color": "#a88e4f",
+    "water_color": "#3f9b8f"
+  },
+  "features": [
+    [],
+    [
+      "minecraft:lake_lava_underground"
+    ],
+    [
+      "minecraft:amethyst_geode"
+    ],
+    [
+      "minecraft:monster_room",
+      "minecraft:monster_room_deep"
+    ],
+    [],
+    [],
+    [],
+    [
+      "rpg-perfection:desert_cave_pillar",
+      "rpg-perfection:desert_cave_oasis",
+      "rpg-perfection:desert_cave_quicksand_trap",
+      "rpg-perfection:desert_cave_falling_sand"
+    ],
+    [
+      "minecraft:spring_water"
+    ],
+    [
+      "rpg-perfection:desert_cave_ceiling",
+      "rpg-perfection:desert_cave_flora",
+      "rpg-perfection:desert_cave_palm_tree"
+    ],
+    [
+      "rpg-perfection:desert_cave_dunes"
+    ]
+  ],
+  "has_precipitation": false,
+  "temperature": 2.0
+}

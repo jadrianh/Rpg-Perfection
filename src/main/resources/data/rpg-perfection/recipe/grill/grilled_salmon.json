@@ -1,0 +1,12 @@
+{
+  "type": "rpg-perfection:grill",
+  "ingredients": [
+    "minecraft:salmon",
+    "rpg-perfection:tomato",
+    "rpg-perfection:lettuce"
+  ],
+  "result": {
+    "id": "rpg-perfection:grilled_salmon"
+  },
+  "cooking_time": 200
+}

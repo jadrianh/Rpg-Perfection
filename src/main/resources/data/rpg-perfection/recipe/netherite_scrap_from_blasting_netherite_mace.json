@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": "rpg-perfection:netherite_mace",
+  "result": {
+    "id": "minecraft:netherite_scrap"
+  }
+}

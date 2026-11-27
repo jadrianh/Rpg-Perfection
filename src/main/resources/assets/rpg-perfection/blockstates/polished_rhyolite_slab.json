@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rpg-perfection:block/polished_rhyolite_slab"
+    },
+    "type=double": {
+      "model": "rpg-perfection:block/polished_rhyolite"
+    },
+    "type=top": {
+      "model": "rpg-perfection:block/polished_rhyolite_slab_top"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "rpg-perfection:item/base/great_hammer",
+  "textures": {
+    "1": "rpg-perfection:item/golden_great_hammer",
+    "particle": "rpg-perfection:item/golden_great_hammer"
+  }
+}

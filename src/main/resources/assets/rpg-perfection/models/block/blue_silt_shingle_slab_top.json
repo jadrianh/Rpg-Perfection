@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "rpg-perfection:block/blue_silt_shingles",
+    "top": "rpg-perfection:block/blue_silt_shingles",
+    "side": "rpg-perfection:block/blue_silt_shingles"
+  }
+}

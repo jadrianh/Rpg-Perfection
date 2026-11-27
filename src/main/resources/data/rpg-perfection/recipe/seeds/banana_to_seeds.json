@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "banana_seeds",
+  "ingredients": [
+    "rpg-perfection:banana"
+  ],
+  "result": {
+    "id": "rpg-perfection:banana_seeds",
+    "count": 1
+  }
+}

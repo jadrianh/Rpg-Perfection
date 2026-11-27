@@ -83,3 +83,14 @@ publishing {
 tasks.withType(JavaCompile) {
     options.compilerArgs += ['-Xlint:deprecation']
 }
+
+task migrateStrongholdVaults(type: JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rpg.util.StructureVaultMigrator'
+}
+
+task migrateMansionVaults(type: JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rpg.util.StructureVaultMigrator'
+    args = ['mansions']
+}

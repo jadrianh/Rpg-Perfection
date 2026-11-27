@@ -29,39 +29,11 @@ public class NpcModelReloadListener extends SimplePreparableReloadListener<Map<I
         resourceManager.listResources("npc_models", path -> path.getPath().endsWith(".json")).forEach((location, resource) -> {
             try (var reader = new InputStreamReader(resource.open(), StandardCharsets.UTF_8)) {
                 JsonObject json = GSON.fromJson(reader, JsonObject.class);
-                if (json == null || !json.has("id")) return;
-
-                Identifier modelId = parseSafeId(json.get("id").getAsString());
-                String displayName = json.has("display_name") ? json.get("display_name").getAsString() : modelId.getPath();
-
-                Identifier geo = json.has("geo_path") 
-                    ? parseSafeId(json.get("geo_path").getAsString()) 
-                    : NpcModelRegistry.FALLBACK.geoLocation();
-
-                Identifier anim = json.has("animation_path") 
-                    ? parseSafeId(json.get("animation_path").getAsString()) 
-                    : NpcModelRegistry.FALLBACK.animLocation();
-
-                Identifier defTexture = json.has("default_texture") 
-                    ? parseSafeId(json.get("default_texture").getAsString()) 
-                    : NpcModelRegistry.FALLBACK.defaultTexture();
-
-                List<Identifier> textures = new ArrayList<>();
-                if (json.has("available_textures") && json.get("available_textures").isJsonArray()) {
-                    json.getAsJsonArray("available_textures").forEach(elem -> textures.add(parseSafeId(elem.getAsString())));
+                if (json == null) return;
+                NpcModelRegistry.NpcModelDefinition def = NpcModelRegistry.parseModelFromJson(json);
+                if (def != null) {
+                    parsedModels.put(def.id(), def);
                 }
-                if (textures.isEmpty()) {
-                    textures.add(defTexture);
-                }
-
-                float scale = json.has("scale") ? json.get("scale").getAsFloat() : 1.0f;
-                float shadow = json.has("shadow_radius") ? json.get("shadow_radius").getAsFloat() : 0.5f;
-                String idle = json.has("default_idle_animation") ? json.get("default_idle_animation").getAsString() : "idle";
-                String wave = json.has("interaction_animation") ? json.get("interaction_animation").getAsString() : "wave";
-
-                parsedModels.put(modelId, new NpcModelRegistry.NpcModelDefinition(
-                    modelId, displayName, geo, anim, defTexture, textures, scale, shadow, idle, wave
-                ));
             } catch (Exception e) {
                 LOGGER.error("Error al procesar definicion de modelo en: {}", location, e);
             }
@@ -74,7 +46,8 @@ public class NpcModelReloadListener extends SimplePreparableReloadListener<Map<I
     protected void apply(Map<Identifier, NpcModelRegistry.NpcModelDefinition> parsedModels, ResourceManager resourceManager, ProfilerFiller profiler) {
         NpcModelRegistry.clear();
         parsedModels.values().forEach(NpcModelRegistry::register);
-        LOGGER.info("Cargados {} modelos de NPC Data-Driven exitosamente.", parsedModels.size());
+        NpcModelRegistry.loadFromConfigDirectory();
+        LOGGER.info("Cargados {} modelos de NPC modulares exitosamente.", NpcModelRegistry.getAllModels().size());
     }
 
     private static Identifier parseSafeId(String str) {

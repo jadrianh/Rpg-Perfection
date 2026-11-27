@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "rpg-perfection:item/barrel_chestplate",
+    "model": {
+      "type": "azurelib:azurelib"
+    }
+  }
+}

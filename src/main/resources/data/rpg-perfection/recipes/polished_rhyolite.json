@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "rpg-perfection:rhyolite"
+    }
+  },
+  "result": {
+    "item": "rpg-perfection:polished_rhyolite",
+    "count": 4
+  }
+}

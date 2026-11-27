@@ -1,0 +1,340 @@
+{
+    "credit":  "Model by MrCrayfish (https://x.com/MrCrayfish) using Blockbench. All Rights Reserved.",
+    "textures":  {
+                     "bamboo_basket":  "rpg-perfection:backpack/bamboo_basket",
+                     "particle":  "rpg-perfection:backpack/bamboo_basket"
+                 },
+    "elements":  [
+                     {
+                         "from":  [
+                                      4.5,
+                                      0,
+                                      8
+                                  ],
+                         "to":  [
+                                    11.5,
+                                    9,
+                                    15
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                4,
+                                                                4.5,
+                                                                7.5,
+                                                                9
+                                                            ],
+                                                     "texture":  "#bamboo_basket"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               11,
+                                                               0,
+                                                               14.5,
+                                                               4.5
+                                                           ],
+                                                    "texture":  "#bamboo_basket"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                7.5,
+                                                                0,
+                                                                11,
+                                                                4.5
+                                                            ],
+                                                     "texture":  "#bamboo_basket"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               4,
+                                                               0,
+                                                               7.5,
+                                                               4.5
+                                                           ],
+                                                    "texture":  "#bamboo_basket"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             7,
+                                                             12.5,
+                                                             3.5,
+                                                             9
+                                                         ],
+                                                  "texture":  "#bamboo_basket"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               14,
+                                                               4.5,
+                                                               10.5,
+                                                               8
+                                                           ],
+                                                    "texture":  "#bamboo_basket"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      11.5,
+                                      0,
+                                      8
+                                  ],
+                         "to":  [
+                                    4.5,
+                                    9,
+                                    15
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                4,
+                                                                4.5,
+                                                                7.5,
+                                                                9
+                                                            ],
+                                                     "texture":  "#bamboo_basket"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               4,
+                                                               0,
+                                                               7.5,
+                                                               4.5
+                                                           ],
+                                                    "texture":  "#bamboo_basket"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                7.5,
+                                                                0,
+                                                                11,
+                                                                4.5
+                                                            ],
+                                                     "texture":  "#bamboo_basket"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               11,
+                                                               0,
+                                                               14.5,
+                                                               4.5
+                                                           ],
+                                                    "texture":  "#bamboo_basket"
+                                                },
+                                       "down":  {
+                                                    "uv":  [
+                                                               14,
+                                                               4.5,
+                                                               10.5,
+                                                               8
+                                                           ],
+                                                    "texture":  "#bamboo_basket"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      4,
+                                      8.25,
+                                      7.5
+                                  ],
+                         "to":  [
+                                    12,
+                                    9.25,
+                                    15.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                4,
+                                                                4,
+                                                                4.5
+                                                            ],
+                                                     "texture":  "#bamboo_basket"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               4.5,
+                                                               4,
+                                                               5
+                                                           ],
+                                                    "texture":  "#bamboo_basket"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                5,
+                                                                4,
+                                                                5.5
+                                                            ],
+                                                     "texture":  "#bamboo_basket"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               5.5,
+                                                               4,
+                                                               6
+                                                           ],
+                                                    "texture":  "#bamboo_basket"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             4,
+                                                             4,
+                                                             0,
+                                                             0
+                                                         ],
+                                                  "texture":  "#bamboo_basket"
+                                              }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      12,
+                                      8.25,
+                                      7.5
+                                  ],
+                         "to":  [
+                                    4,
+                                    9.25,
+                                    15.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                4,
+                                                                4,
+                                                                4.5
+                                                            ],
+                                                     "texture":  "#bamboo_basket"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               0,
+                                                               4.5,
+                                                               4,
+                                                               5
+                                                           ],
+                                                    "texture":  "#bamboo_basket"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                5,
+                                                                4,
+                                                                5.5
+                                                            ],
+                                                     "texture":  "#bamboo_basket"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               0,
+                                                               5.5,
+                                                               4,
+                                                               6
+                                                           ],
+                                                    "texture":  "#bamboo_basket"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             0,
+                                                             0,
+                                                             4,
+                                                             4
+                                                         ],
+                                                  "texture":  "#bamboo_basket"
+                                              }
+                                   }
+                     }
+                 ],
+    "display":  {
+                    "thirdperson_righthand":  {
+                                                  "rotation":  [
+                                                                   75,
+                                                                   -45,
+                                                                   0
+                                                               ],
+                                                  "translation":  [
+                                                                      2.5,
+                                                                      7.75,
+                                                                      3.25
+                                                                  ]
+                                              },
+                    "firstperson_righthand":  {
+                                                  "rotation":  [
+                                                                   0,
+                                                                   -45,
+                                                                   0
+                                                               ],
+                                                  "translation":  [
+                                                                      -0.5,
+                                                                      4.5,
+                                                                      0.5
+                                                                  ],
+                                                  "scale":  [
+                                                                0.5,
+                                                                0.5,
+                                                                0.5
+                                                            ]
+                                              },
+                    "ground":  {
+                                   "translation":  [
+                                                       0,
+                                                       4.75,
+                                                       -3.5
+                                                   ]
+                               },
+                    "gui":  {
+                                "rotation":  [
+                                                 30,
+                                                 35,
+                                                 0
+                                             ],
+                                "translation":  [
+                                                    -2.25,
+                                                    4.5,
+                                                    0
+                                                ],
+                                "scale":  [
+                                              1.1,
+                                              1.1,
+                                              1.1
+                                          ]
+                            },
+                    "head":  {
+                                 "rotation":  [
+                                                  0,
+                                                  -180,
+                                                  0
+                                              ],
+                                 "translation":  [
+                                                     0,
+                                                     14.5,
+                                                     3.5
+                                                 ]
+                             },
+                    "fixed":  {
+                                  "rotation":  [
+                                                   0,
+                                                   -180,
+                                                   0
+                                               ],
+                                  "translation":  [
+                                                      0,
+                                                      3.5,
+                                                      2.5
+                                                  ]
+                              },
+                    "on_shelf":  {
+                                     "translation":  [
+                                                         0,
+                                                         1.25,
+                                                         -3.75
+                                                     ]
+                                 }
+                }
+}

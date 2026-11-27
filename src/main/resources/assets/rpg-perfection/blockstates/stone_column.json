@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "shape=base": {
+      "model": "rpg-perfection:block/stone_column"
+    },
+    "shape=tip": {
+      "model": "rpg-perfection:block/stone_column_tip"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "type=bottom":  {
+                                         "model":  "rpg-perfection:block/caves/ice/polished_packed_ice_slab"
+                                     },
+                     "type=top":  {
+                                      "model":  "rpg-perfection:block/caves/ice/polished_packed_ice_slab_top"
+                                  },
+                     "type=double":  {
+                                         "model":  "rpg-perfection:block/caves/ice/polished_packed_ice"
+                                     }
+                 }
+}

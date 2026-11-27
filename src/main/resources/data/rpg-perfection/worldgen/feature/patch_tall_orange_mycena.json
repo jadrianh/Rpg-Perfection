@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "rpg-perfection:tall_orange_mycena",
+    "properties": {
+      "half": "lower"
+    }
+  }
+}

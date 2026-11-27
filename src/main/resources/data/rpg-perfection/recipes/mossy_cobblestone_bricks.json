@@ -1,0 +1,15 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        {
+            "item": "rpg-perfection:cobblestone_bricks"
+        },
+        {
+            "item": "minecraft:moss_block"
+        }
+    ],
+    "result": {
+        "item": "rpg-perfection:mossy_cobblestone_bricks",
+        "count": 1
+    }
+}

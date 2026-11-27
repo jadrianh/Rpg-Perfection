@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "rpg-perfection:block/blue_orchid_paper_lantern"
+    },
+    "hanging=true": {
+      "model": "rpg-perfection:block/blue_orchid_paper_lantern_hanging"
+    }
+  }
+}

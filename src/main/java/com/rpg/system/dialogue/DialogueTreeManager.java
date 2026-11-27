@@ -18,14 +18,16 @@ import java.util.concurrent.ConcurrentHashMap;
 public class DialogueTreeManager {
     private static final Logger LOGGER = LoggerFactory.getLogger("rpg-dialogue-manager");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path DIALOGUES_DIR = FabricLoader.getInstance().getConfigDir().resolve("dialogues");
+    private static final Gson GSON_COMPACT = new Gson();
+    private static Path dialoguesDir = FabricLoader.getInstance().getConfigDir().resolve("dialogues");
 
     private static final Map<String, DialogueTree> LOADED_TREES = new ConcurrentHashMap<>();
+    private static final Map<String, String> COMPACT_JSON_CACHE = new ConcurrentHashMap<>();
 
     public static void init() {
         try {
-            if (!Files.exists(DIALOGUES_DIR)) {
-                Files.createDirectories(DIALOGUES_DIR);
+            if (!Files.exists(dialoguesDir)) {
+                Files.createDirectories(dialoguesDir);
             }
             loadAll();
 
@@ -37,9 +39,51 @@ public class DialogueTreeManager {
         }
     }
 
+    public static void setStorageDir(Path worldDataDir) {
+        if (worldDataDir == null) return;
+        dialoguesDir = worldDataDir.resolve("dialogues");
+        try {
+            if (!Files.exists(dialoguesDir)) {
+                Files.createDirectories(dialoguesDir);
+            }
+            // Auto-migración o copia de plantillas desde config/dialogues si está vacío
+            Path templateDir = FabricLoader.getInstance().getConfigDir().resolve("dialogues");
+            if (Files.exists(templateDir) && Files.isDirectory(templateDir)) {
+                try (var stream = Files.list(dialoguesDir)) {
+                    if (stream.findAny().isEmpty()) {
+                        try (var templateStream = Files.list(templateDir)) {
+                            templateStream.forEach(f -> {
+                                if (f.getFileName().toString().endsWith(".json")) {
+                                    try {
+                                        Files.copy(f, dialoguesDir.resolve(f.getFileName()), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                                    } catch (Exception ex) {
+                                        LOGGER.error("Error al copiar plantilla de diálogo: {}", f, ex);
+                                    }
+                                }
+                            });
+                        }
+                        LOGGER.info("Plantillas de diálogos copiadas al mundo desde: {}", templateDir);
+                    }
+                }
+            }
+            loadAll();
+            if (LOADED_TREES.isEmpty()) {
+                createDefaultDialogue();
+            }
+        } catch (Exception e) {
+            LOGGER.error("Error al inicializar los diálogos del mundo", e);
+        }
+    }
+
+    public static void reset() {
+        LOADED_TREES.clear();
+        COMPACT_JSON_CACHE.clear();
+    }
+
     public static synchronized void loadAll() {
         LOADED_TREES.clear();
-        File dir = DIALOGUES_DIR.toFile();
+        COMPACT_JSON_CACHE.clear();
+        File dir = dialoguesDir.toFile();
         File[] files = dir.listFiles((d, name) -> name.endsWith(".json"));
         if (files == null) return;
 
@@ -76,14 +120,15 @@ public class DialogueTreeManager {
         }
         validateAndClean(tree);
         try {
-            if (!Files.exists(DIALOGUES_DIR)) {
-                Files.createDirectories(DIALOGUES_DIR);
+            if (!Files.exists(dialoguesDir)) {
+                Files.createDirectories(dialoguesDir);
             }
-            Path filePath = DIALOGUES_DIR.resolve(tree.getId() + ".json");
+            Path filePath = dialoguesDir.resolve(tree.getId() + ".json");
             try (Writer writer = Files.newBufferedWriter(filePath, StandardCharsets.UTF_8)) {
                 GSON.toJson(tree, writer);
             }
             LOADED_TREES.put(tree.getId(), tree);
+            COMPACT_JSON_CACHE.remove(tree.getId());
             LOGGER.info("Guardado con exito arbol de dialogo: {}", tree.getId());
             return true;
         } catch (Exception e) {
@@ -95,7 +140,8 @@ public class DialogueTreeManager {
     public static synchronized boolean deleteTree(String id) {
         if (id == null || id.isBlank()) return false;
         LOADED_TREES.remove(id);
-        Path filePath = DIALOGUES_DIR.resolve(id + ".json");
+        COMPACT_JSON_CACHE.remove(id);
+        Path filePath = dialoguesDir.resolve(id + ".json");
         try {
             return Files.deleteIfExists(filePath);
         } catch (Exception e) {
@@ -130,9 +176,18 @@ public class DialogueTreeManager {
         return GSON.toJson(tree);
     }
 
+    public static String toCompactJson(DialogueTree tree) {
+        if (tree == null) return "{}";
+        String id = tree.getId();
+        if (id != null && !id.isBlank()) {
+            return COMPACT_JSON_CACHE.computeIfAbsent(id, k -> GSON_COMPACT.toJson(tree));
+        }
+        return GSON_COMPACT.toJson(tree);
+    }
+
     public static DialogueTree fromJson(String json) {
         try {
-            DialogueTree tree = GSON.fromJson(json, DialogueTree.class);
+            DialogueTree tree = GSON_COMPACT.fromJson(json, DialogueTree.class);
             if (tree != null) {
                 validateAndClean(tree);
             }

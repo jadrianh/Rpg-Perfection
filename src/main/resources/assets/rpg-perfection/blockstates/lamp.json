@@ -1,0 +1,6 @@
+{
+    "variants": {
+        "lit=true": { "model": "rpg-perfection:block/lamp" },
+        "lit=false": { "model": "rpg-perfection:block/lamp_off" }
+    }
+}

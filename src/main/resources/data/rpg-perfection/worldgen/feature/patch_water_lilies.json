@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": {
+          "id": "rpg-perfection:lotus_pad"
+        },
+        "weight": 5
+      },
+      {
+        "data": {
+          "id": "rpg-perfection:small_lily"
+        },
+        "weight": 4
+      },
+      {
+        "data": {
+          "id": "rpg-perfection:pink_lotus"
+        },
+        "weight": 3
+      },
+      {
+        "data": {
+          "id": "rpg-perfection:purple_lotus"
+        },
+        "weight": 3
+      },
+      {
+        "data": {
+          "id": "rpg-perfection:white_lotus"
+        },
+        "weight": 3
+      }
+    ]
+  }
+}

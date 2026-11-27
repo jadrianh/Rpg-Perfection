@@ -1,0 +1,60 @@
+package com.rpg.client.render.caves.ice;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.rpg.RpgPerfection;
+import com.rpg.caves.entity.ice.SnowyCreeperEntity;
+import com.rpg.client.render.tiger.ModModelLayers;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.state.CreeperRenderState;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+
+@Environment(EnvType.CLIENT)
+public class SnowyCreeperRenderer extends MobRenderer<SnowyCreeperEntity, CreeperRenderState, SnowyCreeperModel> {
+
+    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(
+        RpgPerfection.MOD_ID, "textures/entity/caves/ice/snowy_creeper.png"
+    );
+
+    public SnowyCreeperRenderer(EntityRendererProvider.Context context) {
+        super(context, new SnowyCreeperModel(context.bakeLayer(ModModelLayers.SNOWY_CREEPER)), 0.5F);
+    }
+
+    @Override
+    protected void scale(CreeperRenderState state, PoseStack poseStack) {
+        float f = state.swelling;
+        float g = 1.0F + Mth.sin(f * 100.0F) * f * 0.01F;
+        f = Mth.clamp(f, 0.0F, 1.0F);
+        f *= f;
+        f *= f;
+        float h = (1.0F + f * 0.4F) * g;
+        float i = (1.0F + f * 0.1F) / g;
+        poseStack.scale(h, i, h);
+    }
+
+    @Override
+    protected float getWhiteOverlayProgress(CreeperRenderState state) {
+        float f = state.swelling;
+        return (int) (f * 10.0F) % 2 == 0 ? 0.0F : Mth.clamp(f, 0.5F, 1.0F);
+    }
+
+    @Override
+    public Identifier getTextureLocation(CreeperRenderState state) {
+        return TEXTURE;
+    }
+
+    @Override
+    public CreeperRenderState createRenderState() {
+        return new CreeperRenderState();
+    }
+
+    @Override
+    public void extractRenderState(SnowyCreeperEntity entity, CreeperRenderState state, float partialTick) {
+        super.extractRenderState(entity, state, partialTick);
+        state.swelling = entity.getSwelling(partialTick);
+        state.isPowered = entity.isPowered();
+    }
+}

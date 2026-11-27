@@ -1,0 +1,13 @@
+{
+    "unlock_challenge": {
+        "challenge": {
+            "type": "backpacked:craft_item",
+            "crafted_item": {
+                "items": [
+                    "minecraft:copper_ingot"
+                ]
+            },
+            "count": 10
+        }
+    }
+}

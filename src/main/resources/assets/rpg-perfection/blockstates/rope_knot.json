@@ -1,0 +1,36 @@
+{
+    "multipart": [
+        {
+            "when": { "type": "post" },
+            "apply": { "model": "rpg-perfection:block/rope_knot_post_y" }
+        },
+        {
+            "when": { "type": "wall" },
+            "apply": { "model": "rpg-perfection:block/rope_knot_wall_y" }
+        },
+        {
+            "when": { "north": true },
+            "apply": { "model": "rpg-perfection:block/rope_connection" }
+        },
+        {
+            "when": { "east": true },
+            "apply": { "model": "rpg-perfection:block/rope_connection", "y": 90 }
+        },
+        {
+            "when": { "south": true },
+            "apply": { "model": "rpg-perfection:block/rope_connection", "y": 180 }
+        },
+        {
+            "when": { "west": true },
+            "apply": { "model": "rpg-perfection:block/rope_connection", "y": 270 }
+        },
+        {
+            "when": { "up": true },
+            "apply": { "model": "rpg-perfection:block/rope_up" }
+        },
+        {
+            "when": { "down": true },
+            "apply": { "model": "rpg-perfection:block/rope_down" }
+        }
+    ]
+}

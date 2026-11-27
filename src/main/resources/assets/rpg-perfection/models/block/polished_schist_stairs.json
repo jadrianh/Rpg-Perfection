@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "rpg-perfection:block/polished_schist",
+    "top": "rpg-perfection:block/polished_schist",
+    "side": "rpg-perfection:block/polished_schist"
+  }
+}

@@ -1,0 +1,9 @@
+{
+	"parent": "rpg-perfection:block/template_table_top",
+	"textures": {
+		"side": "rpg-perfection:block/mangrove_table",
+		"bottom": "rpg-perfection:block/mangrove_table_bottom",
+		"top": "rpg-perfection:block/mangrove_table_top",
+		"particle": "block/mangrove_planks"
+	}
+}

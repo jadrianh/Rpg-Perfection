@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "rpg-perfection:baobab_log",
+    "rpg-perfection:stripped_baobab_log",
+    "rpg-perfection:baobab_wood",
+    "rpg-perfection:stripped_baobab_wood",
+    "rpg-perfection:palm_log",
+    "rpg-perfection:stripped_palm_log",
+    "rpg-perfection:palm_wood",
+    "rpg-perfection:stripped_palm_wood",
+    "rpg-perfection:palm_crown",
+    "rpg-perfection:palm_beam"
+  ]
+}

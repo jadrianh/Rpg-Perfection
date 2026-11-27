@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "rpg-perfection:crab_meat"
+  ],
+  "result": {
+    "id": "rpg-perfection:crab_stick",
+    "count": 2
+  }
+}

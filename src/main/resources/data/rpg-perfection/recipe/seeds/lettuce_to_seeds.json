@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "lettuce_seeds",
+  "ingredients": [
+    "rpg-perfection:lettuce"
+  ],
+  "result": {
+    "id": "rpg-perfection:lettuce_seeds",
+    "count": 1
+  }
+}

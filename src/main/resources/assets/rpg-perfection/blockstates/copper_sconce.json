@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "rpg-perfection:block/copper_sconces/copper_sconce"
+    },
+    "lit=false": {
+      "model": "rpg-perfection:block/copper_sconces/copper_sconce_off"
+    }
+  }
+}

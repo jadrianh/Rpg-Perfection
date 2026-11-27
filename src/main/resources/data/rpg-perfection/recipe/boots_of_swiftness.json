@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "minecraft:feather",
+    "W": "minecraft:cyan_wool",
+    "E": "minecraft:echo_shard",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "F F",
+    "WEW",
+    "WIW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpg-perfection:boots_of_swiftness"
+  }
+}

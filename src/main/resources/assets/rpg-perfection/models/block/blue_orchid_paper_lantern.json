@@ -1,0 +1,6 @@
+{
+	"parent": "rpg-perfection:block/template_paper_lantern",
+	"textures": {
+		"side": "rpg-perfection:block/blue_orchid_paper_lantern"
+	}
+}

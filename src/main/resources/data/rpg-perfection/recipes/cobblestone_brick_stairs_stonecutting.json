@@ -1,0 +1,8 @@
+{
+    "type": "minecraft:stonecutting",
+    "ingredient": {
+        "item": "rpg-perfection:cobblestone_bricks"
+    },
+    "result": "rpg-perfection:cobblestone_brick_stairs",
+    "count": 1
+}

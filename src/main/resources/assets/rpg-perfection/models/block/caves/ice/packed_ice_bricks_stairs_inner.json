@@ -1,0 +1,8 @@
+{
+    "textures":  {
+                     "bottom":  "rpg-perfection:block/caves/ice/packed_ice_bricks",
+                     "top":  "rpg-perfection:block/caves/ice/packed_ice_bricks",
+                     "side":  "rpg-perfection:block/caves/ice/packed_ice_bricks"
+                 },
+    "parent":  "minecraft:block/inner_stairs"
+}

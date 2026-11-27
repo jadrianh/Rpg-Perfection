@@ -1,0 +1,15 @@
+{
+  "type": "rpg-perfection:grill",
+  "ingredients": [
+    "rpg-perfection:lettuce",
+    "minecraft:glow_berries",
+    "rpg-perfection:tomato"
+  ],
+  "result": {
+    "id": "rpg-perfection:gleaming_salad"
+  },
+  "special_result": {
+    "id": "rpg-perfection:gleaming_salad_special"
+  },
+  "cooking_time": 200
+}

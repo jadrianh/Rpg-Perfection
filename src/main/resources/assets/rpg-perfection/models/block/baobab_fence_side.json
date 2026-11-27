@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_side",
+  "textures": {
+    "texture": "rpg-perfection:block/baobab_planks"
+  }
+}

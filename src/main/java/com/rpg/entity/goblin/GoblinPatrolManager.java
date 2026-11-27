@@ -1,0 +1,173 @@
+package com.rpg.entity.goblin;
+
+import com.rpg.registry.ModEntities;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.village.poi.PoiManager;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.entity.monster.PatrollingMonster;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+
+import java.util.List;
+
+/**
+ * Spawn de patrullas goblin estilo pillager, sin tocar PatrolSpawnerMixin
+ * y sin añadir BiomeModifications. Timer 100% en memoria.
+ */
+public class GoblinPatrolManager {
+
+    /** 4200-5100 ticks ≈ 3.5-4.25 min (antes 12000-13200 ≈ 10-11 min). */
+    private static final int BASE_INTERVAL = 4200;
+    private static final int EXTRA_INTERVAL = 900;
+
+    private static int timer = 0;
+    private static int nextInterval = BASE_INTERVAL;
+
+    public static void init() {
+        ServerTickEvents.END_LEVEL_TICK.register(level -> {
+            if (level.dimension() == Level.OVERWORLD) {
+                tick(level);
+            }
+        });
+    }
+
+    public static void resetTimer() {
+        timer = 0;
+        nextInterval = BASE_INTERVAL;
+    }
+
+    public static void tick(ServerLevel level) {
+        if (!Boolean.TRUE.equals(level.getGameRules().get(GameRules.SPAWN_MOBS))) {
+            return;
+        }
+
+        timer++;
+        if (timer < nextInterval) {
+            return;
+        }
+        timer = 0;
+        nextInterval = BASE_INTERVAL + level.getRandom().nextInt(EXTRA_INTERVAL);
+
+        List<ServerPlayer> players = level.players();
+        if (players.isEmpty()) {
+            return;
+        }
+        attemptSpawnNearPlayer(level, players.get(level.getRandom().nextInt(players.size())));
+    }
+
+    public static boolean attemptSpawnNearPlayer(ServerLevel level, ServerPlayer player) {
+        return attemptSpawnNearPlayer(level, player, false);
+    }
+
+    /**
+     * @param ignoreNearbyPatrol permite a la Luna Sangrienta reforzar las patrullas
+     *                           aunque ya exista una cerca del jugador.
+     */
+    public static boolean attemptSpawnNearPlayer(ServerLevel level, ServerPlayer player, boolean ignoreNearbyPatrol) {
+        AABB searchBox = player.getBoundingBox().inflate(80.0);
+        if (!ignoreNearbyPatrol && !level.getEntitiesOfClass(AbstractGoblinEntity.class, searchBox).isEmpty()) {
+            return false;
+        }
+
+        float angle = level.getRandom().nextFloat() * Mth.TWO_PI;
+        double distance = 24.0D + level.getRandom().nextDouble() * 23.0D;
+        int x = Mth.floor(player.getX() + (double) Mth.cos(angle) * distance);
+        int z = Mth.floor(player.getZ() + (double) Mth.sin(angle) * distance);
+        BlockPos origin = new BlockPos(
+            x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z
+        );
+
+        if (!PatrollingMonster.checkPatrollingMonsterSpawnRules(
+            ModEntities.GOBLIN, level, EntitySpawnReason.PATROL, origin, level.getRandom()
+        )) {
+            return false;
+        }
+        if (isCloseToVillage(level, origin)) {
+            return false;
+        }
+
+        BlockPos routeTarget = origin.offset(
+            level.getRandom().nextInt(65) - 32, 0, level.getRandom().nextInt(65) - 32
+        );
+
+        GoblinRangerEntity leader = spawnMember(
+            level, ModEntities.GOBLIN_RANGER, origin, routeTarget, true, EntitySpawnReason.PATROL
+        );
+        if (leader == null) {
+            return false;
+        }
+
+        int melee = 3 + level.getRandom().nextInt(3); // 3-5 goblins (antes 1-2)
+        for (int i = 0; i < melee; i++) {
+            GoblinEntity goblin = spawnMember(
+                level, ModEntities.GOBLIN, offsetPos(level, origin, 8), routeTarget, false,
+                EntitySpawnReason.EVENT
+            );
+            if (goblin != null) {
+                goblin.setSkin(i % 2); // piel normal / sanguinaria alterna
+            }
+        }
+
+        int spear = 1 + level.getRandom().nextInt(3); // 1-3 lancers (antes 0-2)
+        for (int i = 0; i < spear; i++) {
+            spawnMember(level, ModEntities.SPEAR_GOBLIN, offsetPos(level, origin, 10), routeTarget, false,
+                EntitySpawnReason.EVENT);
+        }
+
+        int bombers = 1 + level.getRandom().nextInt(2); // 1-2 bombers (antes 0-1)
+        for (int i = 0; i < bombers; i++) {
+            spawnMember(level, ModEntities.BOMBER_GOBLIN, offsetPos(level, origin, 10), routeTarget, false,
+                EntitySpawnReason.EVENT);
+        }
+
+        return true;
+    }
+
+    private static BlockPos offsetPos(ServerLevel level, BlockPos origin, int radius) {
+        int dx = level.getRandom().nextInt(radius * 2 + 1) - radius;
+        int dz = level.getRandom().nextInt(radius * 2 + 1) - radius;
+        int x = origin.getX() + dx;
+        int z = origin.getZ() + dz;
+        return new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+    }
+
+    private static <T extends AbstractGoblinEntity> T spawnMember(ServerLevel level, EntityType<T> type,
+                                                                  BlockPos pos, BlockPos routeTarget,
+                                                                  boolean leader, EntitySpawnReason reason) {
+        T entity = type.create(level, reason);
+        if (entity == null) {
+            return null;
+        }
+
+        entity.setPos(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
+        entity.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), reason, null);
+        entity.setPatrolLeader(leader && entity.canBeLeader());
+        entity.setPatrolTarget(routeTarget);
+
+        if (entity.isPatrolLeader()) {
+            // PatrollingMonster coloca un estandarte ominoso al líder; los goblins no lo usan.
+            entity.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+            entity.setDropChance(EquipmentSlot.HEAD, 0.0F);
+        }
+
+        level.addFreshEntity(entity);
+        return entity;
+    }
+
+    private static boolean isCloseToVillage(ServerLevel level, BlockPos pos) {
+        return level.getPoiManager()
+            .getInRange(holder -> holder.is(PoiTypes.MEETING), pos, 2, PoiManager.Occupancy.ANY)
+            .findAny()
+            .isPresent();
+    }
+}

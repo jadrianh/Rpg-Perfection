@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "rpg-perfection:block/mossy_bricks",
+    "top": "rpg-perfection:block/mossy_bricks",
+    "side": "rpg-perfection:block/mossy_bricks"
+  }
+}

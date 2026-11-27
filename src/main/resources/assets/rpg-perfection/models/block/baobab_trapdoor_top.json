@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_orientable_trapdoor_top",
+  "textures": {
+    "texture": "rpg-perfection:block/baobab_trapdoor"
+  }
+}

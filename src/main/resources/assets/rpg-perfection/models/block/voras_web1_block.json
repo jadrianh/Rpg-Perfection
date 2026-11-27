@@ -1,0 +1,73 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [128, 128],
+	"textures": {
+		"0": "rpg-perfection:block/voras_web1",
+		"particle": "rpg-perfection:block/voras_web1"
+	},
+	"render_type": "minecraft:cutout",
+	"elements": [
+		{
+			"from": [8.0618, 0, -2],
+			"to": [8.0718, 28, 32],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.0618, 0, 7.9382]},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 3.5], "texture": "#0"},
+				"east": {"uv": [0, 0, 4.25, 3.5], "texture": "#0"},
+				"south": {"uv": [0, 0, 0, 3.5], "texture": "#0"},
+				"west": {"uv": [4.25, 0, 0, 3.5], "texture": "#0"},
+				"up": {"uv": [0, 0, 4.25, 0], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [0, 0, 4.25, 0], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"from": [0.0618, 0, 6.4382],
+			"to": [16.0618, 17, 6.4482],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [8.0618, 0, 6.4382]},
+			"faces": {
+				"north": {"uv": [4.25, 3.25, 6.25, 5.375], "texture": "#0"},
+				"east": {"uv": [0, 0, 0, 2.125], "texture": "#0"},
+				"south": {"uv": [6.25, 3.25, 4.25, 5.375], "texture": "#0"},
+				"west": {"uv": [0, 0, 0, 2.125], "texture": "#0"},
+				"up": {"uv": [0, 2, 0, 0], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [0, 0, 0, 2], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"from": [3.0618, 0, -2],
+			"to": [3.0718, 13, 32],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [3.0618, 0, 7.9382]},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 1.625], "texture": "#0"},
+				"east": {"uv": [4.25, 0, 8.5, 1.625], "texture": "#0"},
+				"south": {"uv": [0, 0, 0, 1.625], "texture": "#0"},
+				"west": {"uv": [8.5, 0, 4.25, 1.625], "texture": "#0"},
+				"up": {"uv": [0, 0, 4.25, 0], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [0, 0, 4.25, 0], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"from": [13.0618, 0, -2],
+			"to": [13.0718, 13, 32],
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [13.0618, 0, 7.9382]},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 1.625], "texture": "#0"},
+				"east": {"uv": [4.25, 0, 8.5, 1.625], "texture": "#0"},
+				"south": {"uv": [0, 0, 0, 1.625], "texture": "#0"},
+				"west": {"uv": [8.5, 0, 4.25, 1.625], "texture": "#0"},
+				"up": {"uv": [0, 0, 4.25, 0], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [0, 0, 4.25, 0], "rotation": 90, "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "web",
+			"origin": [8.0618, 2.46585, 13.5],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3]
+		}
+	]
+}

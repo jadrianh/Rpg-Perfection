@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rpg-perfection:block/polished_bloodstone_slab"
+    },
+    "type=double": {
+      "model": "rpg-perfection:block/polished_bloodstone"
+    },
+    "type=top": {
+      "model": "rpg-perfection:block/polished_bloodstone_slab_top"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "rpg-perfection:block/sconce_wall_off",
+  "textures": {
+    "0": "rpg-perfection:block/sconce_copper_exposed",
+    "particle": "rpg-perfection:block/sconce_copper_exposed"
+  }
+}

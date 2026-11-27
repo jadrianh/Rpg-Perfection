@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "rpg-perfection:block/sconce_soul"
+    },
+    "lit=false": {
+      "model": "rpg-perfection:block/sconce_soul_off"
+    }
+  }
+}

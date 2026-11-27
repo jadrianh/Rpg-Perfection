@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "rpg-perfection:twisting_polished_blackstone_bricks"
+    }
+  },
+  "result": {
+    "item": "rpg-perfection:twisting_polished_blackstone_brick_wall",
+    "count": 6
+  }
+}

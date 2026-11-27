@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rpg-perfection:light_blue_packed_silt"
+  },
+  "result": "rpg-perfection:light_blue_silt_shingles",
+  "count": 1
+}

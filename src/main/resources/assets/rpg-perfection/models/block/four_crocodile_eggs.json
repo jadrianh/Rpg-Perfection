@@ -1,0 +1,6 @@
+{
+  "parent": "rpg-perfection:block/template_four_crocodile_eggs",
+  "textures": {
+    "all": "rpg-perfection:block/crocodile_egg"
+  }
+}

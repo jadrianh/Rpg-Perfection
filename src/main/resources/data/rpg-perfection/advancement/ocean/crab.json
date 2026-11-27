@@ -1,0 +1,32 @@
+{
+  "parent": "rpg-perfection:ocean/root",
+  "display": {
+    "icon": {
+      "id": "rpg-perfection:crab_stick"
+    },
+    "title": {
+      "translate": "advancements.rpg-perfection.ocean.crab.title"
+    },
+    "description": {
+      "translate": "advancements.rpg-perfection.ocean.crab.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_crab_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "rpg-perfection:crab_meat",
+              "rpg-perfection:crab_stick"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

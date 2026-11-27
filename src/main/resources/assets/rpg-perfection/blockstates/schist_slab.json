@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rpg-perfection:block/schist_slab"
+    },
+    "type=double": {
+      "model": "rpg-perfection:block/schist"
+    },
+    "type=top": {
+      "model": "rpg-perfection:block/schist_slab_top"
+    }
+  }
+}

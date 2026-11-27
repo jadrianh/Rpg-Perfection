@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:ore",
+  "discard_chance_on_air_exposure": 0.0,
+  "size": 5,
+  "targets": [
+    {
+      "state": "rpg-perfection:calcite_platinum_ore",
+      "target": {
+        "block": "minecraft:calcite",
+        "predicate_type": "minecraft:block_match"
+      }
+    }
+  ]
+}

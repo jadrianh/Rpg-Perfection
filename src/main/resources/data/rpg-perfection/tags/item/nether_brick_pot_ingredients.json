@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:nether_brick",
+    "#rpg-perfection:nether_brick_pot_sherds"
+  ]
+}

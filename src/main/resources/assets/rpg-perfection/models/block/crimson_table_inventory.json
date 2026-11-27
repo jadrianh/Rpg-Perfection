@@ -1,0 +1,9 @@
+{
+	"parent": "rpg-perfection:block/template_table_inventory",
+	"textures": {
+		"side": "rpg-perfection:block/crimson_table",
+		"bottom": "rpg-perfection:block/crimson_table_bottom",
+		"top": "rpg-perfection:block/crimson_table_top",
+		"particle": "block/crimson_planks"
+	}
+}

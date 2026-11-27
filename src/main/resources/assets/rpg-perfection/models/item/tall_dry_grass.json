@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "layer0":  "rpg-perfection:block/tall_dry_grass_top"
+                 },
+    "parent":  "minecraft:item/generated"
+}

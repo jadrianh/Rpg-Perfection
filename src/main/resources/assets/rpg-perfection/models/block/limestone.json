@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "rpg-perfection:block/limestone_top",
+    "bottom": "rpg-perfection:block/limestone_top",
+    "side": "rpg-perfection:block/limestone"
+  }
+}
