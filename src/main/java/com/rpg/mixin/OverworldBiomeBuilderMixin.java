@@ -29,10 +29,6 @@ public abstract class OverworldBiomeBuilderMixin {
         Registries.BIOME,
         Identifier.fromNamespaceAndPath("rpg-perfection", "oasis")
     );
-    private static final ResourceKey<Biome> MANTLED_FOREST_BIOME = ResourceKey.create(
-        Registries.BIOME,
-        Identifier.fromNamespaceAndPath("rpg-perfection", "mantled_forest")
-    );
 
     @Shadow @Final private Climate.Parameter FULL_RANGE;
     @Shadow @Final private Climate.Parameter FROZEN_RANGE;
@@ -91,17 +87,6 @@ public abstract class OverworldBiomeBuilderMixin {
             OASIS_BIOME
         );
 
-        // 3. Mantled Forest: Bosque otoñal frío de álamos en colinas y mesetas interiores
-        this.addSurfaceBiome(
-            consumer,
-            this.temperatures[1], // Clima frío (-0.45 a -0.15)
-            this.humidities[2],   // Humedad media (-0.1 a 0.1)
-            this.midInlandContinentalness,
-            Climate.Parameter.span(-0.35f, 0.4f), // Colinas onduladas
-            this.FULL_RANGE,
-            0.0f,
-            MANTLED_FOREST_BIOME
-        );
     }
 
     @Inject(method = "addUndergroundBiomes", at = @At("TAIL"))

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rpg-perfection:orange_packed_silt"
+  },
+  "result": "rpg-perfection:orange_silt_shingle_stairs",
+  "count": 1
+}

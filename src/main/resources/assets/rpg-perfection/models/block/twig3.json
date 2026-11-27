@@ -1,0 +1,6 @@
+{
+  "parent": "rpg-perfection:block/template_layer_block",
+  "textures": {
+    "all": "rpg-perfection:block/twig3"
+  }
+}

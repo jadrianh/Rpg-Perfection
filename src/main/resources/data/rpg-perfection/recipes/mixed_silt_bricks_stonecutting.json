@@ -1,0 +1,8 @@
+{
+    "type": "minecraft:stonecutting",
+    "ingredient": {
+        "item": "rpg-perfection:silt_bricks"
+    },
+    "result": "rpg-perfection:mixed_silt_bricks",
+    "count": 1
+}

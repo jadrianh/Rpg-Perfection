@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rpg-perfection:bloodstone"
+  },
+  "result": "rpg-perfection:polished_bloodstone_stairs",
+  "count": 1
+}

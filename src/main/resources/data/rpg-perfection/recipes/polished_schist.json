@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "rpg-perfection:schist"
+    }
+  },
+  "result": {
+    "item": "rpg-perfection:polished_schist",
+    "count": 4
+  }
+}

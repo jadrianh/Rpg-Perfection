@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rpg-perfection:green_silt_shingles"
+  },
+  "result": "rpg-perfection:green_silt_shingle_wall",
+  "count": 1
+}

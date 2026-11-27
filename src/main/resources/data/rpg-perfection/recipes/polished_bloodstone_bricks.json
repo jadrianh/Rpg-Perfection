@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "rpg-perfection:polished_bloodstone"
+    }
+  },
+  "result": {
+    "item": "rpg-perfection:polished_bloodstone_bricks",
+    "count": 4
+  }
+}

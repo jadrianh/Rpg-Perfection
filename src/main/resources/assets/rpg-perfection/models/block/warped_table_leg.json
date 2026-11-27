@@ -1,0 +1,9 @@
+{
+	"parent": "rpg-perfection:block/template_table_leg",
+	"textures": {
+		"side": "rpg-perfection:block/warped_table",
+		"bottom": "rpg-perfection:block/warped_table_bottom",
+		"top": "rpg-perfection:block/warped_table_top",
+		"particle": "block/warped_planks"
+	}
+}

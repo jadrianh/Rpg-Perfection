@@ -1,0 +1,9 @@
+{
+	"parent": "rpg-perfection:block/template_table_top",
+	"textures": {
+		"side": "rpg-perfection:block/birch_table",
+		"bottom": "rpg-perfection:block/birch_table_bottom",
+		"top": "rpg-perfection:block/birch_table_top",
+		"particle": "block/birch_planks"
+	}
+}

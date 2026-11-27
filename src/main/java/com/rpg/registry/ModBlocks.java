@@ -43,7 +43,10 @@ import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.WebBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
@@ -78,6 +81,11 @@ import com.rpg.architecture.block.TallDryBushBlock;
 import com.rpg.architecture.block.OrangeMycenaBlock;
 import com.rpg.architecture.block.TallOrangeMycenaBlock;
 import com.rpg.architecture.block.CattailBlock;
+import com.rpg.block.ColumnBlock;
+import com.rpg.block.TableBlock;
+import com.rpg.block.BambooMatBlock;
+import com.rpg.block.CutAmethystBlock;
+import com.rpg.block.CopperPillarBlock;
 import com.rpg.architecture.block.LotusPadBlock;
 import com.rpg.block.desert.QuicksandBlock;
 import com.rpg.block.desert.SandLayerBlock;
@@ -651,6 +659,88 @@ public class ModBlocks {
                 .mapColor(MapColor.COLOR_RED)
                 .requiresCorrectToolForDrops()
                 .strength(5.0F, 6.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+
+    // --- Platino ---
+    public static final ResourceKey<Block> PLATINUM_ORE_KEY = key("platinum_ore");
+    public static final DropExperienceBlock PLATINUM_ORE = registerBlock(
+        PLATINUM_ORE_KEY,
+        new DropExperienceBlock(
+            UniformInt.of(1, 3),
+            BlockBehaviour.Properties.of()
+                .setId(PLATINUM_ORE_KEY)
+                .mapColor(MapColor.STONE)
+                .requiresCorrectToolForDrops()
+                .strength(3.0F, 3.0F)
+                .sound(SoundType.STONE)
+        )
+    );
+
+    public static final ResourceKey<Block> DEEPSLATE_PLATINUM_ORE_KEY = key("deepslate_platinum_ore");
+    public static final DropExperienceBlock DEEPSLATE_PLATINUM_ORE = registerBlock(
+        DEEPSLATE_PLATINUM_ORE_KEY,
+        new DropExperienceBlock(
+            UniformInt.of(1, 3),
+            BlockBehaviour.Properties.of()
+                .setId(DEEPSLATE_PLATINUM_ORE_KEY)
+                .mapColor(MapColor.DEEPSLATE)
+                .requiresCorrectToolForDrops()
+                .strength(4.5F, 3.0F)
+                .sound(SoundType.DEEPSLATE)
+        )
+    );
+
+    public static final ResourceKey<Block> CALCITE_PLATINUM_ORE_KEY = key("calcite_platinum_ore");
+    public static final DropExperienceBlock CALCITE_PLATINUM_ORE = registerBlock(
+        CALCITE_PLATINUM_ORE_KEY,
+        new DropExperienceBlock(
+            UniformInt.of(1, 3),
+            BlockBehaviour.Properties.of()
+                .setId(CALCITE_PLATINUM_ORE_KEY)
+                .mapColor(MapColor.QUARTZ)
+                .requiresCorrectToolForDrops()
+                .strength(1.5F, 3.0F)
+                .sound(SoundType.CALCITE)
+        )
+    );
+
+    public static final ResourceKey<Block> PLATINUM_BLOCK_KEY = key("platinum_block");
+    public static final Block PLATINUM_BLOCK = registerBlock(
+        PLATINUM_BLOCK_KEY,
+        new Block(
+            BlockBehaviour.Properties.of()
+                .setId(PLATINUM_BLOCK_KEY)
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(4.0F, 6.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+
+    public static final ResourceKey<Block> PLATINUM_BRICKS_KEY = key("platinum_bricks");
+    public static final Block PLATINUM_BRICKS = registerBlock(
+        PLATINUM_BRICKS_KEY,
+        new Block(
+            BlockBehaviour.Properties.of()
+                .setId(PLATINUM_BRICKS_KEY)
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(4.0F, 6.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+
+    public static final ResourceKey<Block> PLATINUM_PILLAR_KEY = key("platinum_pillar");
+    public static final RotatedPillarBlock PLATINUM_PILLAR = registerBlock(
+        PLATINUM_PILLAR_KEY,
+        new RotatedPillarBlock(
+            BlockBehaviour.Properties.of()
+                .setId(PLATINUM_PILLAR_KEY)
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(4.0F, 6.0F)
                 .sound(SoundType.METAL)
         )
     );
@@ -1527,7 +1617,522 @@ public class ModBlocks {
         return Registry.register(BuiltInRegistries.BLOCK, key, block);
     }
 
+    // --- Twigs Phase 1: stone families (base blocks) ---
+    public static final ResourceKey<Block> RHYOLITE_KEY = key("rhyolite");
+    public static final RotatedPillarBlock RHYOLITE = registerBlock(RHYOLITE_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(RHYOLITE_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final ResourceKey<Block> SCHIST_KEY = key("schist");
+    public static final Block SCHIST = registerBlock(SCHIST_KEY, new Block(BlockBehaviour.Properties.of().setId(SCHIST_KEY).mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final ResourceKey<Block> BLOODSTONE_KEY = key("bloodstone");
+    public static final Block BLOODSTONE = registerBlock(BLOODSTONE_KEY, new Block(BlockBehaviour.Properties.of().setId(BLOODSTONE_KEY).mapColor(MapColor.NETHER).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    // --- Twigs Phase 1: stone stairs/slabs/walls ---
+    public static final ResourceKey<Block> RHYOLITE_STAIRS_KEY = key("rhyolite_stairs");
+    public static final StairBlock RHYOLITE_STAIRS = registerBlock(RHYOLITE_STAIRS_KEY, new StairBlock(ModBlocks.RHYOLITE.defaultBlockState(), BlockBehaviour.Properties.of().setId(RHYOLITE_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> RHYOLITE_SLAB_KEY = key("rhyolite_slab");
+    public static final SlabBlock RHYOLITE_SLAB = registerBlock(RHYOLITE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(RHYOLITE_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> RHYOLITE_WALL_KEY = key("rhyolite_wall");
+    public static final WallBlock RHYOLITE_WALL = registerBlock(RHYOLITE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(RHYOLITE_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final ResourceKey<Block> SCHIST_STAIRS_KEY = key("schist_stairs");
+    public static final StairBlock SCHIST_STAIRS = registerBlock(SCHIST_STAIRS_KEY, new StairBlock(ModBlocks.SCHIST.defaultBlockState(), BlockBehaviour.Properties.of().setId(SCHIST_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SCHIST_SLAB_KEY = key("schist_slab");
+    public static final SlabBlock SCHIST_SLAB = registerBlock(SCHIST_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(SCHIST_SLAB_KEY).mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SCHIST_WALL_KEY = key("schist_wall");
+    public static final WallBlock SCHIST_WALL = registerBlock(SCHIST_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(SCHIST_WALL_KEY).mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final ResourceKey<Block> BLOODSTONE_STAIRS_KEY = key("bloodstone_stairs");
+    public static final StairBlock BLOODSTONE_STAIRS = registerBlock(BLOODSTONE_STAIRS_KEY, new StairBlock(ModBlocks.BLOODSTONE.defaultBlockState(), BlockBehaviour.Properties.of().setId(BLOODSTONE_STAIRS_KEY).mapColor(MapColor.NETHER).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLOODSTONE_SLAB_KEY = key("bloodstone_slab");
+    public static final SlabBlock BLOODSTONE_SLAB = registerBlock(BLOODSTONE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(BLOODSTONE_SLAB_KEY).mapColor(MapColor.NETHER).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLOODSTONE_WALL_KEY = key("bloodstone_wall");
+    public static final WallBlock BLOODSTONE_WALL = registerBlock(BLOODSTONE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(BLOODSTONE_WALL_KEY).mapColor(MapColor.NETHER).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    // --- Twigs Phase 1: Lote C (polished/bricks/cracked) ---
+    // Rhyolite
+    public static final ResourceKey<Block> POLISHED_RHYOLITE_KEY = key("polished_rhyolite");
+    public static final Block POLISHED_RHYOLITE = registerBlock(POLISHED_RHYOLITE_KEY, new Block(BlockBehaviour.Properties.of().setId(POLISHED_RHYOLITE_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_RHYOLITE_STAIRS_KEY = key("polished_rhyolite_stairs");
+    public static final StairBlock POLISHED_RHYOLITE_STAIRS = registerBlock(POLISHED_RHYOLITE_STAIRS_KEY, new StairBlock(ModBlocks.POLISHED_RHYOLITE.defaultBlockState(), BlockBehaviour.Properties.of().setId(POLISHED_RHYOLITE_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_RHYOLITE_SLAB_KEY = key("polished_rhyolite_slab");
+    public static final SlabBlock POLISHED_RHYOLITE_SLAB = registerBlock(POLISHED_RHYOLITE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(POLISHED_RHYOLITE_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final ResourceKey<Block> POLISHED_RHYOLITE_BRICKS_KEY = key("polished_rhyolite_bricks");
+    public static final Block POLISHED_RHYOLITE_BRICKS = registerBlock(POLISHED_RHYOLITE_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(POLISHED_RHYOLITE_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_RHYOLITE_BRICK_STAIRS_KEY = key("polished_rhyolite_brick_stairs");
+    public static final StairBlock POLISHED_RHYOLITE_BRICK_STAIRS = registerBlock(POLISHED_RHYOLITE_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.POLISHED_RHYOLITE_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(POLISHED_RHYOLITE_BRICK_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_RHYOLITE_BRICK_SLAB_KEY = key("polished_rhyolite_brick_slab");
+    public static final SlabBlock POLISHED_RHYOLITE_BRICK_SLAB = registerBlock(POLISHED_RHYOLITE_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(POLISHED_RHYOLITE_BRICK_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_RHYOLITE_BRICK_WALL_KEY = key("polished_rhyolite_brick_wall");
+    public static final WallBlock POLISHED_RHYOLITE_BRICK_WALL = registerBlock(POLISHED_RHYOLITE_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(POLISHED_RHYOLITE_BRICK_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final ResourceKey<Block> CRACKED_POLISHED_RHYOLITE_BRICKS_KEY = key("cracked_polished_rhyolite_bricks");
+    public static final Block CRACKED_POLISHED_RHYOLITE_BRICKS = registerBlock(CRACKED_POLISHED_RHYOLITE_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(CRACKED_POLISHED_RHYOLITE_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    // Schist
+    public static final ResourceKey<Block> POLISHED_SCHIST_KEY = key("polished_schist");
+    public static final Block POLISHED_SCHIST = registerBlock(POLISHED_SCHIST_KEY, new Block(BlockBehaviour.Properties.of().setId(POLISHED_SCHIST_KEY).mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_SCHIST_STAIRS_KEY = key("polished_schist_stairs");
+    public static final StairBlock POLISHED_SCHIST_STAIRS = registerBlock(POLISHED_SCHIST_STAIRS_KEY, new StairBlock(ModBlocks.POLISHED_SCHIST.defaultBlockState(), BlockBehaviour.Properties.of().setId(POLISHED_SCHIST_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_SCHIST_SLAB_KEY = key("polished_schist_slab");
+    public static final SlabBlock POLISHED_SCHIST_SLAB = registerBlock(POLISHED_SCHIST_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(POLISHED_SCHIST_SLAB_KEY).mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final ResourceKey<Block> POLISHED_SCHIST_BRICKS_KEY = key("polished_schist_bricks");
+    public static final Block POLISHED_SCHIST_BRICKS = registerBlock(POLISHED_SCHIST_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(POLISHED_SCHIST_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_SCHIST_BRICK_STAIRS_KEY = key("polished_schist_brick_stairs");
+    public static final StairBlock POLISHED_SCHIST_BRICK_STAIRS = registerBlock(POLISHED_SCHIST_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.POLISHED_SCHIST_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(POLISHED_SCHIST_BRICK_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_SCHIST_BRICK_SLAB_KEY = key("polished_schist_brick_slab");
+    public static final SlabBlock POLISHED_SCHIST_BRICK_SLAB = registerBlock(POLISHED_SCHIST_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(POLISHED_SCHIST_BRICK_SLAB_KEY).mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_SCHIST_BRICK_WALL_KEY = key("polished_schist_brick_wall");
+    public static final WallBlock POLISHED_SCHIST_BRICK_WALL = registerBlock(POLISHED_SCHIST_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(POLISHED_SCHIST_BRICK_WALL_KEY).mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final ResourceKey<Block> CRACKED_POLISHED_SCHIST_BRICKS_KEY = key("cracked_polished_schist_bricks");
+    public static final Block CRACKED_POLISHED_SCHIST_BRICKS = registerBlock(CRACKED_POLISHED_SCHIST_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(CRACKED_POLISHED_SCHIST_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    // Bloodstone
+    public static final ResourceKey<Block> POLISHED_BLOODSTONE_KEY = key("polished_bloodstone");
+    public static final Block POLISHED_BLOODSTONE = registerBlock(POLISHED_BLOODSTONE_KEY, new Block(BlockBehaviour.Properties.of().setId(POLISHED_BLOODSTONE_KEY).mapColor(MapColor.NETHER).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_BLOODSTONE_STAIRS_KEY = key("polished_bloodstone_stairs");
+    public static final StairBlock POLISHED_BLOODSTONE_STAIRS = registerBlock(POLISHED_BLOODSTONE_STAIRS_KEY, new StairBlock(ModBlocks.POLISHED_BLOODSTONE.defaultBlockState(), BlockBehaviour.Properties.of().setId(POLISHED_BLOODSTONE_STAIRS_KEY).mapColor(MapColor.NETHER).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_BLOODSTONE_SLAB_KEY = key("polished_bloodstone_slab");
+    public static final SlabBlock POLISHED_BLOODSTONE_SLAB = registerBlock(POLISHED_BLOODSTONE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(POLISHED_BLOODSTONE_SLAB_KEY).mapColor(MapColor.NETHER).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final ResourceKey<Block> POLISHED_BLOODSTONE_BRICKS_KEY = key("polished_bloodstone_bricks");
+    public static final Block POLISHED_BLOODSTONE_BRICKS = registerBlock(POLISHED_BLOODSTONE_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(POLISHED_BLOODSTONE_BRICKS_KEY).mapColor(MapColor.NETHER).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_BLOODSTONE_BRICK_STAIRS_KEY = key("polished_bloodstone_brick_stairs");
+    public static final StairBlock POLISHED_BLOODSTONE_BRICK_STAIRS = registerBlock(POLISHED_BLOODSTONE_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.POLISHED_BLOODSTONE_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(POLISHED_BLOODSTONE_BRICK_STAIRS_KEY).mapColor(MapColor.NETHER).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_BLOODSTONE_BRICK_SLAB_KEY = key("polished_bloodstone_brick_slab");
+    public static final SlabBlock POLISHED_BLOODSTONE_BRICK_SLAB = registerBlock(POLISHED_BLOODSTONE_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(POLISHED_BLOODSTONE_BRICK_SLAB_KEY).mapColor(MapColor.NETHER).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_BLOODSTONE_BRICK_WALL_KEY = key("polished_bloodstone_brick_wall");
+    public static final WallBlock POLISHED_BLOODSTONE_BRICK_WALL = registerBlock(POLISHED_BLOODSTONE_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(POLISHED_BLOODSTONE_BRICK_WALL_KEY).mapColor(MapColor.NETHER).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final ResourceKey<Block> CRACKED_POLISHED_BLOODSTONE_BRICKS_KEY = key("cracked_polished_bloodstone_bricks");
+    public static final Block CRACKED_POLISHED_BLOODSTONE_BRICKS = registerBlock(CRACKED_POLISHED_BLOODSTONE_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(CRACKED_POLISHED_BLOODSTONE_BRICKS_KEY).mapColor(MapColor.NETHER).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    // --- Twigs Phase 1: Lote D (columns + copper pillars, basic) ---
+    public static final ResourceKey<Block> QUARTZ_COLUMN_KEY = key("quartz_column");
+    public static final ColumnBlock QUARTZ_COLUMN = registerBlock(QUARTZ_COLUMN_KEY, new ColumnBlock(BlockBehaviour.Properties.of().setId(QUARTZ_COLUMN_KEY).mapColor(MapColor.QUARTZ).strength(2.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> STONE_COLUMN_KEY = key("stone_column");
+    public static final ColumnBlock STONE_COLUMN = registerBlock(STONE_COLUMN_KEY, new ColumnBlock(BlockBehaviour.Properties.of().setId(STONE_COLUMN_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> DEEPSLATE_COLUMN_KEY = key("deepslate_column");
+    public static final ColumnBlock DEEPSLATE_COLUMN = registerBlock(DEEPSLATE_COLUMN_KEY, new ColumnBlock(BlockBehaviour.Properties.of().setId(DEEPSLATE_COLUMN_KEY).mapColor(MapColor.DEEPSLATE).strength(3.0F, 6.0F).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLACKSTONE_COLUMN_KEY = key("blackstone_column");
+    public static final ColumnBlock BLACKSTONE_COLUMN = registerBlock(BLACKSTONE_COLUMN_KEY, new ColumnBlock(BlockBehaviour.Properties.of().setId(BLACKSTONE_COLUMN_KEY).mapColor(MapColor.COLOR_BLACK).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final ResourceKey<Block> COPPER_PILLAR_KEY = key("copper_pillar");
+    public static final Block COPPER_PILLAR = registerBlock(COPPER_PILLAR_KEY, new CopperPillarBlock(WeatheringCopper.WeatherState.UNAFFECTED, BlockBehaviour.Properties.of().setId(COPPER_PILLAR_KEY).mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> EXPOSED_COPPER_PILLAR_KEY = key("exposed_copper_pillar");
+    public static final Block EXPOSED_COPPER_PILLAR = registerBlock(EXPOSED_COPPER_PILLAR_KEY, new CopperPillarBlock(WeatheringCopper.WeatherState.EXPOSED, BlockBehaviour.Properties.of().setId(EXPOSED_COPPER_PILLAR_KEY).mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WEATHERED_COPPER_PILLAR_KEY = key("weathered_copper_pillar");
+    public static final Block WEATHERED_COPPER_PILLAR = registerBlock(WEATHERED_COPPER_PILLAR_KEY, new CopperPillarBlock(WeatheringCopper.WeatherState.WEATHERED, BlockBehaviour.Properties.of().setId(WEATHERED_COPPER_PILLAR_KEY).mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> OXIDIZED_COPPER_PILLAR_KEY = key("oxidized_copper_pillar");
+    public static final Block OXIDIZED_COPPER_PILLAR = registerBlock(OXIDIZED_COPPER_PILLAR_KEY, new CopperPillarBlock(WeatheringCopper.WeatherState.OXIDIZED, BlockBehaviour.Properties.of().setId(OXIDIZED_COPPER_PILLAR_KEY).mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WAXED_COPPER_PILLAR_KEY = key("waxed_copper_pillar");
+    public static final Block WAXED_COPPER_PILLAR = registerBlock(WAXED_COPPER_PILLAR_KEY, new Block(BlockBehaviour.Properties.of().setId(WAXED_COPPER_PILLAR_KEY).mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WAXED_EXPOSED_COPPER_PILLAR_KEY = key("waxed_exposed_copper_pillar");
+    public static final Block WAXED_EXPOSED_COPPER_PILLAR = registerBlock(WAXED_EXPOSED_COPPER_PILLAR_KEY, new Block(BlockBehaviour.Properties.of().setId(WAXED_EXPOSED_COPPER_PILLAR_KEY).mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WAXED_WEATHERED_COPPER_PILLAR_KEY = key("waxed_weathered_copper_pillar");
+    public static final Block WAXED_WEATHERED_COPPER_PILLAR = registerBlock(WAXED_WEATHERED_COPPER_PILLAR_KEY, new Block(BlockBehaviour.Properties.of().setId(WAXED_WEATHERED_COPPER_PILLAR_KEY).mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WAXED_OXIDIZED_COPPER_PILLAR_KEY = key("waxed_oxidized_copper_pillar");
+    public static final Block WAXED_OXIDIZED_COPPER_PILLAR = registerBlock(WAXED_OXIDIZED_COPPER_PILLAR_KEY, new Block(BlockBehaviour.Properties.of().setId(WAXED_OXIDIZED_COPPER_PILLAR_KEY).mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER).requiresCorrectToolForDrops()));
+
+    // --- Twigs Phase 1: Lote E ---
+    public static final ResourceKey<Block> POLISHED_BASALT_BRICKS_KEY = key("polished_basalt_bricks");
+    public static final Block POLISHED_BASALT_BRICKS = registerBlock(POLISHED_BASALT_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(POLISHED_BASALT_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SMOOTH_BASALT_BRICKS_KEY = key("smooth_basalt_bricks");
+    public static final Block SMOOTH_BASALT_BRICKS = registerBlock(SMOOTH_BASALT_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(SMOOTH_BASALT_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SMOOTH_BASALT_BRICK_STAIRS_KEY = key("smooth_basalt_brick_stairs");
+    public static final StairBlock SMOOTH_BASALT_BRICK_STAIRS = registerBlock(SMOOTH_BASALT_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.SMOOTH_BASALT_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(SMOOTH_BASALT_BRICK_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SMOOTH_BASALT_BRICK_SLAB_KEY = key("smooth_basalt_brick_slab");
+    public static final SlabBlock SMOOTH_BASALT_BRICK_SLAB = registerBlock(SMOOTH_BASALT_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(SMOOTH_BASALT_BRICK_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SMOOTH_BASALT_BRICK_WALL_KEY = key("smooth_basalt_brick_wall");
+    public static final WallBlock SMOOTH_BASALT_BRICK_WALL = registerBlock(SMOOTH_BASALT_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(SMOOTH_BASALT_BRICK_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CHISELED_SMOOTH_BASALT_BRICKS_KEY = key("chiseled_smooth_basalt_bricks");
+    public static final Block CHISELED_SMOOTH_BASALT_BRICKS = registerBlock(CHISELED_SMOOTH_BASALT_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(CHISELED_SMOOTH_BASALT_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CALCITE_STAIRS_KEY = key("calcite_stairs");
+    public static final StairBlock CALCITE_STAIRS = registerBlock(CALCITE_STAIRS_KEY, new StairBlock(Blocks.CALCITE.defaultBlockState(), BlockBehaviour.Properties.of().setId(CALCITE_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CALCITE_SLAB_KEY = key("calcite_slab");
+    public static final SlabBlock CALCITE_SLAB = registerBlock(CALCITE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(CALCITE_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CALCITE_WALL_KEY = key("calcite_wall");
+    public static final WallBlock CALCITE_WALL = registerBlock(CALCITE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(CALCITE_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_CALCITE_KEY = key("polished_calcite");
+    public static final Block POLISHED_CALCITE = registerBlock(POLISHED_CALCITE_KEY, new Block(BlockBehaviour.Properties.of().setId(POLISHED_CALCITE_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_CALCITE_STAIRS_KEY = key("polished_calcite_stairs");
+    public static final StairBlock POLISHED_CALCITE_STAIRS = registerBlock(POLISHED_CALCITE_STAIRS_KEY, new StairBlock(ModBlocks.POLISHED_CALCITE.defaultBlockState(), BlockBehaviour.Properties.of().setId(POLISHED_CALCITE_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_CALCITE_SLAB_KEY = key("polished_calcite_slab");
+    public static final SlabBlock POLISHED_CALCITE_SLAB = registerBlock(POLISHED_CALCITE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(POLISHED_CALCITE_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_CALCITE_BRICKS_KEY = key("polished_calcite_bricks");
+    public static final Block POLISHED_CALCITE_BRICKS = registerBlock(POLISHED_CALCITE_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(POLISHED_CALCITE_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_CALCITE_BRICK_STAIRS_KEY = key("polished_calcite_brick_stairs");
+    public static final StairBlock POLISHED_CALCITE_BRICK_STAIRS = registerBlock(POLISHED_CALCITE_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.POLISHED_CALCITE_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(POLISHED_CALCITE_BRICK_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_CALCITE_BRICK_SLAB_KEY = key("polished_calcite_brick_slab");
+    public static final SlabBlock POLISHED_CALCITE_BRICK_SLAB = registerBlock(POLISHED_CALCITE_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(POLISHED_CALCITE_BRICK_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_CALCITE_BRICK_WALL_KEY = key("polished_calcite_brick_wall");
+    public static final WallBlock POLISHED_CALCITE_BRICK_WALL = registerBlock(POLISHED_CALCITE_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(POLISHED_CALCITE_BRICK_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CRACKED_POLISHED_CALCITE_BRICKS_KEY = key("cracked_polished_calcite_bricks");
+    public static final Block CRACKED_POLISHED_CALCITE_BRICKS = registerBlock(CRACKED_POLISHED_CALCITE_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(CRACKED_POLISHED_CALCITE_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> TUFF_STAIRS_KEY = key("tuff_stairs");
+    public static final StairBlock TUFF_STAIRS = registerBlock(TUFF_STAIRS_KEY, new StairBlock(Blocks.TUFF.defaultBlockState(), BlockBehaviour.Properties.of().setId(TUFF_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> TUFF_SLAB_KEY = key("tuff_slab");
+    public static final SlabBlock TUFF_SLAB = registerBlock(TUFF_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(TUFF_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> TUFF_WALL_KEY = key("tuff_wall");
+    public static final WallBlock TUFF_WALL = registerBlock(TUFF_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(TUFF_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_TUFF_KEY = key("polished_tuff");
+    public static final Block POLISHED_TUFF = registerBlock(POLISHED_TUFF_KEY, new Block(BlockBehaviour.Properties.of().setId(POLISHED_TUFF_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_TUFF_STAIRS_KEY = key("polished_tuff_stairs");
+    public static final StairBlock POLISHED_TUFF_STAIRS = registerBlock(POLISHED_TUFF_STAIRS_KEY, new StairBlock(ModBlocks.POLISHED_TUFF.defaultBlockState(), BlockBehaviour.Properties.of().setId(POLISHED_TUFF_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_TUFF_SLAB_KEY = key("polished_tuff_slab");
+    public static final SlabBlock POLISHED_TUFF_SLAB = registerBlock(POLISHED_TUFF_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(POLISHED_TUFF_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_TUFF_BRICKS_KEY = key("polished_tuff_bricks");
+    public static final Block POLISHED_TUFF_BRICKS = registerBlock(POLISHED_TUFF_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(POLISHED_TUFF_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_TUFF_BRICK_STAIRS_KEY = key("polished_tuff_brick_stairs");
+    public static final StairBlock POLISHED_TUFF_BRICK_STAIRS = registerBlock(POLISHED_TUFF_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.POLISHED_TUFF_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(POLISHED_TUFF_BRICK_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_TUFF_BRICK_SLAB_KEY = key("polished_tuff_brick_slab");
+    public static final SlabBlock POLISHED_TUFF_BRICK_SLAB = registerBlock(POLISHED_TUFF_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(POLISHED_TUFF_BRICK_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_TUFF_BRICK_WALL_KEY = key("polished_tuff_brick_wall");
+    public static final WallBlock POLISHED_TUFF_BRICK_WALL = registerBlock(POLISHED_TUFF_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(POLISHED_TUFF_BRICK_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CRACKED_POLISHED_TUFF_BRICKS_KEY = key("cracked_polished_tuff_bricks");
+    public static final Block CRACKED_POLISHED_TUFF_BRICKS = registerBlock(CRACKED_POLISHED_TUFF_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(CRACKED_POLISHED_TUFF_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MIXED_BRICKS_KEY = key("mixed_bricks");
+    public static final Block MIXED_BRICKS = registerBlock(MIXED_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(MIXED_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CHISELED_BRICKS_KEY = key("chiseled_bricks");
+    public static final Block CHISELED_BRICKS = registerBlock(CHISELED_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(CHISELED_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CRACKED_BRICKS_KEY = key("cracked_bricks");
+    public static final Block CRACKED_BRICKS = registerBlock(CRACKED_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(CRACKED_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MOSSY_BRICKS_KEY = key("mossy_bricks");
+    public static final Block MOSSY_BRICKS = registerBlock(MOSSY_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(MOSSY_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MOSSY_BRICK_STAIRS_KEY = key("mossy_brick_stairs");
+    public static final StairBlock MOSSY_BRICK_STAIRS = registerBlock(MOSSY_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.MOSSY_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(MOSSY_BRICK_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MOSSY_BRICK_SLAB_KEY = key("mossy_brick_slab");
+    public static final SlabBlock MOSSY_BRICK_SLAB = registerBlock(MOSSY_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(MOSSY_BRICK_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MOSSY_BRICK_WALL_KEY = key("mossy_brick_wall");
+    public static final WallBlock MOSSY_BRICK_WALL = registerBlock(MOSSY_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(MOSSY_BRICK_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GRAVEL_BRICKS_KEY = key("gravel_bricks");
+    public static final Block GRAVEL_BRICKS = registerBlock(GRAVEL_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(GRAVEL_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GRAVEL_BRICK_STAIRS_KEY = key("gravel_brick_stairs");
+    public static final StairBlock GRAVEL_BRICK_STAIRS = registerBlock(GRAVEL_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.GRAVEL_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(GRAVEL_BRICK_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GRAVEL_BRICK_SLAB_KEY = key("gravel_brick_slab");
+    public static final SlabBlock GRAVEL_BRICK_SLAB = registerBlock(GRAVEL_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(GRAVEL_BRICK_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GRAVEL_BRICK_WALL_KEY = key("gravel_brick_wall");
+    public static final WallBlock GRAVEL_BRICK_WALL = registerBlock(GRAVEL_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(GRAVEL_BRICK_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SMOOTH_STONE_BRICKS_KEY = key("smooth_stone_bricks");
+    public static final Block SMOOTH_STONE_BRICKS = registerBlock(SMOOTH_STONE_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(SMOOTH_STONE_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SMOOTH_STONE_BRICK_STAIRS_KEY = key("smooth_stone_brick_stairs");
+    public static final StairBlock SMOOTH_STONE_BRICK_STAIRS = registerBlock(SMOOTH_STONE_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.SMOOTH_STONE_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(SMOOTH_STONE_BRICK_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SMOOTH_STONE_BRICK_SLAB_KEY = key("smooth_stone_brick_slab");
+    public static final SlabBlock SMOOTH_STONE_BRICK_SLAB = registerBlock(SMOOTH_STONE_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(SMOOTH_STONE_BRICK_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SMOOTH_STONE_BRICK_WALL_KEY = key("smooth_stone_brick_wall");
+    public static final WallBlock SMOOTH_STONE_BRICK_WALL = registerBlock(SMOOTH_STONE_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(SMOOTH_STONE_BRICK_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> COBBLESTONE_BRICKS_KEY = key("cobblestone_bricks");
+    public static final Block COBBLESTONE_BRICKS = registerBlock(COBBLESTONE_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(COBBLESTONE_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> COBBLESTONE_BRICK_STAIRS_KEY = key("cobblestone_brick_stairs");
+    public static final StairBlock COBBLESTONE_BRICK_STAIRS = registerBlock(COBBLESTONE_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.COBBLESTONE_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(COBBLESTONE_BRICK_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> COBBLESTONE_BRICK_SLAB_KEY = key("cobblestone_brick_slab");
+    public static final SlabBlock COBBLESTONE_BRICK_SLAB = registerBlock(COBBLESTONE_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(COBBLESTONE_BRICK_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> COBBLESTONE_BRICK_WALL_KEY = key("cobblestone_brick_wall");
+    public static final WallBlock COBBLESTONE_BRICK_WALL = registerBlock(COBBLESTONE_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(COBBLESTONE_BRICK_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CRACKED_COBBLESTONE_BRICKS_KEY = key("cracked_cobblestone_bricks");
+    public static final Block CRACKED_COBBLESTONE_BRICKS = registerBlock(CRACKED_COBBLESTONE_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(CRACKED_COBBLESTONE_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MOSSY_COBBLESTONE_BRICKS_KEY = key("mossy_cobblestone_bricks");
+    public static final Block MOSSY_COBBLESTONE_BRICKS = registerBlock(MOSSY_COBBLESTONE_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(MOSSY_COBBLESTONE_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MOSSY_COBBLESTONE_BRICK_STAIRS_KEY = key("mossy_cobblestone_brick_stairs");
+    public static final StairBlock MOSSY_COBBLESTONE_BRICK_STAIRS = registerBlock(MOSSY_COBBLESTONE_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.MOSSY_COBBLESTONE_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(MOSSY_COBBLESTONE_BRICK_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MOSSY_COBBLESTONE_BRICK_SLAB_KEY = key("mossy_cobblestone_brick_slab");
+    public static final SlabBlock MOSSY_COBBLESTONE_BRICK_SLAB = registerBlock(MOSSY_COBBLESTONE_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(MOSSY_COBBLESTONE_BRICK_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MOSSY_COBBLESTONE_BRICK_WALL_KEY = key("mossy_cobblestone_brick_wall");
+    public static final WallBlock MOSSY_COBBLESTONE_BRICK_WALL = registerBlock(MOSSY_COBBLESTONE_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(MOSSY_COBBLESTONE_BRICK_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> TWISTING_POLISHED_BLACKSTONE_BRICKS_KEY = key("twisting_polished_blackstone_bricks");
+    public static final Block TWISTING_POLISHED_BLACKSTONE_BRICKS = registerBlock(TWISTING_POLISHED_BLACKSTONE_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(TWISTING_POLISHED_BLACKSTONE_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> TWISTING_POLISHED_BLACKSTONE_BRICK_STAIRS_KEY = key("twisting_polished_blackstone_brick_stairs");
+    public static final StairBlock TWISTING_POLISHED_BLACKSTONE_BRICK_STAIRS = registerBlock(TWISTING_POLISHED_BLACKSTONE_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.TWISTING_POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(TWISTING_POLISHED_BLACKSTONE_BRICK_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> TWISTING_POLISHED_BLACKSTONE_BRICK_SLAB_KEY = key("twisting_polished_blackstone_brick_slab");
+    public static final SlabBlock TWISTING_POLISHED_BLACKSTONE_BRICK_SLAB = registerBlock(TWISTING_POLISHED_BLACKSTONE_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(TWISTING_POLISHED_BLACKSTONE_BRICK_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> TWISTING_POLISHED_BLACKSTONE_BRICK_WALL_KEY = key("twisting_polished_blackstone_brick_wall");
+    public static final WallBlock TWISTING_POLISHED_BLACKSTONE_BRICK_WALL = registerBlock(TWISTING_POLISHED_BLACKSTONE_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(TWISTING_POLISHED_BLACKSTONE_BRICK_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WEEPING_POLISHED_BLACKSTONE_BRICKS_KEY = key("weeping_polished_blackstone_bricks");
+    public static final Block WEEPING_POLISHED_BLACKSTONE_BRICKS = registerBlock(WEEPING_POLISHED_BLACKSTONE_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(WEEPING_POLISHED_BLACKSTONE_BRICKS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WEEPING_POLISHED_BLACKSTONE_BRICK_STAIRS_KEY = key("weeping_polished_blackstone_brick_stairs");
+    public static final StairBlock WEEPING_POLISHED_BLACKSTONE_BRICK_STAIRS = registerBlock(WEEPING_POLISHED_BLACKSTONE_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.WEEPING_POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(WEEPING_POLISHED_BLACKSTONE_BRICK_STAIRS_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WEEPING_POLISHED_BLACKSTONE_BRICK_SLAB_KEY = key("weeping_polished_blackstone_brick_slab");
+    public static final SlabBlock WEEPING_POLISHED_BLACKSTONE_BRICK_SLAB = registerBlock(WEEPING_POLISHED_BLACKSTONE_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(WEEPING_POLISHED_BLACKSTONE_BRICK_SLAB_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WEEPING_POLISHED_BLACKSTONE_BRICK_WALL_KEY = key("weeping_polished_blackstone_brick_wall");
+    public static final WallBlock WEEPING_POLISHED_BLACKSTONE_BRICK_WALL = registerBlock(WEEPING_POLISHED_BLACKSTONE_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(WEEPING_POLISHED_BLACKSTONE_BRICK_WALL_KEY).mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    // --- Twigs Phase 1: Lote F ---
+    public static final ResourceKey<Block> OAK_TABLE_KEY = key("oak_table");
+    public static final TableBlock OAK_TABLE = registerBlock(OAK_TABLE_KEY, new TableBlock(BlockBehaviour.Properties.of().setId(OAK_TABLE_KEY).mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SPRUCE_TABLE_KEY = key("spruce_table");
+    public static final TableBlock SPRUCE_TABLE = registerBlock(SPRUCE_TABLE_KEY, new TableBlock(BlockBehaviour.Properties.of().setId(SPRUCE_TABLE_KEY).mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BIRCH_TABLE_KEY = key("birch_table");
+    public static final TableBlock BIRCH_TABLE = registerBlock(BIRCH_TABLE_KEY, new TableBlock(BlockBehaviour.Properties.of().setId(BIRCH_TABLE_KEY).mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> JUNGLE_TABLE_KEY = key("jungle_table");
+    public static final TableBlock JUNGLE_TABLE = registerBlock(JUNGLE_TABLE_KEY, new TableBlock(BlockBehaviour.Properties.of().setId(JUNGLE_TABLE_KEY).mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> ACACIA_TABLE_KEY = key("acacia_table");
+    public static final TableBlock ACACIA_TABLE = registerBlock(ACACIA_TABLE_KEY, new TableBlock(BlockBehaviour.Properties.of().setId(ACACIA_TABLE_KEY).mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> DARK_OAK_TABLE_KEY = key("dark_oak_table");
+    public static final TableBlock DARK_OAK_TABLE = registerBlock(DARK_OAK_TABLE_KEY, new TableBlock(BlockBehaviour.Properties.of().setId(DARK_OAK_TABLE_KEY).mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MANGROVE_TABLE_KEY = key("mangrove_table");
+    public static final TableBlock MANGROVE_TABLE = registerBlock(MANGROVE_TABLE_KEY, new TableBlock(BlockBehaviour.Properties.of().setId(MANGROVE_TABLE_KEY).mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CHERRY_TABLE_KEY = key("cherry_table");
+    public static final TableBlock CHERRY_TABLE = registerBlock(CHERRY_TABLE_KEY, new TableBlock(BlockBehaviour.Properties.of().setId(CHERRY_TABLE_KEY).mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BAMBOO_TABLE_KEY = key("bamboo_table");
+    public static final TableBlock BAMBOO_TABLE = registerBlock(BAMBOO_TABLE_KEY, new TableBlock(BlockBehaviour.Properties.of().setId(BAMBOO_TABLE_KEY).mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CRIMSON_TABLE_KEY = key("crimson_table");
+    public static final TableBlock CRIMSON_TABLE = registerBlock(CRIMSON_TABLE_KEY, new TableBlock(BlockBehaviour.Properties.of().setId(CRIMSON_TABLE_KEY).mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WARPED_TABLE_KEY = key("warped_table");
+    public static final TableBlock WARPED_TABLE = registerBlock(WARPED_TABLE_KEY, new TableBlock(BlockBehaviour.Properties.of().setId(WARPED_TABLE_KEY).mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BAMBOO_THATCH_KEY = key("bamboo_thatch");
+    public static final Block BAMBOO_THATCH = registerBlock(BAMBOO_THATCH_KEY, new Block(BlockBehaviour.Properties.of().setId(BAMBOO_THATCH_KEY).mapColor(MapColor.COLOR_YELLOW).strength(0.5F, 0.5F).sound(SoundType.GRASS).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BAMBOO_THATCH_SLAB_KEY = key("bamboo_thatch_slab");
+    public static final SlabBlock BAMBOO_THATCH_SLAB = registerBlock(BAMBOO_THATCH_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(BAMBOO_THATCH_SLAB_KEY).mapColor(MapColor.COLOR_YELLOW).strength(0.5F, 0.5F).sound(SoundType.GRASS).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BAMBOO_MAT_KEY = key("bamboo_mat");
+    public static final BambooMatBlock BAMBOO_MAT = registerBlock(BAMBOO_MAT_KEY, new BambooMatBlock(BlockBehaviour.Properties.of().setId(BAMBOO_MAT_KEY).mapColor(MapColor.COLOR_YELLOW).strength(0.1F, 0.1F).sound(SoundType.GRASS).noOcclusion().requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> POLISHED_AMETHYST_KEY = key("polished_amethyst");
+    public static final Block POLISHED_AMETHYST = registerBlock(POLISHED_AMETHYST_KEY, new Block(BlockBehaviour.Properties.of().setId(POLISHED_AMETHYST_KEY).mapColor(MapColor.COLOR_PURPLE).strength(1.5F, 6.0F).sound(SoundType.AMETHYST).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CUT_AMETHYST_KEY = key("cut_amethyst");
+    public static final CutAmethystBlock CUT_AMETHYST = registerBlock(CUT_AMETHYST_KEY, new CutAmethystBlock(BlockBehaviour.Properties.of().setId(CUT_AMETHYST_KEY).mapColor(MapColor.COLOR_PURPLE).strength(1.5F, 6.0F).sound(SoundType.AMETHYST).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CRIMSON_SHROOMLAMP_KEY = key("crimson_shroomlamp");
+    public static final Block CRIMSON_SHROOMLAMP = registerBlock(CRIMSON_SHROOMLAMP_KEY, new Block(BlockBehaviour.Properties.of().setId(CRIMSON_SHROOMLAMP_KEY).mapColor(MapColor.NETHER).strength(0.5F, 0.5F).lightLevel(s -> 15).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WARPED_SHROOMLAMP_KEY = key("warped_shroomlamp");
+    public static final Block WARPED_SHROOMLAMP = registerBlock(WARPED_SHROOMLAMP_KEY, new Block(BlockBehaviour.Properties.of().setId(WARPED_SHROOMLAMP_KEY).mapColor(MapColor.NETHER).strength(0.5F, 0.5F).lightLevel(s -> 15).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> COMPACTED_DRIPSTONE_KEY = key("compacted_dripstone");
+    public static final Block COMPACTED_DRIPSTONE = registerBlock(COMPACTED_DRIPSTONE_KEY, new Block(BlockBehaviour.Properties.of().setId(COMPACTED_DRIPSTONE_KEY).mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> ROCKY_DIRT_KEY = key("rocky_dirt");
+    public static final Block ROCKY_DIRT = registerBlock(ROCKY_DIRT_KEY, new Block(BlockBehaviour.Properties.of().setId(ROCKY_DIRT_KEY).mapColor(MapColor.DIRT).strength(0.5F, 0.5F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops()));
+
+    // --- Twigs Phase 1: Lote G1 (silt base) ---
+    public static final ResourceKey<Block> SILT_KEY = key("silt");
+    public static final Block SILT = registerBlock(SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SILT_BRICKS_KEY = key("silt_bricks");
+    public static final Block SILT_BRICKS = registerBlock(SILT_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(SILT_BRICKS_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SILT_BRICK_STAIRS_KEY = key("silt_brick_stairs");
+    public static final StairBlock SILT_BRICK_STAIRS = registerBlock(SILT_BRICK_STAIRS_KEY, new StairBlock(ModBlocks.SILT_BRICKS.defaultBlockState(), BlockBehaviour.Properties.of().setId(SILT_BRICK_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SILT_BRICK_SLAB_KEY = key("silt_brick_slab");
+    public static final SlabBlock SILT_BRICK_SLAB = registerBlock(SILT_BRICK_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(SILT_BRICK_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SILT_BRICK_WALL_KEY = key("silt_brick_wall");
+    public static final WallBlock SILT_BRICK_WALL = registerBlock(SILT_BRICK_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(SILT_BRICK_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MIXED_SILT_BRICKS_KEY = key("mixed_silt_bricks");
+    public static final Block MIXED_SILT_BRICKS = registerBlock(MIXED_SILT_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(MIXED_SILT_BRICKS_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CHISELED_SILT_BRICKS_KEY = key("chiseled_silt_bricks");
+    public static final Block CHISELED_SILT_BRICKS = registerBlock(CHISELED_SILT_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(CHISELED_SILT_BRICKS_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CRACKED_SILT_BRICKS_KEY = key("cracked_silt_bricks");
+    public static final Block CRACKED_SILT_BRICKS = registerBlock(CRACKED_SILT_BRICKS_KEY, new Block(BlockBehaviour.Properties.of().setId(CRACKED_SILT_BRICKS_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> PACKED_SILT_KEY = key("packed_silt");
+    public static final Block PACKED_SILT = registerBlock(PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WHITE_PACKED_SILT_KEY = key("white_packed_silt");
+    public static final Block WHITE_PACKED_SILT = registerBlock(WHITE_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(WHITE_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> ORANGE_PACKED_SILT_KEY = key("orange_packed_silt");
+    public static final Block ORANGE_PACKED_SILT = registerBlock(ORANGE_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(ORANGE_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MAGENTA_PACKED_SILT_KEY = key("magenta_packed_silt");
+    public static final Block MAGENTA_PACKED_SILT = registerBlock(MAGENTA_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(MAGENTA_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIGHT_BLUE_PACKED_SILT_KEY = key("light_blue_packed_silt");
+    public static final Block LIGHT_BLUE_PACKED_SILT = registerBlock(LIGHT_BLUE_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(LIGHT_BLUE_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> YELLOW_PACKED_SILT_KEY = key("yellow_packed_silt");
+    public static final Block YELLOW_PACKED_SILT = registerBlock(YELLOW_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(YELLOW_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIME_PACKED_SILT_KEY = key("lime_packed_silt");
+    public static final Block LIME_PACKED_SILT = registerBlock(LIME_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(LIME_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> PINK_PACKED_SILT_KEY = key("pink_packed_silt");
+    public static final Block PINK_PACKED_SILT = registerBlock(PINK_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(PINK_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GRAY_PACKED_SILT_KEY = key("gray_packed_silt");
+    public static final Block GRAY_PACKED_SILT = registerBlock(GRAY_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(GRAY_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIGHT_GRAY_PACKED_SILT_KEY = key("light_gray_packed_silt");
+    public static final Block LIGHT_GRAY_PACKED_SILT = registerBlock(LIGHT_GRAY_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(LIGHT_GRAY_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CYAN_PACKED_SILT_KEY = key("cyan_packed_silt");
+    public static final Block CYAN_PACKED_SILT = registerBlock(CYAN_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(CYAN_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> PURPLE_PACKED_SILT_KEY = key("purple_packed_silt");
+    public static final Block PURPLE_PACKED_SILT = registerBlock(PURPLE_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(PURPLE_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLUE_PACKED_SILT_KEY = key("blue_packed_silt");
+    public static final Block BLUE_PACKED_SILT = registerBlock(BLUE_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(BLUE_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BROWN_PACKED_SILT_KEY = key("brown_packed_silt");
+    public static final Block BROWN_PACKED_SILT = registerBlock(BROWN_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(BROWN_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GREEN_PACKED_SILT_KEY = key("green_packed_silt");
+    public static final Block GREEN_PACKED_SILT = registerBlock(GREEN_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(GREEN_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> RED_PACKED_SILT_KEY = key("red_packed_silt");
+    public static final Block RED_PACKED_SILT = registerBlock(RED_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(RED_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLACK_PACKED_SILT_KEY = key("black_packed_silt");
+    public static final Block BLACK_PACKED_SILT = registerBlock(BLACK_PACKED_SILT_KEY, new Block(BlockBehaviour.Properties.of().setId(BLACK_PACKED_SILT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.MUD).requiresCorrectToolForDrops()));
+
+    // --- Twigs Phase 1: Lote G2 (shingles + pots) ---
+    public static final ResourceKey<Block> SILT_SHINGLES_KEY = key("silt_shingles");
+    public static final Block SILT_SHINGLES = registerBlock(SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SILT_SHINGLE_STAIRS_KEY = key("silt_shingle_stairs");
+    public static final StairBlock SILT_SHINGLE_STAIRS = registerBlock(SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SILT_SHINGLE_SLAB_KEY = key("silt_shingle_slab");
+    public static final SlabBlock SILT_SHINGLE_SLAB = registerBlock(SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SILT_SHINGLE_WALL_KEY = key("silt_shingle_wall");
+    public static final WallBlock SILT_SHINGLE_WALL = registerBlock(SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WHITE_SILT_SHINGLES_KEY = key("white_silt_shingles");
+    public static final Block WHITE_SILT_SHINGLES = registerBlock(WHITE_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(WHITE_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WHITE_SILT_SHINGLE_STAIRS_KEY = key("white_silt_shingle_stairs");
+    public static final StairBlock WHITE_SILT_SHINGLE_STAIRS = registerBlock(WHITE_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.WHITE_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(WHITE_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WHITE_SILT_SHINGLE_SLAB_KEY = key("white_silt_shingle_slab");
+    public static final SlabBlock WHITE_SILT_SHINGLE_SLAB = registerBlock(WHITE_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(WHITE_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WHITE_SILT_SHINGLE_WALL_KEY = key("white_silt_shingle_wall");
+    public static final WallBlock WHITE_SILT_SHINGLE_WALL = registerBlock(WHITE_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(WHITE_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> ORANGE_SILT_SHINGLES_KEY = key("orange_silt_shingles");
+    public static final Block ORANGE_SILT_SHINGLES = registerBlock(ORANGE_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(ORANGE_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> ORANGE_SILT_SHINGLE_STAIRS_KEY = key("orange_silt_shingle_stairs");
+    public static final StairBlock ORANGE_SILT_SHINGLE_STAIRS = registerBlock(ORANGE_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.ORANGE_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(ORANGE_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> ORANGE_SILT_SHINGLE_SLAB_KEY = key("orange_silt_shingle_slab");
+    public static final SlabBlock ORANGE_SILT_SHINGLE_SLAB = registerBlock(ORANGE_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(ORANGE_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> ORANGE_SILT_SHINGLE_WALL_KEY = key("orange_silt_shingle_wall");
+    public static final WallBlock ORANGE_SILT_SHINGLE_WALL = registerBlock(ORANGE_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(ORANGE_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MAGENTA_SILT_SHINGLES_KEY = key("magenta_silt_shingles");
+    public static final Block MAGENTA_SILT_SHINGLES = registerBlock(MAGENTA_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(MAGENTA_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MAGENTA_SILT_SHINGLE_STAIRS_KEY = key("magenta_silt_shingle_stairs");
+    public static final StairBlock MAGENTA_SILT_SHINGLE_STAIRS = registerBlock(MAGENTA_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.MAGENTA_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(MAGENTA_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MAGENTA_SILT_SHINGLE_SLAB_KEY = key("magenta_silt_shingle_slab");
+    public static final SlabBlock MAGENTA_SILT_SHINGLE_SLAB = registerBlock(MAGENTA_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(MAGENTA_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MAGENTA_SILT_SHINGLE_WALL_KEY = key("magenta_silt_shingle_wall");
+    public static final WallBlock MAGENTA_SILT_SHINGLE_WALL = registerBlock(MAGENTA_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(MAGENTA_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIGHT_BLUE_SILT_SHINGLES_KEY = key("light_blue_silt_shingles");
+    public static final Block LIGHT_BLUE_SILT_SHINGLES = registerBlock(LIGHT_BLUE_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(LIGHT_BLUE_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIGHT_BLUE_SILT_SHINGLE_STAIRS_KEY = key("light_blue_silt_shingle_stairs");
+    public static final StairBlock LIGHT_BLUE_SILT_SHINGLE_STAIRS = registerBlock(LIGHT_BLUE_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.LIGHT_BLUE_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(LIGHT_BLUE_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIGHT_BLUE_SILT_SHINGLE_SLAB_KEY = key("light_blue_silt_shingle_slab");
+    public static final SlabBlock LIGHT_BLUE_SILT_SHINGLE_SLAB = registerBlock(LIGHT_BLUE_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(LIGHT_BLUE_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIGHT_BLUE_SILT_SHINGLE_WALL_KEY = key("light_blue_silt_shingle_wall");
+    public static final WallBlock LIGHT_BLUE_SILT_SHINGLE_WALL = registerBlock(LIGHT_BLUE_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(LIGHT_BLUE_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> YELLOW_SILT_SHINGLES_KEY = key("yellow_silt_shingles");
+    public static final Block YELLOW_SILT_SHINGLES = registerBlock(YELLOW_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(YELLOW_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> YELLOW_SILT_SHINGLE_STAIRS_KEY = key("yellow_silt_shingle_stairs");
+    public static final StairBlock YELLOW_SILT_SHINGLE_STAIRS = registerBlock(YELLOW_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.YELLOW_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(YELLOW_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> YELLOW_SILT_SHINGLE_SLAB_KEY = key("yellow_silt_shingle_slab");
+    public static final SlabBlock YELLOW_SILT_SHINGLE_SLAB = registerBlock(YELLOW_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(YELLOW_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> YELLOW_SILT_SHINGLE_WALL_KEY = key("yellow_silt_shingle_wall");
+    public static final WallBlock YELLOW_SILT_SHINGLE_WALL = registerBlock(YELLOW_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(YELLOW_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIME_SILT_SHINGLES_KEY = key("lime_silt_shingles");
+    public static final Block LIME_SILT_SHINGLES = registerBlock(LIME_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(LIME_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIME_SILT_SHINGLE_STAIRS_KEY = key("lime_silt_shingle_stairs");
+    public static final StairBlock LIME_SILT_SHINGLE_STAIRS = registerBlock(LIME_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.LIME_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(LIME_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIME_SILT_SHINGLE_SLAB_KEY = key("lime_silt_shingle_slab");
+    public static final SlabBlock LIME_SILT_SHINGLE_SLAB = registerBlock(LIME_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(LIME_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIME_SILT_SHINGLE_WALL_KEY = key("lime_silt_shingle_wall");
+    public static final WallBlock LIME_SILT_SHINGLE_WALL = registerBlock(LIME_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(LIME_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> PINK_SILT_SHINGLES_KEY = key("pink_silt_shingles");
+    public static final Block PINK_SILT_SHINGLES = registerBlock(PINK_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(PINK_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> PINK_SILT_SHINGLE_STAIRS_KEY = key("pink_silt_shingle_stairs");
+    public static final StairBlock PINK_SILT_SHINGLE_STAIRS = registerBlock(PINK_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.PINK_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(PINK_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> PINK_SILT_SHINGLE_SLAB_KEY = key("pink_silt_shingle_slab");
+    public static final SlabBlock PINK_SILT_SHINGLE_SLAB = registerBlock(PINK_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(PINK_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> PINK_SILT_SHINGLE_WALL_KEY = key("pink_silt_shingle_wall");
+    public static final WallBlock PINK_SILT_SHINGLE_WALL = registerBlock(PINK_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(PINK_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GRAY_SILT_SHINGLES_KEY = key("gray_silt_shingles");
+    public static final Block GRAY_SILT_SHINGLES = registerBlock(GRAY_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(GRAY_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GRAY_SILT_SHINGLE_STAIRS_KEY = key("gray_silt_shingle_stairs");
+    public static final StairBlock GRAY_SILT_SHINGLE_STAIRS = registerBlock(GRAY_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.GRAY_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(GRAY_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GRAY_SILT_SHINGLE_SLAB_KEY = key("gray_silt_shingle_slab");
+    public static final SlabBlock GRAY_SILT_SHINGLE_SLAB = registerBlock(GRAY_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(GRAY_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GRAY_SILT_SHINGLE_WALL_KEY = key("gray_silt_shingle_wall");
+    public static final WallBlock GRAY_SILT_SHINGLE_WALL = registerBlock(GRAY_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(GRAY_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIGHT_GRAY_SILT_SHINGLES_KEY = key("light_gray_silt_shingles");
+    public static final Block LIGHT_GRAY_SILT_SHINGLES = registerBlock(LIGHT_GRAY_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(LIGHT_GRAY_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIGHT_GRAY_SILT_SHINGLE_STAIRS_KEY = key("light_gray_silt_shingle_stairs");
+    public static final StairBlock LIGHT_GRAY_SILT_SHINGLE_STAIRS = registerBlock(LIGHT_GRAY_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.LIGHT_GRAY_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(LIGHT_GRAY_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIGHT_GRAY_SILT_SHINGLE_SLAB_KEY = key("light_gray_silt_shingle_slab");
+    public static final SlabBlock LIGHT_GRAY_SILT_SHINGLE_SLAB = registerBlock(LIGHT_GRAY_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(LIGHT_GRAY_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIGHT_GRAY_SILT_SHINGLE_WALL_KEY = key("light_gray_silt_shingle_wall");
+    public static final WallBlock LIGHT_GRAY_SILT_SHINGLE_WALL = registerBlock(LIGHT_GRAY_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(LIGHT_GRAY_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CYAN_SILT_SHINGLES_KEY = key("cyan_silt_shingles");
+    public static final Block CYAN_SILT_SHINGLES = registerBlock(CYAN_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(CYAN_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CYAN_SILT_SHINGLE_STAIRS_KEY = key("cyan_silt_shingle_stairs");
+    public static final StairBlock CYAN_SILT_SHINGLE_STAIRS = registerBlock(CYAN_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.CYAN_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(CYAN_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CYAN_SILT_SHINGLE_SLAB_KEY = key("cyan_silt_shingle_slab");
+    public static final SlabBlock CYAN_SILT_SHINGLE_SLAB = registerBlock(CYAN_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(CYAN_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CYAN_SILT_SHINGLE_WALL_KEY = key("cyan_silt_shingle_wall");
+    public static final WallBlock CYAN_SILT_SHINGLE_WALL = registerBlock(CYAN_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(CYAN_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> PURPLE_SILT_SHINGLES_KEY = key("purple_silt_shingles");
+    public static final Block PURPLE_SILT_SHINGLES = registerBlock(PURPLE_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(PURPLE_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> PURPLE_SILT_SHINGLE_STAIRS_KEY = key("purple_silt_shingle_stairs");
+    public static final StairBlock PURPLE_SILT_SHINGLE_STAIRS = registerBlock(PURPLE_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.PURPLE_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(PURPLE_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> PURPLE_SILT_SHINGLE_SLAB_KEY = key("purple_silt_shingle_slab");
+    public static final SlabBlock PURPLE_SILT_SHINGLE_SLAB = registerBlock(PURPLE_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(PURPLE_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> PURPLE_SILT_SHINGLE_WALL_KEY = key("purple_silt_shingle_wall");
+    public static final WallBlock PURPLE_SILT_SHINGLE_WALL = registerBlock(PURPLE_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(PURPLE_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLUE_SILT_SHINGLES_KEY = key("blue_silt_shingles");
+    public static final Block BLUE_SILT_SHINGLES = registerBlock(BLUE_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(BLUE_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLUE_SILT_SHINGLE_STAIRS_KEY = key("blue_silt_shingle_stairs");
+    public static final StairBlock BLUE_SILT_SHINGLE_STAIRS = registerBlock(BLUE_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.BLUE_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(BLUE_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLUE_SILT_SHINGLE_SLAB_KEY = key("blue_silt_shingle_slab");
+    public static final SlabBlock BLUE_SILT_SHINGLE_SLAB = registerBlock(BLUE_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(BLUE_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLUE_SILT_SHINGLE_WALL_KEY = key("blue_silt_shingle_wall");
+    public static final WallBlock BLUE_SILT_SHINGLE_WALL = registerBlock(BLUE_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(BLUE_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BROWN_SILT_SHINGLES_KEY = key("brown_silt_shingles");
+    public static final Block BROWN_SILT_SHINGLES = registerBlock(BROWN_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(BROWN_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BROWN_SILT_SHINGLE_STAIRS_KEY = key("brown_silt_shingle_stairs");
+    public static final StairBlock BROWN_SILT_SHINGLE_STAIRS = registerBlock(BROWN_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.BROWN_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(BROWN_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BROWN_SILT_SHINGLE_SLAB_KEY = key("brown_silt_shingle_slab");
+    public static final SlabBlock BROWN_SILT_SHINGLE_SLAB = registerBlock(BROWN_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(BROWN_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BROWN_SILT_SHINGLE_WALL_KEY = key("brown_silt_shingle_wall");
+    public static final WallBlock BROWN_SILT_SHINGLE_WALL = registerBlock(BROWN_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(BROWN_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GREEN_SILT_SHINGLES_KEY = key("green_silt_shingles");
+    public static final Block GREEN_SILT_SHINGLES = registerBlock(GREEN_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(GREEN_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GREEN_SILT_SHINGLE_STAIRS_KEY = key("green_silt_shingle_stairs");
+    public static final StairBlock GREEN_SILT_SHINGLE_STAIRS = registerBlock(GREEN_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.GREEN_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(GREEN_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GREEN_SILT_SHINGLE_SLAB_KEY = key("green_silt_shingle_slab");
+    public static final SlabBlock GREEN_SILT_SHINGLE_SLAB = registerBlock(GREEN_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(GREEN_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GREEN_SILT_SHINGLE_WALL_KEY = key("green_silt_shingle_wall");
+    public static final WallBlock GREEN_SILT_SHINGLE_WALL = registerBlock(GREEN_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(GREEN_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> RED_SILT_SHINGLES_KEY = key("red_silt_shingles");
+    public static final Block RED_SILT_SHINGLES = registerBlock(RED_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(RED_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> RED_SILT_SHINGLE_STAIRS_KEY = key("red_silt_shingle_stairs");
+    public static final StairBlock RED_SILT_SHINGLE_STAIRS = registerBlock(RED_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.RED_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(RED_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> RED_SILT_SHINGLE_SLAB_KEY = key("red_silt_shingle_slab");
+    public static final SlabBlock RED_SILT_SHINGLE_SLAB = registerBlock(RED_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(RED_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> RED_SILT_SHINGLE_WALL_KEY = key("red_silt_shingle_wall");
+    public static final WallBlock RED_SILT_SHINGLE_WALL = registerBlock(RED_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(RED_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLACK_SILT_SHINGLES_KEY = key("black_silt_shingles");
+    public static final Block BLACK_SILT_SHINGLES = registerBlock(BLACK_SILT_SHINGLES_KEY, new Block(BlockBehaviour.Properties.of().setId(BLACK_SILT_SHINGLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLACK_SILT_SHINGLE_STAIRS_KEY = key("black_silt_shingle_stairs");
+    public static final StairBlock BLACK_SILT_SHINGLE_STAIRS = registerBlock(BLACK_SILT_SHINGLE_STAIRS_KEY, new StairBlock(ModBlocks.BLACK_SILT_SHINGLES.defaultBlockState(), BlockBehaviour.Properties.of().setId(BLACK_SILT_SHINGLE_STAIRS_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLACK_SILT_SHINGLE_SLAB_KEY = key("black_silt_shingle_slab");
+    public static final SlabBlock BLACK_SILT_SHINGLE_SLAB = registerBlock(BLACK_SILT_SHINGLE_SLAB_KEY, new SlabBlock(BlockBehaviour.Properties.of().setId(BLACK_SILT_SHINGLE_SLAB_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLACK_SILT_SHINGLE_WALL_KEY = key("black_silt_shingle_wall");
+    public static final WallBlock BLACK_SILT_SHINGLE_WALL = registerBlock(BLACK_SILT_SHINGLE_WALL_KEY, new WallBlock(BlockBehaviour.Properties.of().setId(BLACK_SILT_SHINGLE_WALL_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> SILT_POT_KEY = key("silt_pot");
+    public static final Block SILT_POT = registerBlock(SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> WHITE_SILT_POT_KEY = key("white_silt_pot");
+    public static final Block WHITE_SILT_POT = registerBlock(WHITE_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(WHITE_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> ORANGE_SILT_POT_KEY = key("orange_silt_pot");
+    public static final Block ORANGE_SILT_POT = registerBlock(ORANGE_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(ORANGE_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> MAGENTA_SILT_POT_KEY = key("magenta_silt_pot");
+    public static final Block MAGENTA_SILT_POT = registerBlock(MAGENTA_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(MAGENTA_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIGHT_BLUE_SILT_POT_KEY = key("light_blue_silt_pot");
+    public static final Block LIGHT_BLUE_SILT_POT = registerBlock(LIGHT_BLUE_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(LIGHT_BLUE_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> YELLOW_SILT_POT_KEY = key("yellow_silt_pot");
+    public static final Block YELLOW_SILT_POT = registerBlock(YELLOW_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(YELLOW_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIME_SILT_POT_KEY = key("lime_silt_pot");
+    public static final Block LIME_SILT_POT = registerBlock(LIME_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(LIME_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> PINK_SILT_POT_KEY = key("pink_silt_pot");
+    public static final Block PINK_SILT_POT = registerBlock(PINK_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(PINK_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GRAY_SILT_POT_KEY = key("gray_silt_pot");
+    public static final Block GRAY_SILT_POT = registerBlock(GRAY_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(GRAY_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> LIGHT_GRAY_SILT_POT_KEY = key("light_gray_silt_pot");
+    public static final Block LIGHT_GRAY_SILT_POT = registerBlock(LIGHT_GRAY_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(LIGHT_GRAY_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> CYAN_SILT_POT_KEY = key("cyan_silt_pot");
+    public static final Block CYAN_SILT_POT = registerBlock(CYAN_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(CYAN_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> PURPLE_SILT_POT_KEY = key("purple_silt_pot");
+    public static final Block PURPLE_SILT_POT = registerBlock(PURPLE_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(PURPLE_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLUE_SILT_POT_KEY = key("blue_silt_pot");
+    public static final Block BLUE_SILT_POT = registerBlock(BLUE_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(BLUE_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BROWN_SILT_POT_KEY = key("brown_silt_pot");
+    public static final Block BROWN_SILT_POT = registerBlock(BROWN_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(BROWN_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> GREEN_SILT_POT_KEY = key("green_silt_pot");
+    public static final Block GREEN_SILT_POT = registerBlock(GREEN_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(GREEN_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> RED_SILT_POT_KEY = key("red_silt_pot");
+    public static final Block RED_SILT_POT = registerBlock(RED_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(RED_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final ResourceKey<Block> BLACK_SILT_POT_KEY = key("black_silt_pot");
+    public static final Block BLACK_SILT_POT = registerBlock(BLACK_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(BLACK_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
     public static void init() {
+        net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerNextStage(COPPER_PILLAR, EXPOSED_COPPER_PILLAR);
+        net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerNextStage(EXPOSED_COPPER_PILLAR, WEATHERED_COPPER_PILLAR);
+        net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerNextStage(WEATHERED_COPPER_PILLAR, OXIDIZED_COPPER_PILLAR);
+        net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerWaxable(COPPER_PILLAR, WAXED_COPPER_PILLAR);
+        net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerWaxable(EXPOSED_COPPER_PILLAR, WAXED_EXPOSED_COPPER_PILLAR);
+        net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerWaxable(WEATHERED_COPPER_PILLAR, WAXED_WEATHERED_COPPER_PILLAR);
+        net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerWaxable(OXIDIZED_COPPER_PILLAR, WAXED_OXIDIZED_COPPER_PILLAR);
         RpgPerfection.LOGGER.info("ModBlocks inicializado: cultivos y set de madera Baobab registrados.");
 
         FlammableBlockRegistry flammableRegistry = FlammableBlockRegistry.getDefaultInstance();

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rpg-perfection:polished_schist_bricks"
+  },
+  "result": "rpg-perfection:polished_schist_brick_slab",
+  "count": 2
+}

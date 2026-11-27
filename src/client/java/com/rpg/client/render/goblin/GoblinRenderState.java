@@ -12,4 +12,5 @@ public class GoblinRenderState extends HoldingEntityRenderState {
     public boolean isLeader;
     public int skin;
     public final AnimationState attackAnimationState = new AnimationState();
+    public final AnimationState throwAnimationState = new AnimationState();
 }

@@ -1,0 +1,7 @@
+{
+	"parent": "rpg-perfection:block/template_column",
+	"textures": {
+		"side": "rpg-perfection:block/blackstone_column",
+		"bottom": "rpg-perfection:block/blackstone_column_bottom"
+	}
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rpg-perfection:block/smooth_stone_brick_slab"
+    },
+    "type=double": {
+      "model": "rpg-perfection:block/smooth_stone_bricks"
+    },
+    "type=top": {
+      "model": "rpg-perfection:block/smooth_stone_brick_slab_top"
+    }
+  }
+}

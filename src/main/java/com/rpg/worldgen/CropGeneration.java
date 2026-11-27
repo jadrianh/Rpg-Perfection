@@ -41,10 +41,6 @@ public class CropGeneration {
     public static final ResourceKey<PlacedFeature> PATCH_WATER_LILIES = placedKey("patch_water_lilies");
     public static final ResourceKey<PlacedFeature> LAKE_LAVA_VEGETATION = placedKey("lake_lava_vegetation");
 
-    public static final ResourceKey<net.minecraft.world.level.biome.Biome> MANTLED_FOREST_KEY = ResourceKey.create(
-        Registries.BIOME,
-        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "mantled_forest")
-    );
 
     private static ResourceKey<PlacedFeature> placedKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, name));
@@ -96,8 +92,7 @@ public class CropGeneration {
             Biomes.OLD_GROWTH_BIRCH_FOREST,
             Biomes.PLAINS,
             Biomes.SUNFLOWER_PLAINS,
-            Biomes.MEADOW,
-            MANTLED_FOREST_KEY
+            Biomes.MEADOW
         );
         BiomeModifications.addFeature(appleBushBiomes, GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_APPLE_BUSH);
 
@@ -196,16 +191,6 @@ public class CropGeneration {
         // Fabric ordena las modificaciones por el id del placed_feature (alfabéticamente), de modo
         // que inyectarlos aquí garantiza el mismo orden relativo que en old_growth_birch_forest
         // y evita el ciclo de FeatureSorter entre ambos biomas.
-        BiomeModifications.addFeature(
-            BiomeSelectors.includeByKey(MANTLED_FOREST_KEY),
-            GenerationStep.Decoration.VEGETAL_DECORATION,
-            TerrainDetailHandler.FALLEN_LOG_SPRUCE_KEY
-        );
-        BiomeModifications.addFeature(
-            BiomeSelectors.includeByKey(MANTLED_FOREST_KEY),
-            GenerationStep.Decoration.VEGETAL_DECORATION,
-            TerrainDetailHandler.FALLEN_LOG_OAK_KEY
-        );
 
         // 14. Vegetación en orillas de lagos de lava (Overworld, excluyendo océanos)
         Predicate<BiomeSelectionContext> lavaLakeBiomes = BiomeSelectors.tag(BiomeTags.IS_OVERWORLD)

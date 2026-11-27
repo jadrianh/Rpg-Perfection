@@ -131,6 +131,8 @@ public class BomberGoblinEntity extends AbstractGoblinEntity {
         }
 
         private void throwDynamite() {
+            this.bomber.throwAnimationState.start(this.bomber.tickCount);
+            this.bomber.attackAnimationState.start(this.bomber.tickCount);
             DynamiteProjectileEntity projectile =
                 new DynamiteProjectileEntity(this.bomber.level(), this.bomber);
 

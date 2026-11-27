@@ -1,0 +1,6 @@
+{
+	"parent": "rpg-perfection:block/template_paper_lantern",
+	"textures": {
+		"side": "rpg-perfection:block/torchflower_paper_lantern"
+	}
+}

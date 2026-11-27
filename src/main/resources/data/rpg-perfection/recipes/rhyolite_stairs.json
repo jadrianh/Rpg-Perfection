@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "rpg-perfection:rhyolite"
+    }
+  },
+  "result": {
+    "item": "rpg-perfection:rhyolite_stairs",
+    "count": 4
+  }
+}

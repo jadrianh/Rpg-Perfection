@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "rpg-perfection:block/blue_silt_shingles"
+  }
+}

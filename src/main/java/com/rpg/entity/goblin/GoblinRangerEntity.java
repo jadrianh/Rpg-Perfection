@@ -72,5 +72,6 @@ public class GoblinRangerEntity extends AbstractGoblinEntity implements RangedAt
             null, this.getX(), this.getY(), this.getZ(),
             SoundEvents.SKELETON_SHOOT, SoundSource.HOSTILE, 1.0F, 1.0F
         );
+        this.attackAnimationState.start(this.tickCount);
     }
 }

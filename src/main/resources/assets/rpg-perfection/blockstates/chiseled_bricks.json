@@ -1,0 +1,41 @@
+{
+  "variants": {
+    "facing=down": [
+      {
+        "model": "rpg-perfection:block/chiseled_bricks"
+      }
+    ],
+    "facing=up": [
+      {
+        "model": "rpg-perfection:block/chiseled_bricks",
+        "x": 180
+      }
+    ],
+    "facing=north": [
+      {
+        "model": "rpg-perfection:block/chiseled_bricks",
+        "x": -90
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "rpg-perfection:block/chiseled_bricks",
+        "x": 90
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "rpg-perfection:block/chiseled_bricks",
+        "x": -90,
+        "y": 90
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "rpg-perfection:block/chiseled_bricks",
+        "x": 90,
+        "y": 90
+      }
+    ]
+  }
+}

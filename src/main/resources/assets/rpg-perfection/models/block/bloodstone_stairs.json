@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "rpg-perfection:block/bloodstone",
+    "top": "rpg-perfection:block/bloodstone",
+    "side": "rpg-perfection:block/bloodstone"
+  }
+}

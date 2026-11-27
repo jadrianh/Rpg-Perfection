@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "rpg-perfection:block/crimson_shroomlamp_top",
+    "side": "rpg-perfection:block/crimson_shroomlamp_side",
+    "bottom": "rpg-perfection:block/crimson_shroomlamp_bottom"
+  }
+}

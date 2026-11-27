@@ -33,6 +33,8 @@ public class GoblinModel extends EntityModel<GoblinRenderState> {
 
     private final KeyframeAnimation walkAnimation;
     private final KeyframeAnimation attackAnimation;
+    private final KeyframeAnimation throwAnimation;
+    private final KeyframeAnimation throwSpearAnimation;
 
     public GoblinModel(ModelPart root, Variant variant) {
         super(root);
@@ -44,6 +46,8 @@ public class GoblinModel extends EntityModel<GoblinRenderState> {
         this.rightLeg = root.getChild("right_leg");
         this.walkAnimation = GoblinAnimations.WALK.bake(root);
         this.attackAnimation = GoblinAnimations.ATTACK.bake(root);
+        this.throwAnimation = GoblinAnimations.THROW.bake(root);
+        this.throwSpearAnimation = GoblinAnimations.THROW_SPEAR.bake(root);
         this.variant = variant;
     }
 
@@ -250,7 +254,7 @@ public class GoblinModel extends EntityModel<GoblinRenderState> {
             case GOBLIN -> 11;
             case SPEAR_GOBLIN -> 26;
             case RANGER -> 0;
-            case BOMBER -> 0;
+            case BOMBER -> 26;
         };
     }
 
@@ -302,8 +306,14 @@ public class GoblinModel extends EntityModel<GoblinRenderState> {
         }
 
         // El ataque se aplica después para sobrescribir brazos/cabeza aunque el goblin esté caminando.
-        if (variant == Variant.GOBLIN || variant == Variant.SPEAR_GOBLIN) {
+        if (variant == Variant.GOBLIN || variant == Variant.SPEAR_GOBLIN || variant == Variant.RANGER || variant == Variant.BOMBER) {
             this.attackAnimation.apply(state.attackAnimationState, state.ageInTicks);
+        }
+        if (variant == Variant.BOMBER) {
+            this.throwAnimation.apply(state.throwAnimationState, state.ageInTicks);
+        }
+        if (variant == Variant.SPEAR_GOBLIN) {
+            this.throwSpearAnimation.apply(state.throwAnimationState, state.ageInTicks);
         }
     }
 }

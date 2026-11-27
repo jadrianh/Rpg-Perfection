@@ -54,6 +54,7 @@ public class GoblinRenderer<T extends AbstractGoblinEntity>
         state.isLeader = entity.isPatrolLeader();
         state.skin = entity.getSkin();
         state.attackAnimationState.copyFrom(entity.attackAnimationState);
+        state.throwAnimationState.copyFrom(entity.throwAnimationState);
     }
 
     @Override

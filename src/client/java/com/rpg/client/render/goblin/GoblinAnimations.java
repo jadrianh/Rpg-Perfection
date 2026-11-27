@@ -68,6 +68,29 @@ public final class GoblinAnimations {
             pos(0.375F, -0.009F, -0.005F, -0.314F, true), pos(0.5F, 0, 0, 0, true)))
         .build();
 
+    public static final AnimationDefinition THROW = Builder.withLength(0.6F)
+        .addAnimation("right_arm", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+            kf(0.0F, 0, 0, 0, false), kf(0.1F, -90, 0, 0, false),
+            kf(0.3F, -120, 0, 0, false), kf(0.5F, -30, 0, 0, true),
+            kf(0.6F, 0, 0, 0, true)))
+        .addAnimation("right_arm", new AnimationChannel(AnimationChannel.Targets.POSITION,
+            pos(0.0F, 0, 0, 0, false), pos(0.3F, 0, 0, 0.2F, false),
+            pos(0.6F, 0, 0, 0, true)))
+        .build();
+
+    public static final AnimationDefinition THROW_SPEAR = Builder.withLength(0.8F)
+        .addAnimation("right_arm", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+            kf(0.0F, 0, 0, 0, false), kf(0.1F, -60, 0, 0, false),
+            kf(0.25F, -140, 0, 0, false), kf(0.45F, -150, 0, 0, false),
+            kf(0.6F, -40, 0, 0, true), kf(0.8F, 0, 0, 0, true)))
+        .addAnimation("right_arm", new AnimationChannel(AnimationChannel.Targets.POSITION,
+            pos(0.0F, 0, 0, 0, false), pos(0.25F, 0, 0, 0.3F, false),
+            pos(0.45F, 0, 0, 0.35F, false), pos(0.8F, 0, 0, 0, true)))
+        .addAnimation("head", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+            kf(0.0F, 0, 0, 0, false), kf(0.25F, -5, 0, 0, false),
+            kf(0.45F, -10, 0, 0, false), kf(0.8F, 0, 0, 0, true)))
+        .build();
+
     /**
      * Blockbench -> Java: X e Y se invierten, Z se conserva.
      * Los valores de los keyframes están en grados del .bbmodel.

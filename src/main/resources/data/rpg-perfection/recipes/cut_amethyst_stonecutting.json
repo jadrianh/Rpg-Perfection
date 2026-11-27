@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "rpg-perfection:polished_amethyst"
+  },
+  "result": "rpg-perfection:cut_amethyst",
+  "count": 1
+}

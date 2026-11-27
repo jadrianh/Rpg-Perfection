@@ -50,302 +50,450 @@
   "grizzly_bear_idle": {
     "category": "neutral",
     "sounds": [
-      { "name": "rpg-perfection:grizzly_bear_idle_0" },
-      { "name": "rpg-perfection:grizzly_bear_idle_1" },
-      { "name": "rpg-perfection:grizzly_bear_idle_2" },
-      { "name": "rpg-perfection:grizzly_bear_idle_3" }
+      {
+        "name": "rpg-perfection:grizzly_bear_idle_0"
+      },
+      {
+        "name": "rpg-perfection:grizzly_bear_idle_1"
+      },
+      {
+        "name": "rpg-perfection:grizzly_bear_idle_2"
+      },
+      {
+        "name": "rpg-perfection:grizzly_bear_idle_3"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.grizzly_bear_idle"
   },
   "grizzly_bear_hurt": {
     "category": "neutral",
     "sounds": [
-      { "name": "rpg-perfection:grizzly_bear_hurt_0" },
-      { "name": "rpg-perfection:grizzly_bear_hurt_1" },
-      { "name": "rpg-perfection:grizzly_bear_hurt_2" }
+      {
+        "name": "rpg-perfection:grizzly_bear_hurt_0"
+      },
+      {
+        "name": "rpg-perfection:grizzly_bear_hurt_1"
+      },
+      {
+        "name": "rpg-perfection:grizzly_bear_hurt_2"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.grizzly_bear_hurt"
   },
   "grizzly_bear_die": {
     "category": "neutral",
     "sounds": [
-      { "name": "rpg-perfection:grizzly_bear_die_0" },
-      { "name": "rpg-perfection:grizzly_bear_die_1" }
+      {
+        "name": "rpg-perfection:grizzly_bear_die_0"
+      },
+      {
+        "name": "rpg-perfection:grizzly_bear_die_1"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.grizzly_bear_die"
   },
   "crocodile_idle": {
     "category": "neutral",
     "sounds": [
-      { "name": "rpg-perfection:crocodile_idle_0" },
-      { "name": "rpg-perfection:crocodile_idle_1" },
-      { "name": "rpg-perfection:crocodile_idle_2" },
-      { "name": "rpg-perfection:crocodile_idle_3" }
+      {
+        "name": "rpg-perfection:crocodile_idle_0"
+      },
+      {
+        "name": "rpg-perfection:crocodile_idle_1"
+      },
+      {
+        "name": "rpg-perfection:crocodile_idle_2"
+      },
+      {
+        "name": "rpg-perfection:crocodile_idle_3"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.crocodile_idle"
   },
   "crocodile_hurt": {
     "category": "neutral",
     "sounds": [
-      { "name": "rpg-perfection:crocodile_hurt_0" },
-      { "name": "rpg-perfection:crocodile_hurt_1" },
-      { "name": "rpg-perfection:crocodile_hurt_2" }
+      {
+        "name": "rpg-perfection:crocodile_hurt_0"
+      },
+      {
+        "name": "rpg-perfection:crocodile_hurt_1"
+      },
+      {
+        "name": "rpg-perfection:crocodile_hurt_2"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.crocodile_hurt"
   },
   "crocodile_bite": {
     "category": "neutral",
     "sounds": [
-      { "name": "rpg-perfection:crocodile_bite_0" },
-      { "name": "rpg-perfection:crocodile_bite_1" }
+      {
+        "name": "rpg-perfection:crocodile_bite_0"
+      },
+      {
+        "name": "rpg-perfection:crocodile_bite_1"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.crocodile_bite"
   },
   "crocodile_baby": {
     "category": "neutral",
     "sounds": [
-      { "name": "rpg-perfection:crocodile_baby_0" },
-      { "name": "rpg-perfection:crocodile_baby_1" }
+      {
+        "name": "rpg-perfection:crocodile_baby_0"
+      },
+      {
+        "name": "rpg-perfection:crocodile_baby_1"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.crocodile_baby"
   },
   "boots_of_swiftness_use": {
     "category": "players",
     "sounds": [
-      { "name": "rpg-perfection:boots_of_swiftness_use" }
+      {
+        "name": "rpg-perfection:boots_of_swiftness_use"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.boots_of_swiftness_use"
   },
   "boots_of_swiftness_equip": {
     "category": "players",
     "sounds": [
-      { "name": "rpg-perfection:boots_of_swiftness_equip" }
+      {
+        "name": "rpg-perfection:boots_of_swiftness_equip"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.boots_of_swiftness_equip"
   },
   "artifact_level_up": {
     "category": "players",
     "sounds": [
-      { "name": "rpg-perfection:artifact_level_up" }
+      {
+        "name": "rpg-perfection:artifact_level_up"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.artifact_level_up"
   },
   "voras_death": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/death" }
+      {
+        "name": "rpg-perfection:voras/death"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.death"
   },
   "voras_eggsac_break": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/eggsac_break" }
+      {
+        "name": "rpg-perfection:voras/eggsac_break"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.eggsac_break"
   },
   "voras_eggsac_land": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/eggsac_land" }
+      {
+        "name": "rpg-perfection:voras/eggsac_land"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.eggsac_land"
   },
   "voras_leg_impact": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/leg_impact1" },
-      { "name": "rpg-perfection:voras/leg_impact2" },
-      { "name": "rpg-perfection:voras/leg_impact3" }
+      {
+        "name": "rpg-perfection:voras/leg_impact1"
+      },
+      {
+        "name": "rpg-perfection:voras/leg_impact2"
+      },
+      {
+        "name": "rpg-perfection:voras/leg_impact3"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.leg_impact"
   },
   "voras_leg_remove": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/leg_remove" }
+      {
+        "name": "rpg-perfection:voras/leg_remove"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.leg_remove"
   },
   "voras_rumble_near": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/rumble_loop_near" }
+      {
+        "name": "rpg-perfection:voras/rumble_loop_near"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.rumble_near"
   },
   "voras_rumble_far": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/rumble_loop_far" }
+      {
+        "name": "rpg-perfection:voras/rumble_loop_far"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.rumble_far"
   },
   "voras_magic_poof_large": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/magic_poof_large" }
+      {
+        "name": "rpg-perfection:voras/magic_poof_large"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.magic_poof_large"
   },
   "voras_magic_poof_small": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/magic_poof_small1" },
-      { "name": "rpg-perfection:voras/magic_poof_small2" }
+      {
+        "name": "rpg-perfection:voras/magic_poof_small1"
+      },
+      {
+        "name": "rpg-perfection:voras/magic_poof_small2"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.magic_poof_small"
   },
   "voras_death_scream": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/voras_death_scream" }
+      {
+        "name": "rpg-perfection:voras/voras_death_scream"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.death_scream"
   },
   "voras_death_scream2": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/voras_death_scream2" }
+      {
+        "name": "rpg-perfection:voras/voras_death_scream2"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.death_scream2"
   },
   "voras_idle": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/voras_idle1" },
-      { "name": "rpg-perfection:voras/voras_idle2" }
+      {
+        "name": "rpg-perfection:voras/voras_idle1"
+      },
+      {
+        "name": "rpg-perfection:voras/voras_idle2"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.idle"
   },
   "voras_scream": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/voras_scream1" },
-      { "name": "rpg-perfection:voras/voras_scream2" },
-      { "name": "rpg-perfection:voras/voras_scream3" },
-      { "name": "rpg-perfection:voras/voras_scream4" }
+      {
+        "name": "rpg-perfection:voras/voras_scream1"
+      },
+      {
+        "name": "rpg-perfection:voras/voras_scream2"
+      },
+      {
+        "name": "rpg-perfection:voras/voras_scream3"
+      },
+      {
+        "name": "rpg-perfection:voras/voras_scream4"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.scream"
   },
   "voras_acid_burn": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/voras_acid_burn" }
+      {
+        "name": "rpg-perfection:voras/voras_acid_burn"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.acid_burn"
   },
   "voras_swing": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/voras_swing" }
+      {
+        "name": "rpg-perfection:voras/voras_swing"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.swing"
   },
   "voras_webs": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:voras/voras_webs" }
+      {
+        "name": "rpg-perfection:voras/voras_webs"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.voras.webs"
   },
   "web_throw": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:web_throw" },
-      { "name": "rpg-perfection:web_throw_2" }
+      {
+        "name": "rpg-perfection:web_throw"
+      },
+      {
+        "name": "rpg-perfection:web_throw_2"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.web_throw"
   },
   "web_land": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:web_land" },
-      { "name": "rpg-perfection:web_land_2" }
+      {
+        "name": "rpg-perfection:web_land"
+      },
+      {
+        "name": "rpg-perfection:web_land_2"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.web_land"
   },
   "enchanter_idle": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:entity/enchanter/idle_1" },
-      { "name": "rpg-perfection:entity/enchanter/idle_2" },
-      { "name": "rpg-perfection:entity/enchanter/idle_3" }
+      {
+        "name": "rpg-perfection:entity/enchanter/idle_1"
+      },
+      {
+        "name": "rpg-perfection:entity/enchanter/idle_2"
+      },
+      {
+        "name": "rpg-perfection:entity/enchanter/idle_3"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.enchanter.idle"
   },
   "enchanter_hurt": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:entity/enchanter/hurt_1" },
-      { "name": "rpg-perfection:entity/enchanter/hurt_2" },
-      { "name": "rpg-perfection:entity/enchanter/hurt_3" }
+      {
+        "name": "rpg-perfection:entity/enchanter/hurt_1"
+      },
+      {
+        "name": "rpg-perfection:entity/enchanter/hurt_2"
+      },
+      {
+        "name": "rpg-perfection:entity/enchanter/hurt_3"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.enchanter.hurt"
   },
   "enchanter_death": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:entity/enchanter/death_1" },
-      { "name": "rpg-perfection:entity/enchanter/death_2" },
-      { "name": "rpg-perfection:entity/enchanter/death_3" }
+      {
+        "name": "rpg-perfection:entity/enchanter/death_1"
+      },
+      {
+        "name": "rpg-perfection:entity/enchanter/death_2"
+      },
+      {
+        "name": "rpg-perfection:entity/enchanter/death_3"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.enchanter.death"
   },
   "enchanter_attack": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:entity/enchanter/attack_1" },
-      { "name": "rpg-perfection:entity/enchanter/attack_2" },
-      { "name": "rpg-perfection:entity/enchanter/attack_3" }
+      {
+        "name": "rpg-perfection:entity/enchanter/attack_1"
+      },
+      {
+        "name": "rpg-perfection:entity/enchanter/attack_2"
+      },
+      {
+        "name": "rpg-perfection:entity/enchanter/attack_3"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.enchanter.attack"
   },
   "enchanter_pre_attack": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:entity/enchanter/pre_attack_1" },
-      { "name": "rpg-perfection:entity/enchanter/pre_attack_2" },
-      { "name": "rpg-perfection:entity/enchanter/pre_attack_3" }
+      {
+        "name": "rpg-perfection:entity/enchanter/pre_attack_1"
+      },
+      {
+        "name": "rpg-perfection:entity/enchanter/pre_attack_2"
+      },
+      {
+        "name": "rpg-perfection:entity/enchanter/pre_attack_3"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.enchanter.pre_attack"
   },
   "enchanter_spell": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:entity/enchanter/spell_1" },
-      { "name": "rpg-perfection:entity/enchanter/spell_2" }
+      {
+        "name": "rpg-perfection:entity/enchanter/spell_1"
+      },
+      {
+        "name": "rpg-perfection:entity/enchanter/spell_2"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.enchanter.spell"
   },
   "enchanter_beam_start": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:entity/enchanter/beam" }
+      {
+        "name": "rpg-perfection:entity/enchanter/beam"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.enchanter.beam"
   },
   "enchanter_beam_loop": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:entity/enchanter/beam_loop" }
+      {
+        "name": "rpg-perfection:entity/enchanter/beam_loop"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.enchanter.beam_loop"
   },
   "icechunk_hit": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:entity/iceologer/icechunk_hit1" },
-      { "name": "rpg-perfection:entity/iceologer/icechunk_hit2" }
+      {
+        "name": "rpg-perfection:entity/iceologer/icechunk_hit1"
+      },
+      {
+        "name": "rpg-perfection:entity/iceologer/icechunk_hit2"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.icechunk_hit"
   },
   "icechunk_summon": {
     "category": "hostile",
     "sounds": [
-      { "name": "rpg-perfection:entity/iceologer/icechunk_summon1" },
-      { "name": "rpg-perfection:entity/iceologer/icechunk_summon2" },
-      { "name": "rpg-perfection:entity/iceologer/icechunk_summon3" }
+      {
+        "name": "rpg-perfection:entity/iceologer/icechunk_summon1"
+      },
+      {
+        "name": "rpg-perfection:entity/iceologer/icechunk_summon2"
+      },
+      {
+        "name": "rpg-perfection:entity/iceologer/icechunk_summon3"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.icechunk_summon"
   },
@@ -376,18 +524,30 @@
   "yak_idle": {
     "category": "neutral",
     "sounds": [
-      { "name": "rpg-perfection:caves/ice/yak/hall_ambient_0" },
-      { "name": "rpg-perfection:caves/ice/yak/hall_ambient_1" },
-      { "name": "rpg-perfection:caves/ice/yak/hall_ambient_2" }
+      {
+        "name": "rpg-perfection:caves/ice/yak/hall_ambient_0"
+      },
+      {
+        "name": "rpg-perfection:caves/ice/yak/hall_ambient_1"
+      },
+      {
+        "name": "rpg-perfection:caves/ice/yak/hall_ambient_2"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.yak_idle"
   },
   "yak_hurt": {
     "category": "neutral",
     "sounds": [
-      { "name": "rpg-perfection:caves/ice/yak/hall_hurt_0" },
-      { "name": "rpg-perfection:caves/ice/yak/hall_hurt_1" },
-      { "name": "rpg-perfection:caves/ice/yak/hall_hurt_2" }
+      {
+        "name": "rpg-perfection:caves/ice/yak/hall_hurt_0"
+      },
+      {
+        "name": "rpg-perfection:caves/ice/yak/hall_hurt_1"
+      },
+      {
+        "name": "rpg-perfection:caves/ice/yak/hall_hurt_2"
+      }
     ],
     "subtitle": "subtitles.rpg-perfection.yak_hurt"
   },
@@ -557,5 +717,918 @@
       "rpg-perfection:mob/evendeeper/death"
     ],
     "subtitle": "subtitles.rpg-perfection.entity.evendeeper.death"
+  },
+  "item.bronzed_seashell.play": {
+    "sounds": [
+      "rpg-perfection:item/bronzed_seashell/play"
+    ],
+    "subtitle": "subtitles.item.bronzed_seashell.play"
+  },
+  "block.seashell.break": {
+    "sounds": [
+      "rpg-perfection:block/seashell/break1",
+      "rpg-perfection:block/seashell/break2",
+      "rpg-perfection:block/seashell/break3",
+      "rpg-perfection:block/seashell/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.seashell.place": {
+    "sounds": [
+      "rpg-perfection:block/seashell/place1",
+      "rpg-perfection:block/seashell/place2",
+      "rpg-perfection:block/seashell/place3",
+      "rpg-perfection:block/seashell/place4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.seashell.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.seashell.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.seashell.step": {
+    "sounds": [
+      "rpg-perfection:block/seashell/step1",
+      "rpg-perfection:block/seashell/step2",
+      "rpg-perfection:block/seashell/step3",
+      "rpg-perfection:block/seashell/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.seashell.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.seashell.step",
+        "type": "event"
+      }
+    ]
+  },
+  "block.schist.break": {
+    "sounds": [
+      "rpg-perfection:block/schist/heavy1",
+      "rpg-perfection:block/schist/heavy2",
+      "rpg-perfection:block/schist/heavy3"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.schist.step": {
+    "sounds": [
+      "rpg-perfection:block/schist/light1",
+      "rpg-perfection:block/schist/light2",
+      "rpg-perfection:block/schist/light3",
+      "rpg-perfection:block/schist/light4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.schist.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.schist.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.schist.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.schist.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.schist.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.schist.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.schist_bricks.break": {
+    "sounds": [
+      "rpg-perfection:block/schist_bricks/heavy1",
+      "rpg-perfection:block/schist_bricks/heavy2",
+      "rpg-perfection:block/schist_bricks/heavy3"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.schist_bricks.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.schist_bricks.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.schist_bricks.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.schist.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.schist_bricks.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.schist_bricks.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.schist_bricks.step": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.schist.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.bloodstone.break": {
+    "sounds": [
+      "rpg-perfection:block/bloodstone/heavy1",
+      "rpg-perfection:block/bloodstone/heavy2",
+      "rpg-perfection:block/bloodstone/heavy3",
+      "rpg-perfection:block/bloodstone/heavy4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.bloodstone.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.bloodstone.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.bloodstone.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.bloodstone.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.bloodstone.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.bloodstone.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.bloodstone.step": {
+    "sounds": [
+      "rpg-perfection:block/bloodstone/light1",
+      "rpg-perfection:block/bloodstone/light2",
+      "rpg-perfection:block/bloodstone/light3",
+      "rpg-perfection:block/bloodstone/light4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.bloodstone_bricks.break": {
+    "sounds": [
+      "rpg-perfection:block/bloodstone_bricks/heavy1",
+      "rpg-perfection:block/bloodstone_bricks/heavy2",
+      "rpg-perfection:block/bloodstone_bricks/heavy3",
+      "rpg-perfection:block/bloodstone_bricks/heavy4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.bloodstone_bricks.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.bloodstone_bricks.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.bloodstone_bricks.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.bloodstone.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.bloodstone_bricks.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.bloodstone_bricks.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.bloodstone_bricks.step": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.bloodstone.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.rhyolite.break": {
+    "sounds": [
+      "rpg-perfection:block/rhyolite/heavy1",
+      "rpg-perfection:block/rhyolite/heavy2",
+      "rpg-perfection:block/rhyolite/heavy3",
+      "rpg-perfection:block/rhyolite/heavy4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.rhyolite.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.rhyolite.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.rhyolite.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.rhyolite.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.rhyolite.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.rhyolite.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.rhyolite.step": {
+    "sounds": [
+      "rpg-perfection:block/rhyolite/light1",
+      "rpg-perfection:block/rhyolite/light2",
+      "rpg-perfection:block/rhyolite/light3",
+      "rpg-perfection:block/rhyolite/light4",
+      "rpg-perfection:block/rhyolite/light5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.rhyolite_bricks.break": {
+    "sounds": [
+      "rpg-perfection:block/rhyolite_bricks/heavy1",
+      "rpg-perfection:block/rhyolite_bricks/heavy2",
+      "rpg-perfection:block/rhyolite_bricks/heavy3",
+      "rpg-perfection:block/rhyolite_bricks/heavy4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.rhyolite_bricks.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.rhyolite_bricks.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.rhyolite_bricks.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.rhyolite.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.rhyolite_bricks.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.rhyolite_bricks.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.rhyolite_bricks.step": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.rhyolite.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.tuff_bricks.break": {
+    "sounds": [
+      "rpg-perfection:block/tuff_bricks/heavy1",
+      "rpg-perfection:block/tuff_bricks/heavy2",
+      "rpg-perfection:block/tuff_bricks/heavy3",
+      "rpg-perfection:block/tuff_bricks/heavy4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.tuff_bricks.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.tuff_bricks.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.tuff_bricks.hit": {
+    "sounds": [
+      {
+        "name": "block.tuff.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.tuff_bricks.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.tuff_bricks.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.tuff_bricks.step": {
+    "sounds": [
+      {
+        "name": "block.tuff.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.calcite_bricks.break": {
+    "sounds": [
+      "rpg-perfection:block/calcite_bricks/heavy1",
+      "rpg-perfection:block/calcite_bricks/heavy2",
+      "rpg-perfection:block/calcite_bricks/heavy3",
+      "rpg-perfection:block/calcite_bricks/heavy4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.calcite_bricks.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.calcite_bricks.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.calcite_bricks.hit": {
+    "sounds": [
+      {
+        "name": "block.calcite.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.calcite_bricks.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.calcite_bricks.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.calcite_bricks.step": {
+    "sounds": [
+      {
+        "name": "block.calcite.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.paper_lantern.break": {
+    "sounds": [
+      "rpg-perfection:block/paper_lantern/heavy1",
+      "rpg-perfection:block/paper_lantern/heavy2",
+      "rpg-perfection:block/paper_lantern/heavy3",
+      "rpg-perfection:block/paper_lantern/heavy4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.paper_lantern.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.paper_lantern.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.paper_lantern.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.paper_lantern.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.paper_lantern.step": {
+    "sounds": [
+      "rpg-perfection:block/paper_lantern/light1",
+      "rpg-perfection:block/paper_lantern/light2",
+      "rpg-perfection:block/paper_lantern/light3",
+      "rpg-perfection:block/paper_lantern/light4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.paper_lantern.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.paper_lantern.step",
+        "type": "event"
+      }
+    ]
+  },
+  "block.lamp.break": {
+    "sounds": [
+      "rpg-perfection:block/lamp/break1",
+      "rpg-perfection:block/lamp/break2",
+      "rpg-perfection:block/lamp/break3",
+      "rpg-perfection:block/lamp/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.lamp.place": {
+    "sounds": [
+      "rpg-perfection:block/lamp/place1",
+      "rpg-perfection:block/lamp/place2",
+      "rpg-perfection:block/lamp/place3",
+      "rpg-perfection:block/lamp/place4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.lamp.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.lamp.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.lamp.step": {
+    "sounds": [
+      {
+        "name": "block.lantern.step",
+        "type": "event"
+      }
+    ]
+  },
+  "block.lamp.hit": {
+    "sounds": [
+      {
+        "name": "block.lantern.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "block.lamp.on": {
+    "sounds": [
+      "rpg-perfection:block/lamp/on1",
+      "rpg-perfection:block/lamp/on2",
+      "rpg-perfection:block/lamp/on3"
+    ],
+    "subtitle": "subtitles.block.lamp.on"
+  },
+  "block.lamp.off": {
+    "sounds": [
+      "rpg-perfection:block/lamp/off1",
+      "rpg-perfection:block/lamp/off2",
+      "rpg-perfection:block/lamp/off3"
+    ],
+    "subtitle": "subtitles.block.lamp.off"
+  },
+  "block.shroomlamp.break": {
+    "sounds": [
+      "rpg-perfection:block/shroomlamp/heavy1",
+      "rpg-perfection:block/shroomlamp/heavy2",
+      "rpg-perfection:block/shroomlamp/heavy3",
+      "rpg-perfection:block/shroomlamp/heavy4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.shroomlamp.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.shroomlamp.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.shroomlamp.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.shroomlamp.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.shroomlamp.hit": {
+    "sounds": [
+      {
+        "name": "block.shroomlight.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "block.shroomlamp.step": {
+    "sounds": [
+      {
+        "name": "block.wood.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "block.basalt_bricks.break": {
+    "sounds": [
+      "rpg-perfection:block/basalt_bricks/heavy1",
+      "rpg-perfection:block/basalt_bricks/heavy2",
+      "rpg-perfection:block/basalt_bricks/heavy3",
+      "rpg-perfection:block/basalt_bricks/heavy4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.basalt_bricks.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.basalt_bricks.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.basalt_bricks.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.basalt_bricks.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.basalt_bricks.hit": {
+    "sounds": [
+      "rpg-perfection:block/basalt_bricks/light1",
+      "rpg-perfection:block/basalt_bricks/light2",
+      "rpg-perfection:block/basalt_bricks/light3",
+      "rpg-perfection:block/basalt_bricks/light4",
+      "rpg-perfection:block/basalt_bricks/light5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.basalt_bricks.step": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.basalt_bricks.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.rocky_dirt.break": {
+    "sounds": [
+      "rpg-perfection:block/rocky_dirt/heavy1",
+      "rpg-perfection:block/rocky_dirt/heavy2",
+      "rpg-perfection:block/rocky_dirt/heavy3",
+      "rpg-perfection:block/rocky_dirt/heavy4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.rocky_dirt.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.rocky_dirt.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.rocky_dirt.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.rocky_dirt.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.rocky_dirt.hit": {
+    "sounds": [
+      "rpg-perfection:block/rocky_dirt/light1",
+      "rpg-perfection:block/rocky_dirt/light2",
+      "rpg-perfection:block/rocky_dirt/light3",
+      "rpg-perfection:block/rocky_dirt/light4"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.rocky_dirt.step": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.rocky_dirt.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.gravel_bricks.break": {
+    "sounds": [
+      "rpg-perfection:block/gravel_bricks/heavy1",
+      "rpg-perfection:block/gravel_bricks/heavy2",
+      "rpg-perfection:block/gravel_bricks/heavy3",
+      "rpg-perfection:block/gravel_bricks/heavy4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.gravel_bricks.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.gravel_bricks.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.gravel_bricks.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.gravel_bricks.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.gravel_bricks.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.gravel_bricks.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.gravel_bricks.step": {
+    "sounds": [
+      "rpg-perfection:block/gravel_bricks/light1",
+      "rpg-perfection:block/gravel_bricks/light2",
+      "rpg-perfection:block/gravel_bricks/light3",
+      "rpg-perfection:block/gravel_bricks/light4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.packed_silt.break": {
+    "sounds": [
+      "rpg-perfection:block/packed_silt/heavy1",
+      "rpg-perfection:block/packed_silt/heavy2",
+      "rpg-perfection:block/packed_silt/heavy3",
+      "rpg-perfection:block/packed_silt/heavy4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.packed_silt.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.packed_silt.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.packed_silt.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.packed_silt.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.packed_silt.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.packed_silt.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.packed_silt.step": {
+    "sounds": [
+      "rpg-perfection:block/packed_silt/light1",
+      "rpg-perfection:block/packed_silt/light2",
+      "rpg-perfection:block/packed_silt/light3",
+      "rpg-perfection:block/packed_silt/light4",
+      "rpg-perfection:block/packed_silt/light5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.silt.break": {
+    "sounds": [
+      "rpg-perfection:block/silt/heavy1",
+      "rpg-perfection:block/silt/heavy2",
+      "rpg-perfection:block/silt/heavy3",
+      "rpg-perfection:block/silt/heavy4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.silt.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.silt.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.silt.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.silt.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.silt.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.silt.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.silt.step": {
+    "sounds": [
+      "rpg-perfection:block/silt/light1",
+      "rpg-perfection:block/silt/light2",
+      "rpg-perfection:block/silt/light3",
+      "rpg-perfection:block/silt/light4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.silt_pot.break": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block/silt_pot/heavy1",
+        "pitch": 1.2,
+        "volume": 0.6
+      },
+      {
+        "name": "rpg-perfection:block/silt_pot/heavy2",
+        "pitch": 1.2,
+        "volume": 0.6
+      },
+      {
+        "name": "rpg-perfection:block/silt_pot/heavy3",
+        "pitch": 1.2,
+        "volume": 0.6
+      },
+      {
+        "name": "rpg-perfection:block/silt_pot/heavy4",
+        "pitch": 1.2,
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.silt_pot.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.packed_silt.fall",
+        "type": "event"
+      }
+    ]
+  },
+  "block.silt_pot.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.packed_silt.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "block.silt_pot.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.packed_silt.place",
+        "type": "event"
+      }
+    ]
+  },
+  "block.silt_pot.step": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.packed_silt.step",
+        "type": "event"
+      }
+    ]
+  },
+  "block.silt_pot_filled.break": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.silt_pot.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.silt_pot_filled.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.silt_pot.fall",
+        "type": "event"
+      }
+    ]
+  },
+  "block.silt_pot_filled.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.silt_pot.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "block.silt_pot_filled.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.silt_pot.place",
+        "type": "event"
+      }
+    ]
+  },
+  "block.silt_pot_filled.step": {
+    "sounds": [
+      {
+        "name": "minecraft:block.rooted_dirt.step",
+        "type": "event"
+      }
+    ]
+  },
+  "block.silt_shingles.break": {
+    "sounds": [
+      "rpg-perfection:block/silt_shingles/heavy1",
+      "rpg-perfection:block/silt_shingles/heavy2",
+      "rpg-perfection:block/silt_shingles/heavy3",
+      "rpg-perfection:block/silt_shingles/heavy4",
+      "rpg-perfection:block/silt_shingles/heavy5"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.silt_shingles.fall": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.silt_shingles.break",
+        "type": "event"
+      }
+    ]
+  },
+  "block.silt_shingles.hit": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.silt_shingles.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.silt_shingles.place": {
+    "sounds": [
+      {
+        "name": "rpg-perfection:block.silt_shingles.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.silt_shingles.step": {
+    "sounds": [
+      "rpg-perfection:block/silt_shingles/light1",
+      "rpg-perfection:block/silt_shingles/light2",
+      "rpg-perfection:block/silt_shingles/light3",
+      "rpg-perfection:block/silt_shingles/light4",
+      "rpg-perfection:block/silt_shingles/light5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.pebble.throw": {
+    "sounds": [
+      "minecraft:random/bow"
+    ],
+    "subtitle": "subtitles.entity.twigs.pebble.throw"
   }
 }

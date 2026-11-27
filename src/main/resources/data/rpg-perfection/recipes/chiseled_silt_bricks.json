@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "   ",
+        "  _",
+        "  _"
+    ],
+    "key": {
+        "_": {
+            "item": "rpg-perfection:silt_brick_slab"
+        }
+    },
+    "result": {
+        "item": "rpg-perfection:chiseled_silt_bricks",
+        "count": 1
+    }
+}

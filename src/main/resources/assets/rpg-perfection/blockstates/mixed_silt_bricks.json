@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "rpg-perfection:block/mixed_silt_bricks0"
+      },
+      {
+        "model": "rpg-perfection:block/mixed_silt_bricks1"
+      },
+      {
+        "model": "rpg-perfection:block/mixed_silt_bricks2"
+      },
+      {
+        "model": "rpg-perfection:block/mixed_silt_bricks3"
+      }
+    ]
+  }
+}

@@ -120,10 +120,6 @@ public class TerrainDetailHandler {
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "trees_taiga_density")
     );
 
-    public static final ResourceKey<net.minecraft.world.level.biome.Biome> MANTLED_FOREST_KEY = ResourceKey.create(
-        Registries.BIOME,
-        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "mantled_forest")
-    );
 
     public static void init() {
         // 1. Hitos Marinos (Arcos y Agujas de piedra en oceanos)
@@ -181,8 +177,7 @@ public class TerrainDetailHandler {
         // 3. Geologia: Acantilados rocosos y piedras musgosas
         Predicate<BiomeSelectionContext> slopeBiomes = BiomeSelectors.tag(BiomeTags.IS_HILL)
             .or(BiomeSelectors.tag(BiomeTags.IS_MOUNTAIN))
-            .or(BiomeSelectors.tag(BiomeTags.IS_FOREST))
-            .or(BiomeSelectors.includeByKey(MANTLED_FOREST_KEY));
+            .or(BiomeSelectors.tag(BiomeTags.IS_FOREST));
 
         BiomeModifications.addFeature(
             slopeBiomes,
@@ -191,8 +186,7 @@ public class TerrainDetailHandler {
         );
 
         Predicate<BiomeSelectionContext> rockBiomes = BiomeSelectors.tag(BiomeTags.IS_FOREST)
-            .or(BiomeSelectors.tag(BiomeTags.IS_TAIGA))
-            .or(BiomeSelectors.includeByKey(MANTLED_FOREST_KEY));
+            .or(BiomeSelectors.tag(BiomeTags.IS_TAIGA));
 
         BiomeModifications.addFeature(
             rockBiomes,

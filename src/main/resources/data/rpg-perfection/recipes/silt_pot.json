@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "# #",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "rpg-perfection:silt_brick"
+    }
+  },
+  "result": {
+    "item": "rpg-perfection:silt_pot",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rpg-perfection:block/gravel_brick_slab"
+    },
+    "type=double": {
+      "model": "rpg-perfection:block/gravel_bricks"
+    },
+    "type=top": {
+      "model": "rpg-perfection:block/gravel_brick_slab_top"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "rpg-perfection:block/template_paper_lantern_hanging",
+	"textures": {
+		"side": "rpg-perfection:block/paper_lantern"
+	}
+}

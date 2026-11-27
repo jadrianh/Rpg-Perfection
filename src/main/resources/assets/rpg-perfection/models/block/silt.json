@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "rpg-perfection:block/silt_top",
+    "side": "rpg-perfection:block/silt"
+  }
+}

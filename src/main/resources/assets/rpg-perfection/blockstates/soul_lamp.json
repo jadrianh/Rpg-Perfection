@@ -1,0 +1,6 @@
+{
+    "variants": {
+        "lit=true": { "model": "rpg-perfection:block/soul_lamp" },
+        "lit=false": { "model": "rpg-perfection:block/soul_lamp_off" }
+    }
+}

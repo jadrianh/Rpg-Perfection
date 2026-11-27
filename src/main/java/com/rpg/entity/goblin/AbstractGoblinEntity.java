@@ -34,6 +34,7 @@ public abstract class AbstractGoblinEntity extends PatrollingMonster {
 
     /** Estado de la animación de ataque original (sincronizado al cliente). */
     public final AnimationState attackAnimationState = new AnimationState();
+    public final AnimationState throwAnimationState = new AnimationState();
 
     private static final EntityDataAccessor<Integer> SKIN =
         SynchedEntityData.defineId(AbstractGoblinEntity.class, EntityDataSerializers.INT);

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.3,
+  "ingredient": {
+    "item": "rpg-perfection:silt_ball"
+  },
+  "result": "rpg-perfection:silt_brick"
+}

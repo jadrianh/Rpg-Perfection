@@ -1,0 +1,9 @@
+{
+	"parent": "rpg-perfection:block/template_table_top",
+	"textures": {
+		"side": "rpg-perfection:block/spruce_table",
+		"bottom": "rpg-perfection:block/spruce_table_bottom",
+		"top": "rpg-perfection:block/spruce_table_top",
+		"particle": "block/spruce_planks"
+	}
+}

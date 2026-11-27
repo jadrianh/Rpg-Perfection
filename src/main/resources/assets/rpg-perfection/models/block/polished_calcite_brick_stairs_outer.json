@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "rpg-perfection:block/polished_calcite_bricks",
+    "top": "rpg-perfection:block/polished_calcite_bricks",
+    "side": "rpg-perfection:block/polished_calcite_bricks"
+  }
+}

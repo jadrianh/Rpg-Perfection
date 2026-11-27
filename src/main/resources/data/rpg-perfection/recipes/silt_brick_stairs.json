@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "rpg-perfection:silt_bricks"
+    }
+  },
+  "result": {
+    "item": "rpg-perfection:silt_brick_stairs",
+    "count": 4
+  }
+}
