@@ -44,10 +44,19 @@ public class TreasureChestBlock extends HorizontalDirectionalBlock implements En
 
     public static final EnumProperty<TreasureChestVariant> VARIANT = EnumProperty.create("variant", TreasureChestVariant.class);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+    public static final float MODEL_SCALE = 0.73F;
 
-    // Hitbox calibrada al modelo 22x15x16 px escalado a 0.73F dentro de 16x16 px
-    protected static final VoxelShape SHAPE_NS = Block.box(0.0, 0.0, 2.0, 16.0, 11.5, 14.0);
-    protected static final VoxelShape SHAPE_EW = Block.box(2.0, 0.0, 0.0, 14.0, 11.5, 16.0);
+    private static final double HALF_WIDTH = 10.0D * MODEL_SCALE;
+    private static final double HALF_DEPTH = 8.0D * MODEL_SCALE;
+    private static final double MODEL_HEIGHT = 15.0D * MODEL_SCALE;
+    protected static final VoxelShape SHAPE_NS = Block.box(
+        8.0D - HALF_WIDTH, 0.0D, 8.0D - HALF_DEPTH,
+        8.0D + HALF_WIDTH, MODEL_HEIGHT, 8.0D + HALF_DEPTH
+    );
+    protected static final VoxelShape SHAPE_EW = Block.box(
+        8.0D - HALF_DEPTH, 0.0D, 8.0D - HALF_WIDTH,
+        8.0D + HALF_DEPTH, MODEL_HEIGHT, 8.0D + HALF_WIDTH
+    );
 
     public TreasureChestBlock(BlockBehaviour.Properties properties) {
         super(properties);

@@ -17,6 +17,9 @@ import net.minecraft.resources.Identifier;
 @Environment(EnvType.CLIENT)
 public class TreasureChestRenderer extends AzBlockEntityRenderer<TreasureChestBlockEntity> {
 
+    private static final double CENTERING_OFFSET = (1.0D - TreasureChestBlock.MODEL_SCALE)
+        / (2.0D * TreasureChestBlock.MODEL_SCALE);
+
     public static final Identifier GEO = Identifier.fromNamespaceAndPath(
         RpgPerfection.MOD_ID,
         "geo/block/treasure_chest.geo.json"
@@ -29,7 +32,11 @@ public class TreasureChestRenderer extends AzBlockEntityRenderer<TreasureChestBl
                 TreasureChestRenderer::getTextureForBlockEntity
             )
                 .setAnimatorProvider(TreasureChestAnimator::new)
-                .setScale(0.73F)
+                .setScale(TreasureChestBlock.MODEL_SCALE)
+                .setPrerenderEntry(renderContext -> {
+                    renderContext.poseStack().translate(CENTERING_OFFSET, 0.0D, CENTERING_OFFSET);
+                    return renderContext;
+                })
                 .build()
         );
     }

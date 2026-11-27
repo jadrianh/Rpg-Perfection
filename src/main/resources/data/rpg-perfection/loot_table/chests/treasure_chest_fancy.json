@@ -4,173 +4,89 @@
     {
       "rolls": {
         "type": "minecraft:uniform",
-        "min": 3.0,
-        "max": 5.0
+        "min": 3,
+        "max": 5
       },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
+          "name": "minecraft:emerald",
           "weight": 10,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "min": 3.0,
-              "max": 7.0
+              "min": 4,
+              "max": 8
             }
           }
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:emerald",
-          "weight": 9,
+          "name": "minecraft:gold_ingot",
+          "weight": 8,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "min": 2.0,
-              "max": 6.0
+              "min": 2,
+              "max": 4
             }
           }
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:diamond",
-          "weight": 5,
+          "name": "minecraft:iron_ingot",
+          "weight": 8,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "min": 1.0,
-              "max": 3.0
+              "min": 2,
+              "max": 4
             }
           }
         },
         {
           "type": "minecraft:item",
           "name": "rpg-perfection:raw_platinum",
-          "weight": 6,
+          "weight": 8,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "min": 1.0,
-              "max": 3.0
+              "min": 1,
+              "max": 2
             }
           }
         },
         {
           "type": "minecraft:item",
-          "name": "rpg-perfection:ruby",
-          "weight": 5,
+          "name": "rpg-perfection:soul_shard",
+          "weight": 10,
           "modifier": {
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "min": 1.0,
-              "max": 2.0
-            }
-          }
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:golden_apple",
-          "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "name": "rpg-perfection:solid_experience",
-          "weight": 7,
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": {
-              "type": "minecraft:uniform",
-              "min": 2.0,
-              "max": 4.0
-            }
-          }
-        },
-        {
-          "type": "minecraft:item",
-          "name": "rpg-perfection:ice_cabbage",
-          "weight": 6,
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": {
-              "type": "minecraft:uniform",
-              "min": 2.0,
-              "max": 4.0
+              "min": 3,
+              "max": 5
             }
           }
         }
       ]
     },
     {
-      "rolls": {
-        "type": "minecraft:uniform",
-        "min": 1.0,
-        "max": 2.0
-      },
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "rpg-perfection:soul_fragment",
-          "weight": 6
-        },
-        {
-          "type": "minecraft:item",
-          "name": "rpg-perfection:ice_rune",
-          "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "name": "rpg-perfection:fire_rune",
-          "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "name": "rpg-perfection:tattered_tome",
-          "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "name": "rpg-perfection:iron_claymore",
-          "weight": 5,
-          "modifier": {
-            "type": "minecraft:enchant_with_levels",
-            "levels": {
-              "type": "minecraft:uniform",
-              "min": 15.0,
-              "max": 25.0
-            },
-            "options": "#minecraft:on_random_loot"
-          }
-        },
-        {
-          "type": "minecraft:item",
-          "name": "rpg-perfection:iron_mace",
-          "weight": 5,
-          "modifier": {
-            "type": "minecraft:enchant_with_levels",
-            "levels": {
-              "type": "minecraft:uniform",
-              "min": 15.0,
-              "max": 25.0
-            },
-            "options": "#minecraft:on_random_loot"
-          }
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 6,
           "modifier": {
             "type": "minecraft:enchant_with_levels",
             "levels": {
               "type": "minecraft:uniform",
-              "min": 18.0,
-              "max": 28.0
+              "min": 12,
+              "max": 24
             },
             "options": "#minecraft:on_random_loot"
           }

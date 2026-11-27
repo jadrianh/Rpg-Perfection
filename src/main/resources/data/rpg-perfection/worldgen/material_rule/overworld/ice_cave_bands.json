@@ -61,7 +61,7 @@
       "if_true": {
         "type": "minecraft:noise_threshold",
         "is_3d": true,
-        "max_threshold": 0.85,
+        "max_threshold": 0.95,
         "min_threshold": 0.55,
         "noise": "minecraft:packed_ice"
       },
