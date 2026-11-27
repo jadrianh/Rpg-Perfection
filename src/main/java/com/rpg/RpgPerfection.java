@@ -143,12 +143,14 @@ public class RpgPerfection implements ModInitializer {
         NpcManager.init();
         DialogueTreeManager.init();
         GravestoneManager.init();
-        com.rpg.shop.ShopManager.init();
         ServerDialogueNetcode.registerReceivers();
         com.rpg.dungeon.network.DungeonServerNetcode.registerReceivers();
         com.rpg.dungeon.session.DungeonSessionManager.init();
         com.rpg.entity.balloon.BalloonSpawnManager.init();
         com.rpg.entity.goblin.GoblinPatrolManager.init();
+        com.rpg.world.BloodMoonManager.init();
+        com.rpg.handler.BloodMoonGameplayHandler.init();
+        com.rpg.handler.BloodMoonSpawnHandler.init();
 
         // Manejo de muerte con Gravestones
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, damageSource, damageAmount) -> {
@@ -192,6 +194,7 @@ public class RpgPerfection implements ModInitializer {
                     net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new com.rpg.network.payload.SatchelStatusS2CPayload(satchelData.isActive(), satchelData.getHotbarOffset()));
                 }
             }
+            com.rpg.world.BloodMoonManager.syncToPlayer(player);
         });
 
         net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {

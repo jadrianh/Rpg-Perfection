@@ -982,6 +982,7 @@ public final class Payloads {
         PayloadTypeRegistry.clientboundPlay().register(com.rpg.dungeon.network.OpenDungeonTerminalS2CPayload.TYPE, com.rpg.dungeon.network.OpenDungeonTerminalS2CPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(com.rpg.network.payload.RageSyncS2CPayload.TYPE, com.rpg.network.payload.RageSyncS2CPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(com.rpg.network.payload.SatchelStatusS2CPayload.TYPE, com.rpg.network.payload.SatchelStatusS2CPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(com.rpg.network.payload.BloodMoonSyncPayload.TYPE, com.rpg.network.payload.BloodMoonSyncPayload.CODEC);
 
         // C2S
         PayloadTypeRegistry.serverboundPlay().register(com.rpg.network.payload.ToggleSatchelC2SPayload.TYPE, com.rpg.network.payload.ToggleSatchelC2SPayload.CODEC);

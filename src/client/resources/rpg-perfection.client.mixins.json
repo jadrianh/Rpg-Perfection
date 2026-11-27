@@ -21,7 +21,9 @@
 		"SpecialModelRenderersMixin",
 		"AnvilScreenMixin",
 		"LocalPlayerMixin",
-		"MinecraftClientMixin"
+		"MinecraftClientMixin",
+		"BloodMoonSkyMixin",
+		"BloodMoonFogMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

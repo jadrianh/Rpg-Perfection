@@ -1,5 +1,6 @@
 package com.rpg.client.render.predator.dragullager;
 
+import com.rpg.RpgPerfection;
 import com.rpg.entity.predator.dragullager.VampireBatEntity;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -13,7 +14,9 @@ import net.minecraft.resources.Identifier;
 @Environment(EnvType.CLIENT)
 public class VampireBatRenderer extends MobRenderer<VampireBatEntity, BatRenderState, BatModel> {
 
-    private static final Identifier BAT_LOCATION = Identifier.withDefaultNamespace("textures/entity/bat.png");
+    private static final Identifier BAT_LOCATION = Identifier.fromNamespaceAndPath(
+        RpgPerfection.MOD_ID, "textures/entity/dragullager/vampire_bat.png"
+    );
 
     public VampireBatRenderer(EntityRendererProvider.Context context) {
         super(context, new BatModel(context.bakeLayer(ModelLayers.BAT)), 0.25F);

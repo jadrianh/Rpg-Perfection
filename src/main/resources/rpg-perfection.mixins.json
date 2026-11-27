@@ -34,7 +34,8 @@
 		"CreeperAccessor",
 		"MonsterMixin",
 		"EnchantmentHelperMixin",
-		"ServerGamePacketListenerImplMixin"
+		"ServerGamePacketListenerImplMixin",
+		"ServerPlayerBloodMoonMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

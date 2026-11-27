@@ -1,6 +1,7 @@
 package com.rpg.entity.predator.werewolf;
 
 import com.rpg.equipment.artifact.ArtifactRarity;
+import com.rpg.world.BloodMoonManager;
 import com.rpg.registry.ModDataComponents;
 import com.rpg.registry.ModEffects;
 import com.rpg.registry.ModItems;
@@ -108,8 +109,8 @@ public class WerewolfEntity extends Monster {
                 this.spawnAtLocation(serverLevel, charm);
             }
 
-            // 1 Bloody Tear (10% probabilidad)
-            if (this.random.nextFloat() < 0.10F) {
+            // 1 Bloody Tear (8% probabilidad)
+            if (this.random.nextFloat() < 0.08F) {
                 this.spawnAtLocation(serverLevel, new ItemStack(ModItems.BLOODY_TEAR));
             }
         }
@@ -130,7 +131,13 @@ public class WerewolfEntity extends Monster {
         BlockPos pos,
         RandomSource random
     ) {
-        return Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
+        if (Monster.checkMonsterSpawnRules(type, level, reason, pos, random)) {
+            return true;
+        }
+        return level.getLevel().dimension() == Level.OVERWORLD
+            && BloodMoonManager.isBloodMoonActive(level.getLevel())
+            && level.canSeeSky(pos)
+            && level.getRawBrightness(pos, 0) <= 7;
     }
 
     @Override

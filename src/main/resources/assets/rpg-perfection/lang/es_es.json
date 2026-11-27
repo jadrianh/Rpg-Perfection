@@ -747,5 +747,9 @@
     "item.rpg-perfection.goblin_ranger_spawn_egg": "Huevo generador de arquero goblin",
     "entity.rpg-perfection.bomber_goblin": "Goblin bombero",
     "item.rpg-perfection.bomber_goblin_spawn_egg": "Huevo generador de goblin bombero",
-    "entity.rpg-perfection.dynamite_projectile": "Dinamita"
+    "entity.rpg-perfection.dynamite_projectile": "Dinamita",
+    "bloodmoon.start": "La Luna Sangrienta asciende... Las bestias acechan en la oscuridad.",
+    "bloodmoon.already_active": "La Luna Sangrienta ya domina el cielo.",
+    "bloodmoon.wrong_dimension": "La Luna Sangrienta solo puede invocarse en el Overworld.",
+    "bloodmoon.cannot_sleep": "No puedes descansar mientras la Luna Sangrienta esté activa."
 }

@@ -41,8 +41,13 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Gestor modular y desacoplado de comercios y transacciones económicas de tiendas.
- * Los comercios se almacenan en config/shops/<shop_id>.json.
- * Los desbloqueos de ranuras bloqueadas se almacenan individualmente por jugador en config/shops/player_unlocks.json.
+ * Los comercios se almacenan por mundo en &lt;world&gt;/rpg_data/shops/&lt;shop_id&gt;.json.
+ * config/shops se usa únicamente como plantilla opcional al crear un mundo nuevo.
+ * Los desbloqueos de ranuras bloqueadas se almacenan individualmente por jugador en player_unlocks.json.
+ * <p>
+ * La inicialización debe ocurrir en ServerLifecycleEvents.SERVER_STARTING (via setStorageDir),
+ * nunca durante onInitialize: crear ItemStack antes de que los componentes de datos estén
+ * enlazados provoca "NullPointerException: Components not bound yet" en Minecraft 26.3.
  */
 public final class ShopManager {
     private static final Logger LOGGER = LoggerFactory.getLogger("rpg-shop");
@@ -55,26 +60,6 @@ public final class ShopManager {
     private static final Object UNLOCKS_LOCK = new Object();
 
     private ShopManager() {}
-
-    public static void init() {
-        try {
-            if (!Files.exists(shopsDir)) {
-                Files.createDirectories(shopsDir);
-            }
-            loadPlayerUnlocks();
-            loadAllShops();
-
-            // Si no existe la tienda por defecto, generarla con comercios iniciales
-            if (!SHOPS.containsKey("default")) {
-                ShopConfig defaultShop = createDefaultShopConfig();
-                saveShop(defaultShop);
-                SHOPS.put("default", defaultShop);
-            }
-            LOGGER.info("ShopManager inicializado correctamente con {} tiendas.", SHOPS.size());
-        } catch (Exception e) {
-            LOGGER.error("Error al inicializar ShopManager", e);
-        }
-    }
 
     public static void setStorageDir(Path worldDataDir) {
         if (worldDataDir == null) return;
@@ -89,18 +74,22 @@ public final class ShopManager {
             if (Files.exists(templateDir) && Files.isDirectory(templateDir)) {
                 try (var stream = Files.list(shopsDir)) {
                     if (stream.findAny().isEmpty()) {
+                        int copied = 0;
                         try (var templateStream = Files.list(templateDir)) {
-                            templateStream.forEach(f -> {
-                                if (f.getFileName().toString().endsWith(".json")) {
+                            for (Path template : templateStream.toList()) {
+                                if (template.getFileName().toString().endsWith(".json")) {
                                     try {
-                                        Files.copy(f, shopsDir.resolve(f.getFileName()), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                                        Files.copy(template, shopsDir.resolve(template.getFileName()), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                                        copied++;
                                     } catch (Exception ex) {
-                                        LOGGER.error("Error al copiar plantilla de tienda: {}", f, ex);
+                                        LOGGER.error("Error al copiar plantilla de tienda: {}", template, ex);
                                     }
                                 }
-                            });
+                            }
                         }
-                        LOGGER.info("Plantillas de tiendas copiadas al mundo desde: {}", templateDir);
+                        if (copied > 0) {
+                            LOGGER.info("Copiadas {} plantilla(s) de tiendas al mundo desde: {}", copied, templateDir);
+                        }
                     }
                 }
             }
@@ -112,6 +101,7 @@ public final class ShopManager {
                 saveShop(defaultShop);
                 SHOPS.put("default", defaultShop);
             }
+            LOGGER.info("ShopManager inicializado correctamente con {} tiendas en {}.", SHOPS.size(), shopsDir);
         } catch (Exception e) {
             LOGGER.error("Error al inicializar las tiendas del mundo", e);
         }

@@ -26,8 +26,9 @@ import java.util.List;
  */
 public class GoblinPatrolManager {
 
-    private static final int BASE_INTERVAL = 12000;
-    private static final int EXTRA_INTERVAL = 1200;
+    /** 4200-5100 ticks ≈ 3.5-4.25 min (antes 12000-13200 ≈ 10-11 min). */
+    private static final int BASE_INTERVAL = 4200;
+    private static final int EXTRA_INTERVAL = 900;
 
     private static int timer = 0;
     private static int nextInterval = BASE_INTERVAL;
@@ -65,8 +66,16 @@ public class GoblinPatrolManager {
     }
 
     public static boolean attemptSpawnNearPlayer(ServerLevel level, ServerPlayer player) {
+        return attemptSpawnNearPlayer(level, player, false);
+    }
+
+    /**
+     * @param ignoreNearbyPatrol permite a la Luna Sangrienta reforzar las patrullas
+     *                           aunque ya exista una cerca del jugador.
+     */
+    public static boolean attemptSpawnNearPlayer(ServerLevel level, ServerPlayer player, boolean ignoreNearbyPatrol) {
         AABB searchBox = player.getBoundingBox().inflate(80.0);
-        if (!level.getEntitiesOfClass(AbstractGoblinEntity.class, searchBox).isEmpty()) {
+        if (!ignoreNearbyPatrol && !level.getEntitiesOfClass(AbstractGoblinEntity.class, searchBox).isEmpty()) {
             return false;
         }
 
@@ -98,7 +107,7 @@ public class GoblinPatrolManager {
             return false;
         }
 
-        int melee = 1 + level.getRandom().nextInt(2); // 1-2 goblins
+        int melee = 3 + level.getRandom().nextInt(3); // 3-5 goblins (antes 1-2)
         for (int i = 0; i < melee; i++) {
             GoblinEntity goblin = spawnMember(
                 level, ModEntities.GOBLIN, offsetPos(level, origin, 8), routeTarget, false,
@@ -109,13 +118,14 @@ public class GoblinPatrolManager {
             }
         }
 
-        int spear = level.getRandom().nextInt(3); // 0-2 lancers
+        int spear = 1 + level.getRandom().nextInt(3); // 1-3 lancers (antes 0-2)
         for (int i = 0; i < spear; i++) {
             spawnMember(level, ModEntities.SPEAR_GOBLIN, offsetPos(level, origin, 10), routeTarget, false,
                 EntitySpawnReason.EVENT);
         }
 
-        if (level.getRandom().nextInt(3) == 0) { // 0-1 bomber
+        int bombers = 1 + level.getRandom().nextInt(2); // 1-2 bombers (antes 0-1)
+        for (int i = 0; i < bombers; i++) {
             spawnMember(level, ModEntities.BOMBER_GOBLIN, offsetPos(level, origin, 10), routeTarget, false,
                 EntitySpawnReason.EVENT);
         }

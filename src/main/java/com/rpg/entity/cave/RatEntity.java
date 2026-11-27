@@ -241,10 +241,17 @@ public class RatEntity extends Monster {
         BlockPos pos,
         RandomSource random
     ) {
-        if (pos.getY() >= 40) {
-            return false;
-        }
         int rawLight = level.getRawBrightness(pos, 0);
+
+        if (pos.getY() >= 40) {
+            return level.getLevel().dimension() == Level.OVERWORLD
+                && pos.getY() >= 50
+                && rawLight <= 7
+                && level.canSeeSky(pos)
+                && BloodMoonHandler.isBloodMoon(level.getLevel())
+                && Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
+        }
+
         if (rawLight > 0) {
             return false;
         }

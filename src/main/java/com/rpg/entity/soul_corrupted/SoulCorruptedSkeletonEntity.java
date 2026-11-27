@@ -158,6 +158,11 @@ public class SoulCorruptedSkeletonEntity extends Skeleton {
             // Soul Shard drop
             int shardCount = 1 + this.random.nextInt(2);
             this.spawnAtLocation(level, new ItemStack(ModItems.SOUL_SHARD, shardCount));
+
+            // 1 Bloody Tear (8% probabilidad)
+            if (this.random.nextFloat() < 0.08F) {
+                this.spawnAtLocation(level, new ItemStack(ModItems.BLOODY_TEAR));
+            }
         }
     }
 }

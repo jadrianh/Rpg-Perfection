@@ -1,21 +1,14 @@
 package com.rpg.handler;
 
+import com.rpg.world.BloodMoonManager;
 import net.minecraft.world.level.Level;
 
 public class BloodMoonHandler {
     /**
-     * Determina si actualmente está activa la Luna Sangrienta.
-     * En Vanilla / RPG Perfection corresponde a la noche de luna llena (fase lunar 0).
+     * Compatibilidad con el helper existente. El estado real lo gestiona BloodMoonManager.
      */
     public static boolean isBloodMoon(Level level) {
-        if (level == null) {
-            return false;
-        }
-        long time = level.getOverworldClockTime();
-        long timeInDay = time % 24000L;
-        boolean isNight = timeInDay >= 13000L && timeInDay <= 23000L;
-        int moonPhase = (int) ((time / 24000L) % 8L);
-        return isNight && moonPhase == 0;
+        return BloodMoonManager.isBloodMoonActive(level);
     }
 
     public static boolean isDay(Level level) {

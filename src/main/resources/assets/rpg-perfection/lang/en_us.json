@@ -746,5 +746,9 @@
     "item.rpg-perfection.goblin_ranger_spawn_egg": "Goblin Ranger Spawn Egg",
     "entity.rpg-perfection.bomber_goblin": "Bomber Goblin",
     "item.rpg-perfection.bomber_goblin_spawn_egg": "Bomber Goblin Spawn Egg",
-    "entity.rpg-perfection.dynamite_projectile": "Dynamite"
+    "entity.rpg-perfection.dynamite_projectile": "Dynamite",
+    "bloodmoon.start": "The Blood Moon rises... The beasts lurk in the darkness.",
+    "bloodmoon.already_active": "The Blood Moon already rules the sky.",
+    "bloodmoon.wrong_dimension": "The Blood Moon can only be summoned in the Overworld.",
+    "bloodmoon.cannot_sleep": "You cannot sleep while the Blood Moon is active."
 }

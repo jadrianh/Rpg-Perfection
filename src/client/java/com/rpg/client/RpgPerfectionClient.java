@@ -232,6 +232,7 @@ public class RpgPerfectionClient implements ClientModInitializer {
         ClientDialogueNetcode.registerReceivers();
         com.rpg.client.netcode.ClientArtifactNetcode.registerReceivers();
         com.rpg.client.netcode.ClientDungeonNetcode.registerReceivers();
+        com.rpg.client.netcode.ClientBloodMoonNetcode.registerReceivers();
         com.rpg.client.key.ArtifactKeyBindings.init();
         com.rpg.client.key.BackpackKeyBinding.init();
         com.rpg.client.key.SatchelKeyBinding.init();

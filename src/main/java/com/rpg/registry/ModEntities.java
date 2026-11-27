@@ -824,58 +824,60 @@ public class ModEntities {
             com.rpg.entity.soul_corrupted.SoulCorruptedSpawnHandler::checkSoulCorruptedSpawnRules
         );
 
+        // Pesos subidos de 14 a 24 en Overworld y de 40 a 60 en Nether, con grupos de 1-3,
+        // para que las variantes corruptas de alma sean un encuentro habitual.
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_ZOMBIE,
-            2,
+            24,
             1,
-            1
+            3
         );
 
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_SKELETON,
-            2,
+            24,
             1,
-            1
+            3
         );
 
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_CREEPER,
-            2,
+            24,
             1,
-            1
+            3
         );
 
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_NETHER),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_ZOMBIE,
-            25,
+            60,
             1,
-            1
+            3
         );
 
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_NETHER),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_SKELETON,
-            25,
+            60,
             1,
-            1
+            3
         );
 
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_NETHER),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_CREEPER,
-            25,
+            60,
             1,
-            1
+            3
         );
 
         // 1. Tigre: Junglas y todas sus variantes (bastante común)
@@ -1019,6 +1021,26 @@ public class ModEntities {
             2,
             1,
             1
+        );
+
+        // 4.1. Spawn base en CUALQUIER bioma del Overworld (se conservan los pesos altos
+        // de los biomas temáticos de arriba). Durante la Luna Sangrienta sus reglas permiten
+        // aparición en superficie sin importar el bioma.
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
+            MobCategory.MONSTER,
+            WEREWOLF,
+            6,
+            1,
+            2
+        );
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
+            MobCategory.MONSTER,
+            DRAGULLAGER,
+            5,
+            1,
+            2
         );
 
         // 5. Prisma Craft Marine Spawns

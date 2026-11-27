@@ -28,7 +28,8 @@ public class SoulCorruptedSpawnHandler {
 
     /**
      * Regla de spawn para criaturas corruptas de alma.
-     * Reduce drásticamente la tasa de aparición en cuevas (75% de descarte) para evitar sobrepoblación subterránea.
+     * Reduce la tasa de aparición en cuevas (60% de descarte, antes 75%) para que sean visibles
+     * sin llegar a ser una plaga subterránea.
      */
     public static boolean checkSoulCorruptedSpawnRules(
         EntityType<? extends Monster> type,
@@ -42,13 +43,27 @@ public class SoulCorruptedSpawnHandler {
         }
 
         // Si está en el subsuelo / cueva (sin cielo visible o por debajo del nivel estándar),
-        // descartar el 75% de los intentos para que sea un encuentro raro y no una plaga constante.
+        // descartar el 60% de los intentos para que sea un encuentro raro y no una plaga constante.
         boolean inCave = !level.canSeeSky(pos) || pos.getY() < 55;
-        if (inCave && random.nextFloat() < 0.75F) {
+        if (inCave && random.nextFloat() < 0.60F) {
             return false;
         }
 
         return true;
+    }
+
+    /**
+     * Regla específica para la Luna Sangrienta: omite el filtro de oscuridad y el descarte
+     * de cuevas, dejando únicamente la validación de suelo válido de Minecraft.
+     */
+    public static boolean checkBloodMoonSpawnRules(
+        EntityType<? extends Monster> type,
+        ServerLevelAccessor level,
+        EntitySpawnReason reason,
+        BlockPos pos,
+        RandomSource random
+    ) {
+        return Mob.checkMobSpawnRules(type, level, reason, pos, random);
     }
 
     /**

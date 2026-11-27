@@ -1,6 +1,7 @@
 package com.rpg.entity.predator.dragullager;
 
 import com.rpg.registry.ModEntities;
+import com.rpg.world.BloodMoonManager;
 import com.rpg.registry.ModItems;
 import com.rpg.registry.ModParticleTypes;
 import net.minecraft.core.BlockPos;
@@ -160,7 +161,13 @@ public class DragullagerEntity extends Monster {
         BlockPos pos,
         RandomSource random
     ) {
-        return Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
+        if (Monster.checkMonsterSpawnRules(type, level, reason, pos, random)) {
+            return true;
+        }
+        return level.getLevel().dimension() == Level.OVERWORLD
+            && BloodMoonManager.isBloodMoonActive(level.getLevel())
+            && level.canSeeSky(pos)
+            && level.getRawBrightness(pos, 0) <= 7;
     }
 
     @Override
