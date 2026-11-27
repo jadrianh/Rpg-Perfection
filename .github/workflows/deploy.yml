@@ -1,0 +1,53 @@
+name: Build and Deploy Mod
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+
+      - name: Configurar caché de Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compilar mod
+        run: ./gradlew build
+
+      - name: Preparar artefacto limpio
+        run: |
+          mkdir -p deploy_artifact
+          find build/libs -maxdepth 1 -name "*.jar" ! -name "*-sources.jar" ! -name "*-dev.jar" -exec cp {} deploy_artifact/ \;
+
+      - name: Subir JAR al VPS por SCP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "deploy_artifact/*.jar"
+          target: "/tmp/"
+          strip_components: 1
+
+      - name: Instalar mod y reiniciar servidor
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            sudo rm -f /opt/minecraft/server/mods/rpg-perfection-*.jar
+            sudo mv /tmp/rpg-perfection-*.jar /opt/minecraft/server/mods/
+            sudo chown -R minecraft:minecraft /opt/minecraft/server/mods
+            sudo systemctl restart minecraft.service
