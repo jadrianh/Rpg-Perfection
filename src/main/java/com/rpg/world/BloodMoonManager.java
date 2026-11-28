@@ -58,32 +58,43 @@ public final class BloodMoonManager {
         clientActive = active;
     }
 
+    private static final long FREQUENCY = 8L;
+
     public static void tick(ServerLevel level) {
         BloodMoonSavedData data = BloodMoonSavedData.get(level);
         if (data == null) {
             return;
         }
 
-        long time = level.getOverworldClockTime();
-        long timeInDay = Math.floorMod(time, DAY_LENGTH);
-        long dayIndex = Math.floorDiv(time, DAY_LENGTH);
+        long dayTime = level.getOverworldClockTime();
+        long currentDay = dayTime / DAY_LENGTH;
+        long timeOfDay = dayTime % DAY_LENGTH;
+        boolean isNight = timeOfDay >= START_TIME && timeOfDay < END_TIME;
 
-        if (timeInDay == START_TIME && dayIndex != data.getLastEvaluatedDay()) {
-            data.setLastEvaluatedDay(dayIndex);
-            data.setDayCounter(data.getDayCounter() + 1L);
+        if (data.isActive() && !isNight) {
+            data.setActive(false);
+            data.setWasActiveLastNight(true);
+            data.setDirty();
+            broadcast(level, false);
+        }
 
-            if (!data.wasActiveLastNight() && level.getRandom().nextFloat() < NATURAL_CHANCE) {
+        if (isNight && currentDay != data.getLastEvaluatedDay()) {
+            data.setLastEvaluatedDay(currentDay);
+
+            if (currentDay > 0 && currentDay % FREQUENCY == 0 && !data.wasActiveLastNight()) {
                 activate(level, true);
+            } else {
+                data.setDirty();
             }
         }
 
-        if (timeInDay == END_TIME && dayIndex != data.getLastClearedDay()) {
-            data.setLastClearedDay(dayIndex);
-
-            boolean wasActive = data.isActive();
-            data.setWasActiveLastNight(wasActive);
-            if (wasActive) {
-                deactivate(level);
+        if (!isNight && currentDay != data.getLastClearedDay()) {
+            data.setLastClearedDay(currentDay);
+            data.setWasActiveLastNight(data.isActive() ? true : data.wasActiveLastNight());
+            if (data.isActive()) {
+                data.setActive(false);
+                data.setDirty();
+                broadcast(level, false);
             } else {
                 data.setDirty();
             }

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["###","###","###"],
+  "key": {"#":"rpg-perfection:raw_platinum"},
+  "result": {"id":"rpg-perfection:platinum_block","count":1}
+}

@@ -2,8 +2,8 @@ package com.rpg;
 
 import com.rpg.claim.event.ClaimProtectionEvents;
 import com.rpg.command.BankCommand;
-import com.rpg.command.ClaimCommand;
-import com.rpg.command.RpgNpcCommands;
+import com.rpg.command.BloodMoonCommand;
+import com.rpg.command.ClaimCommand;import com.rpg.command.RpgNpcCommands;
 import com.rpg.economy.EmeraldBankManager;
 import com.rpg.entity.npc.NpcEntity;
 import com.rpg.entity.npc.NpcManager;
@@ -135,7 +135,7 @@ public class RpgPerfection implements ModInitializer {
         PalmTreeGeneration.init();
         TerrainDetailHandler.init();
         com.rpg.worldgen.RubyOreGeneration.init();
-        com.rpg.worldgen.PlatinumOreGeneration.init();
+        com.rpg.worldgen.PlatinumOreGeneration.init();        com.rpg.worldgen.PlatinumOreGeneration.init();
         com.rpg.caves.worldgen.IceCaveGeneration.init();
         com.rpg.caves.worldgen.DesertCaveGeneration.init();
         com.rpg.caves.worldgen.structure.ModStructureTypes.init();
@@ -389,7 +389,7 @@ public class RpgPerfection implements ModInitializer {
             RpgNpcCommands.register(dispatcher);
             BankCommand.register(dispatcher);
             ClaimCommand.register(dispatcher);
-        });
+            BloodMoonCommand.register(dispatcher);        });
 
         // Inicializacion del sistema de protección de claims de territorio
         ClaimProtectionEvents.init();
