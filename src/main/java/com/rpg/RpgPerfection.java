@@ -27,6 +27,7 @@ import com.rpg.registry.ModFeatures;
 import com.rpg.item.RpgItems;
 import com.rpg.netcode.Payloads;
 import com.rpg.netcode.ServerDialogueNetcode;
+import com.rpg.network.VersionHandshake;
 import com.rpg.system.dialogue.DialogueTreeManager;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -105,6 +106,7 @@ public class RpgPerfection implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("Iniciando RPG Perfection...");
+        VersionHandshake.register();
         com.rpg.config.RpgConfig.load();
         ModSoundEvents.init();
         com.rpg.caves.registry.IceCaveSounds.init();

@@ -2,6 +2,7 @@ package com.rpg.client;
 
 import com.rpg.RpgPerfection;
 import com.rpg.client.netcode.ClientDialogueNetcode;
+import com.rpg.client.update.UpdateChecker;
 import com.rpg.client.render.armor.BarrelChestplateArmorModelRenderer;
 import com.rpg.client.render.armor.BarrelChestplateItemModelRenderer;
 import com.rpg.client.render.armor.SimpleAzItemRenderer;
@@ -101,6 +102,8 @@ import net.minecraft.server.packs.PackType;
 public class RpgPerfectionClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        UpdateChecker.initialize();
+
         // 1. Recargador de definiciones de modelos
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(
             Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "npc_models_reloader"),
