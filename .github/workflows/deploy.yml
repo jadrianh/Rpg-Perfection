@@ -9,6 +9,9 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: write
+
     steps:
       - name: Descargar código
         uses: actions/checkout@v4
@@ -53,3 +56,44 @@ jobs:
             sudo mv /tmp/rpg-perfection-*.jar /opt/minecraft/server/mods/
             sudo chown -R minecraft:minecraft /opt/minecraft/server/mods
             sudo systemctl restart minecraft.service
+
+      - name: Publicar GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: latest
+          name: RPG Perfection latest
+          body: "Release actualizado automáticamente desde la rama main."
+          files: deploy_artifact/rpg-perfection-*.jar
+          overwrite_files: true
+          make_latest: true
+
+      - name: Sincronizar versión remota
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          properties = {}
+          for line in Path("gradle.properties").read_text(encoding="utf-8").splitlines():
+              line = line.strip()
+              if line and not line.startswith("#") and "=" in line:
+                  key, value = line.split("=", 1)
+                  properties[key.strip()] = value.strip()
+
+          version = properties["mod_version"]
+          version_file = Path("version.json")
+          metadata = json.loads(version_file.read_text(encoding="utf-8"))
+          if metadata.get("latest") != version:
+              metadata["latest"] = version
+              version_file.write_text(
+                  json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+                  encoding="utf-8"
+              )
+          PY
+          if ! git diff --quiet -- version.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add version.json
+            git commit -m "Update version.json to $(grep '^mod_version=' gradle.properties | cut -d= -f2-)"
+            git push origin HEAD:main
+          fi
