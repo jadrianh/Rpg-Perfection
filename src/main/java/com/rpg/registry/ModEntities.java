@@ -1171,8 +1171,8 @@ public class ModEntities {
             MobCategory.MONSTER,
             WANDERING_EYE,
             8,
-            1,
-            2
+            3,
+            6
         );
 
         RpgPerfection.LOGGER.info("ModEntities inicializado: Fauna hostil subterránea registrada.");

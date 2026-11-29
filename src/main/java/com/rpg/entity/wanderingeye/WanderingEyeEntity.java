@@ -47,10 +47,10 @@ public class WanderingEyeEntity extends Monster {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
             .add(Attributes.MAX_HEALTH, 24.0D)
-            .add(Attributes.ATTACK_DAMAGE, 7.0D)
+            .add(Attributes.ATTACK_DAMAGE, 3.0D)
             .add(Attributes.FOLLOW_RANGE, 48.0D)
-            .add(Attributes.MOVEMENT_SPEED, 0.32D)
-            .add(Attributes.FLYING_SPEED, 0.32D);
+            .add(Attributes.MOVEMENT_SPEED, 0.6D)
+            .add(Attributes.FLYING_SPEED, 0.6D);
     }
 
     @Override
