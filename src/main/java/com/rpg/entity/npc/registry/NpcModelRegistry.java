@@ -166,6 +166,72 @@ public class NpcModelRegistry {
         "wave"
     );
 
+
+    public static final NpcModelDefinition ENCHANTRESS = new NpcModelDefinition(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "enchantress"),
+        "Hechicera (3D)",
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "geo/enchantress.geo.json"),
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "animations/enchantress.animation.json"),
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "textures/entity/enchantress.png"),
+        List.of(NpcTextureOption.of(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "textures/entity/enchantress.png"), "Hechicera (3D)")),
+        1.0f,
+        0.5f,
+        "idle",
+        "wave"
+    );
+
+    public static final NpcModelDefinition JESTER = new NpcModelDefinition(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "jester"),
+        "Bufón (3D)",
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "geo/jester.geo.json"),
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "animations/jester.animation.json"),
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "textures/entity/jester.png"),
+        List.of(NpcTextureOption.of(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "textures/entity/jester.png"), "Bufón (3D)")),
+        1.0f,
+        0.5f,
+        "idle",
+        "wave"
+    );
+
+    public static final NpcModelDefinition KING = new NpcModelDefinition(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "king"),
+        "Rey (3D)",
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "geo/king.geo.json"),
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "animations/king.animation.json"),
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "textures/entity/king.png"),
+        List.of(NpcTextureOption.of(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "textures/entity/king.png"), "Rey (3D)")),
+        1.0f,
+        0.5f,
+        "idle",
+        "wave"
+    );
+
+    public static final NpcModelDefinition KNIGHT = new NpcModelDefinition(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "knight"),
+        "Caballero (3D)",
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "geo/knight.geo.json"),
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "animations/knight.animation.json"),
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "textures/entity/knight.png"),
+        List.of(NpcTextureOption.of(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "textures/entity/knight.png"), "Caballero (3D)")),
+        1.0f,
+        0.5f,
+        "idle",
+        "wave"
+    );
+
+    public static final NpcModelDefinition TAVERN = new NpcModelDefinition(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "tavern"),
+        "Posadero (3D)",
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "geo/tavern.geo.json"),
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "animations/tavern.animation.json"),
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "textures/entity/tavern.png"),
+        List.of(NpcTextureOption.of(Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "textures/entity/tavern.png"), "Posadero (3D)")),
+        1.0f,
+        0.5f,
+        "idle",
+        "wave"
+    );
+
     static {
         registerDefaults();
         loadFromConfigDirectory();
@@ -178,6 +244,11 @@ public class NpcModelRegistry {
         register(LUMBERJACK);
         register(MINER);
         register(WARRIOR);
+        register(ENCHANTRESS);
+        register(JESTER);
+        register(KING);
+        register(KNIGHT);
+        register(TAVERN);
     }
 
     public static void register(NpcModelDefinition definition) {

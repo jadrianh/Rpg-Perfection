@@ -38,14 +38,14 @@ public class SoulCorruptedSpawnHandler {
         BlockPos pos,
         RandomSource random
     ) {
-        if (!Monster.checkMonsterSpawnRules(type, level, reason, pos, random)) {
+        if (!Mob.checkMobSpawnRules(type, level, reason, pos, random)) {
             return false;
         }
 
         // Si está en el subsuelo / cueva (sin cielo visible o por debajo del nivel estándar),
         // descartar el 60% de los intentos para que sea un encuentro raro y no una plaga constante.
         boolean inCave = !level.canSeeSky(pos) || pos.getY() < 55;
-        if (inCave && random.nextFloat() < 0.60F) {
+        if (inCave && random.nextFloat() < 0.30F) {
             return false;
         }
 

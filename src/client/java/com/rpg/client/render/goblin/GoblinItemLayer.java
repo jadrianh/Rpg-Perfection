@@ -34,7 +34,7 @@ public class GoblinItemLayer extends RenderLayer<GoblinRenderState, GoblinModel>
         // así que aquí solo se coloca el origen en la palma de la mano.
         poseStack.rotateDegrees(Axis.XP, -90.0F);
         poseStack.rotateDegrees(Axis.YP, 180.0F);
-        poseStack.translate(1.0F / 16.0F, 6.0F / 16.0F, -10.0F / 16.0F);
+        poseStack.translate(1.0F / 16.0F, 6.0F / 16.0F, -8.0F / 16.0F);
 
         heldItem.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
         poseStack.popPose();

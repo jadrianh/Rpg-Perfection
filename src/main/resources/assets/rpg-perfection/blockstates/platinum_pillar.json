@@ -1,16 +1,7 @@
 {
   "variants": {
-    "axis=x": {
-      "model": "rpg-perfection:block/platinum_pillar",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y": {
-      "model": "rpg-perfection:block/platinum_pillar"
-    },
-    "axis=z": {
-      "model": "rpg-perfection:block/platinum_pillar",
-      "x": 90
-    }
+    "axis=x": {"model": "rpg-perfection:block/platinum_pillar", "x": 90, "y": 90},
+    "axis=y": {"model": "rpg-perfection:block/platinum_pillar"},
+    "axis=z": {"model": "rpg-perfection:block/platinum_pillar", "x": 90}
   }
 }

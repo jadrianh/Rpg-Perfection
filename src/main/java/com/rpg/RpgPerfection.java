@@ -2,8 +2,8 @@ package com.rpg;
 
 import com.rpg.claim.event.ClaimProtectionEvents;
 import com.rpg.command.BankCommand;
-import com.rpg.command.ClaimCommand;
-import com.rpg.command.RpgNpcCommands;
+import com.rpg.command.BloodMoonCommand;
+import com.rpg.command.ClaimCommand;import com.rpg.command.RpgNpcCommands;
 import com.rpg.economy.EmeraldBankManager;
 import com.rpg.entity.npc.NpcEntity;
 import com.rpg.entity.npc.NpcManager;
@@ -135,7 +135,7 @@ public class RpgPerfection implements ModInitializer {
         PalmTreeGeneration.init();
         TerrainDetailHandler.init();
         com.rpg.worldgen.RubyOreGeneration.init();
-        com.rpg.worldgen.PlatinumOreGeneration.init();
+        com.rpg.worldgen.PlatinumOreGeneration.init();        com.rpg.worldgen.PlatinumOreGeneration.init();
         com.rpg.caves.worldgen.IceCaveGeneration.init();
         com.rpg.caves.worldgen.DesertCaveGeneration.init();
         com.rpg.caves.worldgen.structure.ModStructureTypes.init();
@@ -366,6 +366,19 @@ public class RpgPerfection implements ModInitializer {
             EmeraldBankManager.unloadPlayer(handler.getPlayer().getUUID());
         });
 
+        // Modo mantenimiento: bloquear entrada de no-ops
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            net.minecraft.server.level.ServerPlayer player = handler.getPlayer();
+            net.minecraft.server.level.ServerLevel level = (net.minecraft.server.level.ServerLevel) player.level();
+            if (com.rpg.world.MaintenanceManager.isEnabled(level)) {
+                if (!server.getPlayerList().isOp(new net.minecraft.server.players.NameAndId(player.getUUID(), player.getName().getString()))) {
+                    player.connection.disconnect(net.minecraft.network.chat.Component.literal("§6§lMantenimiento\n§r§c" + com.rpg.world.MaintenanceManager.getReason(level)));
+                } else {
+                    player.sendSystemMessage(net.minecraft.network.chat.Component.literal("§6[Mantenimiento] El servidor sigue en modo mantenimiento.").withStyle(net.minecraft.ChatFormatting.GOLD), false);
+                }
+            }
+        });
+
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             Path worldDataDir = server.getWorldPath(LevelResource.ROOT).resolve("rpg_data");
             LOGGER.info("Inicializando almacenamiento de datos RPG en el mundo: {}", worldDataDir);
@@ -389,7 +402,8 @@ public class RpgPerfection implements ModInitializer {
             RpgNpcCommands.register(dispatcher);
             BankCommand.register(dispatcher);
             ClaimCommand.register(dispatcher);
-        });
+            BloodMoonCommand.register(dispatcher);
+            com.rpg.command.MaintenanceCommand.register(dispatcher);        });
 
         // Inicializacion del sistema de protección de claims de territorio
         ClaimProtectionEvents.init();

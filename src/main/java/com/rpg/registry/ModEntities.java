@@ -483,6 +483,21 @@ public class ModEntities {
             .build(VAMPIRE_BAT_KEY)
     );
 
+    // --- Wandering Eye ---
+    public static final ResourceKey<EntityType<?>> WANDERING_EYE_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "wandering_eye")
+    );
+    public static final EntityType<com.rpg.entity.wanderingeye.WanderingEyeEntity> WANDERING_EYE = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        WANDERING_EYE_KEY,
+        EntityType.Builder.<com.rpg.entity.wanderingeye.WanderingEyeEntity>of(com.rpg.entity.wanderingeye.WanderingEyeEntity::new, MobCategory.MONSTER)
+            .sized(0.8F, 0.8F)
+            .eyeHeight(0.4F)
+            .clientTrackingRange(8)
+            .build(WANDERING_EYE_KEY)
+    );
+
     // --- Prisma Craft Marine Mobs ---
     public static final ResourceKey<EntityType<?>> CRAB_KEY = ResourceKey.create(
         Registries.ENTITY_TYPE,
@@ -668,6 +683,20 @@ public class ModEntities {
             .build(DYNAMITE_PROJECTILE_KEY)
     );
 
+    public static final ResourceKey<EntityType<?>> SEAT_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "seat")
+    );
+
+    public static final EntityType<com.rpg.deco.entity.SeatEntity> SEAT = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        SEAT_KEY,
+        EntityType.Builder.<com.rpg.deco.entity.SeatEntity>of(com.rpg.deco.entity.SeatEntity::new, net.minecraft.world.entity.MobCategory.MISC)
+            .sized(0.001F, 0.001F)
+            .noSummon()
+            .build(SEAT_KEY)
+    );
+
     public static void init() {
         FabricDefaultAttributeRegistry.register(ENCHANTER, com.rpg.entity.illager.EnchanterEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(ICEOLOGER, com.rpg.entity.illager.IceologerEntity.createAttributes());
@@ -692,6 +721,7 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(WEREWOLF, WerewolfEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(DRAGULLAGER, DragullagerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(VAMPIRE_BAT, VampireBatEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(WANDERING_EYE, com.rpg.entity.wanderingeye.WanderingEyeEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(CRAB, CrabEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(JELLYFISH, JellyfishEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(TIDEGUARD, TideguardEntity.createAttributes());
@@ -784,6 +814,12 @@ public class ModEntities {
             SpawnPlacementTypes.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
             Monster::checkMonsterSpawnRules
+        );
+        SpawnPlacements.register(
+            WANDERING_EYE,
+            SpawnPlacementTypes.NO_RESTRICTIONS,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            com.rpg.entity.wanderingeye.WanderingEyeEntity::checkWanderingEyeSpawnRules
         );
         SpawnPlacements.register(
             RAT,
@@ -1128,6 +1164,15 @@ public class ModEntities {
             12,
             1,
             1
+        );
+
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
+            MobCategory.MONSTER,
+            WANDERING_EYE,
+            8,
+            3,
+            6
         );
 
         RpgPerfection.LOGGER.info("ModEntities inicializado: Fauna hostil subterránea registrada.");

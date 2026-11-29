@@ -42,6 +42,11 @@ public class BomberGoblinEntity extends AbstractGoblinEntity {
     }
 
     @Override
+    protected int throwAnimationDurationTicks() {
+        return 32;
+    }
+
+    @Override
     public boolean canBeLeader() {
         return false;
     }
@@ -131,8 +136,7 @@ public class BomberGoblinEntity extends AbstractGoblinEntity {
         }
 
         private void throwDynamite() {
-            this.bomber.throwAnimationState.start(this.bomber.tickCount);
-            this.bomber.attackAnimationState.start(this.bomber.tickCount);
+            this.bomber.triggerThrowAnimation();
             DynamiteProjectileEntity projectile =
                 new DynamiteProjectileEntity(this.bomber.level(), this.bomber);
 

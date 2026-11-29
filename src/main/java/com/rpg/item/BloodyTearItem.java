@@ -58,7 +58,11 @@ public class BloodyTearItem extends Item {
 
         long timeInDay = Math.floorMod(level.getOverworldClockTime(), DAY_LENGTH);
         if (timeInDay < NIGHT_START || timeInDay > NIGHT_END) {
-            BloodMoonManager.advanceClockToDusk(serverLevel);
+            serverPlayer.sendSystemMessage(
+                Component.translatable("bloodmoon.must_be_night").withStyle(ChatFormatting.RED),
+                true
+            );
+            return InteractionResult.SUCCESS_SERVER;
         }
 
         BloodMoonManager.activate(serverLevel, true);

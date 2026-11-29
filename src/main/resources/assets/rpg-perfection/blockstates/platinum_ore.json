@@ -1,7 +1,5 @@
 {
   "variants": {
-    "": {
-      "model": "rpg-perfection:block/platinum_ore"
-    }
+    "": {"model": "rpg-perfection:block/platinum_ore"}
   }
 }

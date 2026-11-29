@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "rpg-perfection:block/cherry_beam"
+    },
+    "axis=z": {
+      "model": "rpg-perfection:block/cherry_beam_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "rpg-perfection:block/cherry_beam_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

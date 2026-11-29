@@ -89,6 +89,61 @@ public class ModBlockEntities {
         new BlockEntityType<>(com.rpg.block.entity.FishtrapBlockEntity::new, Set.of(ModBlocks.FISHTRAP))
     );
 
+    public static final ResourceKey<BlockEntityType<?>> SACK_BE_KEY = ResourceKey.create(
+        Registries.BLOCK_ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "sack")
+    );
+
+    public static final BlockEntityType<com.rpg.deco.block.entity.SackBlockEntity> SACK_BLOCK_ENTITY = Registry.register(
+        BuiltInRegistries.BLOCK_ENTITY_TYPE,
+        SACK_BE_KEY,
+        new BlockEntityType<>(com.rpg.deco.block.entity.SackBlockEntity::new, Set.of(ModBlocks.SACK))
+    );
+
+    public static final ResourceKey<BlockEntityType<?>> DISPLAY_BE_KEY = ResourceKey.create(
+        Registries.BLOCK_ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "display")
+    );
+
+    public static final BlockEntityType<com.rpg.deco.block.entity.DisplayBlockEntity> DISPLAY_BLOCK_ENTITY = Registry.register(
+        BuiltInRegistries.BLOCK_ENTITY_TYPE,
+        DISPLAY_BE_KEY,
+        new BlockEntityType<>(com.rpg.deco.block.entity.DisplayBlockEntity::new, Set.of(ModBlocks.FANCY_TABLE))
+    );
+
+    public static final ResourceKey<BlockEntityType<?>> LAMPOST_BE_KEY = ResourceKey.create(
+        Registries.BLOCK_ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "lamppost")
+    );
+
+    public static final BlockEntityType<com.rpg.deco.block.entity.LampostBlockEntity> LAMPOST_BLOCK_ENTITY = Registry.register(
+        BuiltInRegistries.BLOCK_ENTITY_TYPE,
+        LAMPOST_BE_KEY,
+        new BlockEntityType<>(com.rpg.deco.block.entity.LampostBlockEntity::new, Set.of(ModBlocks.LAMPPOST))
+    );
+
+    public static final ResourceKey<BlockEntityType<?>> BANNER_BE_KEY = ResourceKey.create(
+        Registries.BLOCK_ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "banner")
+    );
+
+    public static final BlockEntityType<com.rpg.deco.block.entity.BannerBlockEntity> BANNER_BLOCK_ENTITY = Registry.register(
+        BuiltInRegistries.BLOCK_ENTITY_TYPE,
+        BANNER_BE_KEY,
+        new BlockEntityType<>(com.rpg.deco.block.entity.BannerBlockEntity::new, Set.of(ModBlocks.BANNER))
+    );
+
+    public static final ResourceKey<BlockEntityType<?>> PLATINUM_BE_KEY = ResourceKey.create(
+        Registries.BLOCK_ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "platinum_block")
+    );
+
+    public static final BlockEntityType<com.rpg.deco.block.entity.PlatinumBlockEntity> PLATINUM_BLOCK_ENTITY = Registry.register(
+        BuiltInRegistries.BLOCK_ENTITY_TYPE,
+        PLATINUM_BE_KEY,
+        new BlockEntityType<>(com.rpg.deco.block.entity.PlatinumBlockEntity::new, Set.of(ModBlocks.PLATINUM_BLOCK, ModBlocks.PLATINUM_BRICKS, ModBlocks.PLATINUM_PILLAR))
+    );
+
     public static void init() {
         RpgPerfection.LOGGER.info("ModBlockEntities inicializado.");
     }

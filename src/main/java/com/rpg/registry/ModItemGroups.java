@@ -616,6 +616,7 @@ public class ModItemGroups {
             output.accept(ModItems.SPEAR_GOBLIN_SPAWN_EGG);
             output.accept(ModItems.GOBLIN_RANGER_SPAWN_EGG);
             output.accept(ModItems.BOMBER_GOBLIN_SPAWN_EGG);
+            output.accept(ModItems.WANDERING_EYE_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.DesertCaveItems.DESERT_CREEPER_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.SNOWY_CREEPER_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.BLEAK_ZOMBIE_SPAWN_EGG);
@@ -733,6 +734,25 @@ public class ModItemGroups {
             output.accept(ModItems.RUBY_MACE);
         });
 
+        CreativeModeTabEvents.modifyOutputEvent(BUILDING_BLOCKS).register(output -> {
+            output.accept(ModItems.ADVENTURERS_BELONGINGS_ITEM);
+            output.accept(ModItems.APPLE_SACK_ITEM);
+            output.accept(ModItems.BOARD_ITEM);
+            output.accept(ModItems.BOTTLES_ITEM);
+            output.accept(ModItems.CRATE_ITEM);
+            output.accept(ModItems.CRATE_1_ITEM);
+            output.accept(ModItems.CRATE_2_ITEM);
+            output.accept(ModItems.DOUBLE_PALLET_ITEM);
+            output.accept(ModItems.FANCY_CHAIR_ITEM);
+            output.accept(ModItems.FANCY_TABLE_ITEM);
+            output.accept(ModItems.OPEN_SACK_ITEM);
+            output.accept(ModItems.SACK_ITEM);
+            output.accept(ModItems.WINE_BOTTLE_ITEM);
+            output.accept(ModItems.WOODEN_BENCH_ITEM);
+            output.accept(ModItems.LAMPPOST_ITEM);
+            output.accept(ModItems.BANNER_ITEM);
+        });
+
         CreativeModeTabEvents.modifyOutputEvent(TOOLS_AND_UTILITIES).register(output -> {
             output.accept(ModItems.KEY);
             output.accept(ModItems.STRONGHOLD_KEY);
@@ -751,11 +771,23 @@ public class ModItemGroups {
             output.accept(ModItems.UNKNOWN_TREASURE_BALLOON);
             output.accept(ModItems.BALLOON_CLOCK);
             output.accept(ModItems.GOLD_BUCKET);
+            output.accept(ModItems.RUBY_PICKAXE);
 
             // Prisma Craft Consumables / Utilities
             output.accept(ModItems.LIFE_CRYSTAL);
             output.accept(ModItems.JAR_WITH_EXP);
             output.accept(ModItems.FISHER_HAT);
         });
+        CreativeModeTabEvents.modifyOutputEvent(BUILDING_BLOCKS).register(output -> {
+            output.accept(ModItems.ACACIA_BEAM_ITEM);
+            output.accept(ModItems.BIRCH_BEAM_ITEM);
+            output.accept(ModItems.CHERRY_BEAM_ITEM);
+            output.accept(ModItems.DARK_OAK_BEAM_ITEM);
+            output.accept(ModItems.JUNGLE_BEAM_ITEM);
+            output.accept(ModItems.MANGROVE_BEAM_ITEM);
+            output.accept(ModItems.OAK_BEAM_ITEM);
+            output.accept(ModItems.SPRUCE_BEAM_ITEM);
+        });
+
     }
 }

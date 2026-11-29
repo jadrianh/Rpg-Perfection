@@ -1,0 +1,32 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"1": "rpg-perfection:block/deco/double_pallet",
+		"particle": "rpg-perfection:block/deco/double_pallet"
+	},
+	"elements": [
+		{
+			"from": [1.5, 0, 1],
+			"to": [14.5, 16, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [6.25, 6.1875, 7.0625, 7.1875], "texture": "#1"},
+				"east": {"uv": [4.5, 6.1875, 5.375, 7.1875], "texture": "#1"},
+				"south": {"uv": [6.5, 0, 7.3125, 1], "texture": "#1"},
+				"west": {"uv": [5.375, 6.1875, 6.25, 7.1875], "texture": "#1"},
+				"up": {"uv": [7.3125, 6.0625, 6.5, 5.1875], "texture": "#1"},
+				"down": {"uv": [0.8125, 6.5625, 0, 7.4375], "texture": "#1"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "root",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		}
+	]
+}

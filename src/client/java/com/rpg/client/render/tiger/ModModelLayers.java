@@ -98,4 +98,9 @@ public class ModModelLayers {
         Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "desert_creeper"),
         "main"
     );
+
+    public static final ModelLayerLocation WANDERING_EYE = new ModelLayerLocation(
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "wandering_eye"),
+        "main"
+    );
 }

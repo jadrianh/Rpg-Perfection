@@ -709,7 +709,7 @@ public class ModBlocks {
     public static final ResourceKey<Block> PLATINUM_BLOCK_KEY = key("platinum_block");
     public static final Block PLATINUM_BLOCK = registerBlock(
         PLATINUM_BLOCK_KEY,
-        new Block(
+        new com.rpg.deco.block.PlatinumBlock(
             BlockBehaviour.Properties.of()
                 .setId(PLATINUM_BLOCK_KEY)
                 .mapColor(MapColor.METAL)
@@ -722,7 +722,7 @@ public class ModBlocks {
     public static final ResourceKey<Block> PLATINUM_BRICKS_KEY = key("platinum_bricks");
     public static final Block PLATINUM_BRICKS = registerBlock(
         PLATINUM_BRICKS_KEY,
-        new Block(
+        new com.rpg.deco.block.PlatinumBlock(
             BlockBehaviour.Properties.of()
                 .setId(PLATINUM_BRICKS_KEY)
                 .mapColor(MapColor.METAL)
@@ -733,9 +733,9 @@ public class ModBlocks {
     );
 
     public static final ResourceKey<Block> PLATINUM_PILLAR_KEY = key("platinum_pillar");
-    public static final RotatedPillarBlock PLATINUM_PILLAR = registerBlock(
+    public static final Block PLATINUM_PILLAR = registerBlock(
         PLATINUM_PILLAR_KEY,
-        new RotatedPillarBlock(
+        new com.rpg.deco.block.PlatinumPillarBlock(
             BlockBehaviour.Properties.of()
                 .setId(PLATINUM_PILLAR_KEY)
                 .mapColor(MapColor.METAL)
@@ -2140,6 +2140,60 @@ public class ModBlocks {
     public static final ResourceKey<Block> BLACK_SILT_POT_KEY = key("black_silt_pot");
     public static final Block BLACK_SILT_POT = registerBlock(BLACK_SILT_POT_KEY, new Block(BlockBehaviour.Properties.of().setId(BLACK_SILT_POT_KEY).mapColor(MapColor.COLOR_BROWN).strength(0.5F, 0.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
 
+    // --- Deco Phase 1: decorative blocks ---
+    public static final ResourceKey<Block> ADVENTURERS_BELONGINGS_KEY = key("adventurers_belongings");
+    public static final Block ADVENTURERS_BELONGINGS = registerBlock(ADVENTURERS_BELONGINGS_KEY, new Block(BlockBehaviour.Properties.of().setId(ADVENTURERS_BELONGINGS_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.WOOD).noOcclusion()));
+    public static final ResourceKey<Block> APPLE_SACK_KEY = key("apple_sack");
+    public static final Block APPLE_SACK = registerBlock(APPLE_SACK_KEY, new Block(BlockBehaviour.Properties.of().setId(APPLE_SACK_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.WOOD).noOcclusion()));
+    public static final ResourceKey<Block> BOARD_KEY = key("board");
+    public static final Block BOARD = registerBlock(BOARD_KEY, new Block(BlockBehaviour.Properties.of().setId(BOARD_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.WOOD).noOcclusion()));
+    public static final ResourceKey<Block> BOTTLES_KEY = key("bottles");
+    public static final Block BOTTLES = registerBlock(BOTTLES_KEY, new com.rpg.deco.block.DecorativeBlock(BlockBehaviour.Properties.of().setId(BOTTLES_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.GLASS).noOcclusion(), net.minecraft.world.level.block.Block.box(3.0, 0.0, 3.0, 7.0, 6.0, 8.0)));
+    public static final ResourceKey<Block> CRATE_KEY = key("crate");
+    public static final Block CRATE = registerBlock(CRATE_KEY, new Block(BlockBehaviour.Properties.of().setId(CRATE_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.WOOD).noOcclusion()));
+    public static final ResourceKey<Block> CRATE_1_KEY = key("crate_1");
+    public static final Block CRATE_1 = registerBlock(CRATE_1_KEY, new Block(BlockBehaviour.Properties.of().setId(CRATE_1_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.WOOD).noOcclusion()));
+    public static final ResourceKey<Block> CRATE_2_KEY = key("crate_2");
+    public static final Block CRATE_2 = registerBlock(CRATE_2_KEY, new Block(BlockBehaviour.Properties.of().setId(CRATE_2_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.WOOD).noOcclusion()));
+    public static final ResourceKey<Block> DOUBLE_PALLET_KEY = key("double_pallet");
+    public static final Block DOUBLE_PALLET = registerBlock(DOUBLE_PALLET_KEY, new Block(BlockBehaviour.Properties.of().setId(DOUBLE_PALLET_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.WOOD).noOcclusion()));
+    public static final ResourceKey<Block> FANCY_CHAIR_KEY = key("fancy_chair");
+    public static final Block FANCY_CHAIR = registerBlock(FANCY_CHAIR_KEY, new com.rpg.deco.block.SeatBlock(BlockBehaviour.Properties.of().setId(FANCY_CHAIR_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.WOOD).noOcclusion(), 1));
+    public static final ResourceKey<Block> FANCY_TABLE_KEY = key("fancy_table");
+    public static final Block FANCY_TABLE = registerBlock(FANCY_TABLE_KEY, new com.rpg.deco.block.DisplayBlock(BlockBehaviour.Properties.of().setId(FANCY_TABLE_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.WOOD).noOcclusion()));
+    public static final ResourceKey<Block> OPEN_SACK_KEY = key("open_sack");
+    public static final Block OPEN_SACK = registerBlock(OPEN_SACK_KEY, new Block(BlockBehaviour.Properties.of().setId(OPEN_SACK_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.WOOL).noOcclusion()));
+    public static final ResourceKey<Block> SACK_KEY = key("sack");
+    public static final Block SACK = registerBlock(SACK_KEY, new com.rpg.deco.block.SackBlock(BlockBehaviour.Properties.of().setId(SACK_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.WOOL).noOcclusion()));
+    public static final ResourceKey<Block> WINE_BOTTLE_KEY = key("wine_bottle");
+    public static final Block WINE_BOTTLE = registerBlock(WINE_BOTTLE_KEY, new com.rpg.deco.block.DecorativeBlock(BlockBehaviour.Properties.of().setId(WINE_BOTTLE_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.GLASS).noOcclusion(), net.minecraft.world.level.block.Block.box(6.0, 0.0, 6.0, 9.0, 6.0, 9.0)));
+    public static final ResourceKey<Block> WOODEN_BENCH_KEY = key("wooden_bench");
+    public static final Block WOODEN_BENCH = registerBlock(WOODEN_BENCH_KEY, new com.rpg.deco.block.SeatBlock(BlockBehaviour.Properties.of().setId(WOODEN_BENCH_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.WOOD).noOcclusion(), 2));
+
+    public static final ResourceKey<Block> LAMPPOST_KEY = key("lamppost");
+    public static final Block LAMPPOST = registerBlock(LAMPPOST_KEY, new com.rpg.deco.block.LampostBlock(BlockBehaviour.Properties.of().setId(LAMPPOST_KEY).mapColor(MapColor.COLOR_GRAY).strength(2.0F, 6.0F).sound(SoundType.METAL).lightLevel(s -> 15)));
+    public static final ResourceKey<Block> BANNER_KEY = key("banner");
+    public static final Block BANNER = registerBlock(BANNER_KEY, new com.rpg.deco.block.BannerBlock(BlockBehaviour.Properties.of().setId(BANNER_KEY).mapColor(MapColor.COLOR_BROWN).strength(1.0F, 1.0F).sound(SoundType.WOOL).noOcclusion()));
+
+
+    // --- Beams ---
+    public static final ResourceKey<Block> ACACIA_BEAM_KEY = key("acacia_beam");
+    public static final RotatedPillarBlock ACACIA_BEAM = registerBlock(ACACIA_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(ACACIA_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final ResourceKey<Block> BIRCH_BEAM_KEY = key("birch_beam");
+    public static final RotatedPillarBlock BIRCH_BEAM = registerBlock(BIRCH_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(BIRCH_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final ResourceKey<Block> CHERRY_BEAM_KEY = key("cherry_beam");
+    public static final RotatedPillarBlock CHERRY_BEAM = registerBlock(CHERRY_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(CHERRY_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final ResourceKey<Block> DARK_OAK_BEAM_KEY = key("dark_oak_beam");
+    public static final RotatedPillarBlock DARK_OAK_BEAM = registerBlock(DARK_OAK_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(DARK_OAK_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final ResourceKey<Block> JUNGLE_BEAM_KEY = key("jungle_beam");
+    public static final RotatedPillarBlock JUNGLE_BEAM = registerBlock(JUNGLE_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(JUNGLE_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final ResourceKey<Block> MANGROVE_BEAM_KEY = key("mangrove_beam");
+    public static final RotatedPillarBlock MANGROVE_BEAM = registerBlock(MANGROVE_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(MANGROVE_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final ResourceKey<Block> OAK_BEAM_KEY = key("oak_beam");
+    public static final RotatedPillarBlock OAK_BEAM = registerBlock(OAK_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(OAK_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final ResourceKey<Block> SPRUCE_BEAM_KEY = key("spruce_beam");
+    public static final RotatedPillarBlock SPRUCE_BEAM = registerBlock(SPRUCE_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(SPRUCE_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+
     public static void init() {
         net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerNextStage(COPPER_PILLAR, EXPOSED_COPPER_PILLAR);
         net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerNextStage(EXPOSED_COPPER_PILLAR, WEATHERED_COPPER_PILLAR);
@@ -2291,4 +2345,64 @@ public class ModBlocks {
             return InteractionResult.PASS;
         });
     }
+    public static final ResourceKey<Block> ACACIA_CARVED_PLANKS_KEY = key("acacia_carved_planks");
+    public static final Block ACACIA_CARVED_PLANKS = registerBlock(ACACIA_CARVED_PLANKS_KEY, new Block(BlockBehaviour.Properties.of().setId(ACACIA_CARVED_PLANKS_KEY).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+
+    public static final ResourceKey<Block> BAOBAB_CARVED_PLANKS_KEY = key("baobab_carved_planks");
+    public static final Block BAOBAB_CARVED_PLANKS = registerBlock(BAOBAB_CARVED_PLANKS_KEY, new Block(BlockBehaviour.Properties.of().setId(BAOBAB_CARVED_PLANKS_KEY).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+
+    public static final ResourceKey<Block> BIRCH_CARVED_PLANKS_KEY = key("birch_carved_planks");
+    public static final Block BIRCH_CARVED_PLANKS = registerBlock(BIRCH_CARVED_PLANKS_KEY, new Block(BlockBehaviour.Properties.of().setId(BIRCH_CARVED_PLANKS_KEY).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+
+    public static final ResourceKey<Block> CHERRY_CARVED_PLANKS_KEY = key("cherry_carved_planks");
+    public static final Block CHERRY_CARVED_PLANKS = registerBlock(CHERRY_CARVED_PLANKS_KEY, new Block(BlockBehaviour.Properties.of().setId(CHERRY_CARVED_PLANKS_KEY).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+
+    public static final ResourceKey<Block> CRIMSON_CARVED_PLANKS_KEY = key("crimson_carved_planks");
+    public static final Block CRIMSON_CARVED_PLANKS = registerBlock(CRIMSON_CARVED_PLANKS_KEY, new Block(BlockBehaviour.Properties.of().setId(CRIMSON_CARVED_PLANKS_KEY).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+
+    public static final ResourceKey<Block> DARK_OAK_CARVED_PLANKS_KEY = key("dark_oak_carved_planks");
+    public static final Block DARK_OAK_CARVED_PLANKS = registerBlock(DARK_OAK_CARVED_PLANKS_KEY, new Block(BlockBehaviour.Properties.of().setId(DARK_OAK_CARVED_PLANKS_KEY).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+
+    public static final ResourceKey<Block> JUNGLE_CARVED_PLANKS_KEY = key("jungle_carved_planks");
+    public static final Block JUNGLE_CARVED_PLANKS = registerBlock(JUNGLE_CARVED_PLANKS_KEY, new Block(BlockBehaviour.Properties.of().setId(JUNGLE_CARVED_PLANKS_KEY).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+
+    public static final ResourceKey<Block> MANGROVE_CARVED_PLANKS_KEY = key("mangrove_carved_planks");
+    public static final Block MANGROVE_CARVED_PLANKS = registerBlock(MANGROVE_CARVED_PLANKS_KEY, new Block(BlockBehaviour.Properties.of().setId(MANGROVE_CARVED_PLANKS_KEY).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+
+    public static final ResourceKey<Block> OAK_CARVED_PLANKS_KEY = key("oak_carved_planks");
+    public static final Block OAK_CARVED_PLANKS = registerBlock(OAK_CARVED_PLANKS_KEY, new Block(BlockBehaviour.Properties.of().setId(OAK_CARVED_PLANKS_KEY).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+
+    public static final ResourceKey<Block> SPRUCE_CARVED_PLANKS_KEY = key("spruce_carved_planks");
+    public static final Block SPRUCE_CARVED_PLANKS = registerBlock(SPRUCE_CARVED_PLANKS_KEY, new Block(BlockBehaviour.Properties.of().setId(SPRUCE_CARVED_PLANKS_KEY).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+
+    public static final ResourceKey<Block> WARPED_CARVED_PLANKS_KEY = key("warped_carved_planks");
+    public static final Block WARPED_CARVED_PLANKS = registerBlock(WARPED_CARVED_PLANKS_KEY, new Block(BlockBehaviour.Properties.of().setId(WARPED_CARVED_PLANKS_KEY).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+
+    public static final ResourceKey<Block> ACACIA_PAPER_LANTERN_KEY = key("acacia_paper_lantern");
+    public static final RotatedPillarBlock ACACIA_PAPER_LANTERN = registerBlock(ACACIA_PAPER_LANTERN_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(ACACIA_PAPER_LANTERN_KEY).strength(0.5F).sound(SoundType.WOOD).lightLevel(state -> 15)));
+
+    public static final ResourceKey<Block> BAMBOO_PAPER_LANTERN_KEY = key("bamboo_paper_lantern");
+    public static final RotatedPillarBlock BAMBOO_PAPER_LANTERN = registerBlock(BAMBOO_PAPER_LANTERN_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(BAMBOO_PAPER_LANTERN_KEY).strength(0.5F).sound(SoundType.WOOD).lightLevel(state -> 15)));
+
+    public static final ResourceKey<Block> BIRCH_PAPER_LANTERN_KEY = key("birch_paper_lantern");
+    public static final RotatedPillarBlock BIRCH_PAPER_LANTERN = registerBlock(BIRCH_PAPER_LANTERN_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(BIRCH_PAPER_LANTERN_KEY).strength(0.5F).sound(SoundType.WOOD).lightLevel(state -> 15)));
+
+    public static final ResourceKey<Block> CHERRY_PAPER_LANTERN_KEY = key("cherry_paper_lantern");
+    public static final RotatedPillarBlock CHERRY_PAPER_LANTERN = registerBlock(CHERRY_PAPER_LANTERN_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(CHERRY_PAPER_LANTERN_KEY).strength(0.5F).sound(SoundType.WOOD).lightLevel(state -> 15)));
+
+    public static final ResourceKey<Block> DARK_OAK_PAPER_LANTERN_KEY = key("dark_oak_paper_lantern");
+    public static final RotatedPillarBlock DARK_OAK_PAPER_LANTERN = registerBlock(DARK_OAK_PAPER_LANTERN_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(DARK_OAK_PAPER_LANTERN_KEY).strength(0.5F).sound(SoundType.WOOD).lightLevel(state -> 15)));
+
+    public static final ResourceKey<Block> JUNGLE_PAPER_LANTERN_KEY = key("jungle_paper_lantern");
+    public static final RotatedPillarBlock JUNGLE_PAPER_LANTERN = registerBlock(JUNGLE_PAPER_LANTERN_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(JUNGLE_PAPER_LANTERN_KEY).strength(0.5F).sound(SoundType.WOOD).lightLevel(state -> 15)));
+
+    public static final ResourceKey<Block> MANGROVE_PAPER_LANTERN_KEY = key("mangrove_paper_lantern");
+    public static final RotatedPillarBlock MANGROVE_PAPER_LANTERN = registerBlock(MANGROVE_PAPER_LANTERN_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(MANGROVE_PAPER_LANTERN_KEY).strength(0.5F).sound(SoundType.WOOD).lightLevel(state -> 15)));
+
+    public static final ResourceKey<Block> OAK_PAPER_LANTERN_KEY = key("oak_paper_lantern");
+    public static final RotatedPillarBlock OAK_PAPER_LANTERN = registerBlock(OAK_PAPER_LANTERN_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(OAK_PAPER_LANTERN_KEY).strength(0.5F).sound(SoundType.WOOD).lightLevel(state -> 15)));
+
+    public static final ResourceKey<Block> SPRUCE_PAPER_LANTERN_KEY = key("spruce_paper_lantern");
+    public static final RotatedPillarBlock SPRUCE_PAPER_LANTERN = registerBlock(SPRUCE_PAPER_LANTERN_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(SPRUCE_PAPER_LANTERN_KEY).strength(0.5F).sound(SoundType.WOOD).lightLevel(state -> 15)));
+
 }

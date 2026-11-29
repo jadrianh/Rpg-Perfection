@@ -39,8 +39,9 @@ public final class UpdateChecker {
         RpgPerfection.MOD_ID,
         "version_check"
     );
-    private static final int ALERT_WIDTH = 180;
-    private static final int ALERT_HEIGHT = 28;
+    private static final int ALERT_MIN_WIDTH = 120;
+    private static final int ALERT_MAX_WIDTH = 240;
+    private static final int ALERT_PADDING = 8;
     private static final Map<TitleScreen, Button> ALERT_BUTTONS = new WeakHashMap<>();
     private static boolean toastShown;
 
@@ -152,13 +153,18 @@ public final class UpdateChecker {
             return;
         }
 
-        int width = Math.min(ALERT_WIDTH, screen.width - 16);
+        Component title = Component.literal("Actualizaci\u00f3n v" + remoteVersion + " disponible");
+        Component alertLabel = Component.literal("Actualizaci\u00f3n v" + remoteVersion + " (clic)");
+        int titleWidth = client.font.width(alertLabel) + ALERT_PADDING * 2;
+        String shortChangelog = changelog.isBlank() ? "" : client.font.plainSubstrByWidth(changelog, ALERT_MAX_WIDTH - ALERT_PADDING * 2);
+        int changeWidth = shortChangelog.isBlank() ? 0 : client.font.width(shortChangelog) + ALERT_PADDING * 2;
+        int width = Math.max(ALERT_MIN_WIDTH, Math.min(ALERT_MAX_WIDTH, Math.max(titleWidth, changeWidth)));
+        width = Math.min(width, screen.width - 16);
+        int height = shortChangelog.isBlank() ? 14 : 26;
         int x = screen.width - width - 8;
-        int y = getAlertY(screen);
-        Component title = Component.literal("Actualización v" + remoteVersion + " disponible");
-        Component alertLabel = Component.literal("Actualización v" + remoteVersion + " (clic)");
-        UpdateAlertButton alert = new UpdateAlertButton(client, x, y, width, ALERT_HEIGHT, alertLabel);
-        alert.setTooltip(Tooltip.create(Component.literal("Clic para descargar. " + changelog)));
+        int y = getAlertY(screen, height);
+        UpdateAlertButton alert = new UpdateAlertButton(client, x, y, width, height, alertLabel);
+        alert.setTooltip(Tooltip.create(Component.literal("Clic para descargar." + (changelog.isBlank() ? "" : " " + changelog))));
         ((ScreenInvoker) screen).invokeAddRenderableWidget(alert);
         ALERT_BUTTONS.put(screen, alert);
 
@@ -185,15 +191,17 @@ public final class UpdateChecker {
         extractor.text(client.font, Component.literal("Actualización v" + remoteVersion + " (clic)"),
             x + 6, y + 3, 0xFFFFD36A);
 
-        String visibleChangelog = client.font.plainSubstrByWidth(changelog, width - 12);
-        if (visibleChangelog.length() < changelog.length()) {
-            visibleChangelog = client.font.plainSubstrByWidth(changelog, width - 18) + "...";
+        if (height > 14 && !changelog.isBlank()) {
+            String visibleChangelog = client.font.plainSubstrByWidth(changelog, width - 12);
+            if (visibleChangelog.length() < changelog.length()) {
+                visibleChangelog = client.font.plainSubstrByWidth(changelog, width - 18) + "...";
+            }
+            extractor.text(client.font, visibleChangelog, x + 6, y + 16, 0xFFE4E0D9);
         }
-        extractor.text(client.font, visibleChangelog, x + 6, y + 16, 0xFFE4E0D9);
     }
 
-    private static int getAlertY(TitleScreen screen) {
-        return Math.max(12, screen.height / 2 - ALERT_HEIGHT - 14);
+    private static int getAlertY(TitleScreen screen, int height) {
+        return Math.max(12, screen.height / 2 - height - 14);
     }
 
     private static final class UpdateAlertButton extends Button {

@@ -26,9 +26,9 @@ import java.util.List;
  */
 public class GoblinPatrolManager {
 
-    /** 4200-5100 ticks ≈ 3.5-4.25 min (antes 12000-13200 ≈ 10-11 min). */
-    private static final int BASE_INTERVAL = 4200;
-    private static final int EXTRA_INTERVAL = 900;
+    /** Intervalo más variable: 2400-7200 ticks ≈ 2-6 min. */
+    private static final int BASE_INTERVAL = 2400;
+    private static final int EXTRA_INTERVAL = 4800;
 
     private static int timer = 0;
     private static int nextInterval = BASE_INTERVAL;

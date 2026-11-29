@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube", "textures": {"down": "rpg-perfection:block/jungle_planks_carved_top", "up": "rpg-perfection:block/jungle_planks_carved_top", "north": "rpg-perfection:block/jungle_planks_carved", "south": "rpg-perfection:block/jungle_planks_carved", "east": "rpg-perfection:block/jungle_planks_carved", "west": "rpg-perfection:block/jungle_planks_carved"}}
