@@ -5,7 +5,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -16,7 +15,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -52,11 +50,6 @@ public class WanderingEyeEntity extends Monster {
     }
 
     @Override
-    public boolean doHurtTarget(ServerLevel level, Entity target) {
-        return super.doHurtTarget(level, target);
-    }
-
-    @Override
     public void tick() {
         super.tick();
         if (!this.level().isClientSide()) {
@@ -75,6 +68,7 @@ public class WanderingEyeEntity extends Monster {
     }
 
     private void tryBreakNearbyGlass() {
+        if (this.getTarget() == null) return;
         if (this.level() instanceof ServerLevel serverLevel && !Boolean.TRUE.equals(serverLevel.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.MOB_GRIEFING))) {
             return;
         }
@@ -115,6 +109,8 @@ public class WanderingEyeEntity extends Monster {
     public static class WanderingEyeFlyGoal extends Goal {
         private final WanderingEyeEntity eye;
         private int attackCooldown = 0;
+        private Vec3 idleTarget;
+        private int idleCooldown = 0;
 
         public WanderingEyeFlyGoal(WanderingEyeEntity eye) {
             this.eye = eye;
@@ -123,31 +119,47 @@ public class WanderingEyeEntity extends Monster {
 
         @Override
         public boolean canUse() {
-            LivingEntity target = this.eye.getTarget();
-            return target != null && target.isAlive();
+            return true;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return true;
         }
 
         @Override
         public void tick() {
             LivingEntity target = this.eye.getTarget();
-            if (target == null) return;
+            if (target != null && target.isAlive()) {
+                this.idleTarget = null;
+                this.chaseTarget(target);
+            } else {
+                this.idleDrift();
+            }
+        }
 
+        private void chaseTarget(LivingEntity target) {
             Vec3 eyePos = this.eye.position();
-            Vec3 targetPos = target.getEyePosition();
-            Vec3 toTarget = targetPos.subtract(eyePos);
+            Vec3 toTarget = target.getEyePosition().subtract(eyePos);
             double dist = toTarget.length();
 
             Vec3 dir;
             if (dist > 8.0D) {
-                Vec3 above = target.position().add(0.0D, 6.0D, 0.0D).subtract(eyePos);
-                dir = above.lengthSqr() > 1.0E-6 ? above.normalize() : toTarget.normalize();
+                // Approach from above while circling, phantom-style.
+                Vec3 approach = target.position().add(0.0D, 6.0D, 0.0D).subtract(eyePos);
+                approach = approach.lengthSqr() > 1.0E-6 ? approach.normalize() : toTarget.normalize();
+                Vec3 horizontal = new Vec3(toTarget.x, 0.0D, toTarget.z);
+                if (horizontal.lengthSqr() > 1.0E-6) {
+                    Vec3 tangent = new Vec3(-horizontal.z, 0.0D, horizontal.x).normalize();
+                    dir = approach.scale(0.85D).add(tangent.scale(0.35D)).normalize();
+                } else {
+                    dir = approach;
+                }
             } else {
-                dir = dist > 1.0E-6 ? toTarget.normalize() : new Vec3(0, 0, 0);
+                dir = dist > 1.0E-6 ? toTarget.normalize() : Vec3.ZERO;
             }
 
-            double speed = 0.18D;
-            Vec3 desired = dir.scale(speed);
-            this.eye.setDeltaMovement(this.eye.getDeltaMovement().scale(0.75D).add(desired));
+            this.steer(dir, 0.14D);
             this.eye.getLookControl().setLookAt(target);
 
             if (this.attackCooldown > 0) this.attackCooldown--;
@@ -156,6 +168,29 @@ public class WanderingEyeEntity extends Monster {
                 this.eye.doHurtTarget(serverLevel, target);
                 this.attackCooldown = 20;
             }
+        }
+
+        private void idleDrift() {
+            if (this.idleTarget == null || this.idleCooldown-- <= 0
+                || this.eye.position().distanceToSqr(this.idleTarget) < 4.0D) {
+                Vec3 origin = this.eye.position();
+                this.idleTarget = origin.add(
+                    (this.eye.getRandom().nextDouble() - 0.5D) * 16.0D,
+                    (this.eye.getRandom().nextDouble() - 0.35D) * 8.0D,
+                    (this.eye.getRandom().nextDouble() - 0.5D) * 16.0D
+                );
+                this.idleCooldown = 100 + this.eye.getRandom().nextInt(100);
+            }
+            Vec3 dir = this.idleTarget.subtract(this.eye.position());
+            if (dir.lengthSqr() > 1.0E-6) {
+                this.steer(dir.normalize(), 0.07D);
+                this.eye.getLookControl().setLookAt(this.idleTarget.x, this.idleTarget.y, this.idleTarget.z);
+            }
+        }
+
+        private void steer(Vec3 dir, double speed) {
+            Vec3 desired = dir.scale(speed);
+            this.eye.setDeltaMovement(this.eye.getDeltaMovement().scale(0.75D).add(desired));
         }
     }
 }
