@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.Items;
 
 /** Renderer vanilla de las cuatro variantes goblin (modelos y animaciones originales). */
 @Environment(EnvType.CLIENT)
@@ -53,6 +54,7 @@ public class GoblinRenderer<T extends AbstractGoblinEntity>
         );
         state.isLeader = entity.isPatrolLeader();
         state.skin = entity.getSkin();
+        state.isBowAiming = entity.isUsingItem() && entity.getMainHandItem().is(Items.BOW);
         state.attackAnimationState.copyFrom(entity.attackAnimationState);
         state.throwAnimationState.copyFrom(entity.throwAnimationState);
     }

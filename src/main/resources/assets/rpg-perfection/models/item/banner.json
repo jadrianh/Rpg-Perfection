@@ -1,1 +1,6 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"rpg-perfection:block/deco/banner"}}
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rpg-perfection:item/banner"
+  }
+}

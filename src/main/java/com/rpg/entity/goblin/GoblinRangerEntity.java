@@ -7,7 +7,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
+import net.minecraft.world.entity.ai.goal.RangedBowAttackGoal;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.ItemStack;
@@ -32,9 +32,8 @@ public class GoblinRangerEntity extends AbstractGoblinEntity implements RangedAt
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        // Antes: 20-32 ticks (1-1.6 s). Ahora 2-3 s manteniendo el alcance de 14 bloques:
-        // sigue siendo letal si te quedas quieto, pero deja tiempo a reaccionar.
-        this.goalSelector.addGoal(1, new RangedAttackGoal(this, 0.9D, 40, 60, 14.0F));
+        // El goal de arco de vanilla mantiene el alcance y da tiempo para tensar el arco.
+        this.goalSelector.addGoal(1, new RangedBowAttackGoal<>(this, 0.9D, 40, 14.0F));
     }
 
     @Override
@@ -72,6 +71,5 @@ public class GoblinRangerEntity extends AbstractGoblinEntity implements RangedAt
             null, this.getX(), this.getY(), this.getZ(),
             SoundEvents.SKELETON_SHOOT, SoundSource.HOSTILE, 1.0F, 1.0F
         );
-        this.attackAnimationState.start(this.tickCount);
     }
 }

@@ -40,6 +40,8 @@ public abstract class AbstractGoblinEntity extends PatrollingMonster {
         SynchedEntityData.defineId(AbstractGoblinEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ATTACK_TICK =
         SynchedEntityData.defineId(AbstractGoblinEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> THROW_TICK =
+        SynchedEntityData.defineId(AbstractGoblinEntity.class, EntityDataSerializers.INT);
 
     protected AbstractGoblinEntity(EntityType<? extends AbstractGoblinEntity> type, Level level) {
         super(type, level);
@@ -60,6 +62,7 @@ public abstract class AbstractGoblinEntity extends PatrollingMonster {
         super.defineSynchedData(builder);
         builder.define(SKIN, 0);
         builder.define(ATTACK_TICK, 0);
+        builder.define(THROW_TICK, 0);
     }
 
     /** 0 = goblin_1.png, 1 = goblin_2.png. Sincronizado, sin NBT. */
@@ -121,14 +124,32 @@ public abstract class AbstractGoblinEntity extends PatrollingMonster {
         this.attackAnimationState.animateWhen(
             startTick > 0 && this.tickCount - startTick < ATTACK_ANIMATION_TICKS, this.tickCount
         );
+
+        int throwTick = this.entityData.get(THROW_TICK);
+        if (throwTick != this.lastThrowTick && throwTick > 0) {
+            this.lastThrowTick = throwTick;
+            this.throwAnimationState.start(this.tickCount);
+        }
+        this.throwAnimationState.animateWhen(
+            throwTick > 0 && this.tickCount - throwTick < this.throwAnimationDurationTicks(), this.tickCount
+        );
     }
 
     /** 0.5 s a 20 TPS: duración del clip original de ataque. Solo en memoria, nunca en NBT. */
     private static final int ATTACK_ANIMATION_TICKS = 10;
     private int lastAttackTick;
+    private int lastThrowTick;
 
-    private void triggerAttackAnimation() {
+    protected final void triggerAttackAnimation() {
         this.entityData.set(ATTACK_TICK, this.tickCount);
+    }
+
+    protected final void triggerThrowAnimation() {
+        this.entityData.set(THROW_TICK, this.tickCount);
+    }
+
+    protected int throwAnimationDurationTicks() {
+        return 16;
     }
 
     /** Por defecto los goblins son cuerpo a cuerpo; arqueros y bombers lo desactivan. */

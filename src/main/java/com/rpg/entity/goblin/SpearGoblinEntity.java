@@ -32,7 +32,7 @@ public class SpearGoblinEntity extends AbstractGoblinEntity implements net.minec
         double dist = Math.sqrt(dx * dx + dz * dz);
         trident.shoot(dx, dy + dist * 0.2D, dz, 1.6F, 14.0F - this.level().getDifficulty().getId() * 4.0F);
         this.level().addFreshEntity(trident);
-        this.throwAnimationState.start(this.tickCount);
+        this.triggerThrowAnimation();
     }
 
     public SpearGoblinEntity(EntityType<? extends SpearGoblinEntity> type, Level level) {

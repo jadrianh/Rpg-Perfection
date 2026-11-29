@@ -5,6 +5,7 @@ import com.rpg.entity.goblin.GoblinPatrolManager;
 import com.rpg.entity.predator.dragullager.DragullagerEntity;
 import com.rpg.entity.predator.werewolf.WerewolfEntity;
 import com.rpg.entity.soul_corrupted.SoulCorruptedSpawnHandler;
+import com.rpg.entity.wanderingeye.WanderingEyeEntity;
 import com.rpg.registry.ModEntities;
 import com.rpg.world.BloodMoonManager;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -29,12 +30,18 @@ import java.util.List;
  */
 public final class BloodMoonSpawnHandler {
 
-    /** 100 ticks = 5 s por jugador: duplica el ritmo global del evento (antes 200 ticks = 10 s). */
+    /** Un intento cada 2,5 s por jugador, siempre sujeto al límite local de monstruos. */
     private static final long SPAWN_INTERVAL = 50L;
-    /** Techo subido de 34 a 48 para que el doble de ritmo se traduzca en más mobs vivos. */
-    private static final int LOCAL_MONSTER_LIMIT = 48;
-    /** Probabilidad de que cada ciclo plus una patrulla goblin adicional. */
-    private static final float GOBLIN_PATROL_CHANCE = 0.28F;
+    private static final int NEARBY_MONSTER_LIMIT = 56;
+    private static final double NEARBY_MONSTER_RANGE = 40.0D;
+    private static final int TOTAL_MONSTER_LIMIT = 80;
+    private static final double TOTAL_MONSTER_RANGE = 72.0D;
+    private static final int MAX_GOBLIN_PATROL_SIZE = 11;
+    private static final int PLAYER_POSITION_ATTEMPTS = 8;
+    private static final int GROUP_POSITION_ATTEMPTS = 6;
+    private static final int WANDERING_EYE_CHANCE_DENOMINATOR = 14;
+    /** Probabilidad por ciclo; equivale a una patrulla adicional cada ~125 s en promedio. */
+    private static final float GOBLIN_PATROL_CHANCE = 0.02F;
 
     private static final List<EntityType<? extends Monster>> SURFACE_SPAWNS = List.of(
         ModEntities.WEREWOLF,
@@ -73,48 +80,104 @@ public final class BloodMoonSpawnHandler {
     }
 
     private static void attemptSpawnNearPlayer(ServerLevel level, ServerPlayer player) {
-        AABB searchBox = player.getBoundingBox().inflate(72.0D);
-        if (level.getEntitiesOfClass(Monster.class, searchBox).size() >= LOCAL_MONSTER_LIMIT) {
+        if (isAtSpawnLimit(level, player)) {
             return;
         }
 
-        // Patrullas goblin adicionales: se fuerzan para que la luna roja las haga aparecer
-        // aunque ya quede una patrulla normal cerca del jugador.
-        if (level.getRandom().nextFloat() < GOBLIN_PATROL_CHANCE) {
-            GoblinPatrolManager.attemptSpawnNearPlayer(level, player, true);
+        // Las patrullas de Luna Sangrienta son ocasionales y respetan las patrullas ya cercanas.
+        if (level.getRandom().nextFloat() < GOBLIN_PATROL_CHANCE && hasPatrolCapacity(level, player)) {
+            GoblinPatrolManager.attemptSpawnNearPlayer(level, player);
         }
-        if (level.getEntitiesOfClass(Monster.class, searchBox).size() >= LOCAL_MONSTER_LIMIT) {
+        if (isAtSpawnLimit(level, player)) {
             return;
         }
 
-        BlockPos origin = findSpawnPos(level, player);
+        EntityType<? extends Monster> type = selectSpawnType(level);
+        BlockPos origin = findSpawnPos(level, player, type);
         if (origin == null) {
             return;
         }
 
-        EntityType<? extends Monster> type = SURFACE_SPAWNS.get(level.getRandom().nextInt(SURFACE_SPAWNS.size()));
-        int count = type == ModEntities.RAT ? 6 + level.getRandom().nextInt(3) : 3 + level.getRandom().nextInt(2);
+        int count = type == ModEntities.RAT
+            ? 6 + level.getRandom().nextInt(3)
+            : type == ModEntities.WANDERING_EYE
+                ? 3 + level.getRandom().nextInt(4)
+                : 3 + level.getRandom().nextInt(2);
 
         for (int i = 0; i < count; i++) {
-            BlockPos pos = i == 0 ? origin : offsetPos(level, origin, 4);
-            if (pos != null && canSpawn(type, level, pos)) {
+            if (isAtSpawnLimit(level, player)) {
+                break;
+            }
+            BlockPos pos = i == 0 ? origin : findNearbySpawnPos(level, origin, type);
+            if (pos != null) {
                 spawnMonster(level, type, pos);
             }
         }
     }
 
-    private static BlockPos findSpawnPos(ServerLevel level, ServerPlayer player) {
-        float angle = level.getRandom().nextFloat() * Mth.TWO_PI;
-        double distance = 18.0D + level.getRandom().nextDouble() * 26.0D;
-        int x = Mth.floor(player.getX() + Mth.cos(angle) * distance);
-        int z = Mth.floor(player.getZ() + Mth.sin(angle) * distance);
-        return toValidSurfacePos(level, x, z);
+    private static int countMonstersWithin(ServerLevel level, ServerPlayer player, double range) {
+        AABB searchBox = player.getBoundingBox().inflate(range);
+        return level.getEntitiesOfClass(Monster.class, searchBox).size();
     }
 
-    private static BlockPos offsetPos(ServerLevel level, BlockPos origin, int radius) {
-        int x = origin.getX() + level.getRandom().nextInt(radius * 2 + 1) - radius;
-        int z = origin.getZ() + level.getRandom().nextInt(radius * 2 + 1) - radius;
-        return toValidSurfacePos(level, x, z);
+    private static boolean isAtSpawnLimit(ServerLevel level, ServerPlayer player) {
+        return countMonstersWithin(level, player, NEARBY_MONSTER_RANGE) >= NEARBY_MONSTER_LIMIT
+            || countMonstersWithin(level, player, TOTAL_MONSTER_RANGE) >= TOTAL_MONSTER_LIMIT;
+    }
+
+    private static boolean hasPatrolCapacity(ServerLevel level, ServerPlayer player) {
+        return countMonstersWithin(level, player, NEARBY_MONSTER_RANGE)
+                <= NEARBY_MONSTER_LIMIT - MAX_GOBLIN_PATROL_SIZE
+            && countMonstersWithin(level, player, TOTAL_MONSTER_RANGE)
+                <= TOTAL_MONSTER_LIMIT - MAX_GOBLIN_PATROL_SIZE;
+    }
+
+    private static EntityType<? extends Monster> selectSpawnType(ServerLevel level) {
+        if (level.getRandom().nextInt(WANDERING_EYE_CHANCE_DENOMINATOR) == 0) {
+            return ModEntities.WANDERING_EYE;
+        }
+        return SURFACE_SPAWNS.get(level.getRandom().nextInt(SURFACE_SPAWNS.size()));
+    }
+
+    private static BlockPos findSpawnPos(ServerLevel level, ServerPlayer player, EntityType<? extends Monster> type) {
+        for (int attempt = 0; attempt < PLAYER_POSITION_ATTEMPTS; attempt++) {
+            float angle = level.getRandom().nextFloat() * Mth.TWO_PI;
+            double distance = level.getRandom().nextFloat() < 0.85F
+                ? 20.0D + level.getRandom().nextDouble() * 10.0D
+                : 32.0D + level.getRandom().nextDouble() * 10.0D;
+            int x = Mth.floor(player.getX() + Mth.cos(angle) * distance);
+            int z = Mth.floor(player.getZ() + Mth.sin(angle) * distance);
+            BlockPos pos = findValidSpawnPos(level, x, z, type);
+            if (pos != null) {
+                return pos;
+            }
+        }
+        return null;
+    }
+
+    private static BlockPos findNearbySpawnPos(ServerLevel level, BlockPos origin, EntityType<? extends Monster> type) {
+        for (int attempt = 0; attempt < GROUP_POSITION_ATTEMPTS; attempt++) {
+            int x = origin.getX() + level.getRandom().nextInt(9) - 4;
+            int z = origin.getZ() + level.getRandom().nextInt(9) - 4;
+            BlockPos pos = findValidSpawnPos(level, x, z, type);
+            if (pos != null) {
+                return pos;
+            }
+        }
+        return null;
+    }
+
+    private static BlockPos findValidSpawnPos(ServerLevel level, int x, int z, EntityType<? extends Monster> type) {
+        BlockPos surfacePos = toValidSurfacePos(level, x, z);
+        if (surfacePos == null || !canSpawn(type, level, surfacePos)) {
+            return null;
+        }
+        if (type != ModEntities.WANDERING_EYE) {
+            return surfacePos;
+        }
+
+        BlockPos eyePos = surfacePos.above(2 + level.getRandom().nextInt(2));
+        return hasClearEyeSpawnSpace(level, eyePos) ? eyePos : null;
     }
 
     private static BlockPos toValidSurfacePos(ServerLevel level, int x, int z) {
@@ -125,8 +188,23 @@ public final class BloodMoonSpawnHandler {
         return pos;
     }
 
+    private static boolean hasClearEyeSpawnSpace(ServerLevel level, BlockPos pos) {
+        for (int offset = 0; offset < 2; offset++) {
+            BlockPos checkPos = pos.above(offset);
+            if (!level.getBlockState(checkPos).getCollisionShape(level, checkPos).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     @SuppressWarnings("unchecked")
     private static boolean canSpawn(EntityType<? extends Monster> type, ServerLevel level, BlockPos pos) {
+        if (type == ModEntities.WANDERING_EYE) {
+            return WanderingEyeEntity.checkWanderingEyeSpawnRules(
+                (EntityType<WanderingEyeEntity>) type, level, EntitySpawnReason.EVENT, pos, level.getRandom()
+            );
+        }
         if (type == ModEntities.WEREWOLF) {
             return WerewolfEntity.checkWerewolfSpawnRules(
                 (EntityType<WerewolfEntity>) type, level, EntitySpawnReason.EVENT, pos, level.getRandom()

@@ -33,7 +33,7 @@ public class GoblinModel extends EntityModel<GoblinRenderState> {
 
     private final KeyframeAnimation walkAnimation;
     private final KeyframeAnimation attackAnimation;
-    private final KeyframeAnimation throwAnimation;
+    private final KeyframeAnimation bomberThrowAnimation;
     private final KeyframeAnimation throwSpearAnimation;
 
     public GoblinModel(ModelPart root, Variant variant) {
@@ -44,10 +44,21 @@ public class GoblinModel extends EntityModel<GoblinRenderState> {
         this.rightArm = root.getChild("right_arm");
         this.leftLeg = root.getChild("left_leg");
         this.rightLeg = root.getChild("right_leg");
-        this.walkAnimation = GoblinAnimations.WALK.bake(root);
-        this.attackAnimation = GoblinAnimations.ATTACK.bake(root);
-        this.throwAnimation = GoblinAnimations.THROW.bake(root);
-        this.throwSpearAnimation = GoblinAnimations.THROW_SPEAR.bake(root);
+        this.walkAnimation = (switch (variant) {
+            case GOBLIN -> GoblinAnimations.GOBLIN_WALK;
+            case SPEAR_GOBLIN -> GoblinAnimations.SPEAR_WALK;
+            case RANGER -> GoblinAnimations.RANGER_WALK;
+            case BOMBER -> GoblinAnimations.BOMBER_WALK;
+        }).bake(root);
+        this.attackAnimation = variant == Variant.GOBLIN
+            ? GoblinAnimations.GOBLIN_ATTACK.bake(root)
+            : null;
+        this.bomberThrowAnimation = variant == Variant.BOMBER
+            ? GoblinAnimations.BOMBER_THROW.bake(root)
+            : null;
+        this.throwSpearAnimation = variant == Variant.SPEAR_GOBLIN
+            ? GoblinAnimations.SPEAR_THROW.bake(root)
+            : null;
         this.variant = variant;
     }
 
@@ -305,14 +316,23 @@ public class GoblinModel extends EntityModel<GoblinRenderState> {
             this.walkAnimation.applyWalk(state.walkAnimationPos, speed, 1.0F, 1.0F);
         }
 
-        // El ataque se aplica después para sobrescribir brazos/cabeza aunque el goblin esté caminando.
-        if (variant == Variant.GOBLIN || variant == Variant.SPEAR_GOBLIN || variant == Variant.RANGER || variant == Variant.BOMBER) {
+        if (variant == Variant.RANGER && state.isBowAiming) {
+            float headXRot = state.xRot * 0.017453292F;
+            float headYRot = state.yRot * 0.017453292F;
+            this.head.xRot = headXRot;
+            this.head.yRot = headYRot;
+            this.rightArm.xRot = -Mth.HALF_PI + headXRot;
+            this.leftArm.xRot = -Mth.HALF_PI + headXRot;
+            this.rightArm.yRot = -0.1F + headYRot;
+            this.leftArm.yRot = 0.5F + headYRot;
+        }
+        if (this.attackAnimation != null) {
             this.attackAnimation.apply(state.attackAnimationState, state.ageInTicks);
         }
-        if (variant == Variant.BOMBER) {
-            this.throwAnimation.apply(state.throwAnimationState, state.ageInTicks);
+        if (this.bomberThrowAnimation != null) {
+            this.bomberThrowAnimation.apply(state.throwAnimationState, state.ageInTicks);
         }
-        if (variant == Variant.SPEAR_GOBLIN) {
+        if (this.throwSpearAnimation != null) {
             this.throwSpearAnimation.apply(state.throwAnimationState, state.ageInTicks);
         }
     }
