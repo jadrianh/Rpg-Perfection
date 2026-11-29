@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:ore",
+  "targets": [
+    {
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "minecraft:grass_block"
+      },
+      "state": "minecraft:dirt_path"
+    }
+  ],
+  "size": 64,
+  "discard_chance_on_air_exposure": 0.5
+}

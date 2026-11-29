@@ -38,6 +38,7 @@ import com.rpg.client.render.cave.RatRenderer;
 import com.rpg.client.render.cave.DeeperModel;
 import com.rpg.client.render.cave.DeeperRenderer;
 import com.rpg.client.render.cave.EvendeeperModel;
+import com.rpg.client.render.wanderingeye.WanderingEyeModel;
 import com.rpg.client.render.cave.EvendeeperRenderer;
 import com.rpg.client.render.npc.DynamicAzNpcRenderer;
 import com.rpg.client.render.soul_corrupted.SoulCorruptedCreeperRenderer;
@@ -62,6 +63,7 @@ import com.rpg.client.render.werewolf.WerewolfRenderer;
 import com.rpg.client.render.dragullager.DragullagerModel;
 import com.rpg.client.render.dragullager.DragullagerRenderer;
 import com.rpg.client.render.predator.dragullager.VampireBatRenderer;
+import com.rpg.client.render.wanderingeye.WanderingEyeRenderer;
 import com.rpg.client.resource.NpcModelReloadListener;
 import mod.azure.azurelib.render.armor.AzArmorRenderer;
 import mod.azure.azurelib.render.armor.AzArmorRendererConfig;
@@ -129,7 +131,9 @@ public class RpgPerfectionClient implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(ModModelLayers.RAT, RatModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.DEEPER, DeeperModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.EVENDEEPER, EvendeeperModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.WANDERING_EYE, WanderingEyeModel::createBodyLayer);
         EntityRenderers.register(ModEntities.TIGER, TigerRenderer::new);
+        EntityRenderers.register(ModEntities.SEAT, com.rpg.client.render.deco.SeatEntityRenderer::new);
         EntityRenderers.register(ModEntities.GRIZZLY_BEAR, GrizzlyBearRenderer::new);
         EntityRenderers.register(ModEntities.CROCODILE, CrocodileRenderer::new);
         EntityRenderers.register(ModEntities.ENCHANTER, EnchanterRenderer::new);
@@ -164,6 +168,7 @@ public class RpgPerfectionClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.DRAGULLAGER, DragullagerRenderer::new);
         EntityRenderers.register(ModEntities.BLOOD_PROJECTILE, NoopRenderer::new);
         EntityRenderers.register(ModEntities.VAMPIRE_BAT, VampireBatRenderer::new);
+        EntityRenderers.register(ModEntities.WANDERING_EYE, WanderingEyeRenderer::new);
 
         // Registro de Mobs de Ice Cave y Desert Cave
         com.rpg.client.caves.ice.IceCaveClient.init();
@@ -188,6 +193,16 @@ public class RpgPerfectionClient implements ClientModInitializer {
         BlockEntityRendererRegistry.register(
             ModBlockEntities.FISHTRAP_BLOCK_ENTITY,
             com.rpg.client.render.fishtrap.FishtrapBlockEntityRenderer::new
+        );
+
+        BlockEntityRendererRegistry.register(
+            ModBlockEntities.LAMPOST_BLOCK_ENTITY,
+            com.rpg.client.render.deco.LampostRenderer::new
+        );
+
+        BlockEntityRendererRegistry.register(
+            ModBlockEntities.BANNER_BLOCK_ENTITY,
+            com.rpg.client.render.deco.BannerRenderer::new
         );
 
         // Renderizador de Vasijas Decoradas personalizadas (materiales y terracota vidriada)

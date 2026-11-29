@@ -21,10 +21,10 @@ public final class ModToolMaterials {
 
     public static final ToolMaterial RUBY = new ToolMaterial(
         BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
-        1850,
-        9.0f,
-        4.0f,
-        16,
+        2200,
+        9.5f,
+        4.5f,
+        18,
         REPAIRS_RUBY
     );
 

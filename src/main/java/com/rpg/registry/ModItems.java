@@ -948,6 +948,18 @@ public class ModItems {
         )
     );
 
+    public static final ResourceKey<Item> RUBY_PICKAXE_KEY = itemKey("ruby_pickaxe");
+    public static final Item RUBY_PICKAXE = registerItem(
+        RUBY_PICKAXE_KEY,
+        new Item(
+            ModToolMaterials.RUBY.applyToolProperties(
+                new Item.Properties().setId(RUBY_PICKAXE_KEY).durability(2200).fireResistant().rarity(Rarity.RARE),
+                net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE,
+                9.5f, 2.0f, -2.8f
+            )
+        )
+    );
+
     public static final ResourceKey<Item> VORAS_COCOON_KEY = itemKey("voras_cocoon");
     public static final Item VORAS_COCOON = registerItem(
         VORAS_COCOON_KEY,
@@ -958,6 +970,19 @@ public class ModItems {
     public static final Item VORAS_WEB1_BLOCK = registerItem(
         VORAS_WEB1_BLOCK_KEY,
         new BlockItem(ModBlocks.VORAS_WEB1_BLOCK, new Item.Properties().setId(VORAS_WEB1_BLOCK_KEY).stacksTo(64))
+    );
+
+    // --- Goblin Nose Artifact ---
+    public static final ResourceKey<Item> GOBLIN_NOSE_KEY = itemKey("goblin_nose");
+    public static final Item GOBLIN_NOSE = registerItem(
+        GOBLIN_NOSE_KEY,
+        new com.rpg.item.artifact.GoblinNoseItem(
+            new Item.Properties()
+                .setId(GOBLIN_NOSE_KEY)
+                .stacksTo(1)
+                .rarity(Rarity.RARE)
+                .component(ModDataComponents.RARITY, com.rpg.equipment.artifact.ArtifactRarity.RARE)
+        )
     );
 
     // --- Mazmorras (SPEC-14) ---
@@ -1174,6 +1199,16 @@ public class ModItems {
             new Item.Properties()
                 .setId(BOMBER_GOBLIN_SPAWN_EGG_KEY)
                 .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.BOMBER_GOBLIN, new CompoundTag()))
+        )
+    );
+
+    public static final ResourceKey<Item> WANDERING_EYE_SPAWN_EGG_KEY = itemKey("wandering_eye_spawn_egg");
+    public static final Item WANDERING_EYE_SPAWN_EGG = registerItem(
+        WANDERING_EYE_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(WANDERING_EYE_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.WANDERING_EYE, new CompoundTag()))
         )
     );
 
@@ -2506,8 +2541,137 @@ public class ModItems {
     public static final ResourceKey<Item> IGUANO_SPEAR_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "iguano_spear"));
     public static final Item IGUANO_SPEAR = registerItem(IGUANO_SPEAR_KEY, new Item(new Item.Properties().setId(IGUANO_SPEAR_KEY).stacksTo(1)));
 
+    // --- Deco Phase 1 ---
+    public static final ResourceKey<Item> ADVENTURERS_BELONGINGS_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "adventurers_belongings"));
+    public static final Item ADVENTURERS_BELONGINGS_ITEM = registerItem(ADVENTURERS_BELONGINGS_ITEM_KEY, new BlockItem(ModBlocks.ADVENTURERS_BELONGINGS, new Item.Properties().setId(ADVENTURERS_BELONGINGS_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> APPLE_SACK_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "apple_sack"));
+    public static final Item APPLE_SACK_ITEM = registerItem(APPLE_SACK_ITEM_KEY, new BlockItem(ModBlocks.APPLE_SACK, new Item.Properties().setId(APPLE_SACK_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> BOARD_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "board"));
+    public static final Item BOARD_ITEM = registerItem(BOARD_ITEM_KEY, new BlockItem(ModBlocks.BOARD, new Item.Properties().setId(BOARD_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> BOTTLES_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "bottles"));
+    public static final Item BOTTLES_ITEM = registerItem(BOTTLES_ITEM_KEY, new BlockItem(ModBlocks.BOTTLES, new Item.Properties().setId(BOTTLES_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> CRATE_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "crate"));
+    public static final Item CRATE_ITEM = registerItem(CRATE_ITEM_KEY, new BlockItem(ModBlocks.CRATE, new Item.Properties().setId(CRATE_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> CRATE_1_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "crate_1"));
+    public static final Item CRATE_1_ITEM = registerItem(CRATE_1_ITEM_KEY, new BlockItem(ModBlocks.CRATE_1, new Item.Properties().setId(CRATE_1_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> CRATE_2_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "crate_2"));
+    public static final Item CRATE_2_ITEM = registerItem(CRATE_2_ITEM_KEY, new BlockItem(ModBlocks.CRATE_2, new Item.Properties().setId(CRATE_2_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> DOUBLE_PALLET_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "double_pallet"));
+    public static final Item DOUBLE_PALLET_ITEM = registerItem(DOUBLE_PALLET_ITEM_KEY, new BlockItem(ModBlocks.DOUBLE_PALLET, new Item.Properties().setId(DOUBLE_PALLET_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> FANCY_CHAIR_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "fancy_chair"));
+    public static final Item FANCY_CHAIR_ITEM = registerItem(FANCY_CHAIR_ITEM_KEY, new BlockItem(ModBlocks.FANCY_CHAIR, new Item.Properties().setId(FANCY_CHAIR_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> FANCY_TABLE_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "fancy_table"));
+    public static final Item FANCY_TABLE_ITEM = registerItem(FANCY_TABLE_ITEM_KEY, new BlockItem(ModBlocks.FANCY_TABLE, new Item.Properties().setId(FANCY_TABLE_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> OPEN_SACK_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "open_sack"));
+    public static final Item OPEN_SACK_ITEM = registerItem(OPEN_SACK_ITEM_KEY, new BlockItem(ModBlocks.OPEN_SACK, new Item.Properties().setId(OPEN_SACK_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> SACK_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "sack"));
+    public static final Item SACK_ITEM = registerItem(SACK_ITEM_KEY, new BlockItem(ModBlocks.SACK, new Item.Properties().setId(SACK_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> WINE_BOTTLE_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "wine_bottle"));
+    public static final Item WINE_BOTTLE_ITEM = registerItem(WINE_BOTTLE_ITEM_KEY, new BlockItem(ModBlocks.WINE_BOTTLE, new Item.Properties().setId(WINE_BOTTLE_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> WOODEN_BENCH_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "wooden_bench"));
+    public static final Item WOODEN_BENCH_ITEM = registerItem(WOODEN_BENCH_ITEM_KEY, new BlockItem(ModBlocks.WOODEN_BENCH, new Item.Properties().setId(WOODEN_BENCH_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> LAMPPOST_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "lamppost"));
+    public static final Item LAMPPOST_ITEM = registerItem(LAMPPOST_ITEM_KEY, new BlockItem(ModBlocks.LAMPPOST, new Item.Properties().setId(LAMPPOST_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> BANNER_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "banner"));
+    public static final Item BANNER_ITEM = registerItem(BANNER_ITEM_KEY, new BlockItem(ModBlocks.BANNER, new Item.Properties().setId(BANNER_ITEM_KEY).stacksTo(64)));
+
+
+    // --- Beams ---
+    public static final ResourceKey<Item> ACACIA_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "acacia_beam"));
+    public static final Item ACACIA_BEAM_ITEM = registerItem(ACACIA_BEAM_ITEM_KEY, new BlockItem(ModBlocks.ACACIA_BEAM, new Item.Properties().setId(ACACIA_BEAM_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> ACACIA_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "acacia_beam_horizontal"));
+    public static final Item ACACIA_BEAM_HORIZONTAL_ITEM = registerItem(ACACIA_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.ACACIA_BEAM_HORIZONTAL, new Item.Properties().setId(ACACIA_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> BIRCH_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "birch_beam"));
+    public static final Item BIRCH_BEAM_ITEM = registerItem(BIRCH_BEAM_ITEM_KEY, new BlockItem(ModBlocks.BIRCH_BEAM, new Item.Properties().setId(BIRCH_BEAM_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> BIRCH_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "birch_beam_horizontal"));
+    public static final Item BIRCH_BEAM_HORIZONTAL_ITEM = registerItem(BIRCH_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.BIRCH_BEAM_HORIZONTAL, new Item.Properties().setId(BIRCH_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> CHERRY_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "cherry_beam"));
+    public static final Item CHERRY_BEAM_ITEM = registerItem(CHERRY_BEAM_ITEM_KEY, new BlockItem(ModBlocks.CHERRY_BEAM, new Item.Properties().setId(CHERRY_BEAM_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> CHERRY_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "cherry_beam_horizontal"));
+    public static final Item CHERRY_BEAM_HORIZONTAL_ITEM = registerItem(CHERRY_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.CHERRY_BEAM_HORIZONTAL, new Item.Properties().setId(CHERRY_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> DARK_OAK_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "dark_oak_beam"));
+    public static final Item DARK_OAK_BEAM_ITEM = registerItem(DARK_OAK_BEAM_ITEM_KEY, new BlockItem(ModBlocks.DARK_OAK_BEAM, new Item.Properties().setId(DARK_OAK_BEAM_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> DARK_OAK_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "dark_oak_beam_horizontal"));
+    public static final Item DARK_OAK_BEAM_HORIZONTAL_ITEM = registerItem(DARK_OAK_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.DARK_OAK_BEAM_HORIZONTAL, new Item.Properties().setId(DARK_OAK_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> JUNGLE_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "jungle_beam"));
+    public static final Item JUNGLE_BEAM_ITEM = registerItem(JUNGLE_BEAM_ITEM_KEY, new BlockItem(ModBlocks.JUNGLE_BEAM, new Item.Properties().setId(JUNGLE_BEAM_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> JUNGLE_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "jungle_beam_horizontal"));
+    public static final Item JUNGLE_BEAM_HORIZONTAL_ITEM = registerItem(JUNGLE_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.JUNGLE_BEAM_HORIZONTAL, new Item.Properties().setId(JUNGLE_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> MANGROVE_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "mangrove_beam"));
+    public static final Item MANGROVE_BEAM_ITEM = registerItem(MANGROVE_BEAM_ITEM_KEY, new BlockItem(ModBlocks.MANGROVE_BEAM, new Item.Properties().setId(MANGROVE_BEAM_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> MANGROVE_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "mangrove_beam_horizontal"));
+    public static final Item MANGROVE_BEAM_HORIZONTAL_ITEM = registerItem(MANGROVE_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.MANGROVE_BEAM_HORIZONTAL, new Item.Properties().setId(MANGROVE_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> OAK_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "oak_beam"));
+    public static final Item OAK_BEAM_ITEM = registerItem(OAK_BEAM_ITEM_KEY, new BlockItem(ModBlocks.OAK_BEAM, new Item.Properties().setId(OAK_BEAM_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> OAK_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "oak_beam_horizontal"));
+    public static final Item OAK_BEAM_HORIZONTAL_ITEM = registerItem(OAK_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.OAK_BEAM_HORIZONTAL, new Item.Properties().setId(OAK_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> SPRUCE_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "spruce_beam"));
+    public static final Item SPRUCE_BEAM_ITEM = registerItem(SPRUCE_BEAM_ITEM_KEY, new BlockItem(ModBlocks.SPRUCE_BEAM, new Item.Properties().setId(SPRUCE_BEAM_ITEM_KEY).stacksTo(64)));
+    public static final ResourceKey<Item> SPRUCE_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "spruce_beam_horizontal"));
+    public static final Item SPRUCE_BEAM_HORIZONTAL_ITEM = registerItem(SPRUCE_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.SPRUCE_BEAM_HORIZONTAL, new Item.Properties().setId(SPRUCE_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
+
     public static void init() {
         RpgItems.init();
         RpgPerfection.LOGGER.info("ModItems inicializado: platos preparados y banquetes registrados.");
     }
+    public static final ResourceKey<Item> ACACIA_CARVED_PLANKS_KEY = itemKey("acacia_carved_planks");
+    public static final Item ACACIA_CARVED_PLANKS = registerItem(ACACIA_CARVED_PLANKS_KEY, new BlockItem(ModBlocks.ACACIA_CARVED_PLANKS, new Item.Properties().setId(ACACIA_CARVED_PLANKS_KEY)));
+
+    public static final ResourceKey<Item> BAOBAB_CARVED_PLANKS_KEY = itemKey("baobab_carved_planks");
+    public static final Item BAOBAB_CARVED_PLANKS = registerItem(BAOBAB_CARVED_PLANKS_KEY, new BlockItem(ModBlocks.BAOBAB_CARVED_PLANKS, new Item.Properties().setId(BAOBAB_CARVED_PLANKS_KEY)));
+
+    public static final ResourceKey<Item> BIRCH_CARVED_PLANKS_KEY = itemKey("birch_carved_planks");
+    public static final Item BIRCH_CARVED_PLANKS = registerItem(BIRCH_CARVED_PLANKS_KEY, new BlockItem(ModBlocks.BIRCH_CARVED_PLANKS, new Item.Properties().setId(BIRCH_CARVED_PLANKS_KEY)));
+
+    public static final ResourceKey<Item> CHERRY_CARVED_PLANKS_KEY = itemKey("cherry_carved_planks");
+    public static final Item CHERRY_CARVED_PLANKS = registerItem(CHERRY_CARVED_PLANKS_KEY, new BlockItem(ModBlocks.CHERRY_CARVED_PLANKS, new Item.Properties().setId(CHERRY_CARVED_PLANKS_KEY)));
+
+    public static final ResourceKey<Item> CRIMSON_CARVED_PLANKS_KEY = itemKey("crimson_carved_planks");
+    public static final Item CRIMSON_CARVED_PLANKS = registerItem(CRIMSON_CARVED_PLANKS_KEY, new BlockItem(ModBlocks.CRIMSON_CARVED_PLANKS, new Item.Properties().setId(CRIMSON_CARVED_PLANKS_KEY)));
+
+    public static final ResourceKey<Item> DARK_OAK_CARVED_PLANKS_KEY = itemKey("dark_oak_carved_planks");
+    public static final Item DARK_OAK_CARVED_PLANKS = registerItem(DARK_OAK_CARVED_PLANKS_KEY, new BlockItem(ModBlocks.DARK_OAK_CARVED_PLANKS, new Item.Properties().setId(DARK_OAK_CARVED_PLANKS_KEY)));
+
+    public static final ResourceKey<Item> JUNGLE_CARVED_PLANKS_KEY = itemKey("jungle_carved_planks");
+    public static final Item JUNGLE_CARVED_PLANKS = registerItem(JUNGLE_CARVED_PLANKS_KEY, new BlockItem(ModBlocks.JUNGLE_CARVED_PLANKS, new Item.Properties().setId(JUNGLE_CARVED_PLANKS_KEY)));
+
+    public static final ResourceKey<Item> MANGROVE_CARVED_PLANKS_KEY = itemKey("mangrove_carved_planks");
+    public static final Item MANGROVE_CARVED_PLANKS = registerItem(MANGROVE_CARVED_PLANKS_KEY, new BlockItem(ModBlocks.MANGROVE_CARVED_PLANKS, new Item.Properties().setId(MANGROVE_CARVED_PLANKS_KEY)));
+
+    public static final ResourceKey<Item> OAK_CARVED_PLANKS_KEY = itemKey("oak_carved_planks");
+    public static final Item OAK_CARVED_PLANKS = registerItem(OAK_CARVED_PLANKS_KEY, new BlockItem(ModBlocks.OAK_CARVED_PLANKS, new Item.Properties().setId(OAK_CARVED_PLANKS_KEY)));
+
+    public static final ResourceKey<Item> SPRUCE_CARVED_PLANKS_KEY = itemKey("spruce_carved_planks");
+    public static final Item SPRUCE_CARVED_PLANKS = registerItem(SPRUCE_CARVED_PLANKS_KEY, new BlockItem(ModBlocks.SPRUCE_CARVED_PLANKS, new Item.Properties().setId(SPRUCE_CARVED_PLANKS_KEY)));
+
+    public static final ResourceKey<Item> WARPED_CARVED_PLANKS_KEY = itemKey("warped_carved_planks");
+    public static final Item WARPED_CARVED_PLANKS = registerItem(WARPED_CARVED_PLANKS_KEY, new BlockItem(ModBlocks.WARPED_CARVED_PLANKS, new Item.Properties().setId(WARPED_CARVED_PLANKS_KEY)));
+
+    public static final ResourceKey<Item> ACACIA_PAPER_LANTERN_KEY = itemKey("acacia_paper_lantern");
+    public static final Item ACACIA_PAPER_LANTERN = registerItem(ACACIA_PAPER_LANTERN_KEY, new BlockItem(ModBlocks.ACACIA_PAPER_LANTERN, new Item.Properties().setId(ACACIA_PAPER_LANTERN_KEY)));
+
+    public static final ResourceKey<Item> BAMBOO_PAPER_LANTERN_KEY = itemKey("bamboo_paper_lantern");
+    public static final Item BAMBOO_PAPER_LANTERN = registerItem(BAMBOO_PAPER_LANTERN_KEY, new BlockItem(ModBlocks.BAMBOO_PAPER_LANTERN, new Item.Properties().setId(BAMBOO_PAPER_LANTERN_KEY)));
+
+    public static final ResourceKey<Item> BIRCH_PAPER_LANTERN_KEY = itemKey("birch_paper_lantern");
+    public static final Item BIRCH_PAPER_LANTERN = registerItem(BIRCH_PAPER_LANTERN_KEY, new BlockItem(ModBlocks.BIRCH_PAPER_LANTERN, new Item.Properties().setId(BIRCH_PAPER_LANTERN_KEY)));
+
+    public static final ResourceKey<Item> CHERRY_PAPER_LANTERN_KEY = itemKey("cherry_paper_lantern");
+    public static final Item CHERRY_PAPER_LANTERN = registerItem(CHERRY_PAPER_LANTERN_KEY, new BlockItem(ModBlocks.CHERRY_PAPER_LANTERN, new Item.Properties().setId(CHERRY_PAPER_LANTERN_KEY)));
+
+    public static final ResourceKey<Item> DARK_OAK_PAPER_LANTERN_KEY = itemKey("dark_oak_paper_lantern");
+    public static final Item DARK_OAK_PAPER_LANTERN = registerItem(DARK_OAK_PAPER_LANTERN_KEY, new BlockItem(ModBlocks.DARK_OAK_PAPER_LANTERN, new Item.Properties().setId(DARK_OAK_PAPER_LANTERN_KEY)));
+
+    public static final ResourceKey<Item> JUNGLE_PAPER_LANTERN_KEY = itemKey("jungle_paper_lantern");
+    public static final Item JUNGLE_PAPER_LANTERN = registerItem(JUNGLE_PAPER_LANTERN_KEY, new BlockItem(ModBlocks.JUNGLE_PAPER_LANTERN, new Item.Properties().setId(JUNGLE_PAPER_LANTERN_KEY)));
+
+    public static final ResourceKey<Item> MANGROVE_PAPER_LANTERN_KEY = itemKey("mangrove_paper_lantern");
+    public static final Item MANGROVE_PAPER_LANTERN = registerItem(MANGROVE_PAPER_LANTERN_KEY, new BlockItem(ModBlocks.MANGROVE_PAPER_LANTERN, new Item.Properties().setId(MANGROVE_PAPER_LANTERN_KEY)));
+
+    public static final ResourceKey<Item> OAK_PAPER_LANTERN_KEY = itemKey("oak_paper_lantern");
+    public static final Item OAK_PAPER_LANTERN = registerItem(OAK_PAPER_LANTERN_KEY, new BlockItem(ModBlocks.OAK_PAPER_LANTERN, new Item.Properties().setId(OAK_PAPER_LANTERN_KEY)));
+
+    public static final ResourceKey<Item> SPRUCE_PAPER_LANTERN_KEY = itemKey("spruce_paper_lantern");
+    public static final Item SPRUCE_PAPER_LANTERN = registerItem(SPRUCE_PAPER_LANTERN_KEY, new BlockItem(ModBlocks.SPRUCE_PAPER_LANTERN, new Item.Properties().setId(SPRUCE_PAPER_LANTERN_KEY)));
+
 }

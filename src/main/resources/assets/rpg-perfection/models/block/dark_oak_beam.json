@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "side": "rpg-perfection:block/beams/dark_oak_beam",
+    "end": "rpg-perfection:block/beams/dark_oak_beam_top",
+    "particle": "rpg-perfection:block/beams/dark_oak_beam"
+  }
+}

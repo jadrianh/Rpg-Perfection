@@ -81,7 +81,13 @@ public final class BloodMoonManager {
         if (isNight && currentDay != data.getLastEvaluatedDay()) {
             data.setLastEvaluatedDay(currentDay);
 
-            if (currentDay > 0 && currentDay % FREQUENCY == 0 && !data.wasActiveLastNight()) {
+            // Inicializar proxima luna si aun no se ha establecido
+            if (data.getNextBloodMoonDay() <= 0) {
+                long _bmDay = level.getOverworldClockTime() / DAY_LENGTH;
+        data.setNextBloodMoonDay(_bmDay + 8 + level.getRandom().nextInt(6) + 1);
+            }
+
+            if (!data.isActive() && currentDay >= data.getNextBloodMoonDay()) {
                 activate(level, true);
             } else {
                 data.setDirty();
@@ -112,6 +118,8 @@ public final class BloodMoonManager {
 
         data.setActive(true);
         data.setDayCounter(Math.max(1L, data.getDayCounter()));
+        long _bmDay = level.getOverworldClockTime() / DAY_LENGTH;
+        data.setNextBloodMoonDay(_bmDay + 8 + level.getRandom().nextInt(6) + 1);
         data.setDirty();
 
         broadcast(level, true);

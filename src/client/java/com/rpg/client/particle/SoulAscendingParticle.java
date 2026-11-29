@@ -2,7 +2,7 @@ package com.rpg.client.particle;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.particle.v1.FabricSpriteSet;
+
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -86,7 +86,7 @@ public class SoulAscendingParticle extends SingleQuadParticle {
     }
 
     @Environment(EnvType.CLIENT)
-    public record Provider(FabricSpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
+    public record Provider(SpriteSet sprites) implements ParticleProvider<SimpleParticleType> {
         @Override
         public Particle createParticle(
             SimpleParticleType type,

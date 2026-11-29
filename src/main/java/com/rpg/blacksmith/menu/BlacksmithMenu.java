@@ -300,6 +300,26 @@ public class BlacksmithMenu extends AbstractContainerMenu {
             }
         }
 
+        // 3.6. Mejora a tier Rubi: 3 rubies + arma + 1500 esmeraldas
+        if (result.isEmpty()) {
+            ItemStack weapon = ItemStack.EMPTY;
+            ItemStack ruby = ItemStack.EMPTY;
+            if (isRubyCapableWeapon(input1) && input2.is(ModItems.RUBY) && input2.getCount() >= 3) {
+                weapon = input1;
+                ruby = input2;
+            } else if (isRubyCapableWeapon(input2) && input1.is(ModItems.RUBY) && input1.getCount() >= 3) {
+                weapon = input2;
+                ruby = input1;
+            }
+
+            if (!weapon.isEmpty()) {
+                net.minecraft.world.item.Item rubyItem = getRubyWeapon(weapon.getItem());
+                if (rubyItem != null) {
+                    result = new ItemStack(rubyItem);
+                }
+            }
+        }
+
         // 4. Imbuir arma con Runa de Hielo (ice_rune)
         if (result.isEmpty()) {
             ItemStack weapon = ItemStack.EMPTY;
@@ -349,6 +369,50 @@ public class BlacksmithMenu extends AbstractContainerMenu {
         return stack.is(ModItems.SOUL_SHARD) || stack.is(ModItems.SOUL_FRAGMENT) || stack.is(ModItems.SOUL_CRYSTAL);
     }
 
+    public static boolean isRubyCapableWeapon(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return false;
+        net.minecraft.world.item.Item item = stack.getItem();
+        return item == ModItems.IRON_CLAYMORE || item == ModItems.GOLDEN_CLAYMORE
+            || item == ModItems.DIAMOND_CLAYMORE || item == ModItems.NETHERITE_CLAYMORE
+            || item == ModItems.IRON_GREAT_HAMMER || item == ModItems.GOLDEN_GREAT_HAMMER
+            || item == ModItems.DIAMOND_GREAT_HAMMER || item == ModItems.NETHERITE_GREAT_HAMMER
+            || item == ModItems.IRON_MACE || item == ModItems.GOLDEN_MACE
+            || item == ModItems.DIAMOND_MACE || item == ModItems.NETHERITE_MACE
+            || item == net.minecraft.world.item.Items.NETHERITE_PICKAXE;
+    }
+
+    public static net.minecraft.world.item.Item getRubyWeapon(net.minecraft.world.item.Item base) {
+        if (base == ModItems.IRON_CLAYMORE || base == ModItems.GOLDEN_CLAYMORE
+            || base == ModItems.DIAMOND_CLAYMORE || base == ModItems.NETHERITE_CLAYMORE) {
+            return ModItems.RUBY_CLAYMORE;
+        }
+        if (base == ModItems.IRON_GREAT_HAMMER || base == ModItems.GOLDEN_GREAT_HAMMER
+            || base == ModItems.DIAMOND_GREAT_HAMMER || base == ModItems.NETHERITE_GREAT_HAMMER) {
+            return ModItems.RUBY_GREAT_HAMMER;
+        }
+        if (base == ModItems.IRON_MACE || base == ModItems.GOLDEN_MACE
+            || base == ModItems.DIAMOND_MACE || base == ModItems.NETHERITE_MACE) {
+            return ModItems.RUBY_MACE;
+        }
+        if (base == net.minecraft.world.item.Items.NETHERITE_PICKAXE) {
+            return ModItems.RUBY_PICKAXE;
+        }
+        return null;
+    }
+
+    public boolean isRubyUpgrade() {
+        ItemStack input1 = this.forgeInput.getItem(0);
+        ItemStack input2 = this.forgeInput.getItem(1);
+        ItemStack weapon = ItemStack.EMPTY;
+        ItemStack ruby = ItemStack.EMPTY;
+        if (isRubyCapableWeapon(input1) && input2.is(ModItems.RUBY) && input2.getCount() >= 3) {
+            weapon = input1; ruby = input2;
+        } else if (isRubyCapableWeapon(input2) && input1.is(ModItems.RUBY) && input1.getCount() >= 3) {
+            weapon = input2; ruby = input1;
+        }
+        return !weapon.isEmpty() && getRubyWeapon(weapon.getItem()) != null;
+    }
+
     public boolean isBackpackUpgrade() {
         return getActiveBackpackUpgradeCost() > 0;
     }
@@ -380,6 +444,10 @@ public class BlacksmithMenu extends AbstractContainerMenu {
             long balance = (p.level().isClientSide()) ? clientBalanceSupplier.getAsLong() : EmeraldBankManager.getBalance(p.getUUID());
             return balance >= cost;
         }
+        if (this.isRubyUpgrade()) {
+            long balance = (p.level().isClientSide()) ? clientBalanceSupplier.getAsLong() : EmeraldBankManager.getBalance(p.getUUID());
+            return balance >= 1500L;
+        }
         return true;
     }
 
@@ -399,8 +467,27 @@ public class BlacksmithMenu extends AbstractContainerMenu {
             }
         }
 
-        this.forgeInput.removeItem(0, 1);
-        this.forgeInput.removeItem(1, 1);
+        if (this.isRubyUpgrade()) {
+            ItemStack in0 = this.forgeInput.getItem(0);
+            ItemStack in1 = this.forgeInput.getItem(1);
+            if (in0.is(ModItems.RUBY) && in0.getCount() >= 3 && isRubyCapableWeapon(in1)) {
+                this.forgeInput.removeItem(0, 3);
+                this.forgeInput.removeItem(1, 1);
+            } else {
+                this.forgeInput.removeItem(0, 1);
+                this.forgeInput.removeItem(1, 3);
+            }
+            if (!p.level().isClientSide() && p instanceof ServerPlayer serverPlayer) {
+                boolean deducted = EmeraldBankManager.removeBalance(serverPlayer.getUUID(), 1500L);
+                if (deducted) {
+                    EmeraldBankManager.syncBalance(serverPlayer);
+                    serverPlayer.sendSystemMessage(Component.literal("Mejora a Rubi completada (-1500 esmeraldas).").withStyle(ChatFormatting.GREEN));
+                }
+            }
+        } else {
+            this.forgeInput.removeItem(0, 1);
+            this.forgeInput.removeItem(1, 1);
+        }
 
         if (p.level() != null && !p.level().isClientSide()) {
             p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.85F, 1.0F);

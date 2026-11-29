@@ -21,7 +21,8 @@ public class BloodMoonSavedData extends SavedData {
             Codec.BOOL.fieldOf("was_active_last_night").forGetter(BloodMoonSavedData::wasActiveLastNight),
             Codec.LONG.fieldOf("day_counter").forGetter(BloodMoonSavedData::getDayCounter),
             Codec.LONG.fieldOf("last_evaluated_day").forGetter(BloodMoonSavedData::getLastEvaluatedDay),
-            Codec.LONG.fieldOf("last_cleared_day").forGetter(BloodMoonSavedData::getLastClearedDay)
+            Codec.LONG.fieldOf("last_cleared_day").forGetter(BloodMoonSavedData::getLastClearedDay),
+            Codec.LONG.optionalFieldOf("next_blood_moon_day", 0L).forGetter(BloodMoonSavedData::getNextBloodMoonDay)
         ).apply(instance, BloodMoonSavedData::new)
     );
 
@@ -37,18 +38,20 @@ public class BloodMoonSavedData extends SavedData {
     private long dayCounter;
     private long lastEvaluatedDay;
     private long lastClearedDay;
+    private long nextBloodMoonDay;
 
     public BloodMoonSavedData() {
-        this(false, false, 0L, -1L, -1L);
+        this(false, false, 0L, -1L, -1L, 8L);
     }
 
     public BloodMoonSavedData(boolean active, boolean wasActiveLastNight, long dayCounter,
-                              long lastEvaluatedDay, long lastClearedDay) {
+                              long lastEvaluatedDay, long lastClearedDay, long nextBloodMoonDay) {
         this.active = active;
         this.wasActiveLastNight = wasActiveLastNight;
         this.dayCounter = dayCounter;
         this.lastEvaluatedDay = lastEvaluatedDay;
         this.lastClearedDay = lastClearedDay;
+        this.nextBloodMoonDay = nextBloodMoonDay;
     }
 
     public boolean isActive() {
@@ -93,6 +96,15 @@ public class BloodMoonSavedData extends SavedData {
 
     public void setLastClearedDay(long lastClearedDay) {
         this.lastClearedDay = lastClearedDay;
+        setDirty();
+    }
+
+    public long getNextBloodMoonDay() {
+        return nextBloodMoonDay;
+    }
+
+    public void setNextBloodMoonDay(long nextBloodMoonDay) {
+        this.nextBloodMoonDay = nextBloodMoonDay;
         setDirty();
     }
 

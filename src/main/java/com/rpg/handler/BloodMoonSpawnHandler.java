@@ -30,7 +30,7 @@ import java.util.List;
 public final class BloodMoonSpawnHandler {
 
     /** 100 ticks = 5 s por jugador: duplica el ritmo global del evento (antes 200 ticks = 10 s). */
-    private static final long SPAWN_INTERVAL = 100L;
+    private static final long SPAWN_INTERVAL = 50L;
     /** Techo subido de 34 a 48 para que el doble de ritmo se traduzca en más mobs vivos. */
     private static final int LOCAL_MONSTER_LIMIT = 48;
     /** Probabilidad de que cada ciclo plus una patrulla goblin adicional. */
@@ -93,7 +93,7 @@ public final class BloodMoonSpawnHandler {
         }
 
         EntityType<? extends Monster> type = SURFACE_SPAWNS.get(level.getRandom().nextInt(SURFACE_SPAWNS.size()));
-        int count = type == ModEntities.RAT ? 4 + level.getRandom().nextInt(3) : 2 + level.getRandom().nextInt(2);
+        int count = type == ModEntities.RAT ? 6 + level.getRandom().nextInt(3) : 3 + level.getRandom().nextInt(2);
 
         for (int i = 0; i < count; i++) {
             BlockPos pos = i == 0 ? origin : offsetPos(level, origin, 4);

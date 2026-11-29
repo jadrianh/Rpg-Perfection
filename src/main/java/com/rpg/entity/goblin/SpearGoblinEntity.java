@@ -25,7 +25,7 @@ public class SpearGoblinEntity extends AbstractGoblinEntity implements net.minec
     @Override
     public void performRangedAttack(net.minecraft.world.entity.LivingEntity target, float distanceFactor) {
         net.minecraft.world.entity.projectile.arrow.ThrownTrident trident =
-            new net.minecraft.world.entity.projectile.arrow.ThrownTrident(this.level(), this, new net.minecraft.world.item.ItemStack(com.rpg.registry.ModItems.IGUANO_SPEAR));
+            new net.minecraft.world.entity.projectile.arrow.ThrownTrident(this.level(), this, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TRIDENT));
         double dx = target.getX() - this.getX();
         double dy = target.getY(0.3333333333333333D) - trident.getY();
         double dz = target.getZ() - this.getZ();
@@ -65,6 +65,6 @@ public class SpearGoblinEntity extends AbstractGoblinEntity implements net.minec
 
     @Override
     protected ItemStack createWeaponStack() {
-        return new ItemStack(com.rpg.registry.ModItems.IGUANO_SPEAR);
+        return new ItemStack(net.minecraft.world.item.Items.TRIDENT);
     }
 }

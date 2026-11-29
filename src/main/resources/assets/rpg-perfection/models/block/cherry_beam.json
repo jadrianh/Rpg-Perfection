@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "side": "rpg-perfection:block/beams/cherry_beam",
+    "end": "rpg-perfection:block/beams/cherry_beam_top",
+    "particle": "rpg-perfection:block/beams/cherry_beam"
+  }
+}
