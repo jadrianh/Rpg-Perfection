@@ -85,6 +85,11 @@ public class TreasureChestBlock extends HorizontalDirectionalBlock implements En
     }
 
     @Override
+    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        return player.isCreative() ? super.getDestroyProgress(state, player, level, pos) : 0.0F;
+    }
+
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();

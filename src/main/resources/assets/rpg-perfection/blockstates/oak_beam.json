@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "axis=y": {
       "model": "rpg-perfection:block/oak_beam"
+    },
+    "axis=z": {
+      "model": "rpg-perfection:block/oak_beam_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "rpg-perfection:block/oak_beam_horizontal",
+      "x": 90,
+      "y": 90
     }
   }
 }

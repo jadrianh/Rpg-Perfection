@@ -27,7 +27,7 @@ public class WanderingEyeRenderer extends MobRenderer<com.rpg.entity.wanderingey
     @Override
     public void extractRenderState(com.rpg.entity.wanderingeye.WanderingEyeEntity entity, WanderingEyeRenderState state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
-        state.flyAnimationState.startIfStopped(entity.tickCount);
+        state.flyAnimationState.copyFrom(entity.flyAnimationState);
     }
 
     @Override

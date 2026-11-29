@@ -13,9 +13,9 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * Variantes del cofre de tesoro con sus probabilidades, texturas, animaciones y tablas de botín.
  */
 public enum TreasureChestVariant implements StringRepresentable {
-    WOODEN("wooden", 65, false, "wooden_treasure_chest", "chests/treasure_chest_wooden"),
-    FANCY("fancy", 25, true, "fancy_treasure_chest", "chests/treasure_chest_fancy"),
-    OBSIDIAN("obsidian", 10, true, "obsidian_treasure_chest", "chests/treasure_chest_obsidian");
+    WOODEN("wooden", 80, false, "wooden_treasure_chest", "chests/treasure_chest_wooden"),
+    FANCY("fancy", 17, true, "fancy_treasure_chest", "chests/treasure_chest_fancy"),
+    OBSIDIAN("obsidian", 3, true, "obsidian_treasure_chest", "chests/treasure_chest_obsidian");
 
     public static final Codec<TreasureChestVariant> CODEC = StringRepresentable.fromEnum(TreasureChestVariant::values);
 

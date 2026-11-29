@@ -1,8 +1,7 @@
 {
-  "parent": "block/cube_column_horizontal",
+  "parent": "minecraft:block/cube_column_horizontal",
   "textures": {
-    "side": "rpg-perfection:block/beams/oak_beam",
     "end": "rpg-perfection:block/beams/oak_beam_top",
-    "particle": "rpg-perfection:block/beams/oak_beam"
+    "side": "rpg-perfection:block/beams/oak_beam"
   }
 }

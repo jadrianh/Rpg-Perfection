@@ -2579,36 +2579,20 @@ public class ModItems {
     // --- Beams ---
     public static final ResourceKey<Item> ACACIA_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "acacia_beam"));
     public static final Item ACACIA_BEAM_ITEM = registerItem(ACACIA_BEAM_ITEM_KEY, new BlockItem(ModBlocks.ACACIA_BEAM, new Item.Properties().setId(ACACIA_BEAM_ITEM_KEY).stacksTo(64)));
-    public static final ResourceKey<Item> ACACIA_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "acacia_beam_horizontal"));
-    public static final Item ACACIA_BEAM_HORIZONTAL_ITEM = registerItem(ACACIA_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.ACACIA_BEAM_HORIZONTAL, new Item.Properties().setId(ACACIA_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
     public static final ResourceKey<Item> BIRCH_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "birch_beam"));
     public static final Item BIRCH_BEAM_ITEM = registerItem(BIRCH_BEAM_ITEM_KEY, new BlockItem(ModBlocks.BIRCH_BEAM, new Item.Properties().setId(BIRCH_BEAM_ITEM_KEY).stacksTo(64)));
-    public static final ResourceKey<Item> BIRCH_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "birch_beam_horizontal"));
-    public static final Item BIRCH_BEAM_HORIZONTAL_ITEM = registerItem(BIRCH_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.BIRCH_BEAM_HORIZONTAL, new Item.Properties().setId(BIRCH_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
     public static final ResourceKey<Item> CHERRY_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "cherry_beam"));
     public static final Item CHERRY_BEAM_ITEM = registerItem(CHERRY_BEAM_ITEM_KEY, new BlockItem(ModBlocks.CHERRY_BEAM, new Item.Properties().setId(CHERRY_BEAM_ITEM_KEY).stacksTo(64)));
-    public static final ResourceKey<Item> CHERRY_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "cherry_beam_horizontal"));
-    public static final Item CHERRY_BEAM_HORIZONTAL_ITEM = registerItem(CHERRY_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.CHERRY_BEAM_HORIZONTAL, new Item.Properties().setId(CHERRY_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
     public static final ResourceKey<Item> DARK_OAK_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "dark_oak_beam"));
     public static final Item DARK_OAK_BEAM_ITEM = registerItem(DARK_OAK_BEAM_ITEM_KEY, new BlockItem(ModBlocks.DARK_OAK_BEAM, new Item.Properties().setId(DARK_OAK_BEAM_ITEM_KEY).stacksTo(64)));
-    public static final ResourceKey<Item> DARK_OAK_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "dark_oak_beam_horizontal"));
-    public static final Item DARK_OAK_BEAM_HORIZONTAL_ITEM = registerItem(DARK_OAK_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.DARK_OAK_BEAM_HORIZONTAL, new Item.Properties().setId(DARK_OAK_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
     public static final ResourceKey<Item> JUNGLE_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "jungle_beam"));
     public static final Item JUNGLE_BEAM_ITEM = registerItem(JUNGLE_BEAM_ITEM_KEY, new BlockItem(ModBlocks.JUNGLE_BEAM, new Item.Properties().setId(JUNGLE_BEAM_ITEM_KEY).stacksTo(64)));
-    public static final ResourceKey<Item> JUNGLE_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "jungle_beam_horizontal"));
-    public static final Item JUNGLE_BEAM_HORIZONTAL_ITEM = registerItem(JUNGLE_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.JUNGLE_BEAM_HORIZONTAL, new Item.Properties().setId(JUNGLE_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
     public static final ResourceKey<Item> MANGROVE_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "mangrove_beam"));
     public static final Item MANGROVE_BEAM_ITEM = registerItem(MANGROVE_BEAM_ITEM_KEY, new BlockItem(ModBlocks.MANGROVE_BEAM, new Item.Properties().setId(MANGROVE_BEAM_ITEM_KEY).stacksTo(64)));
-    public static final ResourceKey<Item> MANGROVE_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "mangrove_beam_horizontal"));
-    public static final Item MANGROVE_BEAM_HORIZONTAL_ITEM = registerItem(MANGROVE_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.MANGROVE_BEAM_HORIZONTAL, new Item.Properties().setId(MANGROVE_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
     public static final ResourceKey<Item> OAK_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "oak_beam"));
     public static final Item OAK_BEAM_ITEM = registerItem(OAK_BEAM_ITEM_KEY, new BlockItem(ModBlocks.OAK_BEAM, new Item.Properties().setId(OAK_BEAM_ITEM_KEY).stacksTo(64)));
-    public static final ResourceKey<Item> OAK_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "oak_beam_horizontal"));
-    public static final Item OAK_BEAM_HORIZONTAL_ITEM = registerItem(OAK_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.OAK_BEAM_HORIZONTAL, new Item.Properties().setId(OAK_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
     public static final ResourceKey<Item> SPRUCE_BEAM_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "spruce_beam"));
     public static final Item SPRUCE_BEAM_ITEM = registerItem(SPRUCE_BEAM_ITEM_KEY, new BlockItem(ModBlocks.SPRUCE_BEAM, new Item.Properties().setId(SPRUCE_BEAM_ITEM_KEY).stacksTo(64)));
-    public static final ResourceKey<Item> SPRUCE_BEAM_HORIZONTAL_ITEM_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "spruce_beam_horizontal"));
-    public static final Item SPRUCE_BEAM_HORIZONTAL_ITEM = registerItem(SPRUCE_BEAM_HORIZONTAL_ITEM_KEY, new BlockItem(ModBlocks.SPRUCE_BEAM_HORIZONTAL, new Item.Properties().setId(SPRUCE_BEAM_HORIZONTAL_ITEM_KEY).stacksTo(64)));
 
     public static void init() {
         RpgItems.init();

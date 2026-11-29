@@ -2178,37 +2178,21 @@ public class ModBlocks {
 
     // --- Beams ---
     public static final ResourceKey<Block> ACACIA_BEAM_KEY = key("acacia_beam");
-    public static final Block ACACIA_BEAM = registerBlock(ACACIA_BEAM_KEY, new Block(BlockBehaviour.Properties.of().setId(ACACIA_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
-    public static final ResourceKey<Block> ACACIA_BEAM_HORIZONTAL_KEY = key("acacia_beam_horizontal");
-    public static final Block ACACIA_BEAM_HORIZONTAL = registerBlock(ACACIA_BEAM_HORIZONTAL_KEY, new Block(BlockBehaviour.Properties.of().setId(ACACIA_BEAM_HORIZONTAL_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final RotatedPillarBlock ACACIA_BEAM = registerBlock(ACACIA_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(ACACIA_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
     public static final ResourceKey<Block> BIRCH_BEAM_KEY = key("birch_beam");
-    public static final Block BIRCH_BEAM = registerBlock(BIRCH_BEAM_KEY, new Block(BlockBehaviour.Properties.of().setId(BIRCH_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
-    public static final ResourceKey<Block> BIRCH_BEAM_HORIZONTAL_KEY = key("birch_beam_horizontal");
-    public static final Block BIRCH_BEAM_HORIZONTAL = registerBlock(BIRCH_BEAM_HORIZONTAL_KEY, new Block(BlockBehaviour.Properties.of().setId(BIRCH_BEAM_HORIZONTAL_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final RotatedPillarBlock BIRCH_BEAM = registerBlock(BIRCH_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(BIRCH_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
     public static final ResourceKey<Block> CHERRY_BEAM_KEY = key("cherry_beam");
-    public static final Block CHERRY_BEAM = registerBlock(CHERRY_BEAM_KEY, new Block(BlockBehaviour.Properties.of().setId(CHERRY_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
-    public static final ResourceKey<Block> CHERRY_BEAM_HORIZONTAL_KEY = key("cherry_beam_horizontal");
-    public static final Block CHERRY_BEAM_HORIZONTAL = registerBlock(CHERRY_BEAM_HORIZONTAL_KEY, new Block(BlockBehaviour.Properties.of().setId(CHERRY_BEAM_HORIZONTAL_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final RotatedPillarBlock CHERRY_BEAM = registerBlock(CHERRY_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(CHERRY_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
     public static final ResourceKey<Block> DARK_OAK_BEAM_KEY = key("dark_oak_beam");
-    public static final Block DARK_OAK_BEAM = registerBlock(DARK_OAK_BEAM_KEY, new Block(BlockBehaviour.Properties.of().setId(DARK_OAK_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
-    public static final ResourceKey<Block> DARK_OAK_BEAM_HORIZONTAL_KEY = key("dark_oak_beam_horizontal");
-    public static final Block DARK_OAK_BEAM_HORIZONTAL = registerBlock(DARK_OAK_BEAM_HORIZONTAL_KEY, new Block(BlockBehaviour.Properties.of().setId(DARK_OAK_BEAM_HORIZONTAL_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final RotatedPillarBlock DARK_OAK_BEAM = registerBlock(DARK_OAK_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(DARK_OAK_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
     public static final ResourceKey<Block> JUNGLE_BEAM_KEY = key("jungle_beam");
-    public static final Block JUNGLE_BEAM = registerBlock(JUNGLE_BEAM_KEY, new Block(BlockBehaviour.Properties.of().setId(JUNGLE_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
-    public static final ResourceKey<Block> JUNGLE_BEAM_HORIZONTAL_KEY = key("jungle_beam_horizontal");
-    public static final Block JUNGLE_BEAM_HORIZONTAL = registerBlock(JUNGLE_BEAM_HORIZONTAL_KEY, new Block(BlockBehaviour.Properties.of().setId(JUNGLE_BEAM_HORIZONTAL_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final RotatedPillarBlock JUNGLE_BEAM = registerBlock(JUNGLE_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(JUNGLE_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
     public static final ResourceKey<Block> MANGROVE_BEAM_KEY = key("mangrove_beam");
-    public static final Block MANGROVE_BEAM = registerBlock(MANGROVE_BEAM_KEY, new Block(BlockBehaviour.Properties.of().setId(MANGROVE_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
-    public static final ResourceKey<Block> MANGROVE_BEAM_HORIZONTAL_KEY = key("mangrove_beam_horizontal");
-    public static final Block MANGROVE_BEAM_HORIZONTAL = registerBlock(MANGROVE_BEAM_HORIZONTAL_KEY, new Block(BlockBehaviour.Properties.of().setId(MANGROVE_BEAM_HORIZONTAL_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final RotatedPillarBlock MANGROVE_BEAM = registerBlock(MANGROVE_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(MANGROVE_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
     public static final ResourceKey<Block> OAK_BEAM_KEY = key("oak_beam");
-    public static final Block OAK_BEAM = registerBlock(OAK_BEAM_KEY, new Block(BlockBehaviour.Properties.of().setId(OAK_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
-    public static final ResourceKey<Block> OAK_BEAM_HORIZONTAL_KEY = key("oak_beam_horizontal");
-    public static final Block OAK_BEAM_HORIZONTAL = registerBlock(OAK_BEAM_HORIZONTAL_KEY, new Block(BlockBehaviour.Properties.of().setId(OAK_BEAM_HORIZONTAL_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final RotatedPillarBlock OAK_BEAM = registerBlock(OAK_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(OAK_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
     public static final ResourceKey<Block> SPRUCE_BEAM_KEY = key("spruce_beam");
-    public static final Block SPRUCE_BEAM = registerBlock(SPRUCE_BEAM_KEY, new Block(BlockBehaviour.Properties.of().setId(SPRUCE_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
-    public static final ResourceKey<Block> SPRUCE_BEAM_HORIZONTAL_KEY = key("spruce_beam_horizontal");
-    public static final Block SPRUCE_BEAM_HORIZONTAL = registerBlock(SPRUCE_BEAM_HORIZONTAL_KEY, new Block(BlockBehaviour.Properties.of().setId(SPRUCE_BEAM_HORIZONTAL_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final RotatedPillarBlock SPRUCE_BEAM = registerBlock(SPRUCE_BEAM_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(SPRUCE_BEAM_KEY).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
 
     public static void init() {
         net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerNextStage(COPPER_PILLAR, EXPOSED_COPPER_PILLAR);

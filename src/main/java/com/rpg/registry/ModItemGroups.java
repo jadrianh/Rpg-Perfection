@@ -780,21 +780,13 @@ public class ModItemGroups {
         });
         CreativeModeTabEvents.modifyOutputEvent(BUILDING_BLOCKS).register(output -> {
             output.accept(ModItems.ACACIA_BEAM_ITEM);
-            output.accept(ModItems.ACACIA_BEAM_HORIZONTAL_ITEM);
             output.accept(ModItems.BIRCH_BEAM_ITEM);
-            output.accept(ModItems.BIRCH_BEAM_HORIZONTAL_ITEM);
             output.accept(ModItems.CHERRY_BEAM_ITEM);
-            output.accept(ModItems.CHERRY_BEAM_HORIZONTAL_ITEM);
             output.accept(ModItems.DARK_OAK_BEAM_ITEM);
-            output.accept(ModItems.DARK_OAK_BEAM_HORIZONTAL_ITEM);
             output.accept(ModItems.JUNGLE_BEAM_ITEM);
-            output.accept(ModItems.JUNGLE_BEAM_HORIZONTAL_ITEM);
             output.accept(ModItems.MANGROVE_BEAM_ITEM);
-            output.accept(ModItems.MANGROVE_BEAM_HORIZONTAL_ITEM);
             output.accept(ModItems.OAK_BEAM_ITEM);
-            output.accept(ModItems.OAK_BEAM_HORIZONTAL_ITEM);
             output.accept(ModItems.SPRUCE_BEAM_ITEM);
-            output.accept(ModItems.SPRUCE_BEAM_HORIZONTAL_ITEM);
         });
 
     }

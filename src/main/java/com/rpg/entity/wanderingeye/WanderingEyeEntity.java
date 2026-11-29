@@ -5,15 +5,20 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -22,16 +27,21 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
 
 public class WanderingEyeEntity extends Monster {
 
+    public final AnimationState flyAnimationState = new AnimationState();
+
     public WanderingEyeEntity(EntityType<? extends WanderingEyeEntity> entityType, Level level) {
         super(entityType, level);
         this.xpReward = 5;
         this.setNoGravity(true);
+        this.moveControl = new FlyingMoveControl<>(this, 10, true);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -46,12 +56,28 @@ public class WanderingEyeEntity extends Monster {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new WanderingEyeFlyGoal(this));
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(
+            this,
+            Player.class,
+            10,
+            false,
+            false,
+            (player, level) -> this.canSeeThroughGlass(player)
+        ));
+    }
+
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        FlyingPathNavigation navigation = new FlyingPathNavigation(this, level);
+        navigation.setCanOpenDoors(false);
+        navigation.setCanFloat(true);
+        return navigation;
     }
 
     @Override
     public void tick() {
         super.tick();
+        this.flyAnimationState.startIfStopped(this.tickCount);
         if (!this.level().isClientSide()) {
             this.tryBreakNearbyGlass();
         }
@@ -65,6 +91,79 @@ public class WanderingEyeEntity extends Monster {
             if (b == Blocks.STAINED_GLASS_PANE.pick(color)) return true;
         }
         return false;
+    }
+
+    private boolean canSeeThroughGlass(LivingEntity target) {
+        Vec3 start = this.getEyePosition();
+        Vec3 end = target.getEyePosition();
+        Vec3 direction = end.subtract(start);
+        double distance = direction.length();
+        if (distance < 1.0E-6D) {
+            return true;
+        }
+        direction = direction.scale(1.0D / distance);
+
+        int maxSteps = (int) Math.ceil(distance * 2.0D) + 8;
+        for (int step = 0; step < maxSteps; step++) {
+            BlockHitResult hit = this.level().clip(new ClipContext(
+                start,
+                end,
+                ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE,
+                this
+            ));
+            if (hit.getType() == HitResult.Type.MISS) {
+                return true;
+            }
+
+            BlockState state = this.level().getBlockState(hit.getBlockPos());
+            if (!this.isTransparentGlass(state)) {
+                return false;
+            }
+
+            start = advancePastBlock(hit.getLocation(), hit.getBlockPos(), direction);
+            if (start.distanceToSqr(end) < 1.0E-6D) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isTransparentGlass(BlockState state) {
+        Block block = state.getBlock();
+        if (block == Blocks.GLASS || this.isGlassPane(state)) {
+            return true;
+        }
+        for (DyeColor color : DyeColor.values()) {
+            if (block == Blocks.STAINED_GLASS.pick(color)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static Vec3 advancePastBlock(Vec3 hit, BlockPos pos, Vec3 direction) {
+        double distanceToBoundary = Double.POSITIVE_INFINITY;
+        if (direction.x > 1.0E-7D) {
+            distanceToBoundary = Math.min(distanceToBoundary, (pos.getX() + 1.0D - hit.x) / direction.x);
+        } else if (direction.x < -1.0E-7D) {
+            distanceToBoundary = Math.min(distanceToBoundary, (pos.getX() - hit.x) / direction.x);
+        }
+        if (direction.y > 1.0E-7D) {
+            distanceToBoundary = Math.min(distanceToBoundary, (pos.getY() + 1.0D - hit.y) / direction.y);
+        } else if (direction.y < -1.0E-7D) {
+            distanceToBoundary = Math.min(distanceToBoundary, (pos.getY() - hit.y) / direction.y);
+        }
+        if (direction.z > 1.0E-7D) {
+            distanceToBoundary = Math.min(distanceToBoundary, (pos.getZ() + 1.0D - hit.z) / direction.z);
+        } else if (direction.z < -1.0E-7D) {
+            distanceToBoundary = Math.min(distanceToBoundary, (pos.getZ() - hit.z) / direction.z);
+        }
+
+        if (!Double.isFinite(distanceToBoundary) || distanceToBoundary < 0.0D) {
+            return hit.add(direction.scale(1.0E-3D));
+        }
+        return hit.add(direction.scale(distanceToBoundary + 1.0E-3D));
     }
 
     private void tryBreakNearbyGlass() {
@@ -108,9 +207,14 @@ public class WanderingEyeEntity extends Monster {
 
     public static class WanderingEyeFlyGoal extends Goal {
         private final WanderingEyeEntity eye;
-        private int attackCooldown = 0;
+        private int attackCooldown;
         private Vec3 idleTarget;
-        private int idleCooldown = 0;
+        private Vec3 lastNavigationTarget;
+        private int idleCooldown;
+        private int navigationCooldown;
+        private int sightCheckCooldown;
+        private int unseenTicks;
+        private LivingEntity sightTarget;
 
         public WanderingEyeFlyGoal(WanderingEyeEntity eye) {
             this.eye = eye;
@@ -131,66 +235,97 @@ public class WanderingEyeEntity extends Monster {
         public void tick() {
             LivingEntity target = this.eye.getTarget();
             if (target != null && target.isAlive()) {
+                if (this.sightTarget != target) {
+                    this.sightTarget = target;
+                    this.sightCheckCooldown = 0;
+                    this.unseenTicks = 0;
+                }
                 this.idleTarget = null;
                 this.chaseTarget(target);
             } else {
+                this.sightTarget = null;
+                this.sightCheckCooldown = 0;
+                this.unseenTicks = 0;
                 this.idleDrift();
             }
         }
 
         private void chaseTarget(LivingEntity target) {
-            Vec3 eyePos = this.eye.position();
-            Vec3 toTarget = target.getEyePosition().subtract(eyePos);
+            Vec3 toTarget = target.getEyePosition().subtract(this.eye.position());
             double dist = toTarget.length();
 
-            Vec3 dir;
-            if (dist > 8.0D) {
-                // Approach from above while circling, phantom-style.
-                Vec3 approach = target.position().add(0.0D, 6.0D, 0.0D).subtract(eyePos);
-                approach = approach.lengthSqr() > 1.0E-6 ? approach.normalize() : toTarget.normalize();
-                Vec3 horizontal = new Vec3(toTarget.x, 0.0D, toTarget.z);
-                if (horizontal.lengthSqr() > 1.0E-6) {
-                    Vec3 tangent = new Vec3(-horizontal.z, 0.0D, horizontal.x).normalize();
-                    dir = approach.scale(0.85D).add(tangent.scale(0.35D)).normalize();
+            if (this.sightCheckCooldown-- <= 0) {
+                this.sightCheckCooldown = 10;
+                if (this.eye.canSeeThroughGlass(target)) {
+                    this.unseenTicks = 0;
                 } else {
-                    dir = approach;
+                    this.unseenTicks += 10;
                 }
-            } else {
-                dir = dist > 1.0E-6 ? toTarget.normalize() : Vec3.ZERO;
+            }
+            if (this.unseenTicks >= 60 && !this.eye.level().isClientSide()) {
+                this.eye.setTarget(null);
+                this.eye.getNavigation().stop();
+                this.idleTarget = null;
+                return;
             }
 
-            this.steer(dir, 0.14D);
             this.eye.getLookControl().setLookAt(target);
 
-            if (this.attackCooldown > 0) this.attackCooldown--;
+            double angle = this.eye.tickCount * 0.025D + this.eye.getId() * 0.7D;
+            Vec3 waypoint = target.position().add(
+                Math.cos(angle) * 1.8D,
+                target.getBbHeight() * 0.6D + Math.sin(angle * 0.5D) * 0.35D,
+                Math.sin(angle) * 1.8D
+            );
+            this.navigateTo(waypoint, dist > 8.0D ? 1.1D : 0.85D);
 
-            if (dist < 2.5D && this.attackCooldown <= 0 && this.eye.level() instanceof ServerLevel serverLevel) {
+            if (this.attackCooldown > 0) {
+                this.attackCooldown--;
+            }
+
+            if (dist < 2.75D && this.attackCooldown <= 0 && this.eye.level() instanceof ServerLevel serverLevel) {
                 this.eye.doHurtTarget(serverLevel, target);
                 this.attackCooldown = 20;
             }
         }
 
         private void idleDrift() {
-            if (this.idleTarget == null || this.idleCooldown-- <= 0
+            if (this.idleCooldown > 0) {
+                this.idleCooldown--;
+            }
+            if (this.idleTarget == null
+                || this.idleCooldown <= 0
                 || this.eye.position().distanceToSqr(this.idleTarget) < 4.0D) {
                 Vec3 origin = this.eye.position();
                 this.idleTarget = origin.add(
-                    (this.eye.getRandom().nextDouble() - 0.5D) * 16.0D,
-                    (this.eye.getRandom().nextDouble() - 0.35D) * 8.0D,
-                    (this.eye.getRandom().nextDouble() - 0.5D) * 16.0D
+                    (this.eye.getRandom().nextDouble() - 0.5D) * 12.0D,
+                    (this.eye.getRandom().nextDouble() - 0.5D) * 6.0D,
+                    (this.eye.getRandom().nextDouble() - 0.5D) * 12.0D
                 );
                 this.idleCooldown = 100 + this.eye.getRandom().nextInt(100);
+                this.lastNavigationTarget = null;
+                this.navigationCooldown = 0;
+                this.eye.getNavigation().stop();
             }
-            Vec3 dir = this.idleTarget.subtract(this.eye.position());
-            if (dir.lengthSqr() > 1.0E-6) {
-                this.steer(dir.normalize(), 0.07D);
-                this.eye.getLookControl().setLookAt(this.idleTarget.x, this.idleTarget.y, this.idleTarget.z);
-            }
+            this.navigateTo(this.idleTarget, 0.75D);
+            this.eye.getLookControl().setLookAt(this.idleTarget.x, this.idleTarget.y, this.idleTarget.z);
         }
 
-        private void steer(Vec3 dir, double speed) {
-            Vec3 desired = dir.scale(speed);
-            this.eye.setDeltaMovement(this.eye.getDeltaMovement().scale(0.75D).add(desired));
+        private void navigateTo(Vec3 target, double speed) {
+            if (this.navigationCooldown > 0) {
+                this.navigationCooldown--;
+            }
+            if (this.lastNavigationTarget != null
+                && this.lastNavigationTarget.distanceToSqr(target) < 4.0D
+                && this.navigationCooldown > 0) {
+                return;
+            }
+
+            if (!this.eye.getNavigation().moveTo(target.x, target.y, target.z, speed)) {
+                this.eye.getMoveControl().setWantedPosition(target.x, target.y, target.z, speed);
+            }
+            this.lastNavigationTarget = target;
+            this.navigationCooldown = 10;
         }
     }
 }
