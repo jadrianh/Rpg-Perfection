@@ -346,7 +346,7 @@ public abstract class PlayerEntityArtifactMixin implements IArtifactHolder, IDyn
             ItemStack weapon = player.getMainHandItem();
             if (!weapon.isEmpty() && weapon.getOrDefault(ModDataComponents.ICE_IMBUED, false)) {
                 // +2.5f de daño elemental de frío
-                livingTarget.invulnerableTime = 0;
+                ((EntityInvulnerableAccessor) livingTarget).rpg$setInvulnerableTime(0);
                 livingTarget.hurtServer(serverLevel, player.damageSources().freeze(), 2.5f);
                 // 140 ticks de congelamiento
                 livingTarget.setTicksFrozen(Math.max(livingTarget.getTicksFrozen(), 140));
