@@ -2772,4 +2772,16 @@ public class ModItems {
     public static final ResourceKey<Item> SPRUCE_PAPER_LANTERN_KEY = itemKey("spruce_paper_lantern");
     public static final Item SPRUCE_PAPER_LANTERN = registerItem(SPRUCE_PAPER_LANTERN_KEY, new BlockItem(ModBlocks.SPRUCE_PAPER_LANTERN, new Item.Properties().setId(SPRUCE_PAPER_LANTERN_KEY)));
 
+    public static final ResourceKey<Item> RED_POPLAR_MOSS_KEY = itemKey("red_poplar_moss");
+    public static final Item RED_POPLAR_MOSS = registerItem(
+        RED_POPLAR_MOSS_KEY,
+        new BlockItem(ModBlocks.RED_POPLAR_MOSS, new Item.Properties().setId(RED_POPLAR_MOSS_KEY))
+    );
+
+    public static final ResourceKey<Item> ORANGE_POPLAR_MOSS_KEY = itemKey("orange_poplar_moss");
+    public static final Item ORANGE_POPLAR_MOSS = registerItem(
+        ORANGE_POPLAR_MOSS_KEY,
+        new BlockItem(ModBlocks.ORANGE_POPLAR_MOSS, new Item.Properties().setId(ORANGE_POPLAR_MOSS_KEY))
+    );
+
 }

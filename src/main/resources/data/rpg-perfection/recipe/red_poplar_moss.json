@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:moss_block",
+    "minecraft:red_poplar_leaves"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpg-perfection:red_poplar_moss"
+  }
+}

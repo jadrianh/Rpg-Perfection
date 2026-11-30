@@ -8,7 +8,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.ARGB;
 
 public class TemperatureHudOverlay implements HudElement {
     private static final Identifier[] ICON_COLD = new Identifier[4];
@@ -16,7 +15,6 @@ public class TemperatureHudOverlay implements HudElement {
     private static final Identifier[] FRAME_COLD = new Identifier[4];
     private static final Identifier[] FRAME_HEAT = new Identifier[4];
     private static final Identifier ICON_NORMAL;
-    private static final Identifier HAZE;
 
     static {
         for (int i = 0; i < 4; i++) {
@@ -26,7 +24,6 @@ public class TemperatureHudOverlay implements HudElement {
             FRAME_HEAT[i] = texture("frame_temp_heat_" + i);
         }
         ICON_NORMAL = texture("icon_temp_normal");
-        HAZE = texture("haze");
     }
 
     private static Identifier texture(String name) {
@@ -36,7 +33,11 @@ public class TemperatureHudOverlay implements HudElement {
     @Override
     public void extractRenderState(GuiGraphicsExtractor extractor, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.gui.hud.isHidden() || mc.player == null) return;
+        if (mc.gui.hud.isHidden()) return;
+        if (mc.player == null) {
+            TemperatureClientState.reset();
+            return;
+        }
 
         float temp = TemperatureClientState.get();
         int sw = mc.getWindow().getGuiScaledWidth();
@@ -46,16 +47,6 @@ public class TemperatureHudOverlay implements HudElement {
         boolean hot = temp > 0f;
         float abs = Math.abs(temp);
         int phase = abs >= 5f ? Math.min(3, (int) (abs / 25f)) : -1;
-
-        // Niebla gradual a partir de 50
-        float severity = Math.max(0f, (abs - 50f) / 50f);
-        if (severity > 0f) {
-            float r = hot ? 0.9f : 0.2f;
-            float g = hot ? 0.2f : 0.4f;
-            float b = hot ? 0.0f : 0.9f;
-            int argb = ARGB.colorFromFloat(severity * 0.6f, r, g, b);
-            extractor.blit(RenderPipelines.GUI_TEXTURED, HAZE, 0, 0, 0.0f, 0.0f, sw, sh, sw, sh, argb);
-        }
 
         // Centrado sobre la hotbar, justo encima de la barra de experiencia
         int x = sw / 2 - 10;
@@ -68,8 +59,5 @@ public class TemperatureHudOverlay implements HudElement {
             Identifier frame = hot ? FRAME_HEAT[phase] : FRAME_COLD[phase];
             extractor.blit(frame, x, y, x + 20, y + 20, 0.0f, 1.0f, 0.0f, 1.0f);
         }
-
-        int color = phase < 0 ? 0xFFFFFFFF : (hot ? 0xFFFF8844 : 0xFF66CCFF);
-        extractor.text(mc.font, Integer.toString(Math.round(temp)), x + 22, y + 6, color, true);
     }
 }

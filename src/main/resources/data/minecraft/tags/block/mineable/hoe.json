@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "rpg-perfection:baobab_leaves"
+    "rpg-perfection:baobab_leaves",
+    "rpg-perfection:red_poplar_moss",
+    "rpg-perfection:orange_poplar_moss"
   ]
 }

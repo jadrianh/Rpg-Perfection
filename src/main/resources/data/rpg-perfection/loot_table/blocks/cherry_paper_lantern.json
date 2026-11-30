@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rpg-perfection:cherry_paper_lantern"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "rpg-perfection:blocks/cherry_paper_lantern"
+}
