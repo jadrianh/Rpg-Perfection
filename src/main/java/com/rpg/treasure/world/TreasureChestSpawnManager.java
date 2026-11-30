@@ -7,6 +7,7 @@ import com.rpg.treasure.TreasureChestVariant;
 import com.rpg.treasure.block.TreasureChestBlock;
 import com.rpg.treasure.block.entity.TreasureChestBlockEntity;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -27,6 +29,10 @@ import net.minecraft.world.level.material.Fluids;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.Queue;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 /**
  * Gestor global 24/7 para la aparición periódica y expiración ligera de cofres de tesoro sin forzar carga de chunks.
@@ -37,31 +43,32 @@ public final class TreasureChestSpawnManager {
     private static final int MIN_SPAWN_RADIUS = 24;
     private static final int MAX_SPAWN_RADIUS = 64;
     private static final int MAX_ATTEMPTS_PER_CYCLE = 16;
+    private static final Map<MinecraftServer, Queue<PendingChunkRemoval>> PENDING_CHUNK_REMOVALS =
+        new ConcurrentHashMap<>();
+
+    private record PendingChunkRemoval(ServerLevel level, ChunkPos chunkPos) {
+    }
 
     private TreasureChestSpawnManager() {
     }
 
     public static void init() {
         ServerTickEvents.END_SERVER_TICK.register(TreasureChestSpawnManager::onEndServerTick);
+        ServerLifecycleEvents.SERVER_STOPPING.register(PENDING_CHUNK_REMOVALS::remove);
         ServerChunkEvents.CHUNK_LOAD.register((level, chunk, generated) -> {
-            if (level.getServer() == null) {
-                return;
-            }
-            TreasureChestSavedData data = TreasureChestSavedData.get(level.getServer());
-            List<BlockPos> toPurge = data.consumePendingRemovalsForChunk(level.dimension(), chunk.getPos());
-            if (!toPurge.isEmpty()) {
-                for (BlockPos pos : toPurge) {
-                    BlockState state = chunk.getBlockState(pos);
-                    if (state.is(ModBlocks.TREASURE_CHEST)) {
-                        clearChestBlock(level, pos, state, false);
-                    }
-                }
+            MinecraftServer server = level.getServer();
+            if (server != null) {
+                PENDING_CHUNK_REMOVALS
+                    .computeIfAbsent(server, ignored -> new ConcurrentLinkedQueue<>())
+                    .add(new PendingChunkRemoval(level, chunk.getPos()));
             }
         });
         RpgPerfection.LOGGER.info("TreasureChestSpawnManager inicializado para servidor 24/7.");
     }
 
     private static void onEndServerTick(MinecraftServer server) {
+        processPendingChunkRemovals(server);
+
         if (server.getTickCount() % CHECK_INTERVAL_TICKS != 0) {
             return;
         }
@@ -72,6 +79,37 @@ public final class TreasureChestSpawnManager {
 
         processExpiredChests(server, data, gameTime);
         processPeriodicSpawn(overworld, data, gameTime);
+    }
+
+    private static void processPendingChunkRemovals(MinecraftServer server) {
+        Queue<PendingChunkRemoval> queue = PENDING_CHUNK_REMOVALS.get(server);
+        if (queue == null) {
+            return;
+        }
+
+        PendingChunkRemoval pendingChunk;
+        while ((pendingChunk = queue.poll()) != null) {
+            ServerLevel level = pendingChunk.level();
+            ChunkPos chunkPos = pendingChunk.chunkPos();
+            if (level.getServer() != server
+                || !level.getChunkSource().hasChunk(chunkPos.x(), chunkPos.z())) {
+                continue;
+            }
+
+            TreasureChestSavedData data = TreasureChestSavedData.get(server);
+            List<BlockPos> toPurge = data.consumePendingRemovalsForChunk(level.dimension(), chunkPos);
+            for (BlockPos pos : toPurge) {
+                if (!level.isLoaded(pos)) {
+                    data.queuePendingRemoval(level.dimension(), pos);
+                    continue;
+                }
+
+                BlockState state = level.getBlockState(pos);
+                if (state.is(ModBlocks.TREASURE_CHEST)) {
+                    clearChestBlock(level, pos, state, false);
+                }
+            }
+        }
     }
 
     private static void processExpiredChests(MinecraftServer server, TreasureChestSavedData data, long gameTime) {
@@ -276,6 +314,10 @@ public final class TreasureChestSpawnManager {
     }
 
     private static void clearChestBlock(ServerLevel level, BlockPos pos, BlockState state, boolean withParticles) {
+        if (!level.isLoaded(pos)) {
+            return;
+        }
+
         boolean waterlogged = state.hasProperty(TreasureChestBlock.WATERLOGGED) && state.getValue(TreasureChestBlock.WATERLOGGED);
         BlockState replacement = waterlogged ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
         level.setBlock(pos, replacement, Block.UPDATE_ALL);
