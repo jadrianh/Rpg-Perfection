@@ -702,6 +702,18 @@ public class ModItemGroups {
             output.accept(ModItems.WOODEN_WHEEL);
             output.accept(ModItems.HARPOON);
 
+            // Armaduras de temperatura (Goat Fur / Hoglin Hide)
+            output.accept(ModItems.GOAT_FUR);
+            output.accept(ModItems.GOAT_FUR_HELMET);
+            output.accept(ModItems.GOAT_FUR_CHESTPLATE);
+            output.accept(ModItems.GOAT_FUR_LEGGINGS);
+            output.accept(ModItems.GOAT_FUR_BOOTS);
+            output.accept(ModItems.HOGLIN_HIDE);
+            output.accept(ModItems.HOGLIN_HELMET);
+            output.accept(ModItems.HOGLIN_CHESTPLATE);
+            output.accept(ModItems.HOGLIN_LEGGINGS);
+            output.accept(ModItems.HOGLIN_BOOTS);
+
             // Armaduras de Prismarina (Base y Endurecida)
             output.accept(ModItems.PRISMARINE_HELMET);
             output.accept(ModItems.PRISMARINE_CHESTPLATE);

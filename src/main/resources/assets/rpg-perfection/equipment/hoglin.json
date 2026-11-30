@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "rpg-perfection:hoglin"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "rpg-perfection:hoglin"
+      }
+    ]
+  }
+}

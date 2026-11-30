@@ -156,6 +156,8 @@ public class RpgPerfection implements ModInitializer {
         com.rpg.handler.BloodMoonGameplayHandler.init();
         com.rpg.handler.BloodMoonSpawnHandler.init();
         com.rpg.handler.DifficultyCleanupHandler.init();
+        com.rpg.temperature.TemperatureManager.init();
+        com.rpg.temperature.TemperatureLootHandler.init();
         com.rpg.handler.RatPlagueHandler.init();
         com.rpg.handler.WanderingEyeFlockHandler.init();
 
@@ -367,6 +369,7 @@ public class RpgPerfection implements ModInitializer {
 
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             EmeraldBankManager.unloadPlayer(handler.getPlayer().getUUID());
+            com.rpg.temperature.TemperatureManager.onDisconnect(handler.getPlayer());
         });
 
         // Modo mantenimiento: bloquear entrada de no-ops

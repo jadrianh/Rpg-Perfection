@@ -12,6 +12,7 @@
 		"PlayerClientMixin",
 		"LightEngineMixin",
 		"AvatarRendererMixin",
+		"CameraShakeMixin",
 		"CapeLayerMixin",
 		"ClientTooltipComponentMixin",
 		"CreativeModeInventoryScreenMixin",

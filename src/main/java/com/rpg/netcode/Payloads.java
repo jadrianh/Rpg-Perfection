@@ -983,6 +983,7 @@ public final class Payloads {
         PayloadTypeRegistry.clientboundPlay().register(com.rpg.network.payload.RageSyncS2CPayload.TYPE, com.rpg.network.payload.RageSyncS2CPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(com.rpg.network.payload.SatchelStatusS2CPayload.TYPE, com.rpg.network.payload.SatchelStatusS2CPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(com.rpg.network.payload.BloodMoonSyncPayload.TYPE, com.rpg.network.payload.BloodMoonSyncPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(com.rpg.network.payload.TemperatureSyncPayload.TYPE, com.rpg.network.payload.TemperatureSyncPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(com.rpg.treasure.network.TreasureChestOpenPayload.TYPE, com.rpg.treasure.network.TreasureChestOpenPayload.CODEC);
 
         // C2S

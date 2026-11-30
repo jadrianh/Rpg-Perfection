@@ -1310,5 +1310,15 @@
   "item.rpg-perfection.ruby_pickaxe": "Ruby Pickaxe",
   "boss_spawn.black_bear": "A Black Bear has been sighted prowling nearby.",
   "boss_spawn.ice_golem": "An Ice Golem has awakened among the frozen peaks.",
-  "boss_spawn.sand_golem": "A Sand Golem has risen from the desert sands."
+  "boss_spawn.sand_golem": "A Sand Golem has risen from the desert sands.",
+  "item.rpg-perfection.goat_fur": "Goat Fur",
+  "item.rpg-perfection.goat_fur_helmet": "Goat Fur Helmet",
+  "item.rpg-perfection.goat_fur_chestplate": "Goat Fur Chestplate",
+  "item.rpg-perfection.goat_fur_leggings": "Goat Fur Leggings",
+  "item.rpg-perfection.goat_fur_boots": "Goat Fur Boots",
+  "item.rpg-perfection.hoglin_hide": "Hoglin Hide",
+  "item.rpg-perfection.hoglin_helmet": "Hoglin Hide Helmet",
+  "item.rpg-perfection.hoglin_chestplate": "Hoglin Hide Chestplate",
+  "item.rpg-perfection.hoglin_leggings": "Hoglin Hide Leggings",
+  "item.rpg-perfection.hoglin_boots": "Hoglin Hide Boots"
 }

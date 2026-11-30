@@ -1311,5 +1311,15 @@
   "item.rpg-perfection.ruby_pickaxe": "Pico de Rubi",
   "boss_spawn.black_bear": "Se ha avistado un Oso Negro merodeando cerca.",
   "boss_spawn.ice_golem": "Un Golem de Hielo ha despertado entre los picos congelados.",
-  "boss_spawn.sand_golem": "Un Golem de Arena ha surgido de las arenas del desierto."
+  "boss_spawn.sand_golem": "Un Golem de Arena ha surgido de las arenas del desierto.",
+  "item.rpg-perfection.goat_fur": "Piel de Cabra",
+  "item.rpg-perfection.goat_fur_helmet": "Casco de Piel de Cabra",
+  "item.rpg-perfection.goat_fur_chestplate": "Peto de Piel de Cabra",
+  "item.rpg-perfection.goat_fur_leggings": "Pantalones de Piel de Cabra",
+  "item.rpg-perfection.goat_fur_boots": "Botas de Piel de Cabra",
+  "item.rpg-perfection.hoglin_hide": "Piel de Hoglin",
+  "item.rpg-perfection.hoglin_helmet": "Casco de Piel de Hoglin",
+  "item.rpg-perfection.hoglin_chestplate": "Peto de Piel de Hoglin",
+  "item.rpg-perfection.hoglin_leggings": "Pantalones de Piel de Hoglin",
+  "item.rpg-perfection.hoglin_boots": "Botas de Piel de Hoglin"
 }

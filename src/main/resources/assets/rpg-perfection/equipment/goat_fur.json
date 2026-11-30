@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "rpg-perfection:goat_fur"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "rpg-perfection:goat_fur"
+      }
+    ]
+  }
+}
