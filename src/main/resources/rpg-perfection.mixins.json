@@ -33,6 +33,7 @@
 		"CreeperAccessor",
 		"EntityInvulnerableAccessor",
 		"MonsterMixin",
+		"HostileDespawnMixin",
 		"EnchantmentHelperMixin",
 		"ServerGamePacketListenerImplMixin",
 		"ServerPlayerBloodMoonMixin"

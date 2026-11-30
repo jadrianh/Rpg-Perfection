@@ -14,11 +14,14 @@ import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.monster.PatrollingMonster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Spawn de patrullas goblin estilo pillager, sin tocar PatrolSpawnerMixin
@@ -30,8 +33,8 @@ public class GoblinPatrolManager {
     private static final int BASE_INTERVAL = 2400;
     private static final int EXTRA_INTERVAL = 4800;
 
-    private static int timer = 0;
-    private static int nextInterval = BASE_INTERVAL;
+    private static final Map<ServerLevel, Integer> TIMERS = new HashMap<>();
+    private static final Map<ServerLevel, Integer> NEXT_INTERVALS = new HashMap<>();
 
     public static void init() {
         ServerTickEvents.END_LEVEL_TICK.register(level -> {
@@ -42,21 +45,34 @@ public class GoblinPatrolManager {
     }
 
     public static void resetTimer() {
-        timer = 0;
-        nextInterval = BASE_INTERVAL;
+        TIMERS.clear();
+        NEXT_INTERVALS.clear();
+    }
+
+    public static void resetTimer(ServerLevel level) {
+        TIMERS.remove(level);
+        NEXT_INTERVALS.remove(level);
     }
 
     public static void tick(ServerLevel level) {
+        if (level.getDifficulty() == Difficulty.PEACEFUL) {
+            return;
+        }
         if (!Boolean.TRUE.equals(level.getGameRules().get(GameRules.SPAWN_MOBS))) {
             return;
         }
 
+        int timer = TIMERS.getOrDefault(level, 0);
+        int nextInterval = NEXT_INTERVALS.getOrDefault(level, BASE_INTERVAL);
         timer++;
         if (timer < nextInterval) {
+            TIMERS.put(level, timer);
             return;
         }
         timer = 0;
         nextInterval = BASE_INTERVAL + level.getRandom().nextInt(EXTRA_INTERVAL);
+        TIMERS.put(level, timer);
+        NEXT_INTERVALS.put(level, nextInterval);
 
         List<ServerPlayer> players = level.players();
         if (players.isEmpty()) {
@@ -74,6 +90,9 @@ public class GoblinPatrolManager {
      *                           aunque ya exista una cerca del jugador.
      */
     public static boolean attemptSpawnNearPlayer(ServerLevel level, ServerPlayer player, boolean ignoreNearbyPatrol) {
+        if (level.getDifficulty() == Difficulty.PEACEFUL) {
+            return false;
+        }
         AABB searchBox = player.getBoundingBox().inflate(80.0);
         if (!ignoreNearbyPatrol && !level.getEntitiesOfClass(AbstractGoblinEntity.class, searchBox).isEmpty()) {
             return false;

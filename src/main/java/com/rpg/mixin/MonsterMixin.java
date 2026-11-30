@@ -30,6 +30,11 @@ public abstract class MonsterMixin {
         if (biome.is(com.rpg.caves.worldgen.DesertCaveGeneration.DESERT_CAVE_BIOME)) {
             // En cuevas del desierto, los monstruos adaptados al desierto (Husk, Parched, etc.)
             // deben poder spawnear en la oscuridad subterránea sin requerir ver el cielo.
+            // Respetar dificultad Pacífica y reglas estándar de monstruo (luz/oscuridad).
+            if (level.getLevel().getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
+                cir.setReturnValue(false);
+                return;
+            }
             cir.setReturnValue(Monster.checkMonsterSpawnRules(type, level, reason, pos, random));
         }
     }

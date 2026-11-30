@@ -2,6 +2,8 @@ package com.rpg.caves.registry;
 
 import com.rpg.RpgPerfection;
 import com.rpg.caves.entity.desert.DesertCreeperEntity;
+import com.rpg.caves.worldgen.DesertCaveGeneration;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -39,6 +41,15 @@ public class DesertCaveEntities {
             SpawnPlacementTypes.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
             Monster::checkMonsterSpawnRules
+        );
+
+        BiomeModifications.addSpawn(
+            context -> context.getBiomeKey().equals(DesertCaveGeneration.DESERT_CAVE_BIOME),
+            MobCategory.MONSTER,
+            DESERT_CREEPER,
+            8,
+            1,
+            2
         );
     }
 }

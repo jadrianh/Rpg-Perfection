@@ -2,6 +2,8 @@ package com.rpg.caves.registry;
 
 import com.rpg.RpgPerfection;
 import com.rpg.caves.entity.ice.BleakZombieEntity;
+import com.rpg.caves.worldgen.IceCaveGeneration;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import com.rpg.caves.entity.ice.PaleSpiderEntity;
 import com.rpg.caves.entity.ice.SnowyCreeperEntity;
 import com.rpg.caves.entity.ice.YakEntity;
@@ -94,6 +96,31 @@ public class IceCaveEntities {
             SpawnPlacementTypes.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
             (type, level, reason, pos, random) -> level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP) && level.getFluidState(pos).isEmpty()
+        );
+
+        BiomeModifications.addSpawn(
+            context -> context.getBiomeKey().equals(IceCaveGeneration.ICE_CAVE_BIOME),
+            MobCategory.MONSTER,
+            BLEAK_ZOMBIE,
+            8,
+            1,
+            2
+        );
+        BiomeModifications.addSpawn(
+            context -> context.getBiomeKey().equals(IceCaveGeneration.ICE_CAVE_BIOME),
+            MobCategory.MONSTER,
+            SNOWY_CREEPER,
+            8,
+            1,
+            2
+        );
+        BiomeModifications.addSpawn(
+            context -> context.getBiomeKey().equals(IceCaveGeneration.ICE_CAVE_BIOME),
+            MobCategory.MONSTER,
+            PALE_SPIDER,
+            6,
+            1,
+            2
         );
 
         RpgPerfection.LOGGER.info("IceCaveEntities inicializado: Fauna de Ice Cave registrada con reglas de spawn estándar.");

@@ -135,6 +135,7 @@ public class WerewolfEntity extends Monster {
             return true;
         }
         return level.getLevel().dimension() == Level.OVERWORLD
+            && level.getLevel().getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
             && BloodMoonManager.isBloodMoonActive(level.getLevel())
             && level.canSeeSky(pos)
             && level.getRawBrightness(pos, 0) <= 7;

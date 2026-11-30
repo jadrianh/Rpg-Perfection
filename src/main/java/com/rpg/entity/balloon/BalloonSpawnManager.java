@@ -14,13 +14,15 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.AABB;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class BalloonSpawnManager {
     public static boolean spawningEnabled = true;
     public static int spawnInterval = 12000; // 10 minutes default
 
-    private static int timer = 0;
+    private static final Map<ServerLevel, Integer> TIMERS = new HashMap<>();
 
     public static void init() {
         ServerTickEvents.END_LEVEL_TICK.register(level -> {
@@ -31,7 +33,7 @@ public class BalloonSpawnManager {
     }
 
     public static void resetTimer(ServerLevel level) {
-        timer = 0;
+        TIMERS.remove(level);
     }
 
     public static void tick(ServerLevel level) {
@@ -44,11 +46,13 @@ public class BalloonSpawnManager {
             interval = 12000;
         }
 
+        int timer = TIMERS.getOrDefault(level, 0);
         timer++;
         if (timer < interval) {
+            TIMERS.put(level, timer);
             return;
         }
-        timer = 0;
+        TIMERS.put(level, 0);
 
         List<ServerPlayer> players = level.players();
         if (players.isEmpty()) {

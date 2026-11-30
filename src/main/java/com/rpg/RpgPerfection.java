@@ -155,6 +155,9 @@ public class RpgPerfection implements ModInitializer {
         com.rpg.world.BloodMoonManager.init();
         com.rpg.handler.BloodMoonGameplayHandler.init();
         com.rpg.handler.BloodMoonSpawnHandler.init();
+        com.rpg.handler.DifficultyCleanupHandler.init();
+        com.rpg.handler.RatPlagueHandler.init();
+        com.rpg.handler.WanderingEyeFlockHandler.init();
 
         // Manejo de muerte con Gravestones
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, damageSource, damageAmount) -> {
