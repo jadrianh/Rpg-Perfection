@@ -332,6 +332,11 @@ public final class GravestoneManager {
 
         GraveRecord grave = list.get(graveIndex);
         int cost = 250;
+        MinecraftServer preServer = player.level().getServer();
+        if (preServer == null || preServer.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(grave.dimension()))) == null) {
+            player.sendSystemMessage(Component.literal("§cLa dimensión de la tumba no está disponible."));
+            return false;
+        }
 
         // 1. Validar fondos: banco virtual primero
         boolean paid = EmeraldBankManager.removeBalance(player.getUUID(), cost);

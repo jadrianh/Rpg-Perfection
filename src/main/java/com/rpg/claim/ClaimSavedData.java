@@ -59,9 +59,11 @@ public class ClaimSavedData extends SavedData {
         return new ArrayList<>(claims.values());
     }
 
+    private static final java.util.Map<ServerLevel, ClaimSavedData> CACHE = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
     public static ClaimSavedData get(Level level) {
         if (level instanceof ServerLevel serverLevel) {
-            return serverLevel.getDataStorage().computeIfAbsent(TYPE);
+            return CACHE.computeIfAbsent(serverLevel, l -> l.getDataStorage().computeIfAbsent(TYPE));
         }
         return null;
     }

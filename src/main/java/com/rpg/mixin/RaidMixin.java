@@ -34,6 +34,7 @@ public abstract class RaidMixin {
             for (int i = 0; i < count; i++) {
                 EnchanterEntity enchanter = ModEntities.ENCHANTER.create(level, EntitySpawnReason.EVENT);
                 if (enchanter != null) {
+                    enchanter.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.EVENT, null);
                     this.joinRaid(level, this.groupsSpawned, enchanter, pos, false);
                 }
             }

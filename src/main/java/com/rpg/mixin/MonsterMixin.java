@@ -27,7 +27,7 @@ public abstract class MonsterMixin {
         CallbackInfoReturnable<Boolean> cir
     ) {
         Holder<Biome> biome = level.getBiome(pos);
-        if (biome.getRegisteredName().contains("desert_cave")) {
+        if (biome.is(com.rpg.caves.worldgen.DesertCaveGeneration.DESERT_CAVE_BIOME)) {
             // En cuevas del desierto, los monstruos adaptados al desierto (Husk, Parched, etc.)
             // deben poder spawnear en la oscuridad subterránea sin requerir ver el cielo.
             cir.setReturnValue(Monster.checkMonsterSpawnRules(type, level, reason, pos, random));

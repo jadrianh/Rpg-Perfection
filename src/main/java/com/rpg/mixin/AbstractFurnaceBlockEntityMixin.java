@@ -19,6 +19,7 @@ import java.util.Optional;
 
 @Mixin(AbstractFurnaceBlockEntity.class)
 public abstract class AbstractFurnaceBlockEntityMixin {
+    private static final java.util.Map<Recipe<?>, Boolean> FOOD_CACHE = new java.util.WeakHashMap<>();
 
     @SuppressWarnings("unchecked")
     @Redirect(
@@ -40,8 +41,12 @@ public abstract class AbstractFurnaceBlockEntityMixin {
         Optional<RecipeHolder<?>> recipe = instance.getRecipeFor(input, level);
         if (recipe.isPresent() && (blockEntity instanceof FurnaceBlockEntity)) {
             Recipe<RecipeInput> recipeVal = (Recipe<RecipeInput>) recipe.get().value();
-            ItemStack result = recipeVal.assemble(input);
-            if (result.has(DataComponents.FOOD)) {
+            Boolean isFood = FOOD_CACHE.get(recipeVal);
+            if (isFood == null) {
+                isFood = recipeVal.assemble(input).has(DataComponents.FOOD);
+                FOOD_CACHE.put(recipeVal, isFood);
+            }
+            if (isFood) {
                 return Optional.empty();
             }
         }
