@@ -1816,6 +1816,120 @@ public class ModItems {
         BARREL_KNIGHT_EQUIPMENT_ASSET
     );
 
+    // --- Set Goat Fur (resistencia al frío extremo) ---
+    public static final ResourceKey<EquipmentAsset> GOAT_FUR_EQUIPMENT_ASSET = ResourceKey.create(
+        EquipmentAssets.ROOT_ID,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "goat_fur")
+    );
+
+    public static final TagKey<Item> REPAIRS_GOAT_FUR = TagKey.create(
+        Registries.ITEM,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "repairs_goat_fur")
+    );
+
+    public static final ArmorMaterial GOAT_FUR_ARMOR_MATERIAL = new ArmorMaterial(
+        12,
+        Map.of(
+            ArmorType.HELMET, 2,
+            ArmorType.CHESTPLATE, 5,
+            ArmorType.LEGGINGS, 3,
+            ArmorType.BOOTS, 2
+        ),
+        12,
+        SoundEvents.ARMOR_EQUIP_LEATHER,
+        0.0F,
+        0.0F,
+        REPAIRS_GOAT_FUR,
+        GOAT_FUR_EQUIPMENT_ASSET
+    );
+
+    public static final ResourceKey<Item> GOAT_FUR_KEY = itemKey("goat_fur");
+    public static final Item GOAT_FUR = registerItem(
+        GOAT_FUR_KEY,
+        new Item(new Item.Properties().setId(GOAT_FUR_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> GOAT_FUR_HELMET_KEY = itemKey("goat_fur_helmet");
+    public static final Item GOAT_FUR_HELMET = registerItem(
+        GOAT_FUR_HELMET_KEY,
+        new Item(new Item.Properties().setId(GOAT_FUR_HELMET_KEY).humanoidArmor(GOAT_FUR_ARMOR_MATERIAL, ArmorType.HELMET).repairable(REPAIRS_GOAT_FUR))
+    );
+
+    public static final ResourceKey<Item> GOAT_FUR_CHESTPLATE_KEY = itemKey("goat_fur_chestplate");
+    public static final Item GOAT_FUR_CHESTPLATE = registerItem(
+        GOAT_FUR_CHESTPLATE_KEY,
+        new Item(new Item.Properties().setId(GOAT_FUR_CHESTPLATE_KEY).humanoidArmor(GOAT_FUR_ARMOR_MATERIAL, ArmorType.CHESTPLATE).repairable(REPAIRS_GOAT_FUR))
+    );
+
+    public static final ResourceKey<Item> GOAT_FUR_LEGGINGS_KEY = itemKey("goat_fur_leggings");
+    public static final Item GOAT_FUR_LEGGINGS = registerItem(
+        GOAT_FUR_LEGGINGS_KEY,
+        new Item(new Item.Properties().setId(GOAT_FUR_LEGGINGS_KEY).humanoidArmor(GOAT_FUR_ARMOR_MATERIAL, ArmorType.LEGGINGS).repairable(REPAIRS_GOAT_FUR))
+    );
+
+    public static final ResourceKey<Item> GOAT_FUR_BOOTS_KEY = itemKey("goat_fur_boots");
+    public static final Item GOAT_FUR_BOOTS = registerItem(
+        GOAT_FUR_BOOTS_KEY,
+        new Item(new Item.Properties().setId(GOAT_FUR_BOOTS_KEY).humanoidArmor(GOAT_FUR_ARMOR_MATERIAL, ArmorType.BOOTS).repairable(REPAIRS_GOAT_FUR))
+    );
+
+    // --- Set Hoglin Hide (resistencia al calor extremo, 40 min) ---
+    public static final ResourceKey<EquipmentAsset> HOGLIN_EQUIPMENT_ASSET = ResourceKey.create(
+        EquipmentAssets.ROOT_ID,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "hoglin")
+    );
+
+    public static final TagKey<Item> REPAIRS_HOGLIN_HIDE = TagKey.create(
+        Registries.ITEM,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "repairs_hoglin_hide")
+    );
+
+    public static final ArmorMaterial HOGLIN_ARMOR_MATERIAL = new ArmorMaterial(
+        14,
+        Map.of(
+            ArmorType.HELMET, 2,
+            ArmorType.CHESTPLATE, 6,
+            ArmorType.LEGGINGS, 4,
+            ArmorType.BOOTS, 2
+        ),
+        14,
+        SoundEvents.ARMOR_EQUIP_LEATHER,
+        0.0F,
+        0.0F,
+        REPAIRS_HOGLIN_HIDE,
+        HOGLIN_EQUIPMENT_ASSET
+    );
+
+    public static final ResourceKey<Item> HOGLIN_HIDE_KEY = itemKey("hoglin_hide");
+    public static final Item HOGLIN_HIDE = registerItem(
+        HOGLIN_HIDE_KEY,
+        new Item(new Item.Properties().setId(HOGLIN_HIDE_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> HOGLIN_HELMET_KEY = itemKey("hoglin_helmet");
+    public static final Item HOGLIN_HELMET = registerItem(
+        HOGLIN_HELMET_KEY,
+        new Item(new Item.Properties().setId(HOGLIN_HELMET_KEY).humanoidArmor(HOGLIN_ARMOR_MATERIAL, ArmorType.HELMET).repairable(REPAIRS_HOGLIN_HIDE))
+    );
+
+    public static final ResourceKey<Item> HOGLIN_CHESTPLATE_KEY = itemKey("hoglin_chestplate");
+    public static final Item HOGLIN_CHESTPLATE = registerItem(
+        HOGLIN_CHESTPLATE_KEY,
+        new Item(new Item.Properties().setId(HOGLIN_CHESTPLATE_KEY).humanoidArmor(HOGLIN_ARMOR_MATERIAL, ArmorType.CHESTPLATE).repairable(REPAIRS_HOGLIN_HIDE))
+    );
+
+    public static final ResourceKey<Item> HOGLIN_LEGGINGS_KEY = itemKey("hoglin_leggings");
+    public static final Item HOGLIN_LEGGINGS = registerItem(
+        HOGLIN_LEGGINGS_KEY,
+        new Item(new Item.Properties().setId(HOGLIN_LEGGINGS_KEY).humanoidArmor(HOGLIN_ARMOR_MATERIAL, ArmorType.LEGGINGS).repairable(REPAIRS_HOGLIN_HIDE))
+    );
+
+    public static final ResourceKey<Item> HOGLIN_BOOTS_KEY = itemKey("hoglin_boots");
+    public static final Item HOGLIN_BOOTS = registerItem(
+        HOGLIN_BOOTS_KEY,
+        new Item(new Item.Properties().setId(HOGLIN_BOOTS_KEY).humanoidArmor(HOGLIN_ARMOR_MATERIAL, ArmorType.BOOTS).repairable(REPAIRS_HOGLIN_HIDE))
+    );
+
     // Set Prismarina
     public static final ResourceKey<Item> PRISMARINE_HELMET_KEY = itemKey("prismarine_helmet");
     public static final Item PRISMARINE_HELMET = registerItem(
@@ -2657,5 +2771,17 @@ public class ModItems {
 
     public static final ResourceKey<Item> SPRUCE_PAPER_LANTERN_KEY = itemKey("spruce_paper_lantern");
     public static final Item SPRUCE_PAPER_LANTERN = registerItem(SPRUCE_PAPER_LANTERN_KEY, new BlockItem(ModBlocks.SPRUCE_PAPER_LANTERN, new Item.Properties().setId(SPRUCE_PAPER_LANTERN_KEY)));
+
+    public static final ResourceKey<Item> RED_POPLAR_MOSS_KEY = itemKey("red_poplar_moss");
+    public static final Item RED_POPLAR_MOSS = registerItem(
+        RED_POPLAR_MOSS_KEY,
+        new BlockItem(ModBlocks.RED_POPLAR_MOSS, new Item.Properties().setId(RED_POPLAR_MOSS_KEY))
+    );
+
+    public static final ResourceKey<Item> ORANGE_POPLAR_MOSS_KEY = itemKey("orange_poplar_moss");
+    public static final Item ORANGE_POPLAR_MOSS = registerItem(
+        ORANGE_POPLAR_MOSS_KEY,
+        new BlockItem(ModBlocks.ORANGE_POPLAR_MOSS, new Item.Properties().setId(ORANGE_POPLAR_MOSS_KEY))
+    );
 
 }

@@ -17,6 +17,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.phys.AABB;
 
 public class SoulCorruptedSpawnHandler {
 
@@ -28,8 +29,8 @@ public class SoulCorruptedSpawnHandler {
 
     /**
      * Regla de spawn para criaturas corruptas de alma.
-     * Reduce la tasa de aparición en cuevas (60% de descarte, antes 75%) para que sean visibles
-     * sin llegar a ser una plaga subterránea.
+     * Reduce la tasa de aparición en cuevas (descarta el 30% de los intentos) para que sean
+     * visibles sin llegar a ser una plaga subterránea.
      */
     public static boolean checkSoulCorruptedSpawnRules(
         EntityType<? extends Monster> type,
@@ -88,11 +89,17 @@ public class SoulCorruptedSpawnHandler {
             return;
         }
 
+        // Limitar la población de corruptos acompañantes en la región para evitar plagas.
+        AABB popBox = leader.getBoundingBox().inflate(64.0D);
+        if (level.getEntitiesOfClass(Monster.class, popBox).size() >= 12) {
+            return;
+        }
+
         Holder<Biome> biome = level.getBiome(leader.blockPosition());
         EntityType<? extends Mob> companionType = resolveCompanionType(leaderType, biome);
 
-        // Variedad en el tamaño del grupo: 1 a 4 acompañantes (grupo total con líder: 2, 3, 4 o 5)
-        int companionCount = 1 + level.getRandom().nextInt(4);
+        // Grupo reducido: 1 a 2 acompañantes (grupo total con líder: 2 o 3)
+        int companionCount = 1 + level.getRandom().nextInt(2);
 
         for (int i = 0; i < companionCount; i++) {
             double angle = level.getRandom().nextDouble() * Math.PI * 2.0;

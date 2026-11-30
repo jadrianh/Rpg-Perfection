@@ -102,6 +102,9 @@ public final class EmeraldBankManager {
             }
         } catch (Exception e) {
             LOGGER.error("No se pudieron cargar los datos de banco para el jugador UUID: {}", uuid, e);
+            try {
+                Files.copy(playerFile, playerFile.resolveSibling(playerFile.getFileName() + ".corrupt"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            } catch (Exception ignored) {}
             BALANCES.put(uuid, 0L);
         }
     }
@@ -117,8 +120,14 @@ public final class EmeraldBankManager {
             json.addProperty("balance", balance);
             json.addProperty("updated_at", System.currentTimeMillis());
 
-            try (Writer writer = Files.newBufferedWriter(playerFile)) {
+            Path tmp = playerFile.resolveSibling(playerFile.getFileName() + ".tmp");
+            try (Writer writer = Files.newBufferedWriter(tmp)) {
                 GSON.toJson(json, writer);
+            }
+            try {
+                Files.move(tmp, playerFile, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+            } catch (java.nio.file.AtomicMoveNotSupportedException ex) {
+                Files.move(tmp, playerFile, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             }
         } catch (Exception e) {
             LOGGER.error("No se pudieron guardar los datos de banco para el jugador UUID: {}", uuid, e);

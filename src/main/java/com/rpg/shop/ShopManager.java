@@ -373,6 +373,10 @@ public final class ShopManager {
 
     // --- Apertura y Transacciones en el Servidor ---
 
+    private static boolean hasShopOpen(ServerPlayer player, String shopId) {
+        return player.containerMenu instanceof ShopMenu menu && menu.getShopId() != null && menu.getShopId().equals(shopId);
+    }
+
     public static void openShop(ServerPlayer player, String shopId) {
         ShopConfig config = getShop(shopId);
         Set<Integer> unlocked = getUnlockedSlots(player.getUUID(), config.getId());
@@ -401,9 +405,10 @@ public final class ShopManager {
      */
     public static void buy(ServerPlayer player, String shopId, int slotIndex) {
         if (player == null || !player.isAlive()) return;
+        if (!hasShopOpen(player, shopId)) return;
         ShopConfig config = getShop(shopId);
         ShopItemTrade trade = config.getTrade(slotIndex);
-        if (trade == null || trade.getItem().isEmpty() || !trade.canBuy()) return;
+        if (trade == null || trade.getItem().isEmpty() || !trade.canBuy() || trade.getBuyPrice() <= 0) return;
 
         // Validar desbloqueo si el slot requiere autorización
         if (trade.isLocked() && !isUnlocked(player.getUUID(), shopId, slotIndex)) {
@@ -469,6 +474,7 @@ public final class ShopManager {
      */
     public static void sell(ServerPlayer player, String shopId, int slotIndex, boolean sellAll) {
         if (player == null || !player.isAlive()) return;
+        if (!hasShopOpen(player, shopId)) return;
         ShopConfig config = getShop(shopId);
         ShopItemTrade trade = config.getTrade(slotIndex);
         if (trade == null || trade.getItem().isEmpty() || !trade.canSell()) return;
@@ -585,6 +591,7 @@ public final class ShopManager {
      */
     public static void unlock(ServerPlayer player, String shopId, int slotIndex) {
         if (player == null || !player.isAlive()) return;
+        if (!hasShopOpen(player, shopId)) return;
         ShopConfig config = getShop(shopId);
         ShopItemTrade trade = config.getTrade(slotIndex);
         if (trade == null || !trade.isLocked()) return;

@@ -24,6 +24,7 @@ public abstract class FarmlandBlockClaimMixin {
         CallbackInfo ci
     ) {
         if (ClaimSavedData.isClaimed(level, pos)) {
+            entity.causeFallDamage(fallDistance, 1.0F, entity.damageSources().fall());
             ci.cancel();
         }
     }

@@ -18,6 +18,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 
@@ -68,6 +69,9 @@ public final class BloodMoonSpawnHandler {
             return;
         }
         if (!Boolean.TRUE.equals(level.getGameRules().get(GameRules.SPAWN_MOBS))) {
+            return;
+        }
+        if (level.getDifficulty() == Difficulty.PEACEFUL) {
             return;
         }
         if (level.getGameTime() % SPAWN_INTERVAL != 0L || level.players().isEmpty()) {
@@ -231,6 +235,9 @@ public final class BloodMoonSpawnHandler {
     }
 
     private static void spawnMonster(ServerLevel level, EntityType<? extends Monster> type, BlockPos pos) {
+        if (level.getDifficulty() == Difficulty.PEACEFUL) {
+            return;
+        }
         Monster monster = type.create(level, EntitySpawnReason.EVENT);
         if (monster == null) {
             return;

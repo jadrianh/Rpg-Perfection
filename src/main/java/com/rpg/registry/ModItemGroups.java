@@ -406,6 +406,15 @@ public class ModItemGroups {
             output.accept(ModItems.VORAS_WEB1_BLOCK);
             output.accept(ModItems.DUNGEON_GATEWAY);
             output.accept(ModItems.BAOBAB_PAPER_LANTERN);
+            output.accept(ModItems.ACACIA_PAPER_LANTERN);
+            output.accept(ModItems.BAMBOO_PAPER_LANTERN);
+            output.accept(ModItems.BIRCH_PAPER_LANTERN);
+            output.accept(ModItems.CHERRY_PAPER_LANTERN);
+            output.accept(ModItems.DARK_OAK_PAPER_LANTERN);
+            output.accept(ModItems.JUNGLE_PAPER_LANTERN);
+            output.accept(ModItems.MANGROVE_PAPER_LANTERN);
+            output.accept(ModItems.OAK_PAPER_LANTERN);
+            output.accept(ModItems.SPRUCE_PAPER_LANTERN);
             output.accept(ModItems.PALM_PAPER_LANTERN);
             output.accept(ModItems.BAOBAB_FENCE_GATE);
             output.accept(ModItems.PALM_FENCE_GATE);
@@ -503,6 +512,8 @@ public class ModItemGroups {
             output.accept(ModItems.PLATINUM_ORE);
             output.accept(ModItems.DEEPSLATE_PLATINUM_ORE);
             output.accept(ModItems.CALCITE_PLATINUM_ORE);
+            output.accept(ModItems.RED_POPLAR_MOSS);
+            output.accept(ModItems.ORANGE_POPLAR_MOSS);
 
             // Flora y Naturaleza de Cuevas Heladas (Ice Cave)
             output.accept(com.rpg.caves.registry.IceCaveItems.ICE_CABBAGE_SEEDS);
@@ -569,6 +580,17 @@ public class ModItemGroups {
             output.accept(ModItems.PALM_FENCE);
             output.accept(ModItems.PALM_FENCE_GATE);
             output.accept(ModItems.PALM_PAPER_LANTERN);
+            output.accept(ModItems.ACACIA_CARVED_PLANKS);
+            output.accept(ModItems.BAOBAB_CARVED_PLANKS);
+            output.accept(ModItems.BIRCH_CARVED_PLANKS);
+            output.accept(ModItems.CHERRY_CARVED_PLANKS);
+            output.accept(ModItems.CRIMSON_CARVED_PLANKS);
+            output.accept(ModItems.DARK_OAK_CARVED_PLANKS);
+            output.accept(ModItems.JUNGLE_CARVED_PLANKS);
+            output.accept(ModItems.MANGROVE_CARVED_PLANKS);
+            output.accept(ModItems.OAK_CARVED_PLANKS);
+            output.accept(ModItems.SPRUCE_CARVED_PLANKS);
+            output.accept(ModItems.WARPED_CARVED_PLANKS);
             output.accept(ModItems.GOLDEN_LADDER);
 
             // Prisma Craft Building Blocks
@@ -701,6 +723,18 @@ public class ModItemGroups {
             output.accept(ModItems.PITCHFORK);
             output.accept(ModItems.WOODEN_WHEEL);
             output.accept(ModItems.HARPOON);
+
+            // Armaduras de temperatura (Goat Fur / Hoglin Hide)
+            output.accept(ModItems.GOAT_FUR);
+            output.accept(ModItems.GOAT_FUR_HELMET);
+            output.accept(ModItems.GOAT_FUR_CHESTPLATE);
+            output.accept(ModItems.GOAT_FUR_LEGGINGS);
+            output.accept(ModItems.GOAT_FUR_BOOTS);
+            output.accept(ModItems.HOGLIN_HIDE);
+            output.accept(ModItems.HOGLIN_HELMET);
+            output.accept(ModItems.HOGLIN_CHESTPLATE);
+            output.accept(ModItems.HOGLIN_LEGGINGS);
+            output.accept(ModItems.HOGLIN_BOOTS);
 
             // Armaduras de Prismarina (Base y Endurecida)
             output.accept(ModItems.PRISMARINE_HELMET);

@@ -135,7 +135,7 @@ public class RpgPerfection implements ModInitializer {
         PalmTreeGeneration.init();
         TerrainDetailHandler.init();
         com.rpg.worldgen.RubyOreGeneration.init();
-        com.rpg.worldgen.PlatinumOreGeneration.init();        com.rpg.worldgen.PlatinumOreGeneration.init();
+        com.rpg.worldgen.PlatinumOreGeneration.init();
         com.rpg.caves.worldgen.IceCaveGeneration.init();
         com.rpg.caves.worldgen.DesertCaveGeneration.init();
         com.rpg.caves.worldgen.structure.ModStructureTypes.init();
@@ -155,6 +155,11 @@ public class RpgPerfection implements ModInitializer {
         com.rpg.world.BloodMoonManager.init();
         com.rpg.handler.BloodMoonGameplayHandler.init();
         com.rpg.handler.BloodMoonSpawnHandler.init();
+        com.rpg.handler.DifficultyCleanupHandler.init();
+        com.rpg.temperature.TemperatureManager.init();
+        com.rpg.temperature.TemperatureLootHandler.init();
+        com.rpg.handler.RatPlagueHandler.init();
+        com.rpg.handler.WanderingEyeFlockHandler.init();
 
         // Manejo de muerte con Gravestones
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, damageSource, damageAmount) -> {
@@ -364,6 +369,7 @@ public class RpgPerfection implements ModInitializer {
 
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             EmeraldBankManager.unloadPlayer(handler.getPlayer().getUUID());
+            com.rpg.temperature.TemperatureManager.onDisconnect(handler.getPlayer());
         });
 
         // Modo mantenimiento: bloquear entrada de no-ops

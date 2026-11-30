@@ -65,12 +65,8 @@ public final class DynamicLightingEngine {
                     if (prev == null || prev.lightLevel != light) {
                         shouldUpdate = true;
                     } else {
-                        double dx = px - prev.x;
-                        double dy = py - prev.y;
-                        double dz = pz - prev.z;
-                        double distSq = dx * dx + dy * dy + dz * dz;
-                        // Trigger update if player moved more than ~0.35 blocks
-                        if (distSq >= 0.12) {
+                        // Solo al cruzar a otro bloque (evita reconstruir chunks en cada paso)
+                        if ((int) Math.floor(px) != (int) Math.floor(prev.x) || (int) Math.floor(py) != (int) Math.floor(prev.y) || (int) Math.floor(pz) != (int) Math.floor(prev.z)) {
                             shouldUpdate = true;
                         }
                     }
@@ -92,6 +88,10 @@ public final class DynamicLightingEngine {
                 }
             }
         }
+
+        java.util.Set<UUID> present = new java.util.HashSet<>();
+        for (Player p : mc.level.players()) present.add(p.getUUID());
+        TRACKED.keySet().removeIf(id -> !present.contains(id));
 
         ACTIVE_SOURCES = currentSources.toArray(new LightSource[0]);
     }

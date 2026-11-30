@@ -261,7 +261,7 @@ public class RpgPerfectionClient implements ClientModInitializer {
         com.rpg.client.key.ArtifactKeyBindings.init();
         com.rpg.client.key.BackpackKeyBinding.init();
         com.rpg.client.key.SatchelKeyBinding.init();
-
+        com.rpg.client.netcode.ClientTemperatureNetcode.registerReceivers();
         // 3a. Ticks de cliente para hotkeys, zoom e iluminacion dinamica
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
             com.rpg.client.key.ArtifactKeyBindings.clientTick(client);
@@ -316,6 +316,13 @@ public class RpgPerfectionClient implements ClientModInitializer {
             VanillaHudElements.HOTBAR,
             Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "satchel_hotbar"),
             new com.rpg.client.render.satchel.SatchelHotbarOverlay()
+        );
+
+        // 4d. Inyeccion del HUD de temperatura
+        HudElementRegistry.attachElementAfter(
+            VanillaHudElements.HOTBAR,
+            Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "temperature_hud"),
+            new com.rpg.client.ui.hud.TemperatureHudOverlay()
         );
 
         // 5. Inyeccion del badge de saldo exclusivamente en el inventario del jugador (survival)

@@ -3,7 +3,7 @@
 	"id": "rpg-perfection",
 	"version": "${version}",
 	"name": "rpg perfection",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "RPG Perfection: RPG content pack (artifacts, dungeons, caves, bosses, economy and claims).",
 	"authors": [
 		"Me!"
 	],
@@ -33,6 +33,7 @@
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",
 		"java": ">=25",
-		"fabric-api": "*"
+		"fabric-api": "*",
+		"azurelib": ">=4.1.10"
 	}
 }

@@ -3,7 +3,6 @@
 	"package": "com.rpg.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ExampleMixin",
 		"AbstractFurnaceBlockEntityMixin",
 		"CampfireBlockEntityMixin",
 		"FoodComponentsMixin",
@@ -32,7 +31,9 @@
 		"claim.FarmlandBlockClaimMixin",
 		"BlockEntityTypeAccessor",
 		"CreeperAccessor",
+		"EntityInvulnerableAccessor",
 		"MonsterMixin",
+		"HostileDespawnMixin",
 		"EnchantmentHelperMixin",
 		"ServerGamePacketListenerImplMixin",
 		"ServerPlayerBloodMoonMixin"

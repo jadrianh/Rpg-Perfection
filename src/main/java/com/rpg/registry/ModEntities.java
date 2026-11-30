@@ -866,7 +866,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_ZOMBIE,
-            24,
+            6,
             1,
             3
         );
@@ -875,7 +875,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_SKELETON,
-            24,
+            6,
             1,
             3
         );
@@ -884,7 +884,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_CREEPER,
-            24,
+            6,
             1,
             3
         );
@@ -893,7 +893,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_NETHER),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_ZOMBIE,
-            60,
+            12,
             1,
             3
         );
@@ -902,7 +902,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_NETHER),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_SKELETON,
-            60,
+            12,
             1,
             3
         );
@@ -911,7 +911,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_NETHER),
             MobCategory.MONSTER,
             SOUL_CORRUPTED_CREEPER,
-            60,
+            12,
             1,
             3
         );
@@ -921,7 +921,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_JUNGLE),
             MobCategory.CREATURE,
             TIGER,
-            25,
+            15,
             2,
             4
         );
@@ -931,7 +931,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.IS_TAIGA)),
             MobCategory.CREATURE,
             GRIZZLY_BEAR,
-            12,
+            8,
             1,
             2
         );
@@ -941,7 +941,7 @@ public class ModEntities {
             context -> context.getBiomeKey().identifier().getPath().contains("dappled"),
             MobCategory.CREATURE,
             GRIZZLY_BEAR,
-            20,
+            12,
             1,
             2
         );
@@ -964,7 +964,7 @@ public class ModEntities {
             ).test(context),
             MobCategory.CREATURE,
             CROCODILE,
-            30,
+            8,
             2,
             4
         );
@@ -979,7 +979,7 @@ public class ModEntities {
             ),
             MobCategory.MONSTER,
             ICEOLOGER,
-            50,
+            8,
             1,
             3
         );
@@ -1059,9 +1059,9 @@ public class ModEntities {
             1
         );
 
-        // 4.1. Spawn base en CUALQUIER bioma del Overworld (se conservan los pesos altos
-        // de los biomas temáticos de arriba). Durante la Luna Sangrienta sus reglas permiten
-        // aparición en superficie sin importar el bioma.
+        // 4.1. Spawn base en CUALQUIER bioma del Overworld. NOTA: este peso se SUMA al de los
+        // biomas temáticos (taiga/dark forest/etc.), por lo que en esos biomas el peso efectivo
+        // de WEREWOLF es 10 + 6 = 16. Intencional para mantener presencia elevada.
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
@@ -1070,6 +1070,7 @@ public class ModEntities {
             1,
             2
         );
+        // NOTA: peso base acumulativo: en Dark Forest efectivo = 8 + 5 = 13.
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
@@ -1084,7 +1085,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_BEACH),
             MobCategory.CREATURE,
             CRAB,
-            20,
+            10,
             2,
             4
         );
@@ -1092,7 +1093,7 @@ public class ModEntities {
             BiomeSelectors.includeByKey(Biomes.WARM_OCEAN),
             MobCategory.CREATURE,
             CRAB,
-            12,
+            6,
             1,
             3
         );
@@ -1100,7 +1101,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_OCEAN),
             MobCategory.WATER_AMBIENT,
             JELLYFISH,
-            25,
+            12,
             2,
             5
         );
@@ -1108,7 +1109,7 @@ public class ModEntities {
             BiomeSelectors.includeByKey(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN),
             MobCategory.WATER_AMBIENT,
             JELLYFISH,
-            40,
+            18,
             3,
             6
         );
@@ -1116,7 +1117,7 @@ public class ModEntities {
             BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN),
             MobCategory.MONSTER,
             TIDEGUARD,
-            15,
+            8,
             1,
             2
         );
@@ -1135,20 +1136,13 @@ public class ModEntities {
             ).test(context),
             MobCategory.MONSTER,
             ZOMBEE,
-            35,
+            15,
             1,
             2
         );
 
         // --- Fauna Hostil Subterránea (Caverns & Chasms) ---
-        BiomeModifications.addSpawn(
-            BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
-            MobCategory.MONSTER,
-            RAT,
-            12,
-            3,
-            5
-        );
+        // RAT ahora se spawnea vía RatPlagueHandler (handler custom, sin cap de MONSTER).
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,
@@ -1166,14 +1160,7 @@ public class ModEntities {
             1
         );
 
-        BiomeModifications.addSpawn(
-            BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
-            MobCategory.MONSTER,
-            WANDERING_EYE,
-            8,
-            3,
-            6
-        );
+        // WANDERING_EYE ahora se spawnea vía WanderingEyeFlockHandler (handler custom, sin cap de MONSTER).
 
         RpgPerfection.LOGGER.info("ModEntities inicializado: Fauna hostil subterránea registrada.");
     }

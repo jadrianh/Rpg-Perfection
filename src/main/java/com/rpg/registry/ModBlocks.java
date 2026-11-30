@@ -2405,4 +2405,16 @@ public class ModBlocks {
     public static final ResourceKey<Block> SPRUCE_PAPER_LANTERN_KEY = key("spruce_paper_lantern");
     public static final RotatedPillarBlock SPRUCE_PAPER_LANTERN = registerBlock(SPRUCE_PAPER_LANTERN_KEY, new RotatedPillarBlock(BlockBehaviour.Properties.of().setId(SPRUCE_PAPER_LANTERN_KEY).strength(0.5F).sound(SoundType.WOOD).lightLevel(state -> 15)));
 
+    public static final ResourceKey<Block> RED_POPLAR_MOSS_KEY = key("red_poplar_moss");
+    public static final Block RED_POPLAR_MOSS = registerBlock(
+        RED_POPLAR_MOSS_KEY,
+        new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK).setId(RED_POPLAR_MOSS_KEY))
+    );
+
+    public static final ResourceKey<Block> ORANGE_POPLAR_MOSS_KEY = key("orange_poplar_moss");
+    public static final Block ORANGE_POPLAR_MOSS = registerBlock(
+        ORANGE_POPLAR_MOSS_KEY,
+        new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK).setId(ORANGE_POPLAR_MOSS_KEY))
+    );
+
 }

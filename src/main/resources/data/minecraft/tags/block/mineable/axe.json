@@ -32,6 +32,26 @@
     "rpg-perfection:palm_slab",
     "rpg-perfection:palm_fence",
     "rpg-perfection:palm_fence_gate",
-    "rpg-perfection:palm_paper_lantern"
+    "rpg-perfection:palm_paper_lantern",
+    "rpg-perfection:acacia_carved_planks",
+    "rpg-perfection:baobab_carved_planks",
+    "rpg-perfection:birch_carved_planks",
+    "rpg-perfection:cherry_carved_planks",
+    "rpg-perfection:crimson_carved_planks",
+    "rpg-perfection:dark_oak_carved_planks",
+    "rpg-perfection:jungle_carved_planks",
+    "rpg-perfection:mangrove_carved_planks",
+    "rpg-perfection:oak_carved_planks",
+    "rpg-perfection:spruce_carved_planks",
+    "rpg-perfection:warped_carved_planks",
+    "rpg-perfection:acacia_paper_lantern",
+    "rpg-perfection:bamboo_paper_lantern",
+    "rpg-perfection:birch_paper_lantern",
+    "rpg-perfection:cherry_paper_lantern",
+    "rpg-perfection:dark_oak_paper_lantern",
+    "rpg-perfection:jungle_paper_lantern",
+    "rpg-perfection:mangrove_paper_lantern",
+    "rpg-perfection:oak_paper_lantern",
+    "rpg-perfection:spruce_paper_lantern"
   ]
 }
