@@ -1,5 +1,6 @@
 package com.rpg.entity.miniboss.sand_golem;
 
+import com.rpg.handler.BossSpawnAnnouncer;
 import com.rpg.registry.ModBlocks;
 import com.rpg.registry.ModItems;
 import mod.azure.azurelib.animation.dispatch.command.AzCommand;
@@ -35,7 +36,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.level.ServerLevelAccessor;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -225,6 +229,15 @@ public class SandGolemEntity extends Monster {
         }
 
         return Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
+    }
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData spawnData) {
+        SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData);
+        if (reason == EntitySpawnReason.NATURAL && level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            BossSpawnAnnouncer.announce(serverLevel, this, "boss_spawn.sand_golem");
+        }
+        return data;
     }
 
     @Override

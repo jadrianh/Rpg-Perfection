@@ -1308,5 +1308,8 @@
   "item.rpg-perfection.oak_beam": "Viga de Oak",
   "block.rpg-perfection.spruce_beam": "Viga de Spruce",
   "item.rpg-perfection.spruce_beam": "Viga de Spruce",
-  "item.rpg-perfection.ruby_pickaxe": "Pico de Rubi"
+  "item.rpg-perfection.ruby_pickaxe": "Pico de Rubi",
+  "boss_spawn.black_bear": "Se ha avistado un Oso Negro merodeando cerca.",
+  "boss_spawn.ice_golem": "Un Golem de Hielo ha despertado entre los picos congelados.",
+  "boss_spawn.sand_golem": "Un Golem de Arena ha surgido de las arenas del desierto."
 }

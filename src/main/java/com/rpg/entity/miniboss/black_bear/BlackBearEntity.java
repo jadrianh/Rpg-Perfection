@@ -1,5 +1,6 @@
 package com.rpg.entity.miniboss.black_bear;
 
+import com.rpg.handler.BossSpawnAnnouncer;
 import com.rpg.registry.ModItems;
 import mod.azure.azurelib.animation.dispatch.command.AzCommand;
 import mod.azure.azurelib.animation.play_behavior.AzPlayBehaviors;
@@ -33,8 +34,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
@@ -139,6 +143,15 @@ public class BlackBearEntity extends Monster {
         }
 
         return Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random);
+    }
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData spawnData) {
+        SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData);
+        if (reason == EntitySpawnReason.NATURAL && level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            BossSpawnAnnouncer.announce(serverLevel, this, "boss_spawn.black_bear");
+        }
+        return data;
     }
 
     @Override

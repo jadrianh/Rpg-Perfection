@@ -1307,5 +1307,8 @@
   "item.rpg-perfection.oak_beam": "Oak Beam",
   "block.rpg-perfection.spruce_beam": "Spruce Beam",
   "item.rpg-perfection.spruce_beam": "Spruce Beam",
-  "item.rpg-perfection.ruby_pickaxe": "Ruby Pickaxe"
+  "item.rpg-perfection.ruby_pickaxe": "Ruby Pickaxe",
+  "boss_spawn.black_bear": "A Black Bear has been sighted prowling nearby.",
+  "boss_spawn.ice_golem": "An Ice Golem has awakened among the frozen peaks.",
+  "boss_spawn.sand_golem": "A Sand Golem has risen from the desert sands."
 }
