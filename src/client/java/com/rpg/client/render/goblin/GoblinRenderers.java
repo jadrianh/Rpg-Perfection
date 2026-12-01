@@ -46,7 +46,7 @@ public final class GoblinRenderers {
             context -> new GoblinRenderer<SpearGoblinEntity>(
                 context, GoblinModel.Variant.SPEAR_GOBLIN,
                 new GoblinRenderer.ModelLayerLocationHolder(GoblinModelLayers.SPEAR_GOBLIN),
-                texture("spear_goblin")
+                texture("goblin_spear")
             )
         );
         EntityRenderers.register(
@@ -54,7 +54,7 @@ public final class GoblinRenderers {
             context -> new GoblinRenderer<GoblinRangerEntity>(
                 context, GoblinModel.Variant.RANGER,
                 new GoblinRenderer.ModelLayerLocationHolder(GoblinModelLayers.GOBLIN_RANGER),
-                texture("goblin_ranger_1")
+                texture("goblin_poacher")
             )
         );
         EntityRenderers.register(
@@ -62,7 +62,7 @@ public final class GoblinRenderers {
             context -> new GoblinRenderer<BomberGoblinEntity>(
                 context, GoblinModel.Variant.BOMBER,
                 new GoblinRenderer.ModelLayerLocationHolder(GoblinModelLayers.BOMBER_GOBLIN),
-                texture("bomber_goblin")
+                texture("goblin_sapper")
             )
         );
     }

@@ -27,16 +27,26 @@ public abstract class ServerExplosionClaimMixin {
 
     @Inject(method = "interactWithBlocks", at = @At("HEAD"))
     private void rpg$filterClaimedBlocksFromExplosion(List<BlockPos> list, CallbackInfo ci) {
-        if (list != null && !list.isEmpty()) {
-            list.removeIf(pos -> ClaimSavedData.isClaimed(this.level, pos));
-            CreeperExplosionHandler.handleExplosionBlocks(this.source, this.center, list);
+        if (list == null || list.isEmpty()) {
+            return;
         }
+
+        ClaimSavedData claims = ClaimSavedData.get(this.level);
+        if (claims != null) {
+            list.removeIf(claims::isClaimed);
+        }
+        CreeperExplosionHandler.handleExplosionBlocks(this.source, this.center, list);
     }
 
     @Inject(method = "createFire", at = @At("HEAD"))
     private void rpg$filterClaimedBlocksFromFire(List<BlockPos> list, CallbackInfo ci) {
-        if (list != null && !list.isEmpty()) {
-            list.removeIf(pos -> ClaimSavedData.isClaimed(this.level, pos));
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+
+        ClaimSavedData claims = ClaimSavedData.get(this.level);
+        if (claims != null) {
+            list.removeIf(claims::isClaimed);
         }
     }
 

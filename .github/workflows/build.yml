@@ -19,6 +19,8 @@ jobs:
         with:
           java-version: '25'
           distribution: 'microsoft'
+      - name: validate assets
+        run: python3 scripts/validate_assets.py
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build

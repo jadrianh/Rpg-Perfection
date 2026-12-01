@@ -639,6 +639,7 @@ public class ModItemGroups {
             output.accept(ModItems.GOBLIN_RANGER_SPAWN_EGG);
             output.accept(ModItems.BOMBER_GOBLIN_SPAWN_EGG);
             output.accept(ModItems.WANDERING_EYE_SPAWN_EGG);
+            output.accept(ModItems.ORC_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.DesertCaveItems.DESERT_CREEPER_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.SNOWY_CREEPER_SPAWN_EGG);
             output.accept(com.rpg.caves.registry.IceCaveItems.BLEAK_ZOMBIE_SPAWN_EGG);

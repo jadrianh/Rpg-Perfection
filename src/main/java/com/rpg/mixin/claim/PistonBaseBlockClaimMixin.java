@@ -24,6 +24,9 @@ public abstract class PistonBaseBlockClaimMixin {
     ) {
         if (level.isClientSide()) return;
 
+        ClaimSavedData claims = ClaimSavedData.get(level);
+        if (claims == null) return;
+
         PistonStructureResolver resolver = new PistonStructureResolver(level, pos, direction, extending);
         if (!resolver.resolve()) return;
 
@@ -31,12 +34,12 @@ public abstract class PistonBaseBlockClaimMixin {
 
         // 1. Verificar bloques empujados y sus destinos
         for (BlockPos toPush : resolver.getToPush()) {
-            if (!ClaimSavedData.isSameClaim(level, pos, toPush)) {
+            if (!claims.isSameClaim(pos, toPush)) {
                 cir.setReturnValue(false);
                 return;
             }
             BlockPos destPos = toPush.relative(pushDir);
-            if (!ClaimSavedData.isSameClaim(level, pos, destPos)) {
+            if (!claims.isSameClaim(pos, destPos)) {
                 cir.setReturnValue(false);
                 return;
             }
@@ -44,7 +47,7 @@ public abstract class PistonBaseBlockClaimMixin {
 
         // 2. Verificar bloques que se destruyen por el pistón
         for (BlockPos toDestroy : resolver.getToDestroy()) {
-            if (!ClaimSavedData.isSameClaim(level, pos, toDestroy)) {
+            if (!claims.isSameClaim(pos, toDestroy)) {
                 cir.setReturnValue(false);
                 return;
             }

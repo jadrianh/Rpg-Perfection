@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: rpg-perfection-deploy-main
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -25,52 +29,20 @@ jobs:
       - name: Configurar caché de Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Validar assets
+        run: python3 scripts/validate_assets.py
+
       - name: Compilar mod
         run: |
           chmod +x gradlew
           ./gradlew build
 
-      - name: Preparar artefacto limpio
+      - name: Preparar release y notas
+        id: release_metadata
         run: |
-          mkdir -p deploy_artifact
-          find build/libs -maxdepth 1 -name "*.jar" ! -name "*-sources.jar" ! -name "*-dev.jar" -exec cp {} deploy_artifact/ \;
-
-      - name: Subir JAR al VPS por SCP
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          source: "deploy_artifact/*.jar"
-          target: "/tmp/"
-          strip_components: 1
-
-      - name: Instalar mod y reiniciar servidor
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script: |
-            sudo rm -f /opt/minecraft/server/mods/rpg-perfection-*.jar
-            sudo mv /tmp/rpg-perfection-*.jar /opt/minecraft/server/mods/
-            sudo chown -R minecraft:minecraft /opt/minecraft/server/mods
-            sudo systemctl restart minecraft.service
-
-      - name: Publicar GitHub Release
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: latest
-          name: RPG Perfection latest
-          body: "Release actualizado automáticamente desde la rama main."
-          files: deploy_artifact/rpg-perfection-*.jar
-          overwrite_files: true
-          make_latest: true
-
-      - name: Sincronizar versión remota
-        run: |
-          python - <<'PY'
+          python3 - <<'PY'
           import json
+          import os
           from pathlib import Path
 
           properties = {}
@@ -80,20 +52,211 @@ jobs:
                   key, value = line.split("=", 1)
                   properties[key.strip()] = value.strip()
 
-          version = properties["mod_version"]
+          version = properties.get("mod_version", "")
+          if not version:
+              raise SystemExit("gradle.properties no define mod_version.")
+
+          metadata = json.loads(Path("version.json").read_text(encoding="utf-8"))
+          changelog = metadata.get("changelog")
+          release_notes = metadata.get("release_notes")
+          if not isinstance(changelog, str) or not changelog.strip():
+              raise SystemExit("version.json debe incluir un changelog breve.")
+          if not isinstance(release_notes, dict):
+              raise SystemExit("version.json debe incluir release_notes como un objeto.")
+
+          summary = release_notes.get("summary")
+          if not isinstance(summary, str) or not summary.strip():
+              raise SystemExit("release_notes.summary debe contener un resumen.")
+
+          sections = (
+              ("Añadido", "added"),
+              ("Cambiado", "changed"),
+              ("Corregido", "fixed"),
+              ("Eliminado", "removed"),
+              ("Compatibilidad y migración", "compatibility"),
+          )
+          lines = ["## Resumen", summary.strip()]
+          for title, key in sections:
+              entries = release_notes.get(key)
+              if not isinstance(entries, list) or any(
+                  not isinstance(entry, str) or not entry.strip() for entry in entries
+              ):
+                  raise SystemExit(f"release_notes.{key} debe ser una lista de textos no vacíos.")
+              lines.extend(("", f"## {title}"))
+              if entries:
+                  lines.extend(f"- {entry.strip()}" for entry in entries)
+              else:
+                  lines.append("- Sin cambios documentados.")
+
+          jars = [
+              path for path in Path("build/libs").glob("rpg-perfection-*.jar")
+              if not path.name.endswith(("-sources.jar", "-dev.jar"))
+          ]
+          expected_jar = f"rpg-perfection-{version}.jar"
+          if len(jars) != 1 or jars[0].name != expected_jar:
+              found = ", ".join(path.name for path in jars) or "ninguno"
+              raise SystemExit(f"Se esperaba {expected_jar}; encontrados: {found}.")
+
+          Path("deploy_artifact").mkdir(exist_ok=True)
+          artifact = Path("deploy_artifact") / jars[0].name
+          artifact.write_bytes(jars[0].read_bytes())
+          Path("release-notes.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"version={version}\n")
+              output.write(f"tag=v{version}\n")
+              output.write(f"jar_filename={artifact.name}\n")
+          PY
+
+      - name: Verificar que la versión no haya sido publicada desde otro commit
+        env:
+          RELEASE_TAG: ${{ steps.release_metadata.outputs.tag }}
+        run: |
+          set -euo pipefail
+          tag_ref="refs/tags/${RELEASE_TAG}"
+          remote_tag="$(git ls-remote --tags origin "$tag_ref")"
+          if [[ -n "$remote_tag" ]]; then
+            git fetch --no-tags origin "$tag_ref"
+            tagged_commit="$(git rev-parse 'FETCH_HEAD^{commit}')"
+            if [[ "$tagged_commit" != "$GITHUB_SHA" ]]; then
+              echo "::error::${RELEASE_TAG} ya existe para otro commit. Incrementa mod_version antes de desplegar."
+              exit 1
+            fi
+            echo "Reintento del mismo commit y versión: permitido."
+          fi
+
+      - name: Subir JAR al VPS por SCP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: deploy_artifact/${{ steps.release_metadata.outputs.jar_filename }}
+          target: /tmp/rpg-perfection-${{ github.run_id }}-${{ github.run_attempt }}/
+          strip_components: 1
+
+      - name: Instalar mod y verificar servidor
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          INCOMING_DIR: /tmp/rpg-perfection-${{ github.run_id }}-${{ github.run_attempt }}
+          MODS_DIR: /opt/minecraft/server/mods
+          BACKUP_DIR: /opt/minecraft/server/.deploy-backups/rpg-perfection
+          JAR_FILENAME: ${{ steps.release_metadata.outputs.jar_filename }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          envs: INCOMING_DIR,MODS_DIR,BACKUP_DIR,JAR_FILENAME
+          script: |
+            set -eu
+            incoming="${INCOMING_DIR}/${JAR_FILENAME}"
+            staged="${MODS_DIR}/${JAR_FILENAME}.staged"
+            deploy_complete=0
+
+            sudo test -s "$incoming"
+            sudo install -d -o minecraft -g minecraft -m 0755 "$MODS_DIR"
+            sudo install -d -o root -g root -m 0700 "$BACKUP_DIR"
+            sudo find "$BACKUP_DIR" -maxdepth 1 -type f -name 'rpg-perfection-*.jar' -delete
+
+            for old_jar in "$MODS_DIR"/rpg-perfection-*.jar; do
+              if [ -f "$old_jar" ]; then
+                sudo cp -p "$old_jar" "$BACKUP_DIR/"
+              fi
+            done
+
+            sudo install -o minecraft -g minecraft -m 0644 "$incoming" "$staged"
+
+            rollback() {
+              if [ "$deploy_complete" -eq 0 ]; then
+                echo "El deploy falló; restaurando el JAR anterior." >&2
+                sudo rm -f "$staged"
+                sudo find "$MODS_DIR" -maxdepth 1 -type f -name 'rpg-perfection-*.jar' -delete || true
+                if ! sudo find "$BACKUP_DIR" -maxdepth 1 -type f -name 'rpg-perfection-*.jar' -exec mv {} "$MODS_DIR"/ \;; then
+                  echo "No se pudo restaurar el backup del mod." >&2
+                fi
+                sudo chown minecraft:minecraft "$MODS_DIR"/rpg-perfection-*.jar 2>/dev/null || true
+                if ! sudo systemctl start minecraft.service; then
+                  echo "No se pudo iniciar minecraft.service durante el rollback." >&2
+                fi
+                sudo rm -rf "$INCOMING_DIR"
+              fi
+            }
+
+            trap rollback EXIT
+            sudo systemctl stop minecraft.service
+            sudo find "$MODS_DIR" -maxdepth 1 -type f -name 'rpg-perfection-*.jar' -delete
+            sudo mv "$staged" "$MODS_DIR/$JAR_FILENAME"
+            sudo chown minecraft:minecraft "$MODS_DIR/$JAR_FILENAME"
+            sudo systemctl start minecraft.service
+
+            attempt=0
+            until sudo systemctl is-active --quiet minecraft.service; do
+              attempt=$((attempt + 1))
+              if [ "$attempt" -ge 12 ]; then
+                echo "minecraft.service no quedó activo después de 60 segundos." >&2
+                exit 1
+              fi
+              sleep 5
+            done
+
+            sudo rm -rf "$INCOMING_DIR"
+            deploy_complete=1
+            trap - EXIT
+
+      - name: Publicar release versionado
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.release_metadata.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: RPG Perfection ${{ steps.release_metadata.outputs.tag }}
+          body_path: release-notes.md
+          files: deploy_artifact/${{ steps.release_metadata.outputs.jar_filename }}
+          overwrite_files: true
+          draft: false
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Sincronizar versión remota
+        env:
+          RELEASE_VERSION: ${{ steps.release_metadata.outputs.version }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B main origin/main
+
+          current_version="$(grep '^mod_version=' gradle.properties | cut -d= -f2-)"
+          if [[ "$current_version" != "$RELEASE_VERSION" ]]; then
+            echo "main avanzó a la versión ${current_version}; no se sobrescribe version.json con una versión anterior."
+            exit 0
+          fi
+
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          version = os.environ["RELEASE_VERSION"]
           version_file = Path("version.json")
           metadata = json.loads(version_file.read_text(encoding="utf-8"))
+          metadata["download_url"] = (
+              f"https://github.com/jadrianh/Rpg-Perfection/releases/tag/v{version}"
+          )
           if metadata.get("latest") != version:
               metadata["latest"] = version
-              version_file.write_text(
-                  json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
-                  encoding="utf-8"
-              )
+          version_file.write_text(
+              json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
           PY
+
           if ! git diff --quiet -- version.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add version.json
-            git commit -m "Update version.json to $(grep '^mod_version=' gradle.properties | cut -d= -f2-)"
-            git push origin HEAD:main
+            git commit -m "Update version.json to ${RELEASE_VERSION}"
+            if ! git push origin HEAD:main; then
+              echo "::error::No se pudo sincronizar version.json en main. Revisa las reglas de protección de rama y los permisos de GitHub Actions."
+              exit 1
+            fi
           fi

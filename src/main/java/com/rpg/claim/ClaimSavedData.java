@@ -85,33 +85,48 @@ public class ClaimSavedData extends SavedData {
 
     public static boolean isClaimed(Level level, BlockPos pos) {
         ClaimSavedData data = get(level);
-        if (data == null) return false;
-        return data.claims.containsKey(getChunkKey(pos));
+        return data != null && data.isClaimed(pos);
     }
 
     public static boolean isClaimed(Level level, int chunkX, int chunkZ) {
         ClaimSavedData data = get(level);
-        if (data == null) return false;
-        return data.claims.containsKey(getChunkKey(chunkX, chunkZ));
+        return data != null && data.isClaimed(chunkX, chunkZ);
     }
 
     public static ChunkClaimData getClaim(Level level, BlockPos pos) {
         ClaimSavedData data = get(level);
-        if (data == null) return null;
-        return data.claims.get(getChunkKey(pos));
+        return data == null ? null : data.getClaim(pos);
     }
 
     public static ChunkClaimData getClaim(Level level, int chunkX, int chunkZ) {
         ClaimSavedData data = get(level);
-        if (data == null) return null;
-        return data.claims.get(getChunkKey(chunkX, chunkZ));
+        return data == null ? null : data.getClaim(chunkX, chunkZ);
     }
 
     public static boolean isSameClaim(Level level, BlockPos posA, BlockPos posB) {
         ClaimSavedData data = get(level);
-        if (data == null) return true;
-        ChunkClaimData claimA = data.claims.get(getChunkKey(posA));
-        ChunkClaimData claimB = data.claims.get(getChunkKey(posB));
+        return data == null || data.isSameClaim(posA, posB);
+    }
+
+    public boolean isClaimed(BlockPos pos) {
+        return this.claims.containsKey(getChunkKey(pos));
+    }
+
+    public boolean isClaimed(int chunkX, int chunkZ) {
+        return this.claims.containsKey(getChunkKey(chunkX, chunkZ));
+    }
+
+    public ChunkClaimData getClaim(BlockPos pos) {
+        return this.claims.get(getChunkKey(pos));
+    }
+
+    public ChunkClaimData getClaim(int chunkX, int chunkZ) {
+        return this.claims.get(getChunkKey(chunkX, chunkZ));
+    }
+
+    public boolean isSameClaim(BlockPos posA, BlockPos posB) {
+        ChunkClaimData claimA = this.getClaim(posA);
+        ChunkClaimData claimB = this.getClaim(posB);
         if (claimA == null && claimB == null) return true;
         if (claimA == null || claimB == null) return false;
         if (claimA == claimB) return true;
@@ -122,11 +137,8 @@ public class ClaimSavedData extends SavedData {
     }
 
     public static boolean canBuild(ServerPlayer player, BlockPos pos) {
-        if (isOpAndCreative(player)) {
-            return true;
-        }
         ChunkClaimData claim = getClaim(player.level(), pos);
-        if (claim == null) {
+        if (claim == null || isOpAndCreative(player)) {
             return true;
         }
         UUID playerUuid = player.getUUID();
@@ -137,11 +149,8 @@ public class ClaimSavedData extends SavedData {
     }
 
     public static boolean canInteract(ServerPlayer player, BlockPos pos, InteractionType type) {
-        if (isOpAndCreative(player)) {
-            return true;
-        }
         ChunkClaimData claim = getClaim(player.level(), pos);
-        if (claim == null) {
+        if (claim == null || isOpAndCreative(player)) {
             return true;
         }
         UUID playerUuid = player.getUUID();
@@ -171,29 +180,33 @@ public class ClaimSavedData extends SavedData {
     }
 
     public static boolean isEntityProtectedFromExplosion(Level level, Entity entity) {
-        if (!isClaimed(level, entity.blockPosition())) {
+        ClaimSavedData data = get(level);
+        ChunkClaimData claim = data == null ? null : data.getClaim(entity.blockPosition());
+        if (claim == null) {
             return false;
         }
         if (entity instanceof Player player) {
-            ChunkClaimData claim = getClaim(level, entity.blockPosition());
-            return claim != null && !claim.getFlags().allowPvp();
+            return !claim.getFlags().allowPvp();
         }
         return isProtectedEntity(entity);
     }
 
     public static boolean isProtectedHangingOrStand(Level level, Entity entity) {
-        if (!isClaimed(level, entity.blockPosition())) {
-            return false;
-        }
-        return entity instanceof HangingEntity || entity instanceof ArmorStand;
+        ClaimSavedData data = get(level);
+        return data != null
+            && data.isClaimed(entity.blockPosition())
+            && (entity instanceof HangingEntity || entity instanceof ArmorStand);
     }
 
-    public ChunkClaimData addClaim(int chunkX, int chunkZ, String name, UUID ownerUuid) {
+    public boolean addClaim(int chunkX, int chunkZ, String name, UUID ownerUuid) {
         long key = getChunkKey(chunkX, chunkZ);
+        if (claims.containsKey(key)) {
+            return false;
+        }
         ChunkClaimData claimData = new ChunkClaimData(key, name, ownerUuid, null, ClaimFlags.DEFAULT);
         claims.put(key, claimData);
         setDirty();
-        return claimData;
+        return true;
     }
 
     public boolean removeClaim(int chunkX, int chunkZ) {

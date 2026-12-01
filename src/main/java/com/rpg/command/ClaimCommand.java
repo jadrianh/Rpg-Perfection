@@ -11,8 +11,10 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
+import java.util.Comparator;
 import java.util.List;
 
 public final class ClaimCommand {
@@ -58,7 +60,14 @@ public final class ClaimCommand {
                         )))))
             // /claim remove
             .then(Commands.literal("remove")
-                .executes(ctx -> removeClaim(ctx.getSource())))
+                .executes(ctx -> removeClaim(ctx.getSource()))
+                .then(Commands.argument("chunkX", IntegerArgumentType.integer())
+                    .then(Commands.argument("chunkZ", IntegerArgumentType.integer())
+                        .executes(ctx -> removeClaim(
+                            ctx.getSource(),
+                            IntegerArgumentType.getInteger(ctx, "chunkX"),
+                            IntegerArgumentType.getInteger(ctx, "chunkZ")
+                        )))))
             // /claim flag <flag> <valor>
             .then(Commands.literal("flag")
                 .then(Commands.argument("flag", StringArgumentType.word())
@@ -71,7 +80,15 @@ public final class ClaimCommand {
                         )))))
             // /claim info
             .then(Commands.literal("info")
-                .executes(ctx -> showInfo(ctx.getSource())));
+                .executes(ctx -> showInfo(ctx.getSource())))
+            // /claim list [pagina]
+            .then(Commands.literal("list")
+                .executes(ctx -> listClaims(ctx.getSource(), 1))
+                .then(Commands.argument("pagina", IntegerArgumentType.integer(1))
+                    .executes(ctx -> listClaims(
+                        ctx.getSource(),
+                        IntegerArgumentType.getInteger(ctx, "pagina")
+                    ))));
     }
 
     private static int addClaim(CommandSourceStack source, String claimName) {
@@ -86,7 +103,12 @@ public final class ClaimCommand {
                 return 0;
             }
 
-            data.addClaim(chunkX, chunkZ, claimName, null);
+            if (!data.addClaim(chunkX, chunkZ, claimName, null)) {
+                source.sendFailure(Component.literal(
+                    String.format("§cEl chunk [%d, %d] ya está claimeado; no se modificó el claim existente.", chunkX, chunkZ)
+                ));
+                return 0;
+            }
             source.sendSuccess(() -> Component.literal(
                 String.format("§aChunk [%d, %d] claimeado exitosamente como '§e%s§a'.", chunkX, chunkZ, claimName)
             ), true);
@@ -109,21 +131,28 @@ public final class ClaimCommand {
                 return 0;
             }
 
-            int count = 0;
+            int added = 0;
+            int skipped = 0;
             for (int dx = -radius; dx <= radius; dx++) {
                 for (int dz = -radius; dz <= radius; dz++) {
-                    data.addClaim(centerChunkX + dx, centerChunkZ + dz, claimName, null);
-                    count++;
+                    if (data.addClaim(centerChunkX + dx, centerChunkZ + dz, claimName, null)) {
+                        added++;
+                    } else {
+                        skipped++;
+                    }
                 }
             }
 
             int diameter = 2 * radius + 1;
-            int total = count;
+            int totalAdded = added;
+            int totalSkipped = skipped;
             source.sendSuccess(() -> Component.literal(
-                String.format("§aSe han claimeado §e%d§a chunks (área de §e%dx%d§a chunks) como '§e%s§a'.",
-                    total, diameter, diameter, claimName)
+                String.format(
+                    "§aSe añadieron §e%d§a claims; se omitieron §e%d§a ya existentes (área solicitada: §e%dx%d§a chunks) como '§e%s§a'.",
+                    totalAdded, totalSkipped, diameter, diameter, claimName
+                )
             ), true);
-            return count;
+            return added;
         } catch (Exception e) {
             source.sendFailure(Component.literal("§cEste comando solo puede ser ejecutado por un jugador."));
             return 0;
@@ -158,6 +187,27 @@ public final class ClaimCommand {
             source.sendFailure(Component.literal("§cEste comando solo puede ser ejecutado por un jugador."));
             return 0;
         }
+    }
+
+    private static int removeClaim(CommandSourceStack source, int chunkX, int chunkZ) {
+        ServerLevel level = getClaimLevel(source);
+        ClaimSavedData data = ClaimSavedData.get(level);
+        if (data == null) {
+            source.sendFailure(Component.literal("§cNo se pudo acceder al almacenamiento de claims en este mundo."));
+            return 0;
+        }
+
+        if (data.removeClaim(chunkX, chunkZ)) {
+            source.sendSuccess(() -> Component.literal(
+                String.format("§aEl claim del chunk [%d, %d] ha sido eliminado.", chunkX, chunkZ)
+            ), true);
+            return 1;
+        }
+
+        source.sendFailure(Component.literal(
+            String.format("§cEl chunk [%d, %d] no tiene ningún claim activo.", chunkX, chunkZ)
+        ));
+        return 0;
     }
 
     private static int setFlag(CommandSourceStack source, String flag, boolean value) {
@@ -234,5 +284,53 @@ public final class ClaimCommand {
             source.sendFailure(Component.literal("§cEste comando solo puede ser ejecutado por un jugador."));
             return 0;
         }
+    }
+
+    private static int listClaims(CommandSourceStack source, int page) {
+        ServerLevel level = getClaimLevel(source);
+        ClaimSavedData data = ClaimSavedData.get(level);
+        if (data == null) {
+            source.sendFailure(Component.literal("§cNo se pudo acceder al almacenamiento de claims en este mundo."));
+            return 0;
+        }
+
+        List<ChunkClaimData> claims = data.getClaimsList();
+        claims.sort(Comparator
+            .comparingInt((ChunkClaimData claim) -> claim.getChunkPos().x())
+            .thenComparingInt(claim -> claim.getChunkPos().z()));
+
+        int pageSize = 10;
+        int pageCount = Math.max(1, (claims.size() + pageSize - 1) / pageSize);
+        if (page > pageCount) {
+            source.sendFailure(Component.literal(
+                String.format("§cLa página debe estar entre 1 y %d.", pageCount)
+            ));
+            return 0;
+        }
+
+        int start = (page - 1) * pageSize;
+        int end = Math.min(start + pageSize, claims.size());
+        source.sendSuccess(() -> Component.literal(
+            String.format("§6Claims de esta dimensión - página %d/%d, %d en total:", page, pageCount, claims.size())
+        ), false);
+        for (int i = start; i < end; i++) {
+            ChunkClaimData claim = claims.get(i);
+            var chunk = claim.getChunkPos();
+            String owner = claim.getOwnerUuid() == null ? "Servidor/Admin" : claim.getOwnerUuid().toString();
+            source.sendSuccess(() -> Component.literal(
+                String.format(
+                    "§e[%d, %d] §f%s §7- §b%s",
+                    chunk.x(), chunk.z(), claim.getClaimName(), owner
+                )
+            ), false);
+        }
+        return end - start;
+    }
+
+    private static ServerLevel getClaimLevel(CommandSourceStack source) {
+        if (source.getEntity() instanceof ServerPlayer player) {
+            return player.level();
+        }
+        return source.getServer().overworld();
     }
 }

@@ -1,5 +1,27 @@
 {
-  "latest": "1.0.3",
-  "download_url": "https://github.com/jadrianh/Rpg-Perfection/releases/latest",
-  "changelog": "Versión inicial del servidor."
+  "latest": "1.0.4",
+  "download_url": "https://github.com/jadrianh/Rpg-Perfection/releases/tag/v1.0.5",
+  "changelog": "Añade el orco y mejora protecciones y estabilidad.",
+  "release_notes": {
+    "summary": "Nuevo contenido y mejoras generales para WaldiMonki.",
+    "added": [
+      "Añadido el enemigo elite orco.",
+      "Añadido el enemigo elite orco dentro del pool de spawn de las patrullas de goblins"
+    ],
+    "changed": [
+      "Mejorados el comportamiento, modelos, y animaciones de los goblins.",
+      "Ajustados las estadisticas de los mobs dentro de las patrullas de goblins"
+    ],
+    "fixed": [
+      "Corregida la protección de claims frente a pistones, fluidos y explosiones.",
+      "Corregida una falla de sincronizacion servidor -> cliente al cambiar de presets."
+    ],
+    "removed": [
+      "Se elimino la capacidad de leer de Waldemar.",
+      "Las mujeres ya no le hace x2 de daño psicologico a Ruso."
+    ],
+    "compatibility": [
+      "Requiere Minecraft 26.3, Java 25 o superior y Fabric API 0.166 o superior."
+    ]
+  }
 }
