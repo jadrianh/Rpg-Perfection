@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.SemanticVersion;
+import net.fabricmc.loader.api.Version;
 import net.fabricmc.loader.api.VersionParsingException;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -143,7 +144,9 @@ public final class UpdateChecker {
                 );
                 return false;
             }
-            return remoteVersion.compareTo(installedVersion) > 0;
+            Version remoteComparable = remoteVersion;
+            Version installedComparable = installedVersion;
+            return remoteComparable.compareTo(installedComparable) > 0;
         } catch (VersionParsingException exception) {
             RpgPerfection.LOGGER.warn(
                 "No se pudieron comparar las versiones del mod (instalada v{}, remota v{}); se omite el aviso.",

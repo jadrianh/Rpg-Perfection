@@ -121,7 +121,7 @@ public class GoblinRangerEntity extends AbstractGoblinEntity {
                 this.chargeTimer = 20;
             }
 
-            if (distanceSqr > 64.0D) {
+            if (distanceSqr > 100.0D) {
                 this.ranger.getNavigation().moveTo(this.target, 0.9D);
             } else {
                 this.ranger.getNavigation().stop();

@@ -91,8 +91,10 @@ public class SpearGoblinEntity extends AbstractGoblinEntity {
                 this.cooldown = 60;
             }
 
-            if (distanceSqr > 4.0D) {
+            if (distanceSqr > 100.0D) {
                 this.spear.getNavigation().moveTo(this.target, 1.0D);
+            } else if (distanceSqr < 16.0D) {
+                this.spear.getNavigation().stop();
             } else {
                 this.spear.getNavigation().stop();
             }

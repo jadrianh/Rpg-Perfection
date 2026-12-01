@@ -142,8 +142,10 @@ public class BomberGoblinEntity extends AbstractGoblinEntity {
                 this.throwCooldown = THROW_INTERVAL;
             }
 
-            if (distanceSqr > MIN_THROW_DISTANCE_SQR) {
+            if (distanceSqr > 100.0D) {
                 this.bomber.getNavigation().moveTo(this.target, 1.0D);
+            } else if (distanceSqr < 25.0D) {
+                this.bomber.getNavigation().stop();
             } else {
                 this.bomber.getNavigation().stop();
             }
