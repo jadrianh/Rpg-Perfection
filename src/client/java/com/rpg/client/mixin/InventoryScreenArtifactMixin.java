@@ -6,8 +6,10 @@ import com.rpg.client.gui.widget.PresetTabButton;
 import com.rpg.client.state.ArtifactClientState;
 import com.rpg.config.RpgConfig;
 import com.rpg.inventory.artifact.ArtifactSlot;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -76,16 +78,22 @@ public abstract class InventoryScreenArtifactMixin {
         int leftPos = accessor.getLeftPos();
         int topPos = accessor.getTopPos();
 
-        // Actualizar dinámicamente posiciones si el libro de recetas alteró leftPos
+        // Sincronizar el estado expandido (puede cambiar desde fuera: recuperación de presets)
+        boolean expanded = ArtifactClientState.isExpanded();
         if (this.rpg$expandButton != null) {
             this.rpg$expandButton.setPosition(leftPos + 64, topPos + 9);
+            this.rpg$expandButton.setExpanded(expanded);
         }
         if (this.rpg$armorButton != null) {
             this.rpg$armorButton.setPosition(leftPos + 28, topPos + 9);
         }
         for (int i = 0; i < this.rpg$presetButtons.size(); i++) {
-            this.rpg$presetButtons.get(i).setPosition((leftPos - 32) + (i * 11), topPos - 12);
+            PresetTabButton tab = this.rpg$presetButtons.get(i);
+            tab.setPosition((leftPos - 32) + (i * 11), topPos - 12);
+            tab.visible = expanded;
+            tab.active = expanded;
         }
+        rpg$updateArtifactSlotsVisibility((InventoryScreen) (Object) this, expanded);
 
         // Renderizado del overlay del morral sobre la hotbar del inventario cuando está activo
         net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
@@ -147,6 +155,19 @@ public abstract class InventoryScreenArtifactMixin {
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void rpg$renderPresetTooltips(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+        // Banner de feedback de presets: se dibuja dentro de la pantalla del inventario,
+        // por encima del fondo, para que no lo tape la interfaz como ocurre con la action bar.
+        Component feedback = ArtifactClientState.getPresetFeedback();
+        if (feedback != null) {
+            Minecraft mc = Minecraft.getInstance();
+            int screenWidth = mc.getWindow().getGuiScaledWidth();
+            int textWidth = mc.font.width(feedback);
+            int x = (screenWidth - textWidth) / 2;
+            int y = 8;
+            extractor.fill(x - 4, y - 4, x + textWidth + 4, y + 11, 0xD0000000);
+            extractor.text(mc.font, feedback, x, y, 0xFFFFFFFF, true);
+        }
+
         if (!ArtifactClientState.isExpanded()) {
             return;
         }

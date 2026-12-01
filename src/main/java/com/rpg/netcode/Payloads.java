@@ -9,6 +9,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import com.rpg.RpgPerfection;
 import com.rpg.network.payload.ArtifactCooldownSyncS2CPayload;
+import com.rpg.network.payload.PresetRecoveryResultS2CPayload;
+import com.rpg.network.payload.PresetSwitchResultS2CPayload;
+import com.rpg.network.payload.RecoverPresetsC2SPayload;
 import com.rpg.network.payload.SwitchPresetC2SPayload;
 import com.rpg.network.payload.SyncPresetDataS2CPayload;
 import com.rpg.network.payload.TriggerArtifactC2SPayload;
@@ -963,6 +966,8 @@ public final class Payloads {
     public static void registerCommon() {
         // S2C
         PayloadTypeRegistry.clientboundPlay().register(SyncPresetDataS2CPayload.TYPE, SyncPresetDataS2CPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(PresetSwitchResultS2CPayload.TYPE, PresetSwitchResultS2CPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(PresetRecoveryResultS2CPayload.TYPE, PresetRecoveryResultS2CPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SyncArtifactInventoryPayload.TYPE, SyncArtifactInventoryPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenDialoguePlayPayload.TYPE, OpenDialoguePlayPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenDialogueEditorPayload.TYPE, OpenDialogueEditorPayload.CODEC);
@@ -990,6 +995,7 @@ public final class Payloads {
         PayloadTypeRegistry.serverboundPlay().register(com.rpg.network.payload.ToggleSatchelC2SPayload.TYPE, com.rpg.network.payload.ToggleSatchelC2SPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(com.rpg.network.payload.SatchelOffsetUpdateC2SPayload.TYPE, com.rpg.network.payload.SatchelOffsetUpdateC2SPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SwitchPresetC2SPayload.TYPE, SwitchPresetC2SPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(RecoverPresetsC2SPayload.TYPE, RecoverPresetsC2SPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(TriggerArtifactC2SPayload.TYPE, TriggerArtifactC2SPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ExecuteDialogueActionPayload.TYPE, ExecuteDialogueActionPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(RequestDialogueEditorPayload.TYPE, RequestDialogueEditorPayload.CODEC);
