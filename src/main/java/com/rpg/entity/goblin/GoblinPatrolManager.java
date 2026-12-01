@@ -1,5 +1,6 @@
 package com.rpg.entity.goblin;
 
+import com.rpg.entity.orc.OrcEntity;
 import com.rpg.registry.ModEntities;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
@@ -126,27 +127,31 @@ public class GoblinPatrolManager {
             return false;
         }
 
-        int melee = 3 + level.getRandom().nextInt(3); // 3-5 goblins (antes 1-2)
-        for (int i = 0; i < melee; i++) {
-            GoblinEntity goblin = spawnMember(
-                level, ModEntities.GOBLIN, offsetPos(level, origin, 8), routeTarget, false,
+        int followers = 4 + level.getRandom().nextInt(3); // 4-6 integrantes aleatorios
+        for (int i = 0; i < followers; i++) {
+            int roll = level.getRandom().nextInt(100);
+            EntityType<? extends AbstractGoblinEntity> type;
+            if (roll < 50) {
+                type = ModEntities.GOBLIN;
+            } else if (roll < 75) {
+                type = ModEntities.GOBLIN_RANGER;
+            } else if (roll < 90) {
+                type = ModEntities.SPEAR_GOBLIN;
+            } else {
+                type = ModEntities.BOMBER_GOBLIN;
+            }
+            AbstractGoblinEntity member = spawnMember(
+                level, type, offsetPos(level, origin, 8), routeTarget, false,
                 EntitySpawnReason.EVENT
             );
-            if (goblin != null) {
-                goblin.setSkin(i % 2); // piel normal / sanguinaria alterna
+            if (member instanceof GoblinEntity goblin) {
+                goblin.setSkin(level.getRandom().nextInt(2));
             }
         }
 
-        int spear = 1 + level.getRandom().nextInt(3); // 1-3 lancers (antes 0-2)
-        for (int i = 0; i < spear; i++) {
-            spawnMember(level, ModEntities.SPEAR_GOBLIN, offsetPos(level, origin, 10), routeTarget, false,
-                EntitySpawnReason.EVENT);
-        }
-
-        int bombers = 1 + level.getRandom().nextInt(2); // 1-2 bombers (antes 0-1)
-        for (int i = 0; i < bombers; i++) {
-            spawnMember(level, ModEntities.BOMBER_GOBLIN, offsetPos(level, origin, 10), routeTarget, false,
-                EntitySpawnReason.EVENT);
+        // Orco raro: probabilidad baja e independiente de la composicion de goblins
+        if (level.getRandom().nextFloat() < 0.20F) {
+            spawnOrc(level, offsetPos(level, origin, 10), routeTarget);
         }
 
         return true;
@@ -181,6 +186,14 @@ public class GoblinPatrolManager {
 
         level.addFreshEntity(entity);
         return entity;
+    }
+
+    private static void spawnOrc(ServerLevel level, BlockPos pos, BlockPos routeTarget) {
+        OrcEntity entity = ModEntities.ORC.create(level, EntitySpawnReason.EVENT);
+        if (entity == null) return;
+        entity.setPos(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
+        entity.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.EVENT, null);
+        level.addFreshEntity(entity);
     }
 
     private static boolean isCloseToVillage(ServerLevel level, BlockPos pos) {

@@ -1202,6 +1202,16 @@ public class ModItems {
         )
     );
 
+    public static final ResourceKey<Item> ORC_SPAWN_EGG_KEY = itemKey("orc_spawn_egg");
+    public static final Item ORC_SPAWN_EGG = registerItem(
+        ORC_SPAWN_EGG_KEY,
+        new SpawnEggItem(
+            new Item.Properties()
+                .setId(ORC_SPAWN_EGG_KEY)
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.ORC, new CompoundTag()))
+        )
+    );
+
     public static final ResourceKey<Item> WANDERING_EYE_SPAWN_EGG_KEY = itemKey("wandering_eye_spawn_egg");
     public static final Item WANDERING_EYE_SPAWN_EGG = registerItem(
         WANDERING_EYE_SPAWN_EGG_KEY,

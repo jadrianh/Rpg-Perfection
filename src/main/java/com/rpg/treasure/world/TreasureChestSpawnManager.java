@@ -40,6 +40,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 public final class TreasureChestSpawnManager {
 
     private static final int CHECK_INTERVAL_TICKS = 20;
+    private static final int SPAWN_RETRY_TICKS = 1200;
     private static final int MIN_SPAWN_RADIUS = 24;
     private static final int MAX_SPAWN_RADIUS = 64;
     private static final int MAX_ATTEMPTS_PER_CYCLE = 16;
@@ -154,8 +155,6 @@ public final class TreasureChestSpawnManager {
             return;
         }
 
-        data.setNextSpawnGameTime(gameTime + data.getSpawnIntervalTicks());
-
         List<ServerPlayer> candidates = new ArrayList<>();
         for (ServerPlayer player : overworld.players()) {
             if (!player.isSpectator()) {
@@ -163,6 +162,7 @@ public final class TreasureChestSpawnManager {
             }
         }
         if (candidates.isEmpty()) {
+            data.setNextSpawnGameTime(gameTime + SPAWN_RETRY_TICKS);
             return;
         }
 
@@ -173,9 +173,12 @@ public final class TreasureChestSpawnManager {
         for (int pIdx = 0; pIdx < maxPlayersToTry; pIdx++) {
             ServerPlayer anchor = candidates.get(pIdx);
             if (trySpawnNearPlayer(overworld, data, anchor, gameTime, random)) {
+                data.setNextSpawnGameTime(gameTime + data.getSpawnIntervalTicks());
                 return;
             }
         }
+
+        data.setNextSpawnGameTime(gameTime + SPAWN_RETRY_TICKS);
     }
 
     private static boolean trySpawnNearPlayer(

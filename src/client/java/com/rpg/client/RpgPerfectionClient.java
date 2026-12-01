@@ -177,6 +177,9 @@ public class RpgPerfectionClient implements ClientModInitializer {
         // Patrullas goblin (SPEC-17)
         com.rpg.client.render.goblin.GoblinRenderers.register();
 
+        // Orco elite
+        com.rpg.client.render.orc.OrcRenderers.register();
+
         // Renderizador de Rope Knot (renderiza el fence/wall subyacente)
         BlockEntityRendererRegistry.register(
             ModBlockEntities.ROPE_KNOT_BLOCK_ENTITY,

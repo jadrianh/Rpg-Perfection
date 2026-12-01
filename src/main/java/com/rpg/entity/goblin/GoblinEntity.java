@@ -16,9 +16,9 @@ public class GoblinEntity extends AbstractGoblinEntity {
 
     public static AttributeSupplier.Builder createAttributes() {
         return AbstractGoblinEntity.createAttributes()
-            .add(Attributes.MAX_HEALTH, 22.0D)
-            .add(Attributes.MOVEMENT_SPEED, 0.30D)
-            .add(Attributes.ATTACK_DAMAGE, 5.0D);
+            .add(Attributes.MAX_HEALTH, 18.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.28D)
+            .add(Attributes.ATTACK_DAMAGE, 3.0D);
     }
 
     @Override

@@ -1,5 +1,15 @@
 {
   "latest": "1.0.4",
   "download_url": "https://github.com/jadrianh/Rpg-Perfection/releases/latest",
-  "changelog": "Versión inicial del servidor."
+  "changelog": "Versión inicial del servidor.",
+  "release_notes": {
+    "summary": "Versión inicial del servidor.",
+    "added": [],
+    "changed": [],
+    "fixed": [],
+    "removed": [],
+    "compatibility": [
+      "Los clientes y el servidor deben usar exactamente la misma versión del mod."
+    ]
+  }
 }

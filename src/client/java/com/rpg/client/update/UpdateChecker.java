@@ -10,6 +10,8 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.SemanticVersion;
+import net.fabricmc.loader.api.VersionParsingException;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -108,7 +110,7 @@ public final class UpdateChecker {
                 return new RemoteVersion(latest, url, changes);
             })
             .thenAccept(version -> {
-                if (version == null || version.version().equals(installedVersion.get())) {
+                if (version == null || !isNewerVersion(version.version(), installedVersion.get())) {
                     return;
                 }
 
@@ -127,6 +129,30 @@ public final class UpdateChecker {
                 RpgPerfection.LOGGER.warn("No se pudo comprobar si hay actualizaciones.", error);
                 return null;
             });
+    }
+
+    private static boolean isNewerVersion(String remote, String installed) {
+        try {
+            SemanticVersion remoteVersion = SemanticVersion.parse(remote);
+            SemanticVersion installedVersion = SemanticVersion.parse(installed);
+            if (remoteVersion.hasWildcard() || installedVersion.hasWildcard()) {
+                RpgPerfection.LOGGER.warn(
+                    "No se pueden comparar versiones con comodines (instalada v{}, remota v{}); se omite el aviso.",
+                    installed,
+                    remote
+                );
+                return false;
+            }
+            return remoteVersion.compareTo(installedVersion) > 0;
+        } catch (VersionParsingException exception) {
+            RpgPerfection.LOGGER.warn(
+                "No se pudieron comparar las versiones del mod (instalada v{}, remota v{}); se omite el aviso.",
+                installed,
+                remote,
+                exception
+            );
+            return false;
+        }
     }
 
     private static String getJsonString(JsonObject json, String key) {

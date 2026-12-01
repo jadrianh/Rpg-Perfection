@@ -50,9 +50,9 @@ public abstract class AbstractGoblinEntity extends PatrollingMonster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, 20.0D)
+            .add(Attributes.MAX_HEALTH, 14.0D)
             .add(Attributes.MOVEMENT_SPEED, 0.28D)
-            .add(Attributes.ATTACK_DAMAGE, 5.0D)
+            .add(Attributes.ATTACK_DAMAGE, 2.5D)
             .add(Attributes.ARMOR, 1.0D)
             .add(Attributes.FOLLOW_RANGE, 24.0D);
     }
@@ -185,11 +185,11 @@ public abstract class AbstractGoblinEntity extends PatrollingMonster {
         protected void checkAndPerformAttack(LivingEntity target) {
             // MeleeAttackGoal llama a este método cada tick; solo animar si realmente golpea.
             boolean willHit = this.isTimeToAttack() && this.canPerformAttack(target);
-            super.checkAndPerformAttack(target);
             if (willHit && (this.goblin instanceof GoblinEntity || this.goblin instanceof SpearGoblinEntity)
                 && !this.goblin.level().isClientSide()) {
                 this.goblin.triggerAttackAnimation();
             }
+            super.checkAndPerformAttack(target);
         }
     }
 }

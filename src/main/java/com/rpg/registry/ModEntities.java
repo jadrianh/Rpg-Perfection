@@ -498,6 +498,21 @@ public class ModEntities {
             .build(WANDERING_EYE_KEY)
     );
 
+    // --- Orco elite (SPEC-orc) ---
+    public static final ResourceKey<EntityType<?>> ORC_KEY = ResourceKey.create(
+        Registries.ENTITY_TYPE,
+        Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "orc")
+    );
+    public static final EntityType<com.rpg.entity.orc.OrcEntity> ORC = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        ORC_KEY,
+        EntityType.Builder.<com.rpg.entity.orc.OrcEntity>of(com.rpg.entity.orc.OrcEntity::new, MobCategory.MONSTER)
+            .sized(0.9F, 1.9F)
+            .eyeHeight(1.7F)
+            .clientTrackingRange(8)
+            .build(ORC_KEY)
+    );
+
     // --- Prisma Craft Marine Mobs ---
     public static final ResourceKey<EntityType<?>> CRAB_KEY = ResourceKey.create(
         Registries.ENTITY_TYPE,
@@ -733,6 +748,7 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(SPEAR_GOBLIN, SpearGoblinEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(GOBLIN_RANGER, GoblinRangerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(BOMBER_GOBLIN, BomberGoblinEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ORC, com.rpg.entity.orc.OrcEntity.createAttributes());
 
         // Reglas de colocación (sin spawns por bioma: las patrullas las crea GoblinPatrolManager)
         SpawnPlacements.register(
@@ -758,6 +774,12 @@ public class ModEntities {
             SpawnPlacementTypes.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
             PatrollingMonster::checkPatrollingMonsterSpawnRules
+        );
+        SpawnPlacements.register(
+            ORC,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            Monster::checkMonsterSpawnRules
         );
 
         // Reglas de Spawn terrestres para Tanda 2
@@ -1161,6 +1183,15 @@ public class ModEntities {
         );
 
         // WANDERING_EYE ahora se spawnea vía WanderingEyeFlockHandler (handler custom, sin cap de MONSTER).
+
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
+            MobCategory.MONSTER,
+            ORC,
+            3,
+            1,
+            2
+        );
 
         RpgPerfection.LOGGER.info("ModEntities inicializado: Fauna hostil subterránea registrada.");
     }

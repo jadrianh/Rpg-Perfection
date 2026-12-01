@@ -27,7 +27,7 @@ public class BomberGoblinEntity extends AbstractGoblinEntity {
         return AbstractGoblinEntity.createAttributes()
             .add(Attributes.MAX_HEALTH, 16.0D)
             .add(Attributes.MOVEMENT_SPEED, 0.30D)
-            .add(Attributes.ATTACK_DAMAGE, 4.0D);
+            .add(Attributes.ATTACK_DAMAGE, 3.5D);
     }
 
     @Override
@@ -63,6 +63,8 @@ public class BomberGoblinEntity extends AbstractGoblinEntity {
         private LivingEntity target;
         private int throwCooldown = 0;
         private int seeTime = 0;
+        private boolean pendingThrow = false;
+        private int pendingTimer = 0;
 
         ThrowDynamiteGoal(BomberGoblinEntity bomber) {
             this.bomber = bomber;
@@ -94,12 +96,22 @@ public class BomberGoblinEntity extends AbstractGoblinEntity {
         public void stop() {
             this.target = null;
             this.seeTime = 0;
+            this.pendingThrow = false;
+            this.pendingTimer = 0;
         }
 
         @Override
         public void tick() {
             if (this.target == null) {
                 return;
+            }
+
+            if (this.pendingThrow) {
+                this.pendingTimer--;
+                if (this.pendingTimer <= 0) {
+                    this.spawnDynamite();
+                    this.pendingThrow = false;
+                }
             }
 
             double distanceSqr = this.bomber.distanceToSqr(this.target);
@@ -123,8 +135,10 @@ public class BomberGoblinEntity extends AbstractGoblinEntity {
             }
 
             if (canSee && this.seeTime >= 8 && distanceSqr <= MAX_THROW_DISTANCE_SQR
-                && this.throwCooldown <= 0) {
-                this.throwDynamite();
+                && this.throwCooldown <= 0 && !this.pendingThrow) {
+                this.bomber.triggerThrowAnimation();
+                this.pendingThrow = true;
+                this.pendingTimer = 10;
                 this.throwCooldown = THROW_INTERVAL;
             }
 
@@ -135,8 +149,10 @@ public class BomberGoblinEntity extends AbstractGoblinEntity {
             }
         }
 
-        private void throwDynamite() {
-            this.bomber.triggerThrowAnimation();
+        private void spawnDynamite() {
+            if (this.target == null || !this.target.isAlive()) {
+                return;
+            }
             DynamiteProjectileEntity projectile =
                 new DynamiteProjectileEntity(this.bomber.level(), this.bomber);
 

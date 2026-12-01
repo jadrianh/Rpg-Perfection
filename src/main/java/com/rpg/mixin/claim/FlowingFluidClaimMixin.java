@@ -26,9 +26,10 @@ public abstract class FlowingFluidClaimMixin {
         CallbackInfo ci
     ) {
         if (level instanceof Level world && !world.isClientSide()) {
-            if (ClaimSavedData.isClaimed(world, pos)) {
+            ClaimSavedData claims = ClaimSavedData.get(world);
+            if (claims != null && claims.isClaimed(pos)) {
                 BlockPos fromPos = pos.relative(direction.getOpposite());
-                if (!ClaimSavedData.isClaimed(world, fromPos) || !ClaimSavedData.isSameClaim(world, fromPos, pos)) {
+                if (!claims.isClaimed(fromPos) || !claims.isSameClaim(fromPos, pos)) {
                     ci.cancel();
                 }
             }
