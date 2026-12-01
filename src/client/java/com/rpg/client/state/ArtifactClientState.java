@@ -1,5 +1,7 @@
 package com.rpg.client.state;
 
+import com.rpg.equipment.preset.EquipmentPresetManager;
+
 public final class ArtifactClientState {
 
     private static boolean expanded = false;
@@ -35,7 +37,7 @@ public final class ArtifactClientState {
     }
 
     public static void setActivePresetIndex(int index) {
-        activePresetIndex = index;
+        activePresetIndex = Math.clamp(index, 0, EquipmentPresetManager.PRESET_COUNT - 1);
     }
 
     public static int getSwitchCooldownTicks() {
@@ -43,7 +45,7 @@ public final class ArtifactClientState {
     }
 
     public static void setSwitchCooldownTicks(int ticks) {
-        switchCooldownTicks = ticks;
+        switchCooldownTicks = Math.clamp(ticks, 0, EquipmentPresetManager.SWITCH_COOLDOWN_DEFAULT);
     }
 
     public static int getCombatLockTicks() {
@@ -51,7 +53,13 @@ public final class ArtifactClientState {
     }
 
     public static void setCombatLockTicks(int ticks) {
-        combatLockTicks = ticks;
+        combatLockTicks = Math.clamp(ticks, 0, EquipmentPresetManager.COMBAT_LOCK_DEFAULT);
+    }
+
+    public static void resetPresetSyncState() {
+        activePresetIndex = 0;
+        switchCooldownTicks = 0;
+        combatLockTicks = 0;
     }
 
     public static void clientTick() {

@@ -56,20 +56,12 @@ public class PresetTabButton extends AbstractWidget {
             return;
         }
 
-        if (ArtifactClientState.getActivePresetIndex() == this.presetIndex) {
-            return;
-        }
-
-        if (ArtifactClientState.getCombatLockTicks() > 0 || ArtifactClientState.getSwitchCooldownTicks() > 0) {
-            return;
-        }
-
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null && mc.player.containerMenu != null && !mc.player.containerMenu.getCarried().isEmpty()) {
+        if (mc.player == null) {
             return;
         }
 
-        playButtonClickSound(Minecraft.getInstance().getSoundManager());
+        playButtonClickSound(mc.getSoundManager());
         ClientPlayNetworking.send(new SwitchPresetC2SPayload(this.presetIndex));
     }
 

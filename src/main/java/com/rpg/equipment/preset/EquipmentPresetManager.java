@@ -6,6 +6,8 @@ import com.rpg.netcode.Payloads;
 import com.rpg.network.payload.SyncPresetDataS2CPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -57,7 +59,7 @@ public class EquipmentPresetManager {
     }
 
     public void setCombatLockTicks(int ticks) {
-        this.combatLockTicks = ticks;
+        this.combatLockTicks = Math.clamp(ticks, 0, COMBAT_LOCK_DEFAULT);
     }
 
     public PresetData getPreset(int index) {
@@ -83,9 +85,17 @@ public class EquipmentPresetManager {
             return false;
         }
         if (!this.canSwitch()) {
+            String messageKey = this.combatLockTicks > 0
+                ? "rpg.preset.switch.blocked_combat"
+                : "rpg.preset.switch.blocked_cooldown";
+            player.sendSystemMessage(Component.translatable(messageKey).withStyle(ChatFormatting.RED), true);
             return false;
         }
         if (!player.containerMenu.getCarried().isEmpty()) {
+            player.sendSystemMessage(
+                Component.translatable("rpg.preset.switch.blocked_cursor").withStyle(ChatFormatting.RED),
+                true
+            );
             return false;
         }
 
@@ -164,11 +174,15 @@ public class EquipmentPresetManager {
     }
 
     public void tick(Player player) {
+        boolean wasBlocked = !this.canSwitch();
         if (this.switchCooldownTicks > 0) {
             this.switchCooldownTicks--;
         }
         if (this.combatLockTicks > 0) {
             this.combatLockTicks--;
+        }
+        if (wasBlocked && this.canSwitch() && player instanceof ServerPlayer serverPlayer) {
+            this.syncToClient(serverPlayer);
         }
     }
 
@@ -202,8 +216,6 @@ public class EquipmentPresetManager {
         }
 
         output.putInt("ActivePresetIndex", this.activePresetIndex);
-        output.putInt("SwitchCooldownTicks", this.switchCooldownTicks);
-        output.putInt("CombatLockTicks", this.combatLockTicks);
 
         for (int i = 0; i < PRESET_COUNT; i++) {
             ValueOutput childOutput = output.child("Preset_" + i);
@@ -213,8 +225,8 @@ public class EquipmentPresetManager {
 
     public void load(ValueInput input) {
         this.activePresetIndex = Math.clamp(input.getIntOr("ActivePresetIndex", 0), 0, PRESET_COUNT - 1);
-        this.switchCooldownTicks = input.getIntOr("SwitchCooldownTicks", 0);
-        this.combatLockTicks = input.getIntOr("CombatLockTicks", 0);
+        this.switchCooldownTicks = 0;
+        this.combatLockTicks = 0;
 
         for (int i = 0; i < PRESET_COUNT; i++) {
             ValueInput childInput = input.childOrEmpty("Preset_" + i);
@@ -225,8 +237,8 @@ public class EquipmentPresetManager {
     public void copyFrom(EquipmentPresetManager other) {
         if (other == null) return;
         this.activePresetIndex = other.activePresetIndex;
-        this.switchCooldownTicks = other.switchCooldownTicks;
-        this.combatLockTicks = other.combatLockTicks;
+        this.switchCooldownTicks = 0;
+        this.combatLockTicks = 0;
         for (int i = 0; i < PRESET_COUNT; i++) {
             this.presets[i].copyFrom(other.presets[i]);
         }

@@ -11,6 +11,7 @@ import com.rpg.network.payload.ArtifactCooldownSyncS2CPayload;
 import com.rpg.network.payload.RageSyncS2CPayload;
 import com.rpg.network.payload.SyncPresetDataS2CPayload;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
@@ -45,6 +46,10 @@ public final class ClientArtifactNetcode {
                     holder.rpg$getPresetManager().setActivePresetIndex(payload.activeIndex());
                 }
             });
+        });
+
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            ArtifactClientState.resetPresetSyncState();
         });
 
         ClientPlayNetworking.registerGlobalReceiver(ArtifactCooldownSyncS2CPayload.TYPE, (payload, context) -> {

@@ -254,7 +254,10 @@ public class RpgPerfection implements ModInitializer {
             ServerPlayer player = context.player();
             context.server().execute(() -> {
                 if (player instanceof com.rpg.equipment.preset.IEquipmentPresetHolder holder) {
-                    holder.rpg$getPresetManager().switchPreset(player, payload.targetIndex());
+                    var presetManager = holder.rpg$getPresetManager();
+                    if (!presetManager.switchPreset(player, payload.targetIndex())) {
+                        presetManager.syncToClient(player);
+                    }
                 }
             });
         });
