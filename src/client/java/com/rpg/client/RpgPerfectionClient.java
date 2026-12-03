@@ -264,6 +264,7 @@ public class RpgPerfectionClient implements ClientModInitializer {
         com.rpg.client.key.ArtifactKeyBindings.init();
         com.rpg.client.key.BackpackKeyBinding.init();
         com.rpg.client.key.SatchelKeyBinding.init();
+        com.rpg.client.key.PresetRecoveryKeyBinding.init();
         com.rpg.client.netcode.ClientTemperatureNetcode.registerReceivers();
         // 3a. Ticks de cliente para hotkeys, zoom e iluminacion dinamica
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {

@@ -28,12 +28,16 @@ import com.rpg.item.RpgItems;
 import com.rpg.netcode.Payloads;
 import com.rpg.netcode.ServerDialogueNetcode;
 import com.rpg.network.VersionHandshake;
+import com.rpg.network.payload.PresetRecoveryResultS2CPayload;
+import com.rpg.network.payload.PresetSwitchResultS2CPayload;
+import com.rpg.network.payload.RecoverPresetsC2SPayload;
 import com.rpg.system.dialogue.DialogueTreeManager;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -255,9 +259,50 @@ public class RpgPerfection implements ModInitializer {
             context.server().execute(() -> {
                 if (player instanceof com.rpg.equipment.preset.IEquipmentPresetHolder holder) {
                     var presetManager = holder.rpg$getPresetManager();
-                    if (!presetManager.switchPreset(player, payload.targetIndex())) {
+                    boolean cursorBefore = !player.containerMenu.getCarried().isEmpty();
+                    var result = presetManager.switchPreset(player, payload.targetIndex());
+                    ServerPlayNetworking.send(player, new PresetSwitchResultS2CPayload(result.ordinal(), payload.targetIndex()));
+                    if (result != com.rpg.equipment.preset.EquipmentPresetManager.SwitchResult.SUCCESS) {
                         presetManager.syncToClient(player);
                     }
+                    RpgPerfection.LOGGER.info(
+                        "[Presets] intento jugador={} target={} activo={} combate={} cd={} cursorAntes={} resultado={}",
+                        player.getName().getString(),
+                        payload.targetIndex(),
+                        presetManager.getActivePresetIndex(),
+                        presetManager.getCombatLockTicks(),
+                        presetManager.getSwitchCooldownTicks(),
+                        cursorBefore,
+                        result
+                    );
+                }
+            });
+        });
+
+        ServerPlayNetworking.registerGlobalReceiver(RecoverPresetsC2SPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            context.server().execute(() -> {
+                if (player instanceof com.rpg.equipment.preset.IEquipmentPresetHolder holder) {
+                    var presetManager = holder.rpg$getPresetManager();
+                    var result = presetManager.recover(player, false);
+                    ServerPlayNetworking.send(player, new PresetRecoveryResultS2CPayload(
+                        result.cursorMoved(),
+                        result.cursorBlocked(),
+                        result.combatCleared(),
+                        result.combatBlocked(),
+                        result.cooldownCleared(),
+                        result.rateLimited()
+                    ));
+                    RpgPerfection.LOGGER.info(
+                        "[Presets] recuperacion jugador={} cursorMovido={} cursorBloqueado={} combateLimpiado={} combateBloqueado={} cdLimpiado={} limitado={}",
+                        player.getName().getString(),
+                        result.cursorMoved(),
+                        result.cursorBlocked(),
+                        result.combatCleared(),
+                        result.combatBlocked(),
+                        result.cooldownCleared(),
+                        result.rateLimited()
+                    );
                 }
             });
         });
@@ -412,7 +457,9 @@ public class RpgPerfection implements ModInitializer {
             BankCommand.register(dispatcher);
             ClaimCommand.register(dispatcher);
             BloodMoonCommand.register(dispatcher);
-            com.rpg.command.MaintenanceCommand.register(dispatcher);        });
+            com.rpg.command.MaintenanceCommand.register(dispatcher);
+            com.rpg.command.PresetCommand.register(dispatcher);
+        });
 
         // Inicializacion del sistema de protección de claims de territorio
         ClaimProtectionEvents.init();

@@ -1,25 +1,20 @@
 {
-  "latest": "1.0.4",
+  "latest": "1.0.5",
   "download_url": "https://github.com/jadrianh/Rpg-Perfection/releases/tag/v1.0.5",
-  "changelog": "Añade el orco y mejora protecciones y estabilidad.",
+  "changelog": "Corrige el bloqueo del sistema de presets, mejora el feedback en el inventario y añade recuperación con Ctrl+Shift+P y comando de operador.",
   "release_notes": {
     "summary": "Nuevo contenido y mejoras generales para WaldiMonki.",
-    "added": [
-      "Añadido el enemigo elite orco.",
-      "Añadido el enemigo elite orco dentro del pool de spawn de las patrullas de goblins"
-    ],
+    "added": [ ],
     "changed": [
-      "Mejorados el comportamiento, modelos, y animaciones de los goblins.",
-      "Ajustados las estadisticas de los mobs dentro de las patrullas de goblins"
+      "Se mejoro y volvio a agregar la feature a modo de prueba: 'Leer' para el usuario RAGNAR"
     ],
     "fixed": [
-      "Corregida la protección de claims frente a pistones, fluidos y explosiones.",
-      "Corregida una falla de sincronizacion servidor -> cliente al cambiar de presets."
+      "El objeto del cursor ya no bloquea el cambio de preset: se devuelve al inventario de forma segura.",
+      "Los rechazos de cambio de preset ahora muestran un aviso visible dentro del inventario.",
+      "El candado de combate solo se arma con daño de criaturas o proyectiles, no con temperatura, sangrado o arena movediza.",
+      "Añadida recuperación de presets con Ctrl+Shift+P en el inventario y comandos de operador /rpg presets recover|force."
     ],
-    "removed": [
-      "Se elimino la capacidad de leer de Waldemar.",
-      "Las mujeres ya no le hace x2 de daño psicologico a Ruso."
-    ],
+    "removed": [ ],
     "compatibility": [
       "Requiere Minecraft 26.3, Java 25 o superior y Fabric API 0.166 o superior."
     ]

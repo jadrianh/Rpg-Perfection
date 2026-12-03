@@ -97,6 +97,8 @@ public class PresetTabButton extends AbstractWidget {
         boolean isActive = (ArtifactClientState.getActivePresetIndex() == this.presetIndex);
         int combatTicks = ArtifactClientState.getCombatLockTicks();
         int cooldownTicks = ArtifactClientState.getSwitchCooldownTicks();
+        boolean cursorBusy = Minecraft.getInstance().player != null
+            && !Minecraft.getInstance().player.containerMenu.getCarried().isEmpty();
 
         List<ClientTooltipComponent> components = new ArrayList<>();
         String title = "§6§lPreset " + (this.presetIndex + 1);
@@ -118,6 +120,10 @@ public class PresetTabButton extends AbstractWidget {
         } else if (isActive) {
             components.add(ClientTooltipComponent.create(
                 Component.literal("§7Perfil de equipamiento activo").getVisualOrderText()
+            ));
+        } else if (cursorBusy) {
+            components.add(ClientTooltipComponent.create(
+                Component.translatable("rpg.preset.switch.tooltip_cursor").getVisualOrderText()
             ));
         } else {
             components.add(ActionPromptTooltipComponent.leftClick("Equipar perfil"));
