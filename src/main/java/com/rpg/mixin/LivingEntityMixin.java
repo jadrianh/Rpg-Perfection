@@ -4,10 +4,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.monster.illager.Illusioner;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.Vec3;
 import com.rpg.handler.GoldAffinityHandler;
 import org.spongepowered.asm.mixin.Mixin;
@@ -58,5 +62,38 @@ public abstract class LivingEntityMixin {
     @Inject(method = "travel", at = @At("TAIL"))
     private void rpg$handleGoldenLadderMovement(Vec3 travelVector, CallbackInfo ci) {
         GoldAffinityHandler.handleGoldenLadderMovement((LivingEntity) (Object) this);
+    }
+
+    @Inject(method = "shouldDropLoot", at = @At("RETURN"), cancellable = true)
+    private void rpg$requirePlayerInterventionForMobLoot(ServerLevel level, CallbackInfoReturnable<Boolean> cir) {
+        if (!cir.getReturnValue()) {
+            return;
+        }
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (self instanceof Mob mob
+                && mob.getLastHurtByPlayerMemoryTime() <= 0
+                && !(mob instanceof WitherBoss)
+                && !(mob instanceof EnderDragon)) {
+            cir.setReturnValue(false);
+        }
+    }
+
+    @Inject(method = "dropAllDeathLoot", at = @At("TAIL"))
+    private void rpg$dropPreservedMobItems(ServerLevel level, DamageSource damageSource, CallbackInfo ci) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (self instanceof Mob mob
+                && !mob.isBaby()
+                && mob.getLastHurtByPlayerMemoryTime() <= 0
+                && !(mob instanceof WitherBoss)
+                && !(mob instanceof EnderDragon)
+                && Boolean.TRUE.equals(level.getGameRules().get(GameRules.MOB_DROPS))) {
+            for (EquipmentSlot slot : EquipmentSlot.VALUES) {
+                ItemStack stack = mob.getItemBySlot(slot);
+                if (!stack.isEmpty() && mob.getDropChances().isPreserved(slot)) {
+                    mob.spawnAtLocation(level, stack);
+                    mob.setItemSlot(slot, ItemStack.EMPTY);
+                }
+            }
+        }
     }
 }

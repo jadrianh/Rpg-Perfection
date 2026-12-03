@@ -16,6 +16,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gamerules.GameRules;
 
 /**
  * Restricciones y recompensas jugables de la Luna Sangrienta.
@@ -50,13 +51,16 @@ public final class BloodMoonGameplayHandler {
         if (!BloodMoonManager.isBloodMoonActive(level)) {
             return;
         }
+        if (entity.getLastHurtByPlayerMemoryTime() <= 0) {
+            return;
+        }
 
         int xpReward = monster.getExperienceReward(level, monster.getLastAttacker());
         if (xpReward > 0) {
             ExperienceOrb.award(level, entity.position(), xpReward);
         }
 
-        if (isSurfaceHostile(level, entity)) {
+        if (Boolean.TRUE.equals(level.getGameRules().get(GameRules.MOB_DROPS)) && isSurfaceHostile(level, entity)) {
             if (level.getRandom().nextFloat() < 0.15F) {
                 entity.spawnAtLocation(level, new ItemStack(ModItems.SOUL_SHARD));
             }

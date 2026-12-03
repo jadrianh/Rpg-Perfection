@@ -20,6 +20,9 @@
 		],
 		"client": [
 			"com.rpg.client.RpgPerfectionClient"
+		],
+		"fabric-gametest": [
+			"com.rpg.treasure.world.TreasureChestGameTests"
 		]
 	},
 	"mixins": [

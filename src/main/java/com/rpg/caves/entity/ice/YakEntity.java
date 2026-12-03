@@ -112,6 +112,9 @@ public class YakEntity extends Animal {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean hitByPlayer) {
         super.dropCustomDeathLoot(level, damageSource, hitByPlayer);
+        if (!hitByPlayer) {
+            return;
+        }
         int meatCount = 1 + this.random.nextInt(3);
         ItemStack meat = new ItemStack(this.isOnFire() ? IceCaveItems.COOKED_YAK_MEAT : IceCaveItems.YAK_MEAT, meatCount);
         this.spawnAtLocation(level, meat);

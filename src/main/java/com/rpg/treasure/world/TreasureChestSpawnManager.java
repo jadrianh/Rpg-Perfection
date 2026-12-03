@@ -41,6 +41,7 @@ public final class TreasureChestSpawnManager {
 
     private static final int CHECK_INTERVAL_TICKS = 20;
     private static final int SPAWN_RETRY_TICKS = 1200;
+    private static final int INITIAL_SPAWN_DELAY_TICKS = 1200;
     private static final int MIN_SPAWN_RADIUS = 24;
     private static final int MAX_SPAWN_RADIUS = 64;
     private static final int MAX_ATTEMPTS_PER_CYCLE = 16;
@@ -55,6 +56,7 @@ public final class TreasureChestSpawnManager {
 
     public static void init() {
         ServerTickEvents.END_SERVER_TICK.register(TreasureChestSpawnManager::onEndServerTick);
+        ServerLifecycleEvents.SERVER_STARTED.register(TreasureChestSpawnManager::scheduleInitialSpawn);
         ServerLifecycleEvents.SERVER_STOPPING.register(PENDING_CHUNK_REMOVALS::remove);
         ServerChunkEvents.CHUNK_LOAD.register((level, chunk, generated) -> {
             MinecraftServer server = level.getServer();
@@ -65,6 +67,17 @@ public final class TreasureChestSpawnManager {
             }
         });
         RpgPerfection.LOGGER.info("TreasureChestSpawnManager inicializado para servidor 24/7.");
+    }
+
+    private static void scheduleInitialSpawn(MinecraftServer server) {
+        TreasureChestSavedData data = TreasureChestSavedData.get(server);
+        long gameTime = server.overworld().getGameTime();
+        long earliestSpawn = gameTime + INITIAL_SPAWN_DELAY_TICKS;
+        if (data.getActiveChests().isEmpty()
+            && (data.getNextSpawnGameTime() < 0L || data.getNextSpawnGameTime() > earliestSpawn)) {
+            data.setNextSpawnGameTime(earliestSpawn);
+            RpgPerfection.LOGGER.info("Primer spawn de cofre programado en {} ticks.", INITIAL_SPAWN_DELAY_TICKS);
+        }
     }
 
     private static void onEndServerTick(MinecraftServer server) {
@@ -178,6 +191,12 @@ public final class TreasureChestSpawnManager {
             }
         }
 
+        RpgPerfection.LOGGER.warn(
+            "No se pudo generar un cofre de tesoro: {} jugador(es) elegible(s), hasta {} intentos por jugador. Se reintentará en {} ticks.",
+            maxPlayersToTry,
+            MAX_ATTEMPTS_PER_CYCLE,
+            SPAWN_RETRY_TICKS
+        );
         data.setNextSpawnGameTime(gameTime + SPAWN_RETRY_TICKS);
     }
 
@@ -219,27 +238,47 @@ public final class TreasureChestSpawnManager {
 
             TreasureChestVariant variant = TreasureChestVariant.rollWeighted(random);
             Direction facing = Direction.Plane.HORIZONTAL.getRandomDirection(random);
-            boolean waterlogged = level.getFluidState(candidate).getType() == Fluids.WATER;
-            BlockState chestState = ModBlocks.TREASURE_CHEST.defaultBlockState()
-                .setValue(TreasureChestBlock.VARIANT, variant)
-                .setValue(TreasureChestBlock.FACING, facing)
-                .setValue(TreasureChestBlock.WATERLOGGED, waterlogged);
-
-            if (!level.setBlock(candidate, chestState, Block.UPDATE_ALL)) {
-                continue;
+            if (placeChestAt(level, data, candidate, variant, facing, gameTime)) {
+                return true;
             }
-
-            long expiresAt = gameTime + data.getChestLifetimeTicks();
-            BlockEntity be = level.getBlockEntity(candidate);
-            if (be instanceof TreasureChestBlockEntity chest) {
-                chest.setNaturalSpawn(true);
-                chest.setExpiresAtGameTime(expiresAt);
-            }
-
-            data.addActiveChest(level.dimension(), candidate, variant, expiresAt);
-            return true;
         }
         return false;
+    }
+
+    static boolean placeChestAt(
+        ServerLevel level,
+        TreasureChestSavedData data,
+        BlockPos pos,
+        TreasureChestVariant variant,
+        Direction facing,
+        long gameTime
+    ) {
+        if (!isValidChestSpot(level, pos)) {
+            return false;
+        }
+
+        boolean waterlogged = level.getFluidState(pos).getType() == Fluids.WATER;
+        BlockState chestState = ModBlocks.TREASURE_CHEST.defaultBlockState()
+            .setValue(TreasureChestBlock.VARIANT, variant)
+            .setValue(TreasureChestBlock.FACING, facing)
+            .setValue(TreasureChestBlock.WATERLOGGED, waterlogged);
+        if (!level.setBlock(pos, chestState, Block.UPDATE_ALL)) {
+            return false;
+        }
+
+        long expiresAt = gameTime + data.getChestLifetimeTicks();
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity instanceof TreasureChestBlockEntity chest) {
+            chest.setNaturalSpawn(true);
+            chest.setExpiresAtGameTime(expiresAt);
+        } else {
+            level.removeBlock(pos, false);
+            RpgPerfection.LOGGER.error("No se creó BlockEntity para el cofre de tesoro en {}.", pos);
+            return false;
+        }
+
+        data.addActiveChest(level.dimension(), pos, variant, expiresAt);
+        return true;
     }
 
     private static BlockPos findSurfaceSpot(ServerLevel level, int x, int z) {

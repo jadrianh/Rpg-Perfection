@@ -115,33 +115,34 @@ public class DragullagerEntity extends Monster {
     }
 
     @Override
-    public void die(DamageSource damageSource) {
-        super.die(damageSource);
+    protected void dropCustomDeathLoot(ServerLevel serverLevel, DamageSource damageSource, boolean recentlyHit) {
+        super.dropCustomDeathLoot(serverLevel, damageSource, recentlyHit);
+        if (!recentlyHit) {
+            return;
+        }
 
-        if (this.level() instanceof ServerLevel serverLevel) {
-            // 2 a 6 esmeraldas (100%)
-            int emeralds = 2 + this.random.nextInt(5);
-            this.spawnAtLocation(serverLevel, new ItemStack(Items.EMERALD, emeralds));
+        // 2 a 6 esmeraldas (100%)
+        int emeralds = 2 + this.random.nextInt(5);
+        this.spawnAtLocation(serverLevel, new ItemStack(Items.EMERALD, emeralds));
 
-            // 1 Bloody Tear (12%)
-            if (this.random.nextFloat() < 0.12F) {
-                this.spawnAtLocation(serverLevel, new ItemStack(ModItems.BLOODY_TEAR));
-            }
+        // 1 Bloody Tear (12%)
+        if (this.random.nextFloat() < 0.12F) {
+            this.spawnAtLocation(serverLevel, new ItemStack(ModItems.BLOODY_TEAR));
+        }
 
-            // 1 Totem of Undying (3%)
-            if (this.random.nextFloat() < 0.03F) {
-                this.spawnAtLocation(serverLevel, new ItemStack(Items.TOTEM_OF_UNDYING));
-            }
+        // 1 Totem of Undying (3%)
+        if (this.random.nextFloat() < 0.03F) {
+            this.spawnAtLocation(serverLevel, new ItemStack(Items.TOTEM_OF_UNDYING));
+        }
 
-            // 1 Tattered Tome (1.5%)
-            if (this.random.nextFloat() < 0.015F) {
-                this.spawnAtLocation(serverLevel, new ItemStack(ModItems.TATTERED_TOME));
-            }
+        // 1 Tattered Tome (1.5%)
+        if (this.random.nextFloat() < 0.015F) {
+            this.spawnAtLocation(serverLevel, new ItemStack(ModItems.TATTERED_TOME));
+        }
 
-            // 1 Mask of Hunger (25% - drop exclusivo de Dragullager)
-            if (this.random.nextFloat() < 0.25F) {
-                this.spawnAtLocation(serverLevel, new ItemStack(ModItems.MASK_OF_HUNGER));
-            }
+        // 1 Mask of Hunger (25% - drop exclusivo de Dragullager)
+        if (this.random.nextFloat() < 0.25F) {
+            this.spawnAtLocation(serverLevel, new ItemStack(ModItems.MASK_OF_HUNGER));
         }
     }
 

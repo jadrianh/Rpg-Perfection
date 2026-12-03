@@ -1386,5 +1386,11 @@
   "item.rpg-perfection.hoglin_helmet": "Hoglin Hide Helmet",
   "item.rpg-perfection.hoglin_chestplate": "Hoglin Hide Chestplate",
   "item.rpg-perfection.hoglin_leggings": "Hoglin Hide Leggings",
-  "item.rpg-perfection.hoglin_boots": "Hoglin Hide Boots"
+  "item.rpg-perfection.hoglin_boots": "Hoglin Hide Boots",
+  "rpg.command.spawn.started": "Teleporting to world spawn in %s seconds. Do not move or take damage.",
+  "rpg.command.spawn.countdown": "Teleporting to world spawn in %ss...",
+  "rpg.command.spawn.already_pending": "You already have a /spawn teleport in progress.",
+  "rpg.command.spawn.cancelled_move": "Teleport to world spawn cancelled because you moved.",
+  "rpg.command.spawn.cancelled_damage": "Teleport to world spawn cancelled because you took damage.",
+  "rpg.command.spawn.success": "Teleported to world spawn."
 }

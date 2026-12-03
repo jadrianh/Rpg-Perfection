@@ -182,6 +182,9 @@ public class CrabEntity extends Animal {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, damageSource, recentlyHit);
+        if (!recentlyHit) {
+            return;
+        }
         int meatCount = 1 + this.random.nextInt(2);
         this.spawnAtLocation(level, new ItemStack(ModItems.CRAB_MEAT, meatCount));
 

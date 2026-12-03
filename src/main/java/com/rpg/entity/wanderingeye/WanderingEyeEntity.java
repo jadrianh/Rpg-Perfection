@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -297,11 +298,21 @@ public class WanderingEyeEntity extends Monster {
                 || this.idleCooldown <= 0
                 || this.eye.position().distanceToSqr(this.idleTarget) < 4.0D) {
                 Vec3 origin = this.eye.position();
-                this.idleTarget = origin.add(
-                    (this.eye.getRandom().nextDouble() - 0.5D) * 12.0D,
-                    (this.eye.getRandom().nextDouble() - 0.5D) * 6.0D,
-                    (this.eye.getRandom().nextDouble() - 0.5D) * 12.0D
+                double tx = origin.x + (this.eye.getRandom().nextDouble() - 0.5D) * 12.0D;
+                double tz = origin.z + (this.eye.getRandom().nextDouble() - 0.5D) * 12.0D;
+                double ty = origin.y + (this.eye.getRandom().nextDouble() - 0.5D) * 6.0D;
+                int surfaceY = this.eye.level().getHeight(
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    (int) Math.floor(tx),
+                    (int) Math.floor(tz)
                 );
+                ty = Math.max(ty, surfaceY + 2.0D);
+                Vec3 candidate = new Vec3(tx, ty, tz);
+                if (this.isClearAirTarget(candidate)) {
+                    this.idleTarget = candidate;
+                } else {
+                    this.idleTarget = new Vec3(tx, surfaceY + 3.0D, tz);
+                }
                 this.idleCooldown = 100 + this.eye.getRandom().nextInt(100);
                 this.lastNavigationTarget = null;
                 this.navigationCooldown = 0;
@@ -309,6 +320,13 @@ public class WanderingEyeEntity extends Monster {
             }
             this.navigateTo(this.idleTarget, 0.75D);
             this.eye.getLookControl().setLookAt(this.idleTarget.x, this.idleTarget.y, this.idleTarget.z);
+        }
+
+        private boolean isClearAirTarget(Vec3 target) {
+            BlockPos pos = BlockPos.containing(target);
+            Level level = this.eye.level();
+            return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()
+                && level.getFluidState(pos).isEmpty();
         }
 
         private void navigateTo(Vec3 target, double speed) {
@@ -321,7 +339,7 @@ public class WanderingEyeEntity extends Monster {
                 return;
             }
 
-            if (!this.eye.getNavigation().moveTo(target.x, target.y, target.z, speed)) {
+            if (!this.eye.getNavigation().moveTo(target.x, target.y, target.z, speed) && this.isClearAirTarget(target)) {
                 this.eye.getMoveControl().setWantedPosition(target.x, target.y, target.z, speed);
             }
             this.lastNavigationTarget = target;

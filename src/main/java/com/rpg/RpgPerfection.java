@@ -162,8 +162,8 @@ public class RpgPerfection implements ModInitializer {
         com.rpg.handler.DifficultyCleanupHandler.init();
         com.rpg.temperature.TemperatureManager.init();
         com.rpg.temperature.TemperatureLootHandler.init();
-        com.rpg.handler.RatPlagueHandler.init();
         com.rpg.handler.WanderingEyeFlockHandler.init();
+        com.rpg.handler.SpawnTeleportHandler.init();
 
         // Manejo de muerte con Gravestones
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, damageSource, damageAmount) -> {
@@ -459,6 +459,7 @@ public class RpgPerfection implements ModInitializer {
             BloodMoonCommand.register(dispatcher);
             com.rpg.command.MaintenanceCommand.register(dispatcher);
             com.rpg.command.PresetCommand.register(dispatcher);
+            com.rpg.command.SpawnCommand.register(dispatcher);
         });
 
         // Inicializacion del sistema de protección de claims de territorio

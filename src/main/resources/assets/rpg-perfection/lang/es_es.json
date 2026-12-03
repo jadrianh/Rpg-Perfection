@@ -1387,5 +1387,11 @@
   "item.rpg-perfection.hoglin_helmet": "Casco de Piel de Hoglin",
   "item.rpg-perfection.hoglin_chestplate": "Peto de Piel de Hoglin",
   "item.rpg-perfection.hoglin_leggings": "Pantalones de Piel de Hoglin",
-  "item.rpg-perfection.hoglin_boots": "Botas de Piel de Hoglin"
+  "item.rpg-perfection.hoglin_boots": "Botas de Piel de Hoglin",
+  "rpg.command.spawn.started": "Teletransportando al spawn del mundo en %s segundos. No te muevas ni recibas daño.",
+  "rpg.command.spawn.countdown": "Teletransportando al spawn en %ss...",
+  "rpg.command.spawn.already_pending": "Ya tienes un teletransporte a /spawn en curso.",
+  "rpg.command.spawn.cancelled_move": "Teletransporte cancelado porque te moviste.",
+  "rpg.command.spawn.cancelled_damage": "Teletransporte cancelado porque recibiste daño.",
+  "rpg.command.spawn.success": "Teletransportado al spawn del mundo."
 }

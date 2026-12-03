@@ -1,6 +1,5 @@
 package com.rpg.handler;
 
-import com.rpg.entity.cave.RatEntity;
 import com.rpg.entity.goblin.GoblinPatrolManager;
 import com.rpg.entity.predator.dragullager.DragullagerEntity;
 import com.rpg.entity.predator.werewolf.WerewolfEntity;
@@ -47,7 +46,6 @@ public final class BloodMoonSpawnHandler {
     private static final List<EntityType<? extends Monster>> SURFACE_SPAWNS = List.of(
         ModEntities.WEREWOLF,
         ModEntities.DRAGULLAGER,
-        ModEntities.RAT,
         ModEntities.SOUL_CORRUPTED_ZOMBIE,
         ModEntities.SOUL_CORRUPTED_SKELETON,
         ModEntities.SOUL_CORRUPTED_CREEPER
@@ -102,11 +100,9 @@ public final class BloodMoonSpawnHandler {
             return;
         }
 
-        int count = type == ModEntities.RAT
-            ? 6 + level.getRandom().nextInt(3)
-            : type == ModEntities.WANDERING_EYE
-                ? 3 + level.getRandom().nextInt(4)
-                : 3 + level.getRandom().nextInt(2);
+        int count = type == ModEntities.WANDERING_EYE
+            ? 3 + level.getRandom().nextInt(4)
+            : 3 + level.getRandom().nextInt(2);
 
         for (int i = 0; i < count; i++) {
             if (isAtSpawnLimit(level, player)) {
@@ -217,11 +213,6 @@ public final class BloodMoonSpawnHandler {
         if (type == ModEntities.DRAGULLAGER) {
             return DragullagerEntity.checkDragullagerSpawnRules(
                 (EntityType<DragullagerEntity>) type, level, EntitySpawnReason.EVENT, pos, level.getRandom()
-            );
-        }
-        if (type == ModEntities.RAT) {
-            return RatEntity.checkRatSpawnRules(
-                (EntityType<RatEntity>) type, level, EntitySpawnReason.EVENT, pos, level.getRandom()
             );
         }
         if (type == ModEntities.SOUL_CORRUPTED_ZOMBIE

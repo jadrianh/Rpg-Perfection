@@ -67,6 +67,9 @@ public class DungeonSpiderEntity extends Spider {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean hitByPlayer) {
         super.dropCustomDeathLoot(level, damageSource, hitByPlayer);
+        if (!hitByPlayer) {
+            return;
+        }
 
         int stringCount = 2 + this.random.nextInt(3); // 2-4 string
         this.spawnAtLocation(level, new ItemStack(Items.STRING, stringCount));

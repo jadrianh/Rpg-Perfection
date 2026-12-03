@@ -67,6 +67,9 @@ public class PaleSpiderEntity extends Spider {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean hitByPlayer) {
         super.dropCustomDeathLoot(level, damageSource, hitByPlayer);
+        if (!hitByPlayer) {
+            return;
+        }
         if (this.random.nextFloat() < 0.4F) {
             this.spawnAtLocation(level, new ItemStack(Items.SNOWBALL, this.random.nextInt(2) + 1));
         }

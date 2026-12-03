@@ -149,6 +149,9 @@ public class IceologerEntity extends SpellcasterIllager implements RangedAttackM
     @Override
     protected void dropCustomDeathLoot(net.minecraft.server.level.ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, damageSource, recentlyHit);
+        if (!recentlyHit) {
+            return;
+        }
         int emeralds = 6 + this.random.nextInt(25); // 6 ~ 30 esmeraldas
         this.spawnAtLocation(level, new ItemStack(Items.EMERALD, emeralds));
     }

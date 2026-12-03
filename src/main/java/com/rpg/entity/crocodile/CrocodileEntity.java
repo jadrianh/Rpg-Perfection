@@ -489,6 +489,9 @@ public class CrocodileEntity extends TamableAnimal {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, damageSource, recentlyHit);
+        if (!recentlyHit) {
+            return;
+        }
         int scutes = this.random.nextInt(3);
         if (scutes > 0) {
             this.spawnAtLocation(level, new ItemStack(ModItems.CROCODILE_SCUTE, scutes));

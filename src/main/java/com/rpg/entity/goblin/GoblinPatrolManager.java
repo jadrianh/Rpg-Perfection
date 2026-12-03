@@ -141,7 +141,7 @@ public class GoblinPatrolManager {
                 type = ModEntities.BOMBER_GOBLIN;
             }
             AbstractGoblinEntity member = spawnMember(
-                level, type, offsetPos(level, origin, 8), routeTarget, false,
+                level, type, findFollowerSpawnPos(level, origin, 8), routeTarget, false,
                 EntitySpawnReason.EVENT
             );
             if (member instanceof GoblinEntity goblin) {
@@ -151,18 +151,26 @@ public class GoblinPatrolManager {
 
         // Orco raro: probabilidad baja e independiente de la composicion de goblins
         if (level.getRandom().nextFloat() < 0.20F) {
-            spawnOrc(level, offsetPos(level, origin, 10), routeTarget);
+            spawnOrc(level, findFollowerSpawnPos(level, origin, 10), routeTarget);
         }
 
         return true;
     }
 
-    private static BlockPos offsetPos(ServerLevel level, BlockPos origin, int radius) {
-        int dx = level.getRandom().nextInt(radius * 2 + 1) - radius;
-        int dz = level.getRandom().nextInt(radius * 2 + 1) - radius;
-        int x = origin.getX() + dx;
-        int z = origin.getZ() + dz;
-        return new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+    private static BlockPos findFollowerSpawnPos(ServerLevel level, BlockPos origin, int radius) {
+        for (int attempt = 0; attempt < 8; attempt++) {
+            int dx = level.getRandom().nextInt(radius * 2 + 1) - radius;
+            int dz = level.getRandom().nextInt(radius * 2 + 1) - radius;
+            int x = origin.getX() + dx;
+            int z = origin.getZ() + dz;
+            BlockPos candidate = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+            if (PatrollingMonster.checkPatrollingMonsterSpawnRules(
+                ModEntities.GOBLIN, level, EntitySpawnReason.EVENT, candidate, level.getRandom()
+            )) {
+                return candidate;
+            }
+        }
+        return origin;
     }
 
     private static <T extends AbstractGoblinEntity> T spawnMember(ServerLevel level, EntityType<T> type,

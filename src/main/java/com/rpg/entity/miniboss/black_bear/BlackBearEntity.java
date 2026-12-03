@@ -103,20 +103,21 @@ public class BlackBearEntity extends Monster {
     }
 
     @Override
-    public void die(DamageSource damageSource) {
-        super.die(damageSource);
+    protected void dropCustomDeathLoot(ServerLevel serverLevel, DamageSource damageSource, boolean recentlyHit) {
+        super.dropCustomDeathLoot(serverLevel, damageSource, recentlyHit);
+        if (!recentlyHit) {
+            return;
+        }
 
         // Drops garantizados de minijefe
-        if (this.level() instanceof ServerLevel serverLevel) {
-            int emeralds = 10 + this.random.nextInt(21); // 10 a 30 esmeraldas
-            this.spawnAtLocation(serverLevel, new ItemStack(Items.EMERALD, emeralds));
+        int emeralds = 10 + this.random.nextInt(21); // 10 a 30 esmeraldas
+        this.spawnAtLocation(serverLevel, new ItemStack(Items.EMERALD, emeralds));
 
-            int fur = 3 + this.random.nextInt(4); // 3 a 6 bear_fur
-            this.spawnAtLocation(serverLevel, new ItemStack(ModItems.BEAR_FUR, fur));
+        int fur = 3 + this.random.nextInt(4); // 3 a 6 bear_fur
+        this.spawnAtLocation(serverLevel, new ItemStack(ModItems.BEAR_FUR, fur));
 
-            if (this.random.nextFloat() < 0.08F) { // 8% slot_rune
-                this.spawnAtLocation(serverLevel, new ItemStack(ModItems.SLOT_RUNE));
-            }
+        if (this.random.nextFloat() < 0.08F) { // 8% slot_rune
+            this.spawnAtLocation(serverLevel, new ItemStack(ModItems.SLOT_RUNE));
         }
     }
 
