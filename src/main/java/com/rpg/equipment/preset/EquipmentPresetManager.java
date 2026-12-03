@@ -113,16 +113,25 @@ public class EquipmentPresetManager {
     }
 
     public SwitchResult switchPreset(ServerPlayer player, int targetIndex) {
+        return this.switchPreset(player, targetIndex, false);
+    }
+
+    /**
+     * @param force {@code true} solo para el comando de operador: ignora el candado
+     *              de combate y el enfriamiento, pero mantiene la devolución segura
+     *              del cursor y las comprobaciones de espacio.
+     */
+    public SwitchResult switchPreset(ServerPlayer player, int targetIndex, boolean force) {
         if (targetIndex < 0 || targetIndex >= PRESET_COUNT) {
             return SwitchResult.INVALID_INDEX;
         }
         if (targetIndex == this.activePresetIndex) {
             return SwitchResult.SAME_INDEX;
         }
-        if (this.combatLockTicks > 0) {
+        if (!force && this.combatLockTicks > 0) {
             return SwitchResult.COMBAT_LOCKED;
         }
-        if (this.switchCooldownTicks > 0) {
+        if (!force && this.switchCooldownTicks > 0) {
             return SwitchResult.COOLDOWN;
         }
 

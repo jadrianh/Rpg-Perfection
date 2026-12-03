@@ -1,9 +1,11 @@
 package com.rpg.client.mixin;
 
+import com.rpg.client.key.PresetRecoveryKeyBinding;
 import com.rpg.client.state.ArtifactClientState;
 import com.rpg.config.RpgConfig;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.input.KeyEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -23,6 +25,19 @@ public abstract class AbstractRecipeBookScreenArtifactMixin {
                     cir.setReturnValue(false);
                 }
             }
+        }
+    }
+
+    /**
+     * Intercepta Ctrl+Shift+P antes de que la implementación de recetas lo trate
+     * como una P normal y abra el libro de recetas. El evento de Fabric sobre
+     * {@code Screen.keyPressed} no se ejecuta porque esta clase sobrescribe el método.
+     */
+    @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
+    private void rpg$recoverPresets(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
+        if ((Object) this instanceof InventoryScreen && PresetRecoveryKeyBinding.matches(event)) {
+            PresetRecoveryKeyBinding.requestRecovery();
+            cir.setReturnValue(true);
         }
     }
 }

@@ -1,18 +1,20 @@
 {
-  "latest": "1.0.5",
-  "download_url": "https://github.com/jadrianh/Rpg-Perfection/releases/tag/v1.0.5",
-  "changelog": "Corrige el bloqueo del sistema de presets, mejora el feedback en el inventario y añade recuperación con Ctrl+Shift+P y comando de operador.",
+  "latest": "1.0.6",
+  "download_url": "https://github.com/jadrianh/Rpg-Perfection/releases/tag/v1.0.6",
+  "changelog": "Corrige la interceptación de Ctrl+Shift+P en el inventario y añade el cambio forzado de preset para operadores.",
   "release_notes": {
-    "summary": "Nuevo contenido y mejoras generales para WaldiMonki.",
-    "added": [ ],
+    "summary": "Corrección del sistema de presets y recuperación en combate para operadores.",
+    "added": [
+      "/rpg presets force <jugador> <1-3> equipa un preset al instante, incluso en combate, y queda auditado en el log del servidor."
+    ],
     "changed": [
-      "Se mejoro y volvio a agregar la feature a modo de prueba: 'Leer' para el usuario RAGNAR"
+      "El aviso de bloqueo por combate se muestra al pulsar Ctrl+Shift+P o al intentar cambiar de preset."
     ],
     "fixed": [
+      "Ctrl+Shift+P ahora se intercepta antes de que el libro de recetas consuma la P, por lo que la recuperación sí se ejecuta.",
       "El objeto del cursor ya no bloquea el cambio de preset: se devuelve al inventario de forma segura.",
-      "Los rechazos de cambio de preset ahora muestran un aviso visible dentro del inventario.",
       "El candado de combate solo se arma con daño de criaturas o proyectiles, no con temperatura, sangrado o arena movediza.",
-      "Añadida recuperación de presets con Ctrl+Shift+P en el inventario y comandos de operador /rpg presets recover|force."
+      "Los rechazos de cambio de preset muestran un aviso visible dentro del inventario."
     ],
     "removed": [ ],
     "compatibility": [
