@@ -146,6 +146,7 @@ public class RpgPerfection implements ModInitializer {
         FabricDefaultAttributeRegistry.register(NPC_ENTITY, NpcEntity.createAttributes());
 
         Payloads.registerCommon();
+        com.rpg.cooking.recipe.GrillRecipeSyncPayload.registerServerSync();
         EmeraldBankManager.init();
         NpcManager.init();
         DialogueTreeManager.init();

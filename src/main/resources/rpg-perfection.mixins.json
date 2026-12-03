@@ -23,6 +23,7 @@
 		"ItemStackMixin",
 		"OverworldBiomeBuilderMixin",
 		"claim.ServerExplosionClaimMixin",
+		"claim.ClaimMobSpawnMixin",
 		"claim.FlowingFluidClaimMixin",
 		"claim.PistonBaseBlockClaimMixin",
 		"claim.FireBlockClaimMixin",

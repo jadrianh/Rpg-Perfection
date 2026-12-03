@@ -1,4 +1,11 @@
 {
+  "jei.rpg-perfection.blacksmith_forge": "Blacksmith Forge",
+  "jei.rpg-perfection.grill": "Grill",
+  "jei.rpg-perfection.bank_cost": "Bank cost: %s emeralds",
+  "jei.rpg-perfection.grill.fuel": "Fuel required",
+  "jei.rpg-perfection.grill.output_range": "Produces 2-4 items per cooking cycle.",
+  "jei.rpg-perfection.grill.special_chance": "25% chance for the special result.",
+  "jei.rpg-perfection.grill.permutable": "This ingredient can go in any of the three input slots.",
   "item.rpg-perfection.npc_axe": "NPC Management Axe",
   "block.rpg-perfection.gravestone": "Gravestone",
   "entity.rpg-perfection.npc": "Custom NPC",

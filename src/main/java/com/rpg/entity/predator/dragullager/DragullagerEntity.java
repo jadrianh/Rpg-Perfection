@@ -125,8 +125,8 @@ public class DragullagerEntity extends Monster {
         int emeralds = 2 + this.random.nextInt(5);
         this.spawnAtLocation(serverLevel, new ItemStack(Items.EMERALD, emeralds));
 
-        // 1 Bloody Tear (12%)
-        if (this.random.nextFloat() < 0.12F) {
+        // 1 Bloody Tear (0.5%)
+        if (this.random.nextFloat() < 0.005F) {
             this.spawnAtLocation(serverLevel, new ItemStack(ModItems.BLOODY_TEAR));
         }
 

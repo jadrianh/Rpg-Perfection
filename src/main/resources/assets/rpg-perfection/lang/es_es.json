@@ -1,4 +1,11 @@
 {
+  "jei.rpg-perfection.blacksmith_forge": "Forja del herrero",
+  "jei.rpg-perfection.grill": "Parrilla",
+  "jei.rpg-perfection.bank_cost": "Coste bancario: %s esmeraldas",
+  "jei.rpg-perfection.grill.fuel": "Requiere combustible",
+  "jei.rpg-perfection.grill.output_range": "Produce entre 2 y 4 objetos por ciclo.",
+  "jei.rpg-perfection.grill.special_chance": "25% de probabilidad de obtener el resultado especial.",
+  "jei.rpg-perfection.grill.permutable": "Este ingrediente puede ir en cualquiera de las tres ranuras.",
   "item.rpg-perfection.npc_axe": "Hacha de GestiÃ³n NPC",
   "block.rpg-perfection.gravestone": "LÃ¡pida Funeraria",
   "entity.rpg-perfection.npc": "NPC Personalizado",

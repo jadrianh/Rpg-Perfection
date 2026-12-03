@@ -111,8 +111,8 @@ public class WerewolfEntity extends Monster {
             this.spawnAtLocation(serverLevel, charm);
         }
 
-        // 1 Bloody Tear (8% probabilidad)
-        if (this.random.nextFloat() < 0.08F) {
+        // 1 Bloody Tear (0.5% probabilidad)
+        if (this.random.nextFloat() < 0.005F) {
             this.spawnAtLocation(serverLevel, new ItemStack(ModItems.BLOODY_TEAR));
         }
     }

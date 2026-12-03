@@ -104,6 +104,7 @@ import net.minecraft.server.packs.PackType;
 public class RpgPerfectionClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        com.rpg.client.jei.GrillRecipeClientCache.registerReceiver();
         UpdateChecker.initialize();
 
         // 1. Recargador de definiciones de modelos
