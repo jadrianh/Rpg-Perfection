@@ -233,6 +233,9 @@ public class TideguardEntity extends Monster {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, damageSource, recentlyHit);
+        if (!recentlyHit) {
+            return;
+        }
 
         // 100% drop de Piedra de la Vida
         this.spawnAtLocation(level, new ItemStack(ModItems.STONE_OF_LIFE, 1));

@@ -20,6 +20,13 @@
 		],
 		"client": [
 			"com.rpg.client.RpgPerfectionClient"
+		],
+		"fabric-gametest": [
+			"com.rpg.treasure.world.TreasureChestGameTests",
+			"com.rpg.item.artifact.DecoyDummyGameTests",
+			"com.rpg.item.artifact.ArtifactAbilityGameTests",
+			"com.rpg.entity.miniboss.black_bear.BlackBearGameTests",
+			"com.rpg.claim.ClaimSpawnProtectionGameTests"
 		]
 	},
 	"mixins": [

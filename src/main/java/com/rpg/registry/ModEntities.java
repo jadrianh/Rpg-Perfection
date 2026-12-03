@@ -1164,7 +1164,14 @@ public class ModEntities {
         );
 
         // --- Fauna Hostil Subterránea (Caverns & Chasms) ---
-        // RAT ahora se spawnea vía RatPlagueHandler (handler custom, sin cap de MONSTER).
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
+            MobCategory.MONSTER,
+            RAT,
+            12,
+            3,
+            5
+        );
         BiomeModifications.addSpawn(
             BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
             MobCategory.MONSTER,

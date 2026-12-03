@@ -61,7 +61,6 @@ public class PresetTabButton extends AbstractWidget {
             return;
         }
 
-        playButtonClickSound(mc.getSoundManager());
         ClientPlayNetworking.send(new SwitchPresetC2SPayload(this.presetIndex));
     }
 

@@ -120,8 +120,7 @@ public final class ClientArtifactNetcode {
                 .withStyle(ChatFormatting.GREEN);
             case SAME_INDEX -> Component.translatable("rpg.preset.switch.same_index")
                 .withStyle(ChatFormatting.YELLOW);
-            case COMBAT_LOCKED -> Component.translatable("rpg.preset.switch.blocked_combat")
-                .withStyle(ChatFormatting.RED);
+            case COMBAT_LOCKED -> combatLockedMessage();
             case COOLDOWN -> Component.translatable("rpg.preset.switch.blocked_cooldown")
                 .withStyle(ChatFormatting.GOLD);
             case INVENTORY_FULL -> Component.translatable("rpg.preset.switch.inventory_full")
@@ -144,8 +143,13 @@ public final class ClientArtifactNetcode {
             "rpg.preset.recover.cursor_blocked", ChatFormatting.RED);
         empty = appendRecoveryPart(message, empty, payload.combatCleared(),
             "rpg.preset.recover.combat_cleared", ChatFormatting.GREEN);
-        empty = appendRecoveryPart(message, empty, payload.combatBlocked(),
-            "rpg.preset.recover.combat_blocked", ChatFormatting.RED);
+        if (payload.combatBlocked()) {
+            if (!empty) {
+                message.append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY));
+            }
+            message.append(combatLockedMessage());
+            empty = false;
+        }
         empty = appendRecoveryPart(message, empty, payload.cooldownCleared(),
             "rpg.preset.recover.cooldown_cleared", ChatFormatting.YELLOW);
 
@@ -153,6 +157,16 @@ public final class ClientArtifactNetcode {
             return Component.translatable("rpg.preset.recover.unchanged").withStyle(ChatFormatting.GRAY);
         }
         return message;
+    }
+
+    private static Component combatLockedMessage() {
+        int ticks = ArtifactClientState.getCombatLockTicks();
+        if (ticks <= 0) {
+            return Component.translatable("rpg.preset.switch.blocked_combat").withStyle(ChatFormatting.RED);
+        }
+        int seconds = Math.max(1, (ticks + 19) / 20);
+        return Component.translatable("rpg.preset.switch.blocked_combat_seconds", seconds)
+            .withStyle(ChatFormatting.RED);
     }
 
     private static boolean appendRecoveryPart(

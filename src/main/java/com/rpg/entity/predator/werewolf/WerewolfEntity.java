@@ -91,28 +91,29 @@ public class WerewolfEntity extends Monster {
     }
 
     @Override
-    public void die(DamageSource damageSource) {
-        super.die(damageSource);
+    protected void dropCustomDeathLoot(ServerLevel serverLevel, DamageSource damageSource, boolean recentlyHit) {
+        super.dropCustomDeathLoot(serverLevel, damageSource, recentlyHit);
+        if (!recentlyHit) {
+            return;
+        }
 
-        if (this.level() instanceof ServerLevel serverLevel) {
-            // 2 a 6 esmeraldas (100%)
-            int emeralds = 2 + this.random.nextInt(5);
-            this.spawnAtLocation(serverLevel, new ItemStack(Items.EMERALD, emeralds));
+        // 2 a 6 esmeraldas (100%)
+        int emeralds = 2 + this.random.nextInt(5);
+        this.spawnAtLocation(serverLevel, new ItemStack(Items.EMERALD, emeralds));
 
-            // 1 Fang Charm (15% probabilidad, variantes menores: 80% Common, 20% Rare)
-            if (this.random.nextFloat() < 0.15F) {
-                ItemStack charm = new ItemStack(ModItems.FANG_CHARM);
-                ArtifactRarity rarity = (this.random.nextFloat() < 0.80F) ? ArtifactRarity.COMMON : ArtifactRarity.RARE;
-                charm.set(ModDataComponents.RARITY, rarity);
-                charm.set(ModDataComponents.ARTIFACT_LEVEL, 1);
-                charm.set(ModDataComponents.ARTIFACT_XP, 0);
-                this.spawnAtLocation(serverLevel, charm);
-            }
+        // 1 Fang Charm (15% probabilidad, variantes menores: 80% Common, 20% Rare)
+        if (this.random.nextFloat() < 0.15F) {
+            ItemStack charm = new ItemStack(ModItems.FANG_CHARM);
+            ArtifactRarity rarity = (this.random.nextFloat() < 0.80F) ? ArtifactRarity.COMMON : ArtifactRarity.RARE;
+            charm.set(ModDataComponents.RARITY, rarity);
+            charm.set(ModDataComponents.ARTIFACT_LEVEL, 1);
+            charm.set(ModDataComponents.ARTIFACT_XP, 0);
+            this.spawnAtLocation(serverLevel, charm);
+        }
 
-            // 1 Bloody Tear (8% probabilidad)
-            if (this.random.nextFloat() < 0.08F) {
-                this.spawnAtLocation(serverLevel, new ItemStack(ModItems.BLOODY_TEAR));
-            }
+        // 1 Bloody Tear (0.5% probabilidad)
+        if (this.random.nextFloat() < 0.005F) {
+            this.spawnAtLocation(serverLevel, new ItemStack(ModItems.BLOODY_TEAR));
         }
     }
 

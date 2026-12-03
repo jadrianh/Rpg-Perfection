@@ -139,10 +139,10 @@ public class RatEntity extends Monster {
             return true;
         }
         BlockPos pos = this.blockPosition();
-        if (pos.getY() < 30) {
+        if (pos.getY() < 40) {
             int blockLight = lvl.getBrightness(LightLayer.BLOCK, pos);
             int skyLight = lvl.getBrightness(LightLayer.SKY, pos);
-            return blockLight == 0 && (skyLight == 0 || !BloodMoonHandler.isDay(lvl));
+            return blockLight == 0 && skyLight == 0;
         }
         return false;
     }
@@ -241,18 +241,10 @@ public class RatEntity extends Monster {
         BlockPos pos,
         RandomSource random
     ) {
-        int rawLight = level.getRawBrightness(pos, 0);
-
-        if (pos.getY() >= 40) {
-            return level.getLevel().dimension() == Level.OVERWORLD
-                && pos.getY() >= 50
-                && rawLight <= 7
-                && level.canSeeSky(pos)
-                && BloodMoonHandler.isBloodMoon(level.getLevel())
-                && Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
+        if (pos.getY() >= 40 || level.canSeeSky(pos)) {
+            return false;
         }
-
-        if (rawLight > 0) {
+        if (level.getRawBrightness(pos, 0) > 0) {
             return false;
         }
         return Monster.checkMonsterSpawnRules(type, level, reason, pos, random);

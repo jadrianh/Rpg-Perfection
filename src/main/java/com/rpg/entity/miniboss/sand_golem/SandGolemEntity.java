@@ -166,36 +166,37 @@ public class SandGolemEntity extends Monster {
     }
 
     @Override
-    public void die(DamageSource damageSource) {
-        super.die(damageSource);
+    protected void dropCustomDeathLoot(ServerLevel serverLevel, DamageSource damageSource, boolean recentlyHit) {
+        super.dropCustomDeathLoot(serverLevel, damageSource, recentlyHit);
+        if (!recentlyHit) {
+            return;
+        }
 
-        if (this.level() instanceof ServerLevel serverLevel) {
-            // 1. Esmeraldas garantizadas: 15 a 40
-            int emeralds = 15 + this.random.nextInt(26);
-            this.spawnAtLocation(serverLevel, new ItemStack(Items.EMERALD, emeralds));
+        // 1. Esmeraldas garantizadas: 15 a 40
+        int emeralds = 15 + this.random.nextInt(26);
+        this.spawnAtLocation(serverLevel, new ItemStack(Items.EMERALD, emeralds));
 
-            // 2. Sand / Quicksand / Wet Sand: 2 a 12 unidades en total
-            int sandTotal = 2 + this.random.nextInt(11);
-            for (int i = 0; i < sandTotal; i++) {
-                int type = this.random.nextInt(3);
-                ItemStack stack = switch (type) {
-                    case 0 -> new ItemStack(Blocks.SAND);
-                    case 1 -> new ItemStack(ModBlocks.QUICKSAND.asItem());
-                    default -> new ItemStack(ModBlocks.WET_SAND.asItem());
-                };
-                this.spawnAtLocation(serverLevel, stack);
-            }
+        // 2. Sand / Quicksand / Wet Sand: 2 a 12 unidades en total
+        int sandTotal = 2 + this.random.nextInt(11);
+        for (int i = 0; i < sandTotal; i++) {
+            int type = this.random.nextInt(3);
+            ItemStack stack = switch (type) {
+                case 0 -> new ItemStack(Blocks.SAND);
+                case 1 -> new ItemStack(ModBlocks.QUICKSAND.asItem());
+                default -> new ItemStack(ModBlocks.WET_SAND.asItem());
+            };
+            this.spawnAtLocation(serverLevel, stack);
+        }
 
-            // 3. Runa de Fuego (Fire Rune): ~16% de probabilidad
-            if (this.random.nextFloat() < 0.16F) {
-                this.spawnAtLocation(serverLevel, new ItemStack(ModItems.FIRE_RUNE));
-            }
+        // 3. Runa de Fuego (Fire Rune): ~16% de probabilidad
+        if (this.random.nextFloat() < 0.16F) {
+            this.spawnAtLocation(serverLevel, new ItemStack(ModItems.FIRE_RUNE));
+        }
 
-            // 4. Rubíes (Ruby): ~6% de probabilidad de drop raro (1 a 3 rubíes)
-            if (this.random.nextFloat() < 0.06F) {
-                int rubies = 1 + this.random.nextInt(3);
-                this.spawnAtLocation(serverLevel, new ItemStack(ModItems.RUBY, rubies));
-            }
+        // 4. Rubíes (Ruby): ~6% de probabilidad de drop raro (1 a 3 rubíes)
+        if (this.random.nextFloat() < 0.06F) {
+            int rubies = 1 + this.random.nextInt(3);
+            this.spawnAtLocation(serverLevel, new ItemStack(ModItems.RUBY, rubies));
         }
     }
 

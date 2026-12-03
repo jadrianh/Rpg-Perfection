@@ -5,11 +5,8 @@ import com.rpg.RpgPerfection;
 import com.rpg.network.payload.RecoverPresetsC2SPayload;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
-import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.resources.Identifier;
 
@@ -18,8 +15,12 @@ import net.minecraft.resources.Identifier;
  *
  * <p>Por defecto Ctrl+Shift+P dentro de la pantalla del inventario. Es un soft reset:
  * devuelve el objeto del cursor al inventario, limpia el enfriamiento y solo elimina
- * el candado de combate si no hubo daño de combate reciente. Los keybinds normales
- * no se disparan con una pantalla abierta, por eso se usa {@link ScreenKeyboardEvents}.</p>
+ * el candado de combate si no hubo daño de combate reciente.</p>
+ *
+ * <p>La pulsación se intercepta en {@code AbstractRecipeBookScreenArtifactMixin}
+ * antes de que {@code AbstractRecipeBookScreen.keyPressed} consuma la P para abrir
+ * el libro de recetas. El evento de pantalla de Fabric no sirve aquí porque esa
+ * clase sobrescribe {@code keyPressed} y no llama a {@code super}.</p>
  */
 public final class PresetRecoveryKeyBinding {
 
@@ -35,19 +36,6 @@ public final class PresetRecoveryKeyBinding {
                 Identifier.fromNamespaceAndPath(RpgPerfection.MOD_ID, "presets")
             )
         ));
-
-        ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
-            if (!(screen instanceof InventoryScreen)) {
-                return;
-            }
-            ScreenKeyboardEvents.allowKeyPress(screen).register((scr, event) -> {
-                if (!matches(event)) {
-                    return true;
-                }
-                requestRecovery();
-                return false;
-            });
-        });
     }
 
     public static boolean matches(KeyEvent event) {
@@ -59,7 +47,10 @@ public final class PresetRecoveryKeyBinding {
 
     public static void requestRecovery() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null) {
+        if (mc.player == null || mc.getConnection() == null) {
+            return;
+        }
+        if (!ClientPlayNetworking.canSend(RecoverPresetsC2SPayload.TYPE)) {
             return;
         }
         ClientPlayNetworking.send(new RecoverPresetsC2SPayload());

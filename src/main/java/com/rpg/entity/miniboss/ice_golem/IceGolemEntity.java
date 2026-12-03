@@ -119,20 +119,21 @@ public class IceGolemEntity extends Monster {
     }
 
     @Override
-    public void die(DamageSource damageSource) {
-        super.die(damageSource);
+    protected void dropCustomDeathLoot(ServerLevel serverLevel, DamageSource damageSource, boolean recentlyHit) {
+        super.dropCustomDeathLoot(serverLevel, damageSource, recentlyHit);
+        if (!recentlyHit) {
+            return;
+        }
 
         // Drops garantizados de Ice Golem
-        if (this.level() instanceof ServerLevel serverLevel) {
-            int emeralds = 15 + this.random.nextInt(26); // 15 a 40 esmeraldas
-            this.spawnAtLocation(serverLevel, new ItemStack(Items.EMERALD, emeralds));
+        int emeralds = 15 + this.random.nextInt(26); // 15 a 40 esmeraldas
+        this.spawnAtLocation(serverLevel, new ItemStack(Items.EMERALD, emeralds));
 
-            int fragments = 2 + this.random.nextInt(4); // 2 a 5 ice_fragment
-            this.spawnAtLocation(serverLevel, new ItemStack(ModItems.ICE_FRAGMENT, fragments));
+        int fragments = 2 + this.random.nextInt(4); // 2 a 5 ice_fragment
+        this.spawnAtLocation(serverLevel, new ItemStack(ModItems.ICE_FRAGMENT, fragments));
 
-            if (this.random.nextFloat() < 0.12F) { // 12% ice_rune
-                this.spawnAtLocation(serverLevel, new ItemStack(ModItems.ICE_RUNE));
-            }
+        if (this.random.nextFloat() < 0.12F) { // 12% ice_rune
+            this.spawnAtLocation(serverLevel, new ItemStack(ModItems.ICE_RUNE));
         }
     }
 

@@ -67,7 +67,7 @@ public final class TreasureChestLootHandler {
         chest.markPlayerOpened(player.getUUID());
         ServerPlayNetworking.send(player, new TreasureChestOpenPayload(pos, variant));
 
-        ResourceKey<LootTable> lootTableKey = chest.getEffectiveLootTable(variant);
+        ResourceKey<LootTable> lootTableKey = chest.getEffectiveLootTable(variant, level.getBiome(pos));
         LootTable lootTable = level.getServer().reloadableRegistries().getLootTable(lootTableKey);
         LootParams params = new LootParams.Builder(level)
             .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))

@@ -1,6 +1,7 @@
 package com.rpg.treasure.block.entity;
 
 import com.rpg.registry.ModBlockEntities;
+import com.rpg.treasure.TreasureChestBiomeLoot;
 import com.rpg.treasure.TreasureChestVariant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -11,8 +12,10 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.Holder;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -98,6 +101,13 @@ public class TreasureChestBlockEntity extends BlockEntity {
 
     public ResourceKey<LootTable> getEffectiveLootTable(TreasureChestVariant variant) {
         return this.customLootTable != null ? this.customLootTable : variant.getLootTable();
+    }
+
+    public ResourceKey<LootTable> getEffectiveLootTable(TreasureChestVariant variant, Holder<Biome> biome) {
+        if (this.customLootTable != null) {
+            return this.customLootTable;
+        }
+        return TreasureChestBiomeLoot.resolve(biome, variant).orElseGet(variant::getLootTable);
     }
 
     @Override

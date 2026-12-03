@@ -69,6 +69,9 @@ public class BleakZombieEntity extends Zombie {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean hitByPlayer) {
         super.dropCustomDeathLoot(level, damageSource, hitByPlayer);
+        if (!hitByPlayer) {
+            return;
+        }
         if (this.random.nextFloat() < 0.35F) {
             this.spawnAtLocation(level, new ItemStack(Items.SNOWBALL, this.random.nextInt(2) + 1));
         }

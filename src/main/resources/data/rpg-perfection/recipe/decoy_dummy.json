@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "minecraft:diamond_helmet",
+    "S": "minecraft:shield",
+    "A": "minecraft:armor_stand",
+    "P": "rpg-perfection:platinum_ingot"
+  },
+  "pattern": [
+    " H ",
+    "SAP",
+    "   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpg-perfection:decoy_dummy"
+  }
+}

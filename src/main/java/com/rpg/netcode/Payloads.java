@@ -990,6 +990,7 @@ public final class Payloads {
         PayloadTypeRegistry.clientboundPlay().register(com.rpg.network.payload.BloodMoonSyncPayload.TYPE, com.rpg.network.payload.BloodMoonSyncPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(com.rpg.network.payload.TemperatureSyncPayload.TYPE, com.rpg.network.payload.TemperatureSyncPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(com.rpg.treasure.network.TreasureChestOpenPayload.TYPE, com.rpg.treasure.network.TreasureChestOpenPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(com.rpg.cooking.recipe.GrillRecipeSyncPayload.TYPE, com.rpg.cooking.recipe.GrillRecipeSyncPayload.CODEC);
 
         // C2S
         PayloadTypeRegistry.serverboundPlay().register(com.rpg.network.payload.ToggleSatchelC2SPayload.TYPE, com.rpg.network.payload.ToggleSatchelC2SPayload.CODEC);

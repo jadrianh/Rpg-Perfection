@@ -237,6 +237,9 @@ public class JellyfishEntity extends WaterAnimal {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, damageSource, recentlyHit);
+        if (!recentlyHit) {
+            return;
+        }
         int slimeCount = 1 + this.random.nextInt(2);
         this.spawnAtLocation(level, new ItemStack(Items.SLIME_BALL, slimeCount));
 

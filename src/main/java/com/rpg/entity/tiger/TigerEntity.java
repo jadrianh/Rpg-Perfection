@@ -246,6 +246,9 @@ public class TigerEntity extends Animal implements NeutralMob {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, damageSource, recentlyHit);
+        if (!recentlyHit) {
+            return;
+        }
         int count = 6 + this.random.nextInt(7); // 6 ~ 12
         this.spawnAtLocation(level, new ItemStack(this.isOnFire() ? Items.COOKED_BEEF : Items.BEEF, count));
     }
