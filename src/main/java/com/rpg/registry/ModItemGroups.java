@@ -34,6 +34,13 @@ public class ModItemGroups {
             for (ArtifactRarity r : ArtifactRarity.values()) {
                 output.accept(createArtifactStack(ModItems.RAGE_GLOVE, r));
             }
+            for (ArtifactRarity r : ArtifactRarity.values()) {
+                output.accept(createArtifactStack(ModItems.DECOY_DUMMY, r));
+            }
+            output.accept(createArtifactStack(RpgItems.LOST_SHAFT_CHISEL, ArtifactRarity.UNIQUE));
+            for (ArtifactRarity r : ArtifactRarity.values()) {
+                output.accept(createArtifactStack(RpgItems.BOTTLE_OF_MAPPLE_SYRUP, r));
+            }
             // Amuleto de Colmillo (Todas sus variantes: Common, Rare, Special, Unique)
             for (ArtifactRarity r : ArtifactRarity.values()) {
                 output.accept(createArtifactStack(ModItems.FANG_CHARM, r));
@@ -653,6 +660,7 @@ public class ModItemGroups {
             output.accept(ModItems.RAW_PLATINUM_INGOT);
             output.accept(ModItems.PLATINUM_INGOT);
             output.accept(ModItems.BEAR_FUR);
+            output.accept(ModItems.BLACK_BEAR_FUR);
             output.accept(ModItems.CROCODILE_SCUTE);
             output.accept(ModItems.SOUL_SHARD);
             output.accept(ModItems.SOUL_FRAGMENT);

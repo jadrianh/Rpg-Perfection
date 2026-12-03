@@ -50,6 +50,10 @@ public interface ArtifactItem {
         return 0;
     }
 
+    default boolean canBeUpgradedInForge() {
+        return true;
+    }
+
     default void onKeyReleased(ItemStack stack, ServerPlayer player, int slotIndex) {}
 
     default void addAttributeModifiers(ItemStack stack, BiConsumer<Holder<Attribute>, AttributeModifier> consumer) {}

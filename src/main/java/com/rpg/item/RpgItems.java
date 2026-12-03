@@ -52,6 +52,33 @@ public class RpgItems {
             .component(ModDataComponents.ARTIFACT_XP, 0))
     );
 
+    public static final ResourceKey<Item> DECOY_DUMMY_KEY = itemKey("decoy_dummy");
+    public static final Item DECOY_DUMMY = registerItem(
+        DECOY_DUMMY_KEY,
+        new com.rpg.item.artifact.DecoyDummyItem(new Item.Properties().setId(DECOY_DUMMY_KEY).stacksTo(1)
+            .component(ModDataComponents.RARITY, ArtifactRarity.COMMON)
+            .component(ModDataComponents.ARTIFACT_LEVEL, 1)
+            .component(ModDataComponents.ARTIFACT_XP, 0))
+    );
+
+    public static final ResourceKey<Item> LOST_SHAFT_CHISEL_KEY = itemKey("lost_shaft_chisel");
+    public static final Item LOST_SHAFT_CHISEL = registerItem(
+        LOST_SHAFT_CHISEL_KEY,
+        new com.rpg.item.artifact.LostShaftChiselItem(new Item.Properties().setId(LOST_SHAFT_CHISEL_KEY).stacksTo(1)
+            .component(ModDataComponents.RARITY, ArtifactRarity.UNIQUE)
+            .component(ModDataComponents.ARTIFACT_LEVEL, 1)
+            .component(ModDataComponents.ARTIFACT_XP, 0))
+    );
+
+    public static final ResourceKey<Item> BOTTLE_OF_MAPPLE_SYRUP_KEY = itemKey("bottle_of_mapple_syrup");
+    public static final Item BOTTLE_OF_MAPPLE_SYRUP = registerItem(
+        BOTTLE_OF_MAPPLE_SYRUP_KEY,
+        new com.rpg.item.artifact.BottleOfMappleSyrupItem(new Item.Properties().setId(BOTTLE_OF_MAPPLE_SYRUP_KEY).stacksTo(1)
+            .component(ModDataComponents.RARITY, ArtifactRarity.COMMON)
+            .component(ModDataComponents.ARTIFACT_LEVEL, 1)
+            .component(ModDataComponents.ARTIFACT_XP, 0))
+    );
+
     // --- Frutas y Verduras Crudas ---
     public static final ResourceKey<Item> TOMATO_KEY = itemKey("tomato");
     public static final Item TOMATO = registerItem(

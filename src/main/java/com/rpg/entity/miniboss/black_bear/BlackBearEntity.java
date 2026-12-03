@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -15,6 +16,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -33,6 +35,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.SpawnGroupData;
@@ -48,6 +51,14 @@ import java.util.UUID;
 public class BlackBearEntity extends Monster {
 
     public static final String CONTROLLER_NAME = "black_bear_controller";
+
+    private static final int HEADBUTT_WINDUP_TICKS = 12;
+    private static final int HEADBUTT_DURATION_TICKS = 27;
+    private static final int SHIELD_DISABLE_TICKS = 8 * 20;
+    private static final int HEADBUTT_SHIELD_DAMAGE = 48;
+    private static final double HEADBUTT_MIN_RANGE_SQUARED = 4.0;
+    private static final double HEADBUTT_MAX_RANGE_SQUARED = 100.0;
+    private static final double HEADBUTT_HIT_RANGE_SQUARED = 20.25;
 
     private int headbuttCooldownTicks = 0;
 
@@ -71,11 +82,6 @@ public class BlackBearEntity extends Monster {
         this.goalSelector.addGoal(1, new FloatGoal(this));
         this.goalSelector.addGoal(2, new BlackBearHeadbuttGoal(this));
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.15, true) {
-            @Override
-            public boolean canUse() {
-                return super.canUse() && headbuttCooldownTicks <= 140; // No atacar melee durante el inicio de cabezazo
-            }
-
             @Override
             protected void checkAndPerformAttack(LivingEntity target) {
                 if (this.canPerformAttack(target)) {
@@ -113,8 +119,8 @@ public class BlackBearEntity extends Monster {
         int emeralds = 10 + this.random.nextInt(21); // 10 a 30 esmeraldas
         this.spawnAtLocation(serverLevel, new ItemStack(Items.EMERALD, emeralds));
 
-        int fur = 3 + this.random.nextInt(4); // 3 a 6 bear_fur
-        this.spawnAtLocation(serverLevel, new ItemStack(ModItems.BEAR_FUR, fur));
+        int fur = 3 + this.random.nextInt(4); // 3 a 6 black_bear_fur
+        this.spawnAtLocation(serverLevel, new ItemStack(ModItems.BLACK_BEAR_FUR, fur));
 
         if (this.random.nextFloat() < 0.08F) { // 8% slot_rune
             this.spawnAtLocation(serverLevel, new ItemStack(ModItems.SLOT_RUNE));
@@ -127,7 +133,65 @@ public class BlackBearEntity extends Monster {
     }
 
     public void setHeadbuttCooldownTicks(int ticks) {
-        this.headbuttCooldownTicks = ticks;
+        this.headbuttCooldownTicks = Math.max(0, ticks);
+    }
+
+    void applyHeadbuttHit(LivingEntity target) {
+        if (target == null || !target.isAlive()) {
+            return;
+        }
+
+        ItemStack blockingShield = ItemStack.EMPTY;
+        InteractionHand blockingHand = target.getUsedItemHand();
+        if (target.isBlocking() && target.getUseItem().getItem() instanceof ShieldItem) {
+            blockingShield = target.getUseItem();
+        }
+
+        ServerLevel serverLevel = (ServerLevel) this.level();
+        target.hurtServer(serverLevel, this.damageSources().mobAttack(this), 11.0F);
+        target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 2));
+        if (!blockingShield.isEmpty()) {
+            disableBlockingShield(target, blockingHand, blockingShield, serverLevel);
+        }
+        this.level().playSound(
+            null,
+            target.getX(),
+            target.getY(),
+            target.getZ(),
+            SoundEvents.PLAYER_ATTACK_KNOCKBACK,
+            SoundSource.HOSTILE,
+            1.2F,
+            0.9F
+        );
+    }
+
+    void disableBlockingShield(
+        LivingEntity target,
+        InteractionHand shieldHand,
+        ItemStack shield,
+        ServerLevel serverLevel
+    ) {
+        if (target instanceof Player player) {
+            for (InteractionHand hand : InteractionHand.values()) {
+                ItemStack heldStack = player.getItemInHand(hand);
+                if (heldStack.getItem() instanceof ShieldItem) {
+                    player.getCooldowns().addCooldown(heldStack, SHIELD_DISABLE_TICKS);
+                }
+            }
+            player.awardStat(Stats.ITEM_USED.get(shield.getItem()));
+        }
+
+        target.stopUsingItem();
+        shield.hurtAndBreak(
+            HEADBUTT_SHIELD_DAMAGE,
+            serverLevel,
+            target instanceof ServerPlayer serverPlayer ? serverPlayer : null,
+            brokenStack -> {}
+        );
+        if (shield.isEmpty()) {
+            target.setItemInHand(shieldHand, ItemStack.EMPTY);
+            target.playSound(SoundEvents.SHIELD_BREAK.value(), 0.9F, 0.75F + this.random.nextFloat() * 0.3F);
+        }
     }
 
     public static boolean checkBlackBearSpawnRules(
@@ -174,6 +238,7 @@ public class BlackBearEntity extends Monster {
     public static class BlackBearHeadbuttGoal extends Goal {
         private final BlackBearEntity bear;
         private int attackTick = 0;
+        private boolean hasHit;
 
         public BlackBearHeadbuttGoal(BlackBearEntity bear) {
             this.bear = bear;
@@ -187,12 +252,16 @@ public class BlackBearEntity extends Monster {
                 return false;
             }
             double distSq = this.bear.distanceToSqr(target);
-            return distSq >= 4.0 && distSq <= 25.0; // 2 a 5 bloques
+            return distSq >= HEADBUTT_MIN_RANGE_SQUARED
+                && distSq <= HEADBUTT_MAX_RANGE_SQUARED
+                && Math.abs(this.bear.getY() - target.getY()) <= 3.5
+                && this.bear.getSensing().hasLineOfSight(target);
         }
 
         @Override
         public void start() {
             this.attackTick = 0;
+            this.hasHit = false;
             LivingEntity target = this.bear.getTarget();
             if (target != null) {
                 this.bear.getLookControl().setLookAt(target, 30.0F, 30.0F);
@@ -209,22 +278,24 @@ public class BlackBearEntity extends Monster {
             this.bear.getLookControl().setLookAt(target, 30.0F, 30.0F);
             this.attackTick++;
 
-            // Preparación de 0.6s (12 ticks): embiste en el tick 12
-            if (this.attackTick == 12) {
-                Vec3 dir = target.position().subtract(this.bear.position()).normalize().scale(0.85).add(0, 0.15, 0);
+            if (this.attackTick == HEADBUTT_WINDUP_TICKS) {
+                Vec3 dir = target.position().subtract(this.bear.position()).normalize().scale(1.05).add(0, 0.12, 0);
                 this.bear.setDeltaMovement(dir);
+            }
 
-                if (this.bear.distanceToSqr(target) <= 12.0) {
-                    target.hurtServer((ServerLevel) this.bear.level(), this.bear.damageSources().mobAttack(this.bear), 11.0F);
-                    target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 2)); // Slowness III por 2s
-                    this.bear.level().playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.HOSTILE, 1.2F, 0.9F);
-                }
+            if (this.attackTick >= HEADBUTT_WINDUP_TICKS
+                && !this.hasHit
+                && this.bear.distanceToSqr(target) <= HEADBUTT_HIT_RANGE_SQUARED
+                && this.bear.getSensing().hasLineOfSight(target)) {
+                this.hasHit = true;
+                this.bear.applyHeadbuttHit(target);
             }
         }
 
         @Override
         public boolean canContinueToUse() {
-            return this.attackTick < 18 && this.bear.getTarget() != null;
+            LivingEntity target = this.bear.getTarget();
+            return this.attackTick < HEADBUTT_DURATION_TICKS && target != null && target.isAlive();
         }
 
         @Override

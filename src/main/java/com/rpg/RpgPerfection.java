@@ -155,6 +155,7 @@ public class RpgPerfection implements ModInitializer {
         com.rpg.dungeon.session.DungeonSessionManager.init();
         com.rpg.entity.balloon.BalloonSpawnManager.init();
         com.rpg.treasure.world.TreasureChestSpawnManager.init();
+        com.rpg.item.artifact.DecoyDummyManager.init();
         com.rpg.entity.goblin.GoblinPatrolManager.init();
         com.rpg.world.BloodMoonManager.init();
         com.rpg.handler.BloodMoonGameplayHandler.init();
@@ -162,6 +163,7 @@ public class RpgPerfection implements ModInitializer {
         com.rpg.handler.DifficultyCleanupHandler.init();
         com.rpg.temperature.TemperatureManager.init();
         com.rpg.temperature.TemperatureLootHandler.init();
+        com.rpg.item.artifact.ArtifactLootHandler.init();
         com.rpg.handler.WanderingEyeFlockHandler.init();
         com.rpg.handler.SpawnTeleportHandler.init();
 

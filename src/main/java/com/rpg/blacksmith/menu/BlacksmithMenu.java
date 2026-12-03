@@ -273,10 +273,12 @@ public class BlacksmithMenu extends AbstractContainerMenu {
         if (result.isEmpty()) {
             ItemStack artifact = ItemStack.EMPTY;
             ItemStack soul = ItemStack.EMPTY;
-            if (input1.getItem() instanceof com.rpg.api.artifact.ArtifactItem && isSoulUpgradeItem(input2)) {
+            if (input1.getItem() instanceof com.rpg.api.artifact.ArtifactItem artifactItem
+                && artifactItem.canBeUpgradedInForge() && isSoulUpgradeItem(input2)) {
                 artifact = input1;
                 soul = input2;
-            } else if (input2.getItem() instanceof com.rpg.api.artifact.ArtifactItem && isSoulUpgradeItem(input1)) {
+            } else if (input2.getItem() instanceof com.rpg.api.artifact.ArtifactItem artifactItem
+                && artifactItem.canBeUpgradedInForge() && isSoulUpgradeItem(input1)) {
                 artifact = input2;
                 soul = input1;
             }

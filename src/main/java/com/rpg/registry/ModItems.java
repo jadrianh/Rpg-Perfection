@@ -101,6 +101,7 @@ public class ModItems {
     // --- Artefactos Base (SPEC-08) ---
     public static final Item BOOTS_OF_SWIFTNESS = RpgItems.BOOTS_OF_SWIFTNESS;
     public static final Item RAGE_GLOVE = RpgItems.RAGE_GLOVE;
+    public static final Item DECOY_DUMMY = RpgItems.DECOY_DUMMY;
 
     // --- Bloques Items ---
     public static final ResourceKey<Item> GRILL_KEY = itemKey("grill");
@@ -124,6 +125,12 @@ public class ModItems {
     public static final Item BEAR_FUR = registerItem(
         BEAR_FUR_KEY,
         new BearFurItem(new Item.Properties().setId(BEAR_FUR_KEY).stacksTo(64))
+    );
+
+    public static final ResourceKey<Item> BLACK_BEAR_FUR_KEY = itemKey("black_bear_fur");
+    public static final Item BLACK_BEAR_FUR = registerItem(
+        BLACK_BEAR_FUR_KEY,
+        new Item(new Item.Properties().setId(BLACK_BEAR_FUR_KEY).stacksTo(64))
     );
 
     public static final ResourceKey<Item> GRIZZLY_BEAR_SPAWN_EGG_KEY = itemKey("grizzly_bear_spawn_egg");
