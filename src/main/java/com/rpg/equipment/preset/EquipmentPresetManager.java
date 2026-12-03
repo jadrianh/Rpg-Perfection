@@ -6,8 +6,6 @@ import com.rpg.netcode.Payloads;
 import com.rpg.network.payload.SyncPresetDataS2CPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -24,11 +22,39 @@ public class EquipmentPresetManager {
     public static final int PRESET_COUNT = 3;
     public static final int SWITCH_COOLDOWN_DEFAULT = 4;
     public static final int COMBAT_LOCK_DEFAULT = 60;
+    public static final int RECOVERY_RATE_LIMIT_TICKS = 20;
+
+    /**
+     * Motivo del resultado de un intento de cambio de preset.
+     * El orden forma parte del protocolo de red: no reordenar.
+     */
+    public enum SwitchResult {
+        SUCCESS,
+        SAME_INDEX,
+        INVALID_INDEX,
+        COMBAT_LOCKED,
+        COOLDOWN,
+        INVENTORY_FULL
+    }
+
+    /**
+     * Resultado de una recuperación (tecla o comando).
+     */
+    public record RecoveryResult(
+        boolean cursorMoved,
+        boolean cursorBlocked,
+        boolean combatCleared,
+        boolean combatBlocked,
+        boolean cooldownCleared,
+        boolean rateLimited
+    ) {}
 
     private final PresetData[] presets = new PresetData[PRESET_COUNT];
     private int activePresetIndex = 0;
     private int switchCooldownTicks = 0;
     private int combatLockTicks = 0;
+    private long lastCombatDamageTick = Long.MIN_VALUE;
+    private long lastRecoveryTick = Long.MIN_VALUE;
 
     public EquipmentPresetManager(Player player) {
         for (int i = 0; i < PRESET_COUNT; i++) {
@@ -62,6 +88,15 @@ public class EquipmentPresetManager {
         this.combatLockTicks = Math.clamp(ticks, 0, COMBAT_LOCK_DEFAULT);
     }
 
+    /**
+     * Arma el candado de combate y registra el tick del último daño real.
+     * Solo debe invocarse con daño de combate (atacante vivo o proyectil con dueño).
+     */
+    public void markCombatDamage(Player player) {
+        this.combatLockTicks = COMBAT_LOCK_DEFAULT;
+        this.lastCombatDamageTick = player.level().getGameTime();
+    }
+
     public PresetData getPreset(int index) {
         if (index < 0 || index >= PRESET_COUNT) {
             return this.presets[0];
@@ -77,26 +112,36 @@ public class EquipmentPresetManager {
         return this.switchCooldownTicks <= 0 && this.combatLockTicks <= 0;
     }
 
-    public boolean switchPreset(ServerPlayer player, int targetIndex) {
+    public SwitchResult switchPreset(ServerPlayer player, int targetIndex) {
         if (targetIndex < 0 || targetIndex >= PRESET_COUNT) {
-            return false;
+            return SwitchResult.INVALID_INDEX;
         }
         if (targetIndex == this.activePresetIndex) {
-            return false;
+            return SwitchResult.SAME_INDEX;
         }
-        if (!this.canSwitch()) {
-            String messageKey = this.combatLockTicks > 0
-                ? "rpg.preset.switch.blocked_combat"
-                : "rpg.preset.switch.blocked_cooldown";
-            player.sendSystemMessage(Component.translatable(messageKey).withStyle(ChatFormatting.RED), true);
-            return false;
+        if (this.combatLockTicks > 0) {
+            return SwitchResult.COMBAT_LOCKED;
         }
-        if (!player.containerMenu.getCarried().isEmpty()) {
-            player.sendSystemMessage(
-                Component.translatable("rpg.preset.switch.blocked_cursor").withStyle(ChatFormatting.RED),
-                true
-            );
-            return false;
+        if (this.switchCooldownTicks > 0) {
+            return SwitchResult.COOLDOWN;
+        }
+
+        // El cursor con objetos ya no bloquea el cambio: se intenta devolver al inventario.
+        // Si no cabe completo, se conserva el remanente en el cursor y se rechaza sin dupe ni pérdida.
+        ItemStack carried = player.containerMenu.getCarried();
+        if (!carried.isEmpty()) {
+            if (player.hasInfiniteMaterials() && !canStoreAtLeastOne(player, carried)) {
+                // En creativo, Inventory.add puede vaciar la pila de un objeto dañado
+                // cuando no cabe nada; evitar la pérdida comprobando antes el espacio.
+                return SwitchResult.INVENTORY_FULL;
+            }
+            player.getInventory().add(carried);
+            player.containerMenu.broadcastChanges();
+            if (!carried.isEmpty()) {
+                return SwitchResult.INVENTORY_FULL;
+            }
+            player.containerMenu.setCarried(ItemStack.EMPTY);
+            player.containerMenu.broadcastChanges();
         }
 
         // 1. Guardar armadura y todos los artefactos/accesorios actuales (incluyendo BACK_SLOT) en el preset saliente
@@ -156,11 +201,7 @@ public class EquipmentPresetManager {
 
         // Sincronizar columna lateral de artefactos con el cliente
         if (activeArtifacts != null) {
-            List<ItemStack> artifactStacks = new ArrayList<>();
-            for (int i = 0; i < activeArtifacts.getContainerSize(); i++) {
-                artifactStacks.add(activeArtifacts.getItem(i).copy());
-            }
-            ServerPlayNetworking.send(player, new Payloads.SyncArtifactInventoryPayload(artifactStacks));
+            syncArtifacts(player);
         }
 
         player.inventoryMenu.sendAllDataToRemote();
@@ -170,7 +211,96 @@ public class EquipmentPresetManager {
         player.containerMenu.broadcastChanges();
         player.inventoryMenu.broadcastChanges();
 
-        return true;
+        return SwitchResult.SUCCESS;
+    }
+
+    /**
+     * Comprueba si al menos parte de la pila puede entrar en el inventario.
+     * Evita el comportamiento de creativo de {@code Inventory.add}, que puede vaciar
+     * la pila de un objeto dañado cuando no cabe nada (riesgo de pérdida del cursor).
+     */
+    private static boolean canStoreAtLeastOne(ServerPlayer player, ItemStack stack) {
+        return player.getInventory().getFreeSlot() != -1
+            || player.getInventory().getSlotWithRemainingSpace(stack) != -1;
+    }
+
+    private static void syncArtifacts(ServerPlayer player) {
+        if (player instanceof IArtifactHolder holder) {
+            ArtifactInventory inventory = holder.rpg$getArtifactInventory();
+            List<ItemStack> artifactStacks = new ArrayList<>();
+            for (int i = 0; i < inventory.getContainerSize(); i++) {
+                artifactStacks.add(inventory.getItem(i).copy());
+            }
+            ServerPlayNetworking.send(player, new Payloads.SyncArtifactInventoryPayload(artifactStacks));
+        }
+    }
+
+    /**
+     * Recuperación segura del sistema de presets.
+     *
+     * @param force si es {@code true} (comando de operador) limpia el candado de combate
+     *              aunque haya daño reciente; si es {@code false} (tecla del jugador)
+     *              respeta el combate real.
+     */
+    public RecoveryResult recover(ServerPlayer player, boolean force) {
+        return this.recover(player, force, false);
+    }
+
+    /**
+     * @param bypassRateLimit {@code true} para acciones administrativas (comando de operador),
+     *                        que no deben quedar bloqueadas por el límite de la tecla.
+     */
+    public RecoveryResult recover(ServerPlayer player, boolean force, boolean bypassRateLimit) {
+        long now = player.level().getGameTime();
+        if (!bypassRateLimit && !force && this.lastRecoveryTick != Long.MIN_VALUE
+            && now - this.lastRecoveryTick < RECOVERY_RATE_LIMIT_TICKS) {
+            return new RecoveryResult(false, false, false, false, false, true);
+        }
+        this.lastRecoveryTick = now;
+
+        boolean cursorMoved = false;
+        boolean cursorBlocked = false;
+        ItemStack carried = player.containerMenu.getCarried();
+        if (!carried.isEmpty()) {
+            if (player.hasInfiniteMaterials() && !canStoreAtLeastOne(player, carried)) {
+                cursorBlocked = true;
+            } else {
+                player.getInventory().add(carried);
+                if (!carried.isEmpty()) {
+                    cursorBlocked = true;
+                } else {
+                    player.containerMenu.setCarried(ItemStack.EMPTY);
+                    cursorMoved = true;
+                }
+            }
+        }
+
+        boolean combatCleared = false;
+        boolean combatBlocked = false;
+        if (this.combatLockTicks > 0) {
+            boolean noRecentCombat = this.lastCombatDamageTick == Long.MIN_VALUE
+                || now - this.lastCombatDamageTick >= COMBAT_LOCK_DEFAULT;
+            if (force || noRecentCombat) {
+                this.combatLockTicks = 0;
+                combatCleared = true;
+            } else {
+                combatBlocked = true;
+            }
+        }
+
+        boolean cooldownCleared = this.switchCooldownTicks > 0;
+        this.switchCooldownTicks = 0;
+
+        player.inventoryMenu.sendAllDataToRemote();
+        if (player.containerMenu != player.inventoryMenu) {
+            player.containerMenu.sendAllDataToRemote();
+        }
+        player.containerMenu.broadcastChanges();
+        player.inventoryMenu.broadcastChanges();
+        syncArtifacts(player);
+        syncToClient(player);
+
+        return new RecoveryResult(cursorMoved, cursorBlocked, combatCleared, combatBlocked, cooldownCleared, false);
     }
 
     public void tick(Player player) {
